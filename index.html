@@ -137,7 +137,7 @@ th{background:var(--pri2)}
 .lt-q{padding:6px 0;border-radius:8px;transition:background .15s}
 .lt-q.answered{background:#eef9f4;box-shadow:inset 4px 0 0 #1f6f5c;padding-left:10px}
 #ll-nut:disabled{opacity:.45;cursor:not-allowed}
-.giaobtn{display:inline-block}   /* v15.9.59: giáo viên cũng giao bài cho con được */
+.giaobtn{display:inline-block}   /* v15.9.60: giáo viên cũng giao bài cho con được */
 body.pf .giaobtn{display:inline-block}
 .navdot{position:relative}
 .navdot::after{content:"";position:absolute;top:3px;right:4px;width:9px;height:9px;border-radius:50%;background:#e01b1b;box-shadow:0 0 0 2px #fff;animation:tmrpulse .6s infinite alternate}
@@ -1509,9 +1509,9 @@ footer a,#auth a,.note a{color:var(--pri)}
  <div class="disp"><div class="expr" id="calc-e"></div><div class="res" id="calc-r">0</div></div>
  <div class="keys simple" id="calc-k"></div>
 </div>
-<script src="config.js?v=15.9.59"></script>
-<script src="kho_mau.js?v=15.9.59"></script>
-<script src="loigiai_toan.js?v=15.9.59" defer></script>
+<script src="config.js?v=15.9.60"></script>
+<script src="kho_mau.js?v=15.9.60"></script>
+<script src="loigiai_toan.js?v=15.9.60" defer></script>
 
 
 
@@ -1521,10 +1521,10 @@ footer a,#auth a,.note a{color:var(--pri)}
 
 
 
-<script src="hinhanh.js?v=15.9.59"></script><script src="nopbai.js?v=15.9.59" defer></script>
-<script src="truong.js?v=15.9.59" defer></script>
-<script src="thongke.js?v=15.9.59" defer></script>
-<script src="kho.js?v=15.9.59" defer></script><script>
+<script src="hinhanh.js?v=15.9.60"></script><script src="nopbai.js?v=15.9.60" defer></script>
+<script src="truong.js?v=15.9.60" defer></script>
+<script src="thongke.js?v=15.9.60" defer></script>
+<script src="kho.js?v=15.9.60" defer></script><script>
 /* Khử trùng câu hỏi giữa các chủ đề trong cùng môn–lớp (ưu tiên giữ ở chủ đề "Bài …" cụ thể; chủ đề tổng hợp/bổ sung bỏ câu trùng), tránh một đề có 2 câu giống nhau. */
 (function(){try{if(typeof NH==='undefined')return;const nz=x=>String(x==null?'':x).replace(/\s+/g,' ').trim().toLowerCase();
 /* G-04 (v15.9.17): khóa trùng = thân câu + đáp án đúng + TẬP phương án (+ mã ảnh). Trước đây chỉ so thân câu → xóa nhầm các câu cùng thân nhưng khác phương án (vd "Tiếng nào có dấu sắc?" ở từng bài). */
@@ -1540,9 +1540,9 @@ for(const mon of ['Giáo dục thể chất','Âm nhạc','Mĩ thuật','Hoạt 
   for(const t of L){if(!Array.isArray(t.q))continue;_loc(t,q=>{const k=key(q);if(!k)return true;if(seen.has(k))return false;here.push(k);return true})}
   here.forEach(k=>seen.add(k))}}}catch(e){}})();
 </script>
-<script src="diaphuong.js?v=15.9.59"></script>
-<script src="congthuc.js?v=15.9.59"></script>
-<script src="hotro.js?v=15.9.59"></script>
+<script src="diaphuong.js?v=15.9.60"></script>
+<script src="congthuc.js?v=15.9.60"></script>
+<script src="hotro.js?v=15.9.60"></script>
 <script>
 /* ---------- tiện ích ---------- */
 const $=s=>document.querySelector(s);
@@ -1580,7 +1580,7 @@ function themLop(ten,namHoc){const cid='c'+Date.now().toString(36);const l=dsLop
  l.push({id:cid,ten:name,maLop:'',namHoc:namHoc||namHocHienTai()});store.set('lopDS2',l);store.set('lopHienId',cid);location.reload()}
 /* v15.9.56: 1 giáo viên chỉ dạy 1 khối — mọi lớp của tài khoản phải cùng khối (số đầu tên lớp: 4A, 4B… = khối 4). Quản trị không bị giới hạn. */
 const khoiCua=t=>(String(t||'').match(/\d+/)||[''])[0];
-function khoiHopLe(ten,boQuaCid){try{if(typeof laAdmin==='function'&&laAdmin())return true;if(typeof laPhuHuynh==='function'&&laPhuHuynh())return true}catch(e){}const k=khoiCua(ten);if(!k)return true;const khac=dsLop().filter(c=>c.id!==boQuaCid&&(c.namHoc||namHocHienTai())===namHocHienTai()&&khoiCua(c.ten)&&khoiCua(c.ten)!==k);   /* v15.9.59: chỉ xét lớp của năm học hiện tại (sang năm học mới được lên lớp) */if(khac.length){alert('⛔ Tài khoản giáo viên chỉ được dùng cho 1 khối. Bạn đang có lớp '+khac.map(c=>c.ten).join(', ')+' (khối '+khoiCua(khac[0].ten)+'), nên không tạo được lớp khối '+k+'.\nNếu cần dạy khối khác, vui lòng liên hệ quản trị hệ thống.');return false}return true}
+function khoiHopLe(ten,boQuaCid){try{if(typeof laAdmin==='function'&&laAdmin())return true;if(typeof laPhuHuynh==='function'&&laPhuHuynh())return true}catch(e){}const k=khoiCua(ten);if(!k)return true;const khac=dsLop().filter(c=>c.id!==boQuaCid&&(c.namHoc||namHocHienTai())===namHocHienTai()&&khoiCua(c.ten)&&khoiCua(c.ten)!==k);   /* v15.9.60: chỉ xét lớp của năm học hiện tại (sang năm học mới được lên lớp) */if(khac.length){alert('⛔ Tài khoản giáo viên chỉ được dùng cho 1 khối. Bạn đang có lớp '+khac.map(c=>c.ten).join(', ')+' (khối '+khoiCua(khac[0].ten)+'), nên không tạo được lớp khối '+k+'.\nNếu cần dạy khối khác, vui lòng liên hệ quản trị hệ thống.');return false}return true}
 function trungLop(ten,nam,boQuaCid){const t=String(ten||'').trim().toLowerCase();return dsLop().some(c=>c.id!==boQuaCid&&(c.ten||'').trim().toLowerCase()===t&&(c.namHoc||namHocHienTai())===nam)}
 function doiTenLop(ten){const l=dsLop(),c=l.find(x=>x.id===_CID);if(c&&!khoiHopLe(ten,c.id))return;if(c){c.ten=ten.trim()||c.ten;store.set('lopDS2',l)}}
 /* ---- mã lớp riêng cho từng lớp + khối + danh sách HS theo lớp (phục vụ giao bài đúng lớp) ---- */
@@ -2279,7 +2279,7 @@ $('#s-save').onclick=()=>{S.gv=$('#s-gv').value.trim();S.truong=$('#s-truong').v
  window.conVe=ve;
  setTimeout(()=>{try{if(idx()>=2&&!khoa3ok()){const d=ds();store.set('conIdx',0);const c=d[0];F.forEach(k=>{const e=$(ID[k]);if(e)e.value=c[k]||''});$('#s-save').click();ve();$('#s-st').textContent='🔒 Học sinh thứ 3 đã hết thời gian được mở — đã chuyển về Con 1. Gia hạn kèm học sinh thứ 3 để dùng tiếp.'}}catch(e){}},1500);
  ve()})();
-/* v15.9.59: LÊN LỚP — mỗi khối đã đăng ký đổi được 1 lần/năm học (máy chủ kho kiểm soát) */
+/* v15.9.60: LÊN LỚP — mỗi khối đã đăng ký đổi được 1 lần/năm học (máy chủ kho kiểm soát) */
 async function llTai(){const w=$('#ll-wrap');if(!w)return;const ok=typeof API!=='undefined'&&API&&AU&&AU.nd&&AU.nd.khoToken&&!(typeof laAdmin==='function'&&laAdmin())&&typeof ccLenLop==='function';w.classList.toggle('hide',!ok);if(!ok)return;
  try{const j=await ccLenLop({xem:true});const ds=j.khoi||[],sel=$('#ll-cu'),mo=$('#ll-moi');
   const daDoi=(j.da||[]).filter(x=>x.cu).map(x=>'khối '+x.cu+' → '+x.moi+' ('+new Date(x.luc).toLocaleDateString('vi-VN')+')');
@@ -2310,7 +2310,7 @@ function capNhanPin(lyDo){
 }
 /* v15.9.39 – TÀI KHOẢN PHỤ HUYNH: phần ĐÁP ÁN của phiếu/đề/bài kiểm tra được TÁCH KHỎI trang (không hiện, không in, không xuất Word/ảnh)
    cho đến khi nhập đúng mã PIN phụ huynh. Giáo viên không bị ảnh hưởng. */
-(function(){const laPH=()=>{try{return !(typeof laAdmin==='function'&&laAdmin())}catch(e){return true}};   /* v15.9.59: áp dụng cho cả tài khoản giáo viên (trừ quản trị) */
+(function(){const laPH=()=>{try{return !(typeof laAdmin==='function'&&laAdmin())}catch(e){return true}};   /* v15.9.60: áp dụng cho cả tài khoản giáo viên (trừ quản trị) */
  const laDA=pb=>{const h=pb.querySelector&&pb.querySelector('h2');return !!h&&/^\s*ĐÁP ÁN/i.test(h.textContent||'')};
  function khoa(root){if(!laPH()||!root||!root.querySelectorAll)return;const ds=[];if(root.matches&&root.matches('.pb'))ds.push(root);root.querySelectorAll('.pb').forEach(x=>ds.push(x));
   ds.forEach(pb=>{if(pb._moKhoa||!pb.parentNode||!laDA(pb)||(pb.closest&&pb.closest('[data-moda]')))return;const ph=document.createElement('div');ph.className='da-khoa noprint';ph.style.cssText='margin:12px 0;padding:12px 14px;border:2px dashed #c0392b;border-radius:10px;background:#fff5f5;color:#9b1c1c';
@@ -4485,7 +4485,7 @@ $('#nh-out').innerHTML=`<table><tr><th>Môn</th>${[1,2,3,4,5].map(l=>`<th>Lớp 
    const html=`<div class="sheet">${typeof logoHTML==='function'?logoHTML():''}${info}<h2>BÀI LÀM & KẾT QUẢ – ${esc(mon).toUpperCase()} LỚP ${esc(lop)}</h2>${body}</div>`;
    const host=document.createElement('div');host.className='card printme';host.innerHTML=html;$('#t-lt').appendChild(host);setTimeout(()=>{window.print();setTimeout(()=>host.remove(),500)},60);return}
   /* v15.9.39: CHƯA nộp → in ĐỀ để làm tay, KHÔNG kèm đáp án. Muốn kèm đáp án: phụ huynh phải nhập mã PIN (giáo viên không cần). */
-  const _ph=!(typeof laAdmin==='function'&&laAdmin());let _kem=false;   /* v15.9.59: giáo viên cũng cần mã PIN */
+  const _ph=!(typeof laAdmin==='function'&&laAdmin());let _kem=false;   /* v15.9.60: giáo viên cũng cần mã PIN */
   if(!curAnDA&&confirm('In ĐỀ để làm trên giấy.\nBấm OK nếu muốn in KÈM ĐÁP ÁN'+(_ph?' (cần mã PIN)':'')+', bấm Hủy để in đề KHÔNG có đáp án.'))_kem=_ph?capNhanPin('in kèm đáp án'):true;
   const mon=$('#lt-mon').value,lop=$('#lt-lop').value;
   const info=`<div class="hd"><span>Trường: ${esc(S.truong||'………………………')}</span><span>Lớp: ${esc(lopHD(lop))}</span></div><div class="hd"><span>Họ và tên: ………………………………………</span><span>Điểm: ………</span></div>`;
@@ -4651,7 +4651,7 @@ function giaoBai(px){
  const qz=L0.items.map(deToQuiz);
  if(!qz.length){alert('Đề vừa tạo chưa có câu nào để giao. Hãy tạo lại.');return}
  if(!xacNhanGV(px,'giao-luyentap'))return;
- const nguoiGiao=(typeof laPhuHuynh==='function'&&laPhuHuynh())?'Phụ huynh':'Bố/mẹ';   /* v15.9.59: giáo viên giao cho con mình */
+ const nguoiGiao=(typeof laPhuHuynh==='function'&&laPhuHuynh())?'Phụ huynh':'Bố/mẹ';   /* v15.9.60: giáo viên giao cho con mình */
  const cdList=[...new Set(qz.map(q=>q.cd).filter(Boolean))];
  const G0=store.get('ltGiao',null);if(G0&&G0.gbId){alert('⚠ Con đang có bài do GIÁO VIÊN giao chưa làm xong. Hãy để con hoàn thành bài của giáo viên trước, rồi mới giao thêm bài.');return}
  const ts=Date.now();store.set('ltGiao',{mon,lop,qz,loai:px,nguoiGiao,cdList,tenBai,ts,han:ts+7*864e5});try{store.set('ltResume',null)}catch(e){}
@@ -5954,7 +5954,7 @@ function qtResetSoLieu(s,x){
 }
 function qtVe(){const q=($('#qt-tim').value||'').toLowerCase();const ds=DSTK.filter(x=>!q||(x.sdt+' '+x.ten+' '+x.truong).toLowerCase().includes(q));
  $('#qt-ds').innerHTML=`<table><tr><th>SĐT</th><th>Họ tên</th><th>Trường</th><th>Trạng thái</th><th>Hạn dùng</th><th>Đăng nhập cuối</th><th>Máy đang dùng</th><th>Thao tác</th></tr>${ds.map(x=>{const het=x.hanDung&&x.hanDung<Date.now(),ad=x.vaiTro==='admin';
-  return`<tr><td>${esc(x.sdt)}</td><td>${esc(x.ten||'')}${x.phaiDoi?' <span class="tag">chưa đổi MK</span>':''}${x.nguon==='tự đăng ký'?' <span class="tag">tự đăng ký</span>':''}</td><td>${esc(x.truong||'')}</td><td>${ad?'<b>Quản trị</b>':x.trangThai==='khóa'?'<span style="color:var(--warn)">Đã khóa</span>':het?'<span style="color:var(--warn)">Hết hạn</span>':'Hoạt động'}${(x.tamDungDen&&x.tamDungDen>Date.now())?'<br><span style="color:#c0392b;font-size:11px">⏸ dừng tải đến '+fGN(x.tamDungDen)+(x.tamDungLyDo?' · '+esc(x.tamDungLyDo):'')+'</span>':''}${(!ad&&(x.ghTao!=null||x.ghIn!=null))?'<br><span style="color:#1f6f5c;font-size:11px">⚙ GH riêng: tạo '+(x.ghTao!=null?x.ghTao:5)+'/ngày, in '+(x.ghIn!=null?x.ghIn:2)+'/ngày</span>':''}</td><td>${x.hanDung?fNgay(x.hanDung):(ad?'':'Không giới hạn')}</td><td>${x.dnCuoi?fNgay(x.dnCuoi):'Chưa đăng nhập'}</td><td style="font-size:12px">${ad?'Không giới hạn':(x.coThietBi?esc(x.thietBi||'đã gắn')+(x.ngayGan?'<br><span class="note">từ '+fNgay(x.ngayGan)+'</span>':''):'<span class="note">chưa gắn</span>')+(x.soThem?'<br>+ '+x.soThem+' máy thêm':'')+'<br><span class="note">Được phép: '+(x.soTB>2?x.soTB+' thiết bị':'1 ĐT + 1 MT')+'</span>'}</td><td style="white-space:nowrap">${ad?'':`<button class="btn sec" data-qt="khoa" data-s="${x.sdt}">${x.trangThai==='khóa'?'Mở khóa':'Khóa'}</button> <button class="btn sec" data-qt="han" data-s="${x.sdt}">Gia hạn</button> <button class="btn sec" data-qt="mk" data-s="${x.sdt}">Đặt lại MK</button> ${x.coThietBi?`<button class="btn sec" data-qt="tb" data-s="${x.sdt}">Gỡ thiết bị</button> `:''}<button class="btn sec" style="${x.soTB>2?'background:#1f6f5c;color:#fff':''}" data-qt="sotb" data-s="${x.sdt}" title="Cho dùng thêm thiết bị thứ 3 trở đi">Số thiết bị${x.soTB>2?': '+x.soTB:''}</button> <button class="btn sec" data-qt="sua" data-s="${x.sdt}">Sửa</button> <button class="btn sec" style="${(x.tamDungDen&&x.tamDungDen>Date.now())?'background:#c0392b;color:#fff':''}" data-qt="tamdung" data-s="${x.sdt}">${(x.tamDungDen&&x.tamDungDen>Date.now())?'Bỏ dừng tải':'Tạm dừng tải'}</button> <button class="btn sec" style="${(x.ghTao!=null||x.ghIn!=null)?'background:#1f6f5c;color:#fff':''}" data-qt="gh" data-s="${x.sdt}" title="Đặt giới hạn tạo/in mỗi ngày cho tài khoản này">Giới hạn</button> <button class="btn" style="background:#6d33e0" data-qt="rsl" data-s="${x.sdt}" title="Giữ tài khoản, xoá số liệu để tính lại từ đầu khi bàn giao">Reset số liệu</button> <button class="btn" style="background:#6d33e0" data-qt="reset" data-s="${x.sdt}" title="Xóa tài khoản + toàn bộ dữ liệu + dấu dùng thử để số điện thoại này đăng ký lại từ đầu">Reset &amp; xoá TK</button> <button class="btn warn" data-qt="xoa" data-s="${x.sdt}">Xóa</button>`}</td></tr>`}).join('')}</table>`}
+  return`<tr><td>${esc(x.sdt)}</td><td>${esc(x.ten||'')}${x.phaiDoi?' <span class="tag">chưa đổi MK</span>':''}${x.nguon==='tự đăng ký'?' <span class="tag">tự đăng ký</span>':''}</td><td>${esc(x.truong||'')}</td><td>${ad?'<b>Quản trị</b>':x.trangThai==='khóa'?'<span style="color:var(--warn)">Đã khóa</span>':het?'<span style="color:var(--warn)">Hết hạn</span>':'Hoạt động'}${(x.tamDungDen&&x.tamDungDen>Date.now())?'<br><span style="color:#c0392b;font-size:11px">⏸ dừng tải đến '+fGN(x.tamDungDen)+(x.tamDungLyDo?' · '+esc(x.tamDungLyDo):'')+'</span>':''}${(!ad&&(x.ghTao!=null||x.ghIn!=null))?'<br><span style="color:#1f6f5c;font-size:11px">⚙ GH riêng: tạo '+(x.ghTao!=null?x.ghTao:5)+'/ngày, in '+(x.ghIn!=null?x.ghIn:2)+'/ngày</span>':''}</td><td>${x.hanDung?fNgay(x.hanDung):(ad?'':'Không giới hạn')}</td><td>${x.dnCuoi?fNgay(x.dnCuoi):'Chưa đăng nhập'}</td><td style="font-size:12px">${ad?'Không giới hạn':(x.coThietBi?esc(x.thietBi||'đã gắn')+(x.ngayGan?'<br><span class="note">từ '+fNgay(x.ngayGan)+'</span>':''):'<span class="note">chưa gắn</span>')+(x.soThem?'<br>+ '+x.soThem+' máy thêm':'')+'<br><span class="note">Được phép: '+(x.soTB>2?x.soTB+' thiết bị':'1 ĐT + 1 MT')+'</span>'}</td><td style="white-space:nowrap">${ad?'':`<button class="btn sec" data-qt="khoa" data-s="${x.sdt}">${x.trangThai==='khóa'?'Mở khóa':'Khóa'}</button> <button class="btn sec" data-qt="han" data-s="${x.sdt}">Gia hạn</button> <button class="btn sec" data-qt="mk" data-s="${x.sdt}">Đặt lại MK</button> ${x.coThietBi?`<button class="btn sec" data-qt="tb" data-s="${x.sdt}">Gỡ thiết bị</button> `:''}<button class="btn sec" style="${x.soTB>2?'background:#1f6f5c;color:#fff':''}" data-qt="sotb" data-s="${x.sdt}" title="Cho dùng thêm thiết bị thứ 3 trở đi">Số thiết bị${x.soTB>2?': '+x.soTB:''}</button> <button class="btn sec" data-qt="lenlop" data-s="${x.sdt}" title="Cho tài khoản đổi khối thêm 1 lần trong năm học này">🎓 Cho lên lớp lại</button> <button class="btn sec" data-qt="sua" data-s="${x.sdt}">Sửa</button> <button class="btn sec" style="${(x.tamDungDen&&x.tamDungDen>Date.now())?'background:#c0392b;color:#fff':''}" data-qt="tamdung" data-s="${x.sdt}">${(x.tamDungDen&&x.tamDungDen>Date.now())?'Bỏ dừng tải':'Tạm dừng tải'}</button> <button class="btn sec" style="${(x.ghTao!=null||x.ghIn!=null)?'background:#1f6f5c;color:#fff':''}" data-qt="gh" data-s="${x.sdt}" title="Đặt giới hạn tạo/in mỗi ngày cho tài khoản này">Giới hạn</button> <button class="btn" style="background:#6d33e0" data-qt="rsl" data-s="${x.sdt}" title="Giữ tài khoản, xoá số liệu để tính lại từ đầu khi bàn giao">Reset số liệu</button> <button class="btn" style="background:#6d33e0" data-qt="reset" data-s="${x.sdt}" title="Xóa tài khoản + toàn bộ dữ liệu + dấu dùng thử để số điện thoại này đăng ký lại từ đầu">Reset &amp; xoá TK</button> <button class="btn warn" data-qt="xoa" data-s="${x.sdt}">Xóa</button>`}</td></tr>`}).join('')}</table>`}
 $('#qt-tim').oninput=qtVe;$('#qt-tai').onclick=qtTai;$('#qt-sinh').onclick=()=>$('#qt-mk').value=mkNgauNhien();
 const tinGui=(sdt,mk,ten)=>`Chào ${ten||'thầy/cô'}, tài khoản sử dụng phần mềm của thầy/cô đã được tạo.\nĐịa chỉ: ${location.origin+location.pathname}\nSố điện thoại: ${sdt}\nMật khẩu tạm: ${mk}\nLần đăng nhập đầu tiên thầy/cô sẽ được yêu cầu đổi mật khẩu.`;
 function hienTin(t){$('#qt-tin').classList.remove('hide');$('#qt-tin-nd').value=t}
@@ -5969,6 +5969,7 @@ $('#qt-ds').onclick=async e=>{const b=e.target.closest('button[data-qt]');if(!b)
    await goi('suaTaiKhoan',{sdt:s,hanDung:d})}
   else if(k==='mk'){const mk=prompt('Mật khẩu tạm mới cho '+s+' (giáo viên sẽ phải đổi khi đăng nhập):',mkNgauNhien());if(!mk)return;await goi('datLaiMK',{sdt:s,mk});hienTin(tinGui(s,mk,x.ten))}
   else if(k==='sua'){const ten=prompt('Họ tên:',x.ten||'');if(ten===null)return;const tr=prompt('Trường:',x.truong||'');if(tr===null)return;const gc=prompt('Ghi chú:',x.ghiChu||'');await goi('suaTaiKhoan',{sdt:s,ten,truong:tr,ghiChu:gc===null?x.ghiChu:gc})}
+  else if(k==='lenlop'){if(typeof ccQT!=='function'){alert('Chưa tải mô-đun máy chủ kho.');return}if(!confirm('Cho tài khoản '+s+' được LÊN LỚP / đổi khối lại trong năm học này?\n(Xoá lượt lên lớp đã dùng của năm học hiện tại; tài khoản tự đổi trong Cài đặt → Lên lớp.)'))return;const j=await ccQT('hd',{sdt:s,hd:'cho_lenlop'});alert('✅ Đã '+(j.hd||'cho phép lên lớp lại')+' cho '+s+'.');return}
   else if(k==='sotb'){const v=prompt('Số thiết bị được phép dùng cho tài khoản '+s+':\n• Để trống hoặc 2 = mặc định (1 điện thoại + 1 máy tính)\n• 3, 4, 5… = cho dùng thêm máy thứ 3 trở đi'+(x.soThem?'\n(Hiện đã gắn thêm '+x.soThem+' máy ngoài 1 ĐT + 1 MT)':''),x.soTB?String(x.soTB):'');if(v===null)return;const j=await goi('datSoTB',{sdt:s,n:v.trim()});alert(j.n?'Đã cho '+s+' dùng tối đa '+j.n+' thiết bị.':'Đã đưa '+s+' về mặc định: 1 điện thoại + 1 máy tính.')}
   else if(k==='tb'){if(!confirm(`Gỡ máy đang gắn với tài khoản ${s}?\nGiáo viên sẽ bị đăng xuất và lần đăng nhập tiếp theo sẽ gắn với máy mới.`))return;await goi('goThietBi',{sdt:s})}
   else if(k==='tamdung'){const dang=x.tamDungDen&&x.tamDungDen>Date.now();
@@ -6188,7 +6189,7 @@ function ghTrangThai(){const nd=AU&&AU.nd;if(!nd)return'';if(!nd.hanDung)return'
  return`Hạn sử dụng hiện tại (kể cả thời gian dùng thử): còn ${con} ngày, đến hết ngày ${h}. ✅ Gia hạn ngay bây giờ KHÔNG mất ${con} ngày này — số ngày còn lại được CỘNG DỒN, gói mới tính tiếp từ sau ngày ${h}.`}
 /* v15.9.56: hạn mới dự kiến của từng gói (giống máy chủ: còn hạn → cộng nối tiếp từ hạn hiện tại; hết hạn → tính từ hôm nay) */
 function ghHanMoi(thang){const nd=AU&&AU.nd;const goc=new Date(nd&&nd.hanDung&&nd.hanDung>Date.now()?nd.hanDung:Date.now());const d=new Date(goc.getTime()),ngay=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+(+thang||0));const cuoi=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(ngay,cuoi));return d.toLocaleDateString('vi-VN')}
-/* v15.9.59: PHÍ HỌC SINH THỨ 3 — phụ huynh dùng học sinh thứ 3 trả thêm 50% giá gói mỗi lần gia hạn; còn hạn thì mở ngay = 50% × số ngày còn lại */
+/* v15.9.60: PHÍ HỌC SINH THỨ 3 — phụ huynh dùng học sinh thứ 3 trả thêm 50% giá gói mỗi lần gia hạn; còn hạn thì mở ngay = 50% × số ngày còn lại */
 const giaC3=g=>Math.round(g*1.5/1000)*1000;
 function con3Mo(){const nd=AU&&AU.nd;if(!nd||laAdmin()||!('con3Den' in nd))return true;return +nd.con3Den>Date.now()}
 function ghVeGoi(){const g=GH.bang.goi,thangGoc=g.length?g[0].gia/g[0].thang:0,c3=GH.c3=$('#gh-c3cb').checked&&!$('#gh-c3').classList.contains('hide');
