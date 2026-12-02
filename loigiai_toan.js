@@ -3602,7 +3602,9 @@ LG['cttg5']=function(it){
   LG['dvdt5']=function(it){
     var q=String(it.q),a=String(it.a);
     var m=q.match(/(\d+(?:,\d+)?)\s*(km|hm|dam|m|dm|cm|mm)²\s*=\s*\?\s*(km|hm|dam|m|dm|cm|mm)²/);
-    if(!m)return 'Hai đơn vị đo diện tích liền nhau thì đơn vị lớn gấp 100 lần đơn vị bé.\nVậy kết quả là '+a+'.';
+    var mh=q.match(/(\d+)\s*(km²|ha)\s*=\s*\?\s*(ha|m²)/);   /* v15.9.68: héc-ta */
+    if(mh){if(mh[2]==='km²'&&mh[3]==='ha')return 'Ta có 1 km² = 100 ha.\nNên '+mh[1]+' km² = '+mh[1]+' × 100 ha = '+a+'.\nVậy '+mh[1]+' km² = '+a+'.';if(mh[2]==='ha'&&mh[3]==='m²')return 'Ta có 1 ha = 10 000 m².\nNên '+mh[1]+' ha = '+mh[1]+' × 10 000 m² = '+a+'.\nVậy '+mh[1]+' ha = '+a+'.'}
+    if(!m)return 'Vậy kết quả là '+a+'.';
     var U=['km','hm','dam','m','dm','cm','mm'],i=U.indexOf(m[2]),j=U.indexOf(m[3]);
     if(j===i+1)return 'Hai đơn vị đo diện tích liền nhau thì đơn vị lớn gấp 100 lần đơn vị bé.\nTa có 1 '+m[2]+'² = 100 '+m[3]+'², nên '+m[1]+' '+m[2]+'² = '+m[1]+' × 100 '+m[3]+'² = '+a+'.\nVậy '+m[1]+' '+m[2]+'² = '+a+'.';
     if(j===i-1)return 'Hai đơn vị đo diện tích liền nhau thì đơn vị bé bằng 1/100 đơn vị lớn.\nTa có 100 '+m[2]+'² = 1 '+m[3]+'², nên '+m[1]+' '+m[2]+'² = '+m[1]+' : 100 '+m[3]+'².\nVậy '+m[1]+' '+m[2]+'² = '+a+'.';
