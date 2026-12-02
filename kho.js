@@ -69,6 +69,10 @@
    const j=await r.json().catch(()=>null);if(!j)return true;
    if(r.status===429||r.status===403||(j.loi&&/^(KHOA_|KHOI|HAN_MUC)/.test(j.loi))){_ccKhoaLuc=0;ccKhoa(j);return false}
    if(j.canh_bao)nhac(j.canh_bao,true);return true}catch(e){return true}};
+ /* v15.9.59: lên lớp / xem khối của chính tài khoản */
+ window.ccLenLop=async function(body){if(!URL_KHO)throw new Error('Chưa cấu hình máy chủ kho.');if(!token())throw new Error('Cần đăng nhập.');
+  const r=await fetch(URL_KHO+'/lenlop',{method:'POST',headers:{'x-tlgv-token':token(),'content-type':'application/json'},body:JSON.stringify(body||{})});
+  const j=await r.json().catch(()=>null);if(!j)throw new Error('Lỗi máy chủ '+r.status);if(r.status>=400&&!('ok' in j))throw new Error(j.nd||j.loi||('Lỗi '+r.status));return j};
  /* Gọi API quản trị chống cào (chỉ tài khoản quản trị) */
  window.ccQT=async function(duong,body){if(!URL_KHO)throw new Error('Chưa cấu hình máy chủ kho.');
   const r=await fetch(URL_KHO+'/qt/'+duong,{method:'POST',headers:{'x-tlgv-token':token(),'content-type':'application/json'},body:JSON.stringify(body||{})});
