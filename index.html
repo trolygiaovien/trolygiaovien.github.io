@@ -438,7 +438,10 @@ footer a,#auth a,.note a{color:var(--pri)}
 <div id="gh-modal" class="hide"><div class="card" style="width:100%;max-width:760px;margin:auto 0">
  <h2>Gia hạn sử dụng</h2>
  <p class="note" id="gh-tt"></p>
- <div id="gh-b1"><p><b>Chọn gói:</b></p><div class="ghgoi" id="gh-goi"><p class="note">Đang tải bảng giá…</p></div></div>
+ <div id="gh-b1"><div id="gh-c3" class="hide" style="border:1px dashed var(--line,#cbd5e1);border-radius:10px;padding:10px 12px;margin:8px 0;background:rgba(255,193,7,.06)">
+  <label style="display:flex;gap:10px;align-items:flex-start;justify-content:flex-start;cursor:pointer;text-align:left;margin:0"><input type="checkbox" id="gh-c3cb" style="width:18px!important;height:18px;flex:0 0 18px;margin:3px 0 0;padding:0"><span style="flex:1"><b>👧 Bao gồm học sinh thứ 3 (+50% giá gói)</b><br><span class="note">Mỗi tài khoản phụ huynh dùng miễn phí 2 học sinh. Từ học sinh thứ 3, mỗi lần gia hạn cộng thêm 50% giá gói; học sinh thứ 3 được dùng đến hết hạn của gói.</span></span></label>
+  <div id="gh-c3ngay" style="margin-top:8px"></div></div>
+ <p><b>Chọn gói:</b></p><div class="ghgoi" id="gh-goi"><p class="note">Đang tải bảng giá…</p></div></div>
  <div id="gh-b2" class="hide">
   <p><b>Chuyển khoản theo thông tin dưới đây</b> (quét mã QR bằng ứng dụng ngân hàng là nhanh nhất):</p>
   <div class="ghck"><img id="gh-qr" alt="Mã QR chuyển khoản"><table>
@@ -1498,9 +1501,9 @@ footer a,#auth a,.note a{color:var(--pri)}
  <div class="disp"><div class="expr" id="calc-e"></div><div class="res" id="calc-r">0</div></div>
  <div class="keys simple" id="calc-k"></div>
 </div>
-<script src="config.js?v=15.9.56"></script>
-<script src="kho_mau.js?v=15.9.56"></script>
-<script src="loigiai_toan.js?v=15.9.56" defer></script>
+<script src="config.js?v=15.9.57"></script>
+<script src="kho_mau.js?v=15.9.57"></script>
+<script src="loigiai_toan.js?v=15.9.57" defer></script>
 
 
 
@@ -1510,10 +1513,10 @@ footer a,#auth a,.note a{color:var(--pri)}
 
 
 
-<script src="hinhanh.js?v=15.9.56"></script><script src="nopbai.js?v=15.9.56" defer></script>
-<script src="truong.js?v=15.9.56" defer></script>
-<script src="thongke.js?v=15.9.56" defer></script>
-<script src="kho.js?v=15.9.56" defer></script><script>
+<script src="hinhanh.js?v=15.9.57"></script><script src="nopbai.js?v=15.9.57" defer></script>
+<script src="truong.js?v=15.9.57" defer></script>
+<script src="thongke.js?v=15.9.57" defer></script>
+<script src="kho.js?v=15.9.57" defer></script><script>
 /* Khử trùng câu hỏi giữa các chủ đề trong cùng môn–lớp (ưu tiên giữ ở chủ đề "Bài …" cụ thể; chủ đề tổng hợp/bổ sung bỏ câu trùng), tránh một đề có 2 câu giống nhau. */
 (function(){try{if(typeof NH==='undefined')return;const nz=x=>String(x==null?'':x).replace(/\s+/g,' ').trim().toLowerCase();
 /* G-04 (v15.9.17): khóa trùng = thân câu + đáp án đúng + TẬP phương án (+ mã ảnh). Trước đây chỉ so thân câu → xóa nhầm các câu cùng thân nhưng khác phương án (vd "Tiếng nào có dấu sắc?" ở từng bài). */
@@ -1529,9 +1532,9 @@ for(const mon of ['Giáo dục thể chất','Âm nhạc','Mĩ thuật','Hoạt 
   for(const t of L){if(!Array.isArray(t.q))continue;_loc(t,q=>{const k=key(q);if(!k)return true;if(seen.has(k))return false;here.push(k);return true})}
   here.forEach(k=>seen.add(k))}}}catch(e){}})();
 </script>
-<script src="diaphuong.js?v=15.9.56"></script>
-<script src="congthuc.js?v=15.9.56"></script>
-<script src="hotro.js?v=15.9.56"></script>
+<script src="diaphuong.js?v=15.9.57"></script>
+<script src="congthuc.js?v=15.9.57"></script>
+<script src="hotro.js?v=15.9.57"></script>
 <script>
 /* ---------- tiện ích ---------- */
 const $=s=>document.querySelector(s);
@@ -2256,12 +2259,16 @@ $('#s-save').onclick=()=>{S.gv=$('#s-gv').value.trim();S.truong=$('#s-truong').v
  const ds=()=>{let d=store.get('conDS',null);if(!Array.isArray(d)||!d.length){const c=store.get('cfg',{})||{};d=[{gv:c.gv||'',lop:c.lop||'',malop:c.malop||'',stt:c.stt||''}];store.set('conDS',d)}return d.slice(0,MAX)};
  const idx=()=>Math.min(+store.get('conIdx',0)||0,ds().length-1);
  const doc=()=>{const o={};F.forEach(k=>{const e=$(ID[k]);o[k]=e?e.value.trim():''});return o};
- function ve(){const d=ds(),i=idx();sel.innerHTML=d.map((c,j)=>`<option value="${j}" ${j===i?'selected':''}>Con ${j+1}${c.gv?': '+esc(c.gv):''}${c.lop?' – lớp '+esc(c.lop):''}</option>`).join('')+(d.length<MAX?'<option value="moi">+ Thêm học sinh thứ '+(d.length+1)+'</option>':'')}
+ function ve(){const d=ds(),i=idx();sel.innerHTML=d.map((c,j)=>`<option value="${j}" ${j===i?'selected':''}>Con ${j+1}${c.gv?': '+esc(c.gv):''}${c.lop?' – lớp '+esc(c.lop):''}${j>=2&&!khoa3ok()?' 🔒 (cần thanh toán)':''}</option>`).join('')+(d.length<MAX?'<option value="moi">+ Thêm học sinh thứ '+(d.length+1)+(d.length>=2?' (phí +50% gói)':'')+'</option>':'')}
+ const khoa3ok=()=>typeof con3Mo!=='function'||con3Mo();
+ const bao3=()=>{$('#s-st').textContent='🔒 Học sinh thứ 3 cần thanh toán thêm 50% giá gói mới dùng được. Đang mở bảng thanh toán…';if(typeof moGiaHan==='function')moGiaHan(false,'c3')};
  sel.onchange=()=>{const d=ds(),i=idx();d[i]=Object.assign(d[i]||{},doc());let j=sel.value;
   if(j==='moi'){if(d.length>=MAX){alert('Mỗi tài khoản phụ huynh chỉ tạo tối đa '+MAX+' học sinh.');ve();return}d.push({gv:'',lop:'',malop:'',stt:''});j=d.length-1}
-  j=+j;store.set('conDS',d);store.set('conIdx',j);const c=d[j];F.forEach(k=>{const e=$(ID[k]);if(e)e.value=c[k]||''});ve();
+  j=+j;if(j>=2&&!khoa3ok()){store.set('conDS',d);ve();bao3();return}store.set('conDS',d);store.set('conIdx',j);const c=d[j];F.forEach(k=>{const e=$(ID[k]);if(e)e.value=c[k]||''});ve();
   if(c.gv||c.lop){$('#s-save').click()}else $('#s-st').textContent='Nhập tên, lớp, mã lớp của học sinh thứ '+(j+1)+' rồi bấm Lưu.'};
  const sv=$('#s-save');if(sv)sv.addEventListener('click',()=>{try{if(!(typeof laPhuHuynh==='function'&&laPhuHuynh()))return;const d=ds(),i=idx();d[i]=Object.assign(d[i]||{},doc());store.set('conDS',d.slice(0,MAX));ve()}catch(e){}});
+ window.conVe=ve;
+ setTimeout(()=>{try{if(idx()>=2&&!khoa3ok()){const d=ds();store.set('conIdx',0);const c=d[0];F.forEach(k=>{const e=$(ID[k]);if(e)e.value=c[k]||''});$('#s-save').click();ve();$('#s-st').textContent='🔒 Học sinh thứ 3 đã hết thời gian được mở — đã chuyển về Con 1. Gia hạn kèm học sinh thứ 3 để dùng tiếp.'}}catch(e){}},1500);
  ve()})();
 /* ---- Quản lý mã PIN phụ huynh: đặt / đổi (cần mã cũ) / quên (gửi yêu cầu khôi phục) ---- */
 /* Cổng mã PIN phụ huynh dùng chung cho MỌI thao tác xóa trong tài khoản phụ huynh (tránh học sinh tự ý xóa) */
@@ -6152,15 +6159,29 @@ function ghTrangThai(){const nd=AU&&AU.nd;if(!nd)return'';if(!nd.hanDung)return'
  return`Hạn sử dụng hiện tại (kể cả thời gian dùng thử): còn ${con} ngày, đến hết ngày ${h}. ✅ Gia hạn ngay bây giờ KHÔNG mất ${con} ngày này — số ngày còn lại được CỘNG DỒN, gói mới tính tiếp từ sau ngày ${h}.`}
 /* v15.9.56: hạn mới dự kiến của từng gói (giống máy chủ: còn hạn → cộng nối tiếp từ hạn hiện tại; hết hạn → tính từ hôm nay) */
 function ghHanMoi(thang){const nd=AU&&AU.nd;const goc=new Date(nd&&nd.hanDung&&nd.hanDung>Date.now()?nd.hanDung:Date.now());const d=new Date(goc.getTime()),ngay=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+(+thang||0));const cuoi=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(ngay,cuoi));return d.toLocaleDateString('vi-VN')}
-async function moGiaHan(batBuoc){if(!API||!AU)return;if(laAdmin()&&batBuoc)return;GH.xemTruoc=laAdmin();GH.batBuoc=!!batBuoc;const m=$('#gh-modal');m.classList.remove('hide');$('#gh-dong').classList.toggle('hide',GH.batBuoc);$('#gh-out').classList.toggle('hide',!GH.batBuoc);
+/* v15.9.57: PHÍ HỌC SINH THỨ 3 — phụ huynh dùng học sinh thứ 3 trả thêm 50% giá gói mỗi lần gia hạn; còn hạn thì mở ngay = 50% × số ngày còn lại */
+const giaC3=g=>Math.round(g*1.5/1000)*1000;
+function con3Mo(){const nd=AU&&AU.nd;if(!nd||laAdmin()||!('con3Den' in nd))return true;return +nd.con3Den>Date.now()}
+function ghVeGoi(){const g=GH.bang.goi,thangGoc=g.length?g[0].gia/g[0].thang:0,c3=GH.c3=$('#gh-c3cb').checked&&!$('#gh-c3').classList.contains('hide');
+ $('#gh-goi').innerHTML=g.map(x=>{const gia=c3?giaC3(x.gia):x.gia,tk=thangGoc&&x.thang>g[0].thang?Math.round((1-x.gia/x.thang/thangGoc)*100):0;return`<button data-goi="${x.ma}">Gói ${esc(x.ten)}${c3?' <span class="note">+ học sinh thứ 3</span>':''}<b>${vnd(gia)}</b>${c3?`<span class="note" style="display:block">= ${vnd(x.gia)} + 50% (${vnd(gia-x.gia)})</span>`:''}<span class="note">≈ ${vnd(Math.round(gia/x.thang/1000)*1000)}/tháng${tk>0?` · tiết kiệm ${tk}%`:''}</span><span class="note" style="display:block;margin-top:4px;color:var(--pri,#1f6f5c);font-weight:600">Dùng đến: ${ghHanMoi(x.thang)}</span></button>`}).join('');
+ const mc=GH.bang.moCon3,o=$('#gh-c3ngay');if(GH.xemTruoc)o.innerHTML='<span class="note">(Xem trước) Phụ huynh đang còn hạn sẽ thấy nút “Mở học sinh thứ 3 ngay” với giá = 50% × số ngày còn lại.</span>';
+ else if(mc&&mc.da)o.innerHTML=`<span class="note" style="color:var(--pri,#1f6f5c);font-weight:600">✔ Học sinh thứ 3 đang được mở đến hết ngày ${new Date(mc.den).toLocaleDateString('vi-VN')}. Khi gia hạn, hãy giữ đánh dấu ô trên để tiếp tục dùng.</span>`;
+ else if(mc&&mc.gia)o.innerHTML=`<button class="btn" id="gh-c3mo" style="background:#f59e0b;border-color:#f59e0b">🔓 Mở học sinh thứ 3 ngay — ${vnd(mc.gia)}</button> <span class="note">(50% phí cho ${mc.ngay} ngày còn lại của gói hiện tại; không đổi hạn dùng)</span>`;
+ else o.innerHTML=''}
+async function moGiaHan(batBuoc,cheDo){if(!API||!AU)return;if(laAdmin()&&batBuoc)return;GH.xemTruoc=laAdmin();GH.batBuoc=!!batBuoc;const m=$('#gh-modal');m.classList.remove('hide');$('#gh-dong').classList.toggle('hide',GH.batBuoc);$('#gh-out').classList.toggle('hide',!GH.batBuoc);
  $('#gh-tt').textContent=GH.xemTruoc?'Xem trước bảng gia hạn như khách hàng thấy (tài khoản quản trị không cần gia hạn). Với khách còn hạn dùng thử, bảng ghi rõ số ngày còn lại được cộng dồn vào gói mới.':ghTrangThai();$('#gh-lh').textContent=CFG.LIEN_HE||'';if(!GH.don){$('#gh-b1').classList.remove('hide');$('#gh-b2').classList.add('hide')}
- if(!GH.bang){try{GH.bang=await goi('bangGia')}catch(e){$('#gh-goi').innerHTML=`<p class="note">${esc(e.message)}</p>`;return}}
- const g=GH.bang.goi,thangGoc=g.length?g[0].gia/g[0].thang:0;
- $('#gh-goi').innerHTML=g.map(x=>{const tk=thangGoc&&x.thang>g[0].thang?Math.round((1-x.gia/x.thang/thangGoc)*100):0;return`<button data-goi="${x.ma}">Gói ${esc(x.ten)}<b>${vnd(x.gia)}</b><span class="note">≈ ${vnd(Math.round(x.gia/x.thang/1000)*1000)}/tháng${tk>0?` · tiết kiệm ${tk}%`:''}</span><span class="note" style="display:block;margin-top:4px;color:var(--pri,#1f6f5c);font-weight:600">Dùng đến: ${ghHanMoi(x.thang)}</span></button>`}).join('');
+ if(!GH.bang||cheDo==='c3'){try{GH.bang=await goi('bangGia')}catch(e){$('#gh-goi').innerHTML=`<p class="note">${esc(e.message)}</p>`;return}}
+ const ph=typeof laPhuHuynh==='function'&&laPhuHuynh(),coC3=!!(GH.bang.phiCon3!=null)&&(ph||GH.xemTruoc);$('#gh-c3').classList.toggle('hide',!coC3);
+ if(coC3){const nd=AU.nd||{},dsC=(()=>{try{return (store.get('conDS',[])||[]).length}catch(e){return 0}})();$('#gh-c3cb').checked=cheDo==='c3'||+nd.con3Den>Date.now()||dsC>=3}
+ if(cheDo==='c3'&&coC3)$('#gh-tt').textContent='🔒 Học sinh thứ 3 cần thanh toán phí (50% giá gói) mới dùng được. '+ghTrangThai();
+ ghVeGoi();
  if(!GH.bang.coNhanTien)$('#gh-msg').textContent='Quản trị chưa cấu hình tài khoản nhận tiền. Thầy/cô hãy liên hệ '+(CFG.LIEN_HE||'quản trị')+' để được gia hạn.'}
 function ghDong(){if(GH.batBuoc)return;$('#gh-modal').classList.add('hide');clearInterval(GH.t);GH.t=null}
+$('#gh-c3cb').onchange=()=>{if(GH.bang)ghVeGoi()};
+$('#gh-c3ngay').onclick=async e=>{if(!e.target.closest('#gh-c3mo'))return;$('#gh-msg').textContent='Đang tạo đơn…';
+ try{const d=await goi('taoDonHang',{loai:'c3'});GH.don=d;hienDon(d);$('#gh-msg').textContent='';clearInterval(GH.t);GH.t=setInterval(()=>ghKiemTra(true),20000)}catch(err){$('#gh-msg').textContent=err.message}};
 $('#gh-goi').onclick=async e=>{const b=e.target.closest('button[data-goi]');if(!b)return;if(GH.xemTruoc){$('#gh-msg').textContent='Chế độ xem trước của quản trị: khách bấm gói này sẽ thấy ngay mã QR, số tài khoản, số tiền và nội dung chuyển khoản để thanh toán.';return}$('#gh-msg').textContent='Đang tạo đơn…';
- try{const d=await goi('taoDonHang',{goi:b.dataset.goi});GH.don=d;hienDon(d);$('#gh-msg').textContent='';clearInterval(GH.t);GH.t=setInterval(()=>ghKiemTra(true),20000)}catch(err){$('#gh-msg').textContent=err.message}};
+ try{const d=await goi('taoDonHang',GH.c3?{goi:b.dataset.goi,con3:true}:{goi:b.dataset.goi});GH.don=d;hienDon(d);$('#gh-msg').textContent='';clearInterval(GH.t);GH.t=setInterval(()=>ghKiemTra(true),20000)}catch(err){$('#gh-msg').textContent=err.message}};
 function hienDon(d){$('#gh-b1').classList.add('hide');$('#gh-b2').classList.remove('hide');
  $('#gh-tgoi').textContent=d.ten;$('#gh-nh').textContent=(TEN_NH[d.nganHang]||d.nganHang);$('#gh-stk').textContent=d.soTK;$('#gh-chu').textContent=d.chuTK||'';$('#gh-chur').classList.toggle('hide',!d.chuTK);$('#gh-tien').textContent=vnd(d.soTien);$('#gh-tien').dataset.v=d.soTien;$('#gh-nd').textContent=d.ma;
  $('#gh-qr').src=`https://img.vietqr.io/image/${encodeURIComponent(d.nganHang)}-${encodeURIComponent(d.soTK)}-compact2.png?amount=${d.soTien}&addInfo=${encodeURIComponent(d.ma)}&accountName=${encodeURIComponent(d.chuTK||'')}`}
@@ -6168,7 +6189,8 @@ async function ghKiemTra(tuDong){if(!AU)return;if(!tuDong)$('#gh-msg').textConte
  try{const j=await goi('kiemTraThanhToan');const truoc=AU.nd.hanDung;AU.nd=j.nd;_storeSet('auth',AU);
   const xong=GH.don&&j.don.find(x=>x.ma===GH.don.ma&&x.tt==='đã thanh toán');
   if(xong){clearInterval(GH.t);GH.t=null;GH.don=null;GH.batBuoc=false;hienUser();$('#gh-tt').textContent=ghTrangThai();$('#gh-b2').classList.add('hide');$('#gh-b1').classList.remove('hide');$('#gh-dong').classList.remove('hide');$('#gh-out').classList.add('hide');
-   $('#gh-msg').textContent=`✔ Đã nhận thanh toán. Tài khoản được gia hạn đến hết ngày ${new Date(j.nd.hanDung).toLocaleDateString('vi-VN')}. Cảm ơn thầy/cô!`;return}
+   GH.bang=null;try{window.conVe&&window.conVe()}catch(e){}
+   $('#gh-msg').textContent=xong.goi==='c3'?'✔ Đã nhận thanh toán. Học sinh thứ 3 đã được mở — vào Cài đặt chọn “Con 3” để dùng. Cảm ơn quý phụ huynh!':`✔ Đã nhận thanh toán. Tài khoản được gia hạn đến hết ngày ${new Date(j.nd.hanDung).toLocaleDateString('vi-VN')}${/\+c3$/.test(xong.goi)?' (kèm học sinh thứ 3)':''}. Cảm ơn thầy/cô!`;return}
   const ch=GH.donOK=GH.don&&j.don.find(x=>x.ma===GH.don.ma);if(ch&&ch.daNhan>0)$('#gh-msg').textContent=`Đã nhận ${vnd(ch.daNhan)}, còn thiếu ${vnd(ch.soTien-ch.daNhan)}. Thầy/cô chuyển thêm phần còn thiếu với cùng nội dung ${ch.ma}, hoặc liên hệ ${CFG.LIEN_HE||'quản trị'}.`;else if(!tuDong)$('#gh-msg').textContent='Chưa thấy giao dịch. Ngân hàng thường báo trong 1–5 phút; trang sẽ tự kiểm tra lại.'}
  catch(err){if(!tuDong)$('#gh-msg').textContent=err.message}}
 $('#gh-kt').onclick=()=>ghKiemTra(false);
@@ -6179,7 +6201,7 @@ $('#gh-modal').addEventListener('click',e=>{const b=e.target.closest('button[dat
 /* ---------- QUẢN TRỊ: ĐƠN GIA HẠN ---------- */
 async function dhTai(){if(!laAdmin())return;$('#dh-st').textContent='Đang tải…';try{const j=await goi('dsDonHang');const cho=j.ds.filter(x=>x.tt==='chờ thanh toán').length,da=j.ds.filter(x=>x.tt==='đã thanh toán');
  $('#dh-st').textContent=`${j.ds.length} đơn · ${da.length} đã thanh toán (${vnd(da.reduce((t,x)=>t+x.soTien,0))}) · ${cho} chờ thanh toán`;
- $('#dh-ds').innerHTML=`<table><tr><th>Mã đơn</th><th>SĐT</th><th>Gói</th><th>Số tiền</th><th>Trạng thái</th><th>Tạo lúc</th><th>Thanh toán</th><th>Hạn mới</th><th>Ghi chú</th><th></th></tr>${j.ds.map(x=>`<tr><td><b>${esc(x.ma)}</b></td><td>${esc(x.sdt)}</td><td>${esc((GH.bang&&GH.bang.goi.find(g=>g.ma===x.goi)||{}).ten||x.goi)}</td><td style="text-align:right">${vnd(x.soTien)}</td><td>${x.tt==='đã thanh toán'?'<span style="color:var(--pri)">Đã thanh toán</span>':esc(x.tt)}</td><td>${fNgay(x.tao)}</td><td>${x.tra?fNgay(x.tra):''}</td><td>${x.hanMoi?new Date(x.hanMoi).toLocaleDateString('vi-VN'):''}</td><td style="font-size:12px">${esc(x.gc)}${x.gd?'<br><span class="note">'+esc(x.gd)+'</span>':''}</td><td>${x.tt==='chờ thanh toán'?`<button class="btn sec" data-dh="${esc(x.ma)}">Xác nhận đã nhận tiền</button>`:''}</td></tr>`).join('')}</table>`}catch(e){$('#dh-st').textContent=e.message}}
+ $('#dh-ds').innerHTML=`<table><tr><th>Mã đơn</th><th>SĐT</th><th>Gói</th><th>Số tiền</th><th>Trạng thái</th><th>Tạo lúc</th><th>Thanh toán</th><th>Hạn mới</th><th>Ghi chú</th><th></th></tr>${j.ds.map(x=>`<tr><td><b>${esc(x.ma)}</b></td><td>${esc(x.sdt)}</td><td>${esc(x.goi==='c3'?'Mở học sinh thứ 3':((GH.bang&&GH.bang.goi.find(g=>g.ma===String(x.goi).replace(/\+c3$/,''))||{}).ten||x.goi)+(/\+c3$/.test(x.goi)?' + HS thứ 3':''))}</td><td style="text-align:right">${vnd(x.soTien)}</td><td>${x.tt==='đã thanh toán'?'<span style="color:var(--pri)">Đã thanh toán</span>':esc(x.tt)}</td><td>${fNgay(x.tao)}</td><td>${x.tra?fNgay(x.tra):''}</td><td>${x.hanMoi?new Date(x.hanMoi).toLocaleDateString('vi-VN'):''}</td><td style="font-size:12px">${esc(x.gc)}${x.gd?'<br><span class="note">'+esc(x.gd)+'</span>':''}</td><td>${x.tt==='chờ thanh toán'?`<button class="btn sec" data-dh="${esc(x.ma)}">Xác nhận đã nhận tiền</button>`:''}</td></tr>`).join('')}</table>`}catch(e){$('#dh-st').textContent=e.message}}
 $('#dh-tai').onclick=async()=>{if(!GH.bang){try{GH.bang=await goi('bangGia')}catch(e){}}dhTai()};
 $('#dh-quet').onclick=async()=>{$('#dh-st').textContent='Đang quét giao dịch SePay…';try{const j=await goi('quetNgay');alert(`Đã quét xong: ${j.n} đơn được gia hạn tự động.`);dhTai()}catch(e){$('#dh-st').textContent=e.message}};
 $('#dh-ds').onclick=async e=>{const b=e.target.closest('button[data-dh]');if(!b)return;if(!confirm(`Xác nhận đã nhận đủ tiền cho đơn ${b.dataset.dh}? Tài khoản sẽ được gia hạn ngay.`))return;try{const j=await goi('xacNhanDon',{ma:b.dataset.dh});alert('Đã gia hạn đến '+new Date(j.hanMoi).toLocaleDateString('vi-VN'));dhTai()}catch(err){alert(err.message)}};
