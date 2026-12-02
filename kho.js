@@ -18,7 +18,7 @@
  async function tuCache(key){try{const c=await caches.open('tlgv-kho');const r=await c.match(key);if(!r)return null;const t=+r.headers.get('x-luc')||0;const j=await r.json();return {j,cu:Date.now()-t>TTL}}catch(e){return null}}
  async function vaoCache(key,j){try{const c=await caches.open('tlgv-kho');await c.put(key,new Response(JSON.stringify(j),{headers:{'content-type':'application/json','x-luc':String(Date.now())}}))}catch(e){}}
  /* Đảm bảo NH[mon][lop] là kho đầy đủ. Trả về true nếu đầy đủ, false nếu phải dùng kho mẫu (kèm lí do ở window.KHO_LY_DO). */
- window.khoDamBao=function(mon,lop){lop=String(lop);if(!mon||!lop||lop==='0')return Promise.resolve(false);if(khoCo(mon,lop))return Promise.resolve(true);if(!URL_KHO)return Promise.resolve(false);
+ window.khoDamBao=function(mon,lop){lop=String(lop);try{if(window.phChuaLop&&phChuaLop()){if(window.phCanLop)phCanLop();return Promise.resolve(false)}}catch(e){}if(!mon||!lop||lop==='0')return Promise.resolve(false);if(khoCo(mon,lop))return Promise.resolve(true);if(!URL_KHO)return Promise.resolve(false);
   const key='/kho/'+encodeURIComponent(mon)+'/'+lop;if(inflight[key])return inflight[key];
   inflight[key]=(async()=>{try{
    const c=await tuCache(key);
