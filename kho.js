@@ -18,13 +18,14 @@
  async function tuCache(key){try{const c=await caches.open('tlgv-kho');const r=await c.match(key);if(!r)return null;const t=+r.headers.get('x-luc')||0;const j=await r.json();return {j,cu:Date.now()-t>TTL}}catch(e){return null}}
  async function vaoCache(key,j){try{const c=await caches.open('tlgv-kho');await c.put(key,new Response(JSON.stringify(j),{headers:{'content-type':'application/json','x-luc':String(Date.now())}}))}catch(e){}}
  /* Đảm bảo NH[mon][lop] là kho đầy đủ. Trả về true nếu đầy đủ, false nếu phải dùng kho mẫu (kèm lí do ở window.KHO_LY_DO). */
+ const kcQ=()=>{try{if(!(typeof laPhuHuynh==='function'&&laPhuHuynh()))return '';const d=store.get('conDS',[])||[];const ks=[...new Set(d.slice(0,3).map(c=>+c.khoi||(String(c.lop||'').match(/\d+/)||[0])[0]).map(Number).filter(x=>x>=1&&x<=9))];return ks.length?'&kc='+ks.join('.'):''}catch(e){return ''}};   /* v15.9.90: khối của con (phụ huynh) → máy chủ phân biệt khối đăng ký với khối dùng thử */
  window.khoDamBao=function(mon,lop){lop=String(lop);try{const kd=window.khoiDuocGV&&khoiDuocGV();if(kd&&!kd.includes(+lop))return Promise.resolve(false)}catch(e){}try{if(window.phChuaLop&&phChuaLop()){if(window.phCanLop)phCanLop();return Promise.resolve(false)}}catch(e){}if(!mon||!lop||lop==='0')return Promise.resolve(false);if(khoCo(mon,lop))return Promise.resolve(true);if(!URL_KHO)return Promise.resolve(false);
   const key='/kho/'+encodeURIComponent(mon)+'/'+lop;if(inflight[key])return inflight[key];
   inflight[key]=(async()=>{try{
    const c=await tuCache(key);
    if(c&&!c.cu&&c.j&&c.j.ds&&(!window.KHO_VER||c.j.ver===window.KHO_VER)){apDung(mon,lop,c.j.ds,c.j.ver);return true}
    if(!laDangNhap()||!token()){if(c&&c.j&&c.j.ds){apDung(mon,lop,c.j.ds,c.j.ver);return true}window.KHO_LY_DO='Cần đăng nhập để dùng kho câu hỏi đầy đủ (đang dùng kho mẫu).';return false}
-   let r;try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),25000);r=await fetch(URL_KHO+'/kho?m='+encodeURIComponent(mon)+'&l='+lop,{headers:{'x-tlgv-token':token()},signal:ctl.signal});clearTimeout(to)}
+   let r;try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),25000);r=await fetch(URL_KHO+'/kho?m='+encodeURIComponent(mon)+'&l='+lop+kcQ(),{headers:{'x-tlgv-token':token()},signal:ctl.signal});clearTimeout(to)}
    catch(e){if(c&&c.j&&c.j.ds){apDung(mon,lop,c.j.ds,c.j.ver);return true}window.KHO_LY_DO='Không kết nối được máy chủ kho (đang dùng kho mẫu).';return false}
    let j=null;try{j=await r.json()}catch(e){}
    if(!r.ok||!j||!j.ok){if(j&&/^(KHOA_|KHOI)/.test(j.loi||''))ccKhoa(j);if(c&&c.j&&c.j.ds&&(!j||j.loi!=='HET_HAN')){apDung(mon,lop,c.j.ds,c.j.ver);return true}
@@ -54,7 +55,7 @@
  /* v15.9.40 – GIÁO ÁN SOẠN SẴN theo từng bài (đã thẩm định ngữ liệu SGK): khoá KV 'GA|<môn>|<lớp>', chỉ phát cho giáo viên/quản trị. Trả mảng giáo án hoặc [] */
  const GA={};window.gaLay=async function(mon,lop){lop=String(lop);try{const kd=window.khoiDuocGV&&khoiDuocGV();if(kd&&!kd.includes(+lop))return null}catch(e){}const k=mon+'|'+lop;if(GA[k])return GA[k];if(!URL_KHO||!laDangNhap()||!token())return [];
   const key='/ga/'+encodeURIComponent(mon)+'/'+lop;const c=await tuCache(key);if(c&&!c.cu&&c.j&&Array.isArray(c.j.ds)&&(!window.KHO_VER||c.j.ver===window.KHO_VER))return GA[k]=c.j.ds;
-  try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);const r=await fetch(URL_KHO+'/ga?m='+encodeURIComponent(mon)+'&l='+lop,{headers:{'x-tlgv-token':token()},signal:ctl.signal});clearTimeout(to);
+  try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);const r=await fetch(URL_KHO+'/ga?m='+encodeURIComponent(mon)+'&l='+lop+kcQ(),{headers:{'x-tlgv-token':token()},signal:ctl.signal});clearTimeout(to);
    const j=await r.json().catch(()=>null);if(j&&/^KHOA_/.test(j.loi||''))ccKhoa(j);if(r.ok&&j&&j.ok&&Array.isArray(j.ds)){ccBao(r);vaoCache(key,j);return GA[k]=j.ds}if(r.status===404)return GA[k]=[]}catch(e){}
   return (c&&c.j&&Array.isArray(c.j.ds))?c.j.ds:[]};
 
@@ -66,7 +67,7 @@
  /* Hỏi máy chủ trước khi TẠO đề/phiếu hoặc XUẤT/IN file. Chỉ chặn khi máy chủ trả lời rõ là vượt hạn mức/bị khoá; mất mạng hoặc chậm → vẫn cho làm. */
  window.ccSk=async function(loai,mon,lop,ten,cds){if(!URL_KHO||!laDangNhap()||!token())return true;
   try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),4000);
-   const r=await fetch(URL_KHO+'/sk',{method:'POST',headers:{'x-tlgv-token':token(),'content-type':'application/json'},body:JSON.stringify({loai,mon:mon||'',lop:String(lop||''),ten:String(ten||'').slice(0,160),cds:Array.isArray(cds)?cds.slice(0,30):[]}),signal:ctl.signal});clearTimeout(to);
+   const r=await fetch(URL_KHO+'/sk',{method:'POST',headers:{'x-tlgv-token':token(),'content-type':'application/json'},body:JSON.stringify({kc:kcQ().replace('&kc=',''),loai,mon:mon||'',lop:String(lop||''),ten:String(ten||'').slice(0,160),cds:Array.isArray(cds)?cds.slice(0,30):[]}),signal:ctl.signal});clearTimeout(to);
    const j=await r.json().catch(()=>null);if(!j)return true;
    if(r.status===429||r.status===403||(j.loi&&/^(KHOA_|KHOI|HAN_MUC)/.test(j.loi))){_ccKhoaLuc=0;ccKhoa(j);return false}
    if(j.canh_bao)nhac(j.canh_bao,true);return true}catch(e){return true}};
