@@ -18,7 +18,7 @@
  async function tuCache(key){try{const c=await caches.open('tlgv-kho');const r=await c.match(key);if(!r)return null;const t=+r.headers.get('x-luc')||0;const j=await r.json();return {j,cu:Date.now()-t>TTL}}catch(e){return null}}
  async function vaoCache(key,j){try{const c=await caches.open('tlgv-kho');await c.put(key,new Response(JSON.stringify(j),{headers:{'content-type':'application/json','x-luc':String(Date.now())}}))}catch(e){}}
  /* Đảm bảo NH[mon][lop] là kho đầy đủ. Trả về true nếu đầy đủ, false nếu phải dùng kho mẫu (kèm lí do ở window.KHO_LY_DO). */
- window.khoDamBao=function(mon,lop){lop=String(lop);try{if(window.phChuaLop&&phChuaLop()){if(window.phCanLop)phCanLop();return Promise.resolve(false)}}catch(e){}if(!mon||!lop||lop==='0')return Promise.resolve(false);if(khoCo(mon,lop))return Promise.resolve(true);if(!URL_KHO)return Promise.resolve(false);
+ window.khoDamBao=function(mon,lop){lop=String(lop);try{const kd=window.khoiDuocGV&&khoiDuocGV();if(kd&&!kd.includes(+lop))return Promise.resolve(false)}catch(e){}try{if(window.phChuaLop&&phChuaLop()){if(window.phCanLop)phCanLop();return Promise.resolve(false)}}catch(e){}if(!mon||!lop||lop==='0')return Promise.resolve(false);if(khoCo(mon,lop))return Promise.resolve(true);if(!URL_KHO)return Promise.resolve(false);
   const key='/kho/'+encodeURIComponent(mon)+'/'+lop;if(inflight[key])return inflight[key];
   inflight[key]=(async()=>{try{
    const c=await tuCache(key);
@@ -52,7 +52,7 @@
  /* Nhãn trạng thái kho cho người dùng biết đang dùng mẫu hay đầy đủ */
  window.khoTrangThai=function(mon,lop){if(!URL_KHO)return 'Kho đầy đủ (cục bộ)';if(khoCo(mon,lop))return 'Kho đầy đủ';return laDangNhap()?'Đang tải kho…':'Kho mẫu — đăng nhập để dùng kho đầy đủ'};
  /* v15.9.40 – GIÁO ÁN SOẠN SẴN theo từng bài (đã thẩm định ngữ liệu SGK): khoá KV 'GA|<môn>|<lớp>', chỉ phát cho giáo viên/quản trị. Trả mảng giáo án hoặc [] */
- const GA={};window.gaLay=async function(mon,lop){lop=String(lop);const k=mon+'|'+lop;if(GA[k])return GA[k];if(!URL_KHO||!laDangNhap()||!token())return [];
+ const GA={};window.gaLay=async function(mon,lop){lop=String(lop);try{const kd=window.khoiDuocGV&&khoiDuocGV();if(kd&&!kd.includes(+lop))return null}catch(e){}const k=mon+'|'+lop;if(GA[k])return GA[k];if(!URL_KHO||!laDangNhap()||!token())return [];
   const key='/ga/'+encodeURIComponent(mon)+'/'+lop;const c=await tuCache(key);if(c&&!c.cu&&c.j&&Array.isArray(c.j.ds)&&(!window.KHO_VER||c.j.ver===window.KHO_VER))return GA[k]=c.j.ds;
   try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);const r=await fetch(URL_KHO+'/ga?m='+encodeURIComponent(mon)+'&l='+lop,{headers:{'x-tlgv-token':token()},signal:ctl.signal});clearTimeout(to);
    const j=await r.json().catch(()=>null);if(j&&/^KHOA_/.test(j.loi||''))ccKhoa(j);if(r.ok&&j&&j.ok&&Array.isArray(j.ds)){ccBao(r);vaoCache(key,j);return GA[k]=j.ds}if(r.status===404)return GA[k]=[]}catch(e){}
