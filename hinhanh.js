@@ -1413,6 +1413,41 @@
  function t12_luoi(p){const r=Math.max(1,Math.min(6,+p[0]||0)),c=Math.max(1,Math.min(8,+p[1]||0)),on=new Set(String(p[2]||'').split(',').map(x=>+x));const s=38;let b='';
   for(let i=0;i<r;i++)for(let j=0;j<c;j++){const id=i*c+j+1;b+=`<rect x="${12+j*s}" y="${12+i*s}" width="${s}" height="${s}" fill="${on.has(id)?'#7cb342':'#fff'}" stroke="#558b2f" stroke-width="2"/>`}
   return svg(24+c*s,24+r*s,b)}
+ /* ---- v15.9.124: cây cao – thấp, bút chì & thước, hàng cây cách đều, khối hộp – khối lập phương, xếp khối thành chữ, quy luật ---- */
+ const T12_CM={do:'#e53935',vang:'#fdd835',xanh:'#29b6f6',luc:'#7cb342',cam:'#fb8c00',hong:'#ec407a',tim:'#8e24aa'};
+ const T12_TOI=(c,k)=>{const n=parseInt(c.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*k);g=Math.round(g*k);b=Math.round(b*k);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)};
+ /* hộp chữ nhật nghiêng (mặt trước + nóc + hông) – góc dưới trái mặt trước tại (x,y) */
+ const T12_HOP=(x,y,w,h,d,c)=>{const dx=d*0.6,dy=d*0.5;return `<polygon points="${x},${y-h} ${x+dx},${y-h-dy} ${x+w+dx},${y-h-dy} ${x+w},${y-h}" fill="${T12_TOI(c,1.15>1?1:1)}" stroke="#333" stroke-width="1.2" style=""/>`.replace(' style=""','')+`<polygon points="${x+w},${y} ${x+w},${y-h} ${x+w+dx},${y-h-dy} ${x+w+dx},${y-dy}" fill="${T12_TOI(c,0.78)}" stroke="#333" stroke-width="1.2"/><rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${c}" stroke="#333" stroke-width="1.2"/>`};
+ const T12_TRU=(x,y,w,h,c)=>{const rx=w/2,ry=w/7,cx=x+rx;return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${c}" stroke="none"/><path d="M${x} ${y-h} V${y} A${rx} ${ry} 0 0 0 ${x+w} ${y} V${y-h}" fill="${c}" stroke="#333" stroke-width="1.2"/><ellipse cx="${cx}" cy="${y-h}" rx="${rx}" ry="${ry}" fill="${T12_TOI(c,1)}" stroke="#333" stroke-width="1.2"/>`};
+ /* caycao:<chiều cao 1>,<chiều cao 2>,… (đơn vị tương đối 1–10) — hàng cây có nhãn A, B, C, D */
+ function t12_caycao(p){const a=String(p[0]||'').split(',').map(Number).filter(x=>x>0).slice(0,5);if(a.length<2)return '';const mx=Math.max(...a),u=110/mx,W=90;let b=`<line x1="10" y1="140" x2="${20+a.length*W}" y2="140" stroke="#888" stroke-width="2"/>`;const mau=['#7cb342','#43a047','#f9a825','#e57373','#4db6ac'];
+  a.forEach((v,i)=>{const cx=15+W/2+i*W,H=v*u,tr=Math.max(10,H*0.32),cr=Math.min(34,Math.max(9,H*0.36));b+=`<rect x="${cx-3.5}" y="${140-tr}" width="7" height="${tr}" fill="#8d6e63"/>`;const top=140-H;if(i%3===1)b+=`<polygon points="${cx},${top} ${cx+cr},${140-tr} ${cx-cr},${140-tr}" fill="${mau[i%5]}" stroke="#2e7d32"/>`;else b+=`<ellipse cx="${cx}" cy="${top+(H-tr)/2}" rx="${cr}" ry="${(H-tr)/2}" fill="${mau[i%5]}" stroke="#2e7d32"/>`;b+=T(cx,160,'ABCDE'[i],'middle','font-size="16" font-weight="bold" fill="#1565c0"')});
+  return svg(30+a.length*W,170,b)}
+ /* butchi:<dài cm>,<dài cm>,…[:thuoc] — bút chì xếp thẳng đầu ở vạch 0 của thước (1 cm = 34 px), nhãn A, B, C… */
+ function t12_butchi(p){const a=String(p[0]||'').split(',').map(Number).filter(x=>x>0&&x<=15).slice(0,5);if(!a.length)return '';const u=34,x0=30,mx=Math.max(14,Math.ceil(Math.max(...a))+1);let b='',y=24;
+  a.forEach((L,i)=>{const W=L*u;b+=`<polygon points="${x0},${y+9} ${x0+22},${y} ${x0+22},${y+18}" fill="#ffe0b2" stroke="#8d6e63"/><polygon points="${x0},${y+9} ${x0+7},${y+6.3} ${x0+7},${y+11.7}" fill="#555"/><rect x="${x0+22}" y="${y}" width="${W-22-12}" height="18" fill="#ffd54f" stroke="#c49000"/><line x1="${x0+22}" y1="${y+6}" x2="${x0+W-12}" y2="${y+6}" stroke="#e0a800"/><line x1="${x0+22}" y1="${y+12}" x2="${x0+W-12}" y2="${y+12}" stroke="#e0a800"/><rect x="${x0+W-12}" y="${y}" width="5" height="18" fill="#e64a19"/><rect x="${x0+W-7}" y="${y}" width="7" height="18" rx="3" fill="#43a047"/>`+T(x0+W+14,y+15,'ABCDE'[i],'start','font-size="16" font-weight="bold" fill="#1565c0"');y+=36});
+  b+=`<rect x="${x0-14}" y="${y}" width="${mx*u+28}" height="34" rx="4" fill="#f8bbd0" stroke="#ad1457"/>`;for(let c=0;c<=mx;c++){const x=x0+c*u;b+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+12}" stroke="#333" stroke-width="1.3"/>`+T(x,y+27,c===0?'0 cm':String(c),'middle','font-size="11"');if(c<mx)b+=`<line x1="${x+u/2}" y1="${y}" x2="${x+u/2}" y2="${y+7}" stroke="#333"/>`}
+  return svg(x0+mx*u+40,y+44,b)}
+ /* hangcay:<số cây>:<Tên>=<vị trí 1..n>,… — hàng cây trồng cách đều, các bạn đứng cạnh gốc cây */
+ function t12_hangcay(p){const n=Math.max(3,Math.min(12,+p[0]||0)),ds=String(p.slice(1).join(':')).split(',').map(x=>x.split('=')).filter(x=>x.length===2&&+x[1]>=1&&+x[1]<=n).slice(0,4);const W=52;let b=`<line x1="10" y1="120" x2="${20+n*W}" y2="120" stroke="#8d6e63" stroke-width="2"/>`;const mau=['#ef6c00','#5e35b1','#00897b','#c2185b'];
+  for(let i=0;i<n;i++){const cx=15+W/2+i*W;b+=`<rect x="${cx-3}" y="78" width="6" height="42" fill="#8d6e63"/><polygon points="${cx},18 ${cx+20},84 ${cx-20},84" fill="#81c784" stroke="#388e3c"/>`}
+  ds.forEach(([t,v],k)=>{const cx=15+W/2+(+v-1)*W;b+=`<circle cx="${cx}" cy="104" r="10" fill="${mau[k]}" stroke="#333"/>`+T(cx,145,String(t).slice(0,8),'middle',`font-size="13" font-weight="bold" fill="${mau[k]}"`)});
+  return svg(30+n*W,155,b)}
+ /* khoi3d:<lp|hcn|tru|cau>[-màu],… — hàng khối có nhãn A, B, C… (lp = khối lập phương, hcn = khối hộp chữ nhật) */
+ function t12_khoi3d(p){const a=String(p.join(':')).split(',').map(s=>s.trim().split('-')).filter(x=>['lp','hcn','tru','cau'].includes(x[0])).slice(0,5);if(!a.length)return '';const W=110;let b='';
+  a.forEach(([k,m],i)=>{const c=T12_CM[m]||['#8bc34a','#ffb74d','#fff176','#f06292','#64b5f6'][i%5],x=20+i*W,y=130;
+   if(k==='lp')b+=T12_HOP(x+8,y,62,62,36,c);else if(k==='hcn')b+=(i%2?T12_HOP(x,y,84,40,30,c):T12_HOP(x+14,y,48,90,30,c));else if(k==='tru')b+=T12_TRU(x+14,y-8,58,80,c);else b+=`<circle cx="${x+44}" cy="${y-40}" r="38" fill="${c}" stroke="#333"/><ellipse cx="${x+30}" cy="${y-54}" rx="10" ry="6" fill="#fff" opacity=".5"/>`;
+   b+=T(x+44,y+26,'ABCDE'[i],'middle','font-size="16" font-weight="bold" fill="#1565c0"')});return svg(20+a.length*W,166,b)}
+ /* chukhoi:<L|T|U|H|C|E|I|O>,… — chữ cái xếp bằng các khối lập phương nhỏ */
+ const T12_CHU={L:['10','10','11'],T:['111','010','010'],U:['101','101','111'],H:['101','111','101'],C:['11','10','11'],I:['1','1','1'],E:['11','11','11'].map((r,i)=>i===1?'11':r),O:['111','101','111']};
+ function t12_chukhoi(p){const a=String(p[0]||'').split(',').map(s=>s.trim().toUpperCase()).filter(s=>own(T12_CHU,s)).slice(0,5);if(!a.length)return '';const s=30,dx=s*0.45,dy=s*0.4;let b='',X=20;
+  for(const ch of a){const g=T12_CHU[ch],cols=Math.max(...g.map(r=>r.length));for(let r=g.length-1;r>=0;r--)for(let c=0;c<cols;c++)if(g[r][c]==='1'){const x=X+c*s,y=30+dy+(r+1)*s;b+=`<polygon points="${x},${y-s} ${x+dx},${y-s-dy} ${x+s+dx},${y-s-dy} ${x+s},${y-s}" fill="#fff59d" stroke="#555"/><polygon points="${x+s},${y} ${x+s},${y-s} ${x+s+dx},${y-s-dy} ${x+s+dx},${y-dy}" fill="#c0a000" stroke="#555"/><rect x="${x}" y="${y-s}" width="${s}" height="${s}" fill="#ffee58" stroke="#555"/>`}
+   b+=T(X+cols*s/2,30+dy+3*s+26,ch,'middle','font-size="16" font-weight="bold" fill="#1565c0"');X+=cols*s+dx+34}
+  return svg(X,30+dy+3*s+36,b)}
+ /* quyluat:<khối-màu>,…,?,… — dãy khối theo quy luật, '?' là vị trí cần tìm (khối: lp | hcn) */
+ function t12_quyluat(p){const a=String(p.join(':')).split(',').map(s=>s.trim()).slice(0,12);if(a.length<3)return '';let b='',x=12;
+  for(const it of a){if(it==='?'){b+=T(x+22,78,'?','middle','font-size="30" font-weight="bold" fill="#1565c0"');x+=50;continue}const [k,m]=it.split('-');const c=T12_CM[m]||'#e0e0e0';if(k==='hcn'){b+=T12_HOP(x,96,52,30,20,c);x+=78}else{b+=T12_HOP(x,96,32,32,20,c);x+=58}}
+  return svg(x+10,112,b)}
  const H={
   dem:p=>dem(p[0],+p[1]||1,p[2]!=null?+p[2]:null),dongho:p=>dongho(+p[0]||12,+p[1]||0),phanso:p=>phanso(p[0],p[1],p[2]==='thanh'),tien:p=>tien(p.join(',')),
   goc:p=>goc(p[0]),hcn:p=>hcn(p[0],p[1],p[0]+' '+(p[2]||'cm'),p[1]+' '+(p[2]||'cm')),vuong:p=>hcn(1,1,p[0]+' '+(p[1]||'cm'),''),tamgiac:p=>tamgiac(p[0],p[1],p[0]+' '+(p[2]||'cm'),p[1]+' '+(p[2]||'cm')),
@@ -1451,6 +1486,7 @@
   machdien:p=>kh_machdien(p),
   caybophan:p=>kh_caybophan(p),
   tachgop:p=>t12_tachgop(p),dayso:p=>t12_dayso(p),vatso:p=>t12_vatso(p),chuc:p=>t12_chuc(p),luoi:p=>t12_luoi(p),
+  caycao:p=>t12_caycao(p),butchi:p=>t12_butchi(p),hangcay:p=>t12_hangcay(p),khoi3d:p=>t12_khoi3d(p),chukhoi:p=>t12_chukhoi(p),quyluat:p=>t12_quyluat(p),
   ILLUS:p=>(typeof ILLUS!=='undefined'&&own(ILLUS,p[0])&&typeof ILLUS[p[0]]==='string')?ILLUS[p[0]]:''
  };
  window.anhTheoMa=function(spec){try{spec=String(spec||'').replace(/^@img:/,'');if(spec.length>400)return '';const p=spec.split(':');const k=p.shift();if(!own(H,k))return '';let r=H[k](p);if(typeof r!=='string'||!/^<svg/.test(r))return '';/* lớp bảo vệ cuối: SVG chỉ do hàm vẽ sinh ra, vẫn loại mọi mã thực thi nếu lọt */if(/<script|<foreignObject|<iframe|javascript:|\son[a-z]+\s*=|<use\b|xlink:href|<a\b/i.test(r))return '';const OK=/^(svg|rect|circle|ellipse|line|polyline|polygon|path|text|tspan|g|defs|linearGradient|stop|marker)$/i;const tags=r.match(/<\/?([a-zA-Z][a-zA-Z0-9]*)/g)||[];for(const t of tags){if(!OK.test(t.replace(/^<\/?/,'')))return ''}return r}catch(e){return ''}};
