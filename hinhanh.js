@@ -29,7 +29,8 @@
  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
  const ESC=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const svg=(w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="Arial, sans-serif" font-size="13"><rect width="${w}" height="${h}" fill="#fff"/>${b}</svg>`;
- const T=(x,y,t,a='middle',ex='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="#000" ${ex}>${ESC(t)}</text>`;
+ const PT=/^([A-Z]{1,3}[′'’]?|[a-z])$/;/* v15.9.121: tên điểm, tên đường thẳng in nghiêng kiểu Times như sách/đề chuẩn */
+ const T=(x,y,t,a='middle',ex='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="#000" ${PT.test(String(t))&&!/font-style/.test(ex)?'font-style="italic" font-family="Times New Roman, serif" font-size="15" ':''}${ex}>${ESC(t)}</text>`;
  const Ln=(x1,y1,x2,y2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="2" ${ex}/>`;
  /* ---- vật để đếm (kích thước ~36px) ---- */
  const OBJ={
@@ -58,16 +59,16 @@
   h=gy;return svg(w,h,parts.join(''))}
  function dongho(hh,mm){let t='';for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;t+=T(80+52*Math.cos(a),84+52*Math.sin(a),String(i))}
   const am=(mm*6-90)*Math.PI/180,ah=((hh%12)*30+mm*0.5-90)*Math.PI/180;
-  return svg(160,160,`<circle cx="80" cy="80" r="70" fill="none" stroke="#000" stroke-width="3"/>`+t+`<line x1="80" y1="80" x2="${80+34*Math.cos(ah)}" y2="${80+34*Math.sin(ah)}" stroke="#000" stroke-width="5" stroke-linecap="round"/><line x1="80" y1="80" x2="${80+56*Math.cos(am)}" y2="${80+56*Math.sin(am)}" stroke="#1f6f5c" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="80" r="4"/>`)}
+  return svg(160,160,`<circle cx="80" cy="80" r="70" fill="none" stroke="#000" stroke-width="3"/>`+t+`<line x1="80" y1="80" x2="${80+34*Math.cos(ah)}" y2="${80+34*Math.sin(ah)}" stroke="#000" stroke-width="5" stroke-linecap="round"/><line x1="80" y1="80" x2="${80+56*Math.cos(am)}" y2="${80+56*Math.sin(am)}" stroke="#000" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="80" r="4"/>`)}
  function phanso(tu,mau,thanh){tu=+tu;mau=+mau;if(thanh){const W=240,x0=20;let b='';for(let i=0;i<mau;i++)b+=`<rect x="${x0+i*(W/mau)}" y="30" width="${W/mau}" height="50" fill="${i<tu?'#64b5f6':'#fff'}" stroke="#000" stroke-width="2"/>`;return svg(280,100,b)}
   let b='';for(let i=0;i<mau;i++){const a1=(i*360/mau-90)*Math.PI/180,a2=((i+1)*360/mau-90)*Math.PI/180;const x1=100+60*Math.cos(a1),y1=75+60*Math.sin(a1),x2=100+60*Math.cos(a2),y2=75+60*Math.sin(a2);b+=`<path d="M100 75 L${x1} ${y1} A60 60 0 ${360/mau>180?1:0} 1 ${x2} ${y2} Z" fill="${i<tu?'#64b5f6':'#fff'}" stroke="#000" stroke-width="2"/>`}
   return svg(200,150,b)}
  function tien(list){const vals=String(list).split(',').map(x=>+String(x).replace(/\D/g,'')).filter(Boolean);const col={500:'#ef9a9a',1000:'#a5d6a7',2000:'#bcaaa4',5000:'#80cbc4',10000:'#ffe082',20000:'#90caf9',50000:'#f48fb1',100000:'#a5d6a7',200000:'#ffab91',500000:'#80deea'};
   const per=3;let b='';vals.forEach((v,i)=>{const r=Math.floor(i/per),c=i%per,x=15+c*120,y=15+r*62;b+=`<rect x="${x}" y="${y}" width="110" height="50" rx="5" fill="${col[v]||'#eee'}" stroke="#555"/><text x="${x+55}" y="${y+22}" text-anchor="middle" font-size="12" fill="#333">VIỆT NAM</text><text x="${x+55}" y="${y+42}" text-anchor="middle" font-size="15" font-weight="700" fill="#000">${v.toLocaleString('vi-VN')} đ</text>`});
   return svg(15+Math.min(vals.length,per)*120+5,15+Math.ceil(vals.length/per)*62,b)}
- function goc(d){d=+d;if(d===180)return svg(240,70,Ln(20,45,220,45)+`<circle cx="120" cy="45" r="3"/><path d="M100 45 A20 20 0 0 1 140 45" fill="none" stroke="#1f6f5c" stroke-width="2"/>`);
+ function goc(d){d=+d;if(d===180)return svg(240,70,Ln(20,45,220,45)+`<circle cx="120" cy="45" r="3"/><path d="M100 45 A20 20 0 0 1 140 45" fill="none" stroke="#000" stroke-width="2"/>`);
   const vx=d>90?150:40,vy=115,r=d*Math.PI/180,x2=vx+120*Math.cos(r),y2=vy-120*Math.sin(r);
-  const mark=d===90?`<path d="M${vx+16} ${vy} L${vx+16} ${vy-16} L${vx} ${vy-16}" fill="none" stroke="#1f6f5c" stroke-width="2"/>`:`<path d="M${vx+22} ${vy} A22 22 0 0 0 ${vx+22*Math.cos(r)} ${vy-22*Math.sin(r)}" fill="none" stroke="#1f6f5c" stroke-width="2"/>`;
+  const mark=d===90?`<path d="M${vx+16} ${vy} L${vx+16} ${vy-16} L${vx} ${vy-16}" fill="none" stroke="#000" stroke-width="2"/>`:`<path d="M${vx+22} ${vy} A22 22 0 0 0 ${vx+22*Math.cos(r)} ${vy-22*Math.sin(r)}" fill="none" stroke="#000" stroke-width="2"/>`;
   return svg(240,130,Ln(vx,vy,Math.min(vx+150,230),vy)+Ln(vx,vy,x2,y2)+mark+`<circle cx="${vx}" cy="${vy}" r="3"/>`)}
  function hcn(w,h,lw,lh,ten){w=+w;h=+h;const s=Math.min(170/w,90/h),W=w*s,H=h*s,x=30,y=22;
   return svg(W+90,H+55,`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="none" stroke="#000" stroke-width="2"/>`+(lw?T(x+W/2,y+H+18,lw):'')+(lh?T(x+W+8,y+H/2+4,lh,'start'):'')+(ten?T(x-10,y-4,ten[0])+T(x+W+10,y-4,ten[1])+T(x+W+10,y+H+14,ten[2])+T(x-10,y+H+14,ten[3]):''))}
@@ -79,8 +80,12 @@
  function hbh(a,b,la,lb){a=+a;b=+b;const s=Math.min(140/(a+b*0.5),80/(b*0.87)),A=a*s,dx=b*s*0.5,H=b*s*0.87,x=25,y=20;
   return svg(A+dx+80,H+50,`<polygon points="${x},${y+H} ${x+A},${y+H} ${x+A+dx},${y} ${x+dx},${y}" fill="none" stroke="#000" stroke-width="2"/>`+(la?T(x+A/2,y+H+18,la):'')+(lb?T(x+A+dx/2+10,y+H/2+4,lb,'start'):''))}
  function thoi(la){return svg(200,140,`<polygon points="100,15 170,70 100,125 30,70" fill="none" stroke="#000" stroke-width="2"/>`+T(150,38,la,'start'))}
- function tgl(A,B,C,sides){const P={[A]:[30,120],[B]:[200,120],[C]:[90,20]};let b=`<polygon points="30,120 200,120 90,20" fill="none" stroke="#000" stroke-width="2"/>`+T(22,134,A)+T(208,134,B)+T(90,14,C);
-  (sides||[]).forEach(s=>{const m=s.match(/^(\w)(\w)=(.+)$/);if(!m)return;const p=P[m[1]],q=P[m[2]];if(!p||!q)return;const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;const off=my>110?16:(mx<90?-10:10);b+=T(mx+(my>110?0:off),my>110?my+off:my-4,m[3])});
+ function tgl(A,B,C,sides){/* v15.9.121: 'V=X' → tam giác vuông tại đỉnh X (có kí hiệu góc vuông) */
+  const vm=(sides||[]).map(s=>String(s).match(/^V=(\w)$/)).find(Boolean),V=vm?vm[1]:'';sides=(sides||[]).filter(s=>!/^V=/.test(s));
+  let pa=[30,120],pb=[200,120],pc=[90,20];if(V===A){pa=[40,125];pb=[210,125];pc=[40,20]}else if(V===B){pa=[30,125];pb=[200,125];pc=[200,20]}else if(V===C){pa=[30,125];pb=[210,125];pc=[86,30]}
+  const P={[A]:pa,[B]:pb,[C]:pc};let b=`<polygon points="${pa.join(',')} ${pb.join(',')} ${pc.join(',')}" fill="none" stroke="#000" stroke-width="2"/>`+T(pa[0]-10,pa[1]+14,A)+T(pb[0]+10,pb[1]+14,B)+T(pc[0],pc[1]-7,C);
+  if(V&&P[V]){const o=P[V],q=[pa,pb,pc].filter(x=>x!==o);const u=q.map(x=>{const d=Math.hypot(x[0]-o[0],x[1]-o[1]);return[(x[0]-o[0])/d*11,(x[1]-o[1])/d*11]});b+=`<path d="M${o[0]+u[0][0]} ${o[1]+u[0][1]} L${o[0]+u[0][0]+u[1][0]} ${o[1]+u[0][1]+u[1][1]} L${o[0]+u[1][0]} ${o[1]+u[1][1]}" fill="none" stroke="#000" stroke-width="1.3"/>`}
+  const gx=(pa[0]+pb[0]+pc[0])/3,gy=(pa[1]+pb[1]+pc[1])/3;(sides||[]).forEach(s=>{const m=String(s).match(/^(\w)(\w)=(.+)$/);if(!m)return;const p=P[m[1]],q=P[m[2]];if(!p||!q)return;const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;let nx=-(q[1]-p[1]),ny=q[0]-p[0];const d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;if(nx*(mx-gx)+ny*(my-gy)<0){nx=-nx;ny=-ny}const lx=mx+nx*12,ly=my+ny*12;b+=T(lx.toFixed(1),(ly+(ny>0.3?10:ny<-0.3?-2:4)).toFixed(1),m[3],nx>0.3?'start':nx<-0.3?'end':'middle')});
   return svg(240,150,b)}
  function hinh3d(k){
   if(k==='lapphuong')return svg(180,160,`<rect x="40" y="60" width="80" height="80" fill="#e3f2fd" stroke="#000" stroke-width="2"/><polygon points="40,60 80,25 160,25 120,60" fill="#bbdefb" stroke="#000" stroke-width="2"/><polygon points="120,60 160,25 160,105 120,140" fill="#90caf9" stroke="#000" stroke-width="2"/>`);
@@ -120,8 +125,8 @@
  function dothi(a,b){a=+a;b=+b;const R=5,u=22,cx=140,cy=140;let s=toado('').replace(/<\/svg>$/,'');const pts=[];for(let x=-R;x<=R;x+=0.5){const y=a*x+b;if(y>=-R&&y<=R)pts.push((cx+x*u)+','+(cy-y*u))}
   s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#1565c0" stroke-width="2.5"/>`+T(cx+R*u-60,cy-R*u+14,`y = ${a===1?'':a===-1?'-':a}x${b?(b>0?' + '+b:' – '+(-b)):''}`,'start','fill="#1565c0" font-weight="700"');
   return s+'</svg>'}
- function songsong(){return svg(240,120,Ln(20,40,220,40)+Ln(20,85,220,85)+T(228,44,'a','start')+T(228,89,'b','start')+`<path d="M110 32 l8 8 l-8 8 M110 77 l8 8 l-8 8" fill="none" stroke="#1f6f5c" stroke-width="2"/>`)}
- function vuonggoc(){return svg(220,140,Ln(20,110,200,110)+Ln(110,20,110,110)+`<path d="M110 94 h16 v16" fill="none" stroke="#1f6f5c" stroke-width="2"/>`+T(206,114,'a','start')+T(114,18,'b','start'))}
+ function songsong(){return svg(240,120,Ln(20,40,220,40)+Ln(20,85,220,85)+T(228,44,'a','start')+T(228,89,'b','start')+`<path d="M110 32 l8 8 l-8 8 M110 77 l8 8 l-8 8" fill="none" stroke="#000" stroke-width="2"/>`)}
+ function vuonggoc(){return svg(220,140,Ln(20,110,200,110)+Ln(110,20,110,110)+`<path d="M110 94 h16 v16" fill="none" stroke="#000" stroke-width="2"/>`+T(206,114,'a','start')+T(114,18,'b','start'))}
  function phuonghuong(){return svg(240,210,`<circle cx="120" cy="105" r="78" fill="#f5f5f5" stroke="#000" stroke-width="2"/><polygon points="120,37 130,105 120,100 110,105" fill="#e53935"/><polygon points="120,173 130,105 120,110 110,105" fill="#999"/><polygon points="52,105 120,95 115,105 120,115" fill="#999"/><polygon points="188,105 120,95 125,105 120,115" fill="#999"/>`+T(120,30,'Bắc')+T(120,200,'Nam')+T(44,109,'Tây','end')+T(196,109,'Đông','start'))}
  function nhietke(deg){deg=+deg;const base=152,y=base-deg*1.3;return svg(100,185,`<rect x="35" y="18" width="20" height="140" rx="10" fill="#fff" stroke="#000" stroke-width="2"/><rect x="41" y="${y}" width="8" height="${base-y}" fill="#e53935"/><circle cx="45" cy="160" r="12" fill="#e53935"/>`+[0,20,40,60,80,100].map(v=>`<line x1="55" y1="${base-v*1.3}" x2="62" y2="${base-v*1.3}" stroke="#000"/>`+T(66,base+4-v*1.3,String(v)+'°C','start','font-size="10"')).join(''))}
  /* ---- v15.9.119: hình mới ---- */
@@ -153,8 +158,8 @@
  /* tugiac:<hcn|vuong|hbh|thoi|thang>:<A>:<B>:<C>:<D>  tứ giác có nhãn đỉnh (A trên trái, theo chiều kim đồng hồ) */
  function tugiac(loai,A,B,C,D){const P={hcn:[[40,30],[240,30],[240,140],[40,140]],vuong:[[60,20],[180,20],[180,140],[60,140]],hbh:[[80,30],[260,30],[220,140],[40,140]],thoi:[[150,15],[250,85],[150,155],[50,85]],thang:[[90,30],[210,30],[260,140],[40,140]]}[loai]||[[40,30],[240,30],[240,140],[40,140]];
   const L=[A,B,C,D].map(x=>String(x||'').slice(0,3));const cxm=P.reduce((s,p)=>s+p[0],0)/4,cym=P.reduce((s,p)=>s+p[1],0)/4;
-  let b=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#e8f4f0" stroke="#000" stroke-width="2"/>`;
-  P.forEach((p,i)=>{const dx=p[0]-cxm,dy=p[1]-cym,n=Math.hypot(dx,dy)||1;b+=T(p[0]+dx/n*16,p[1]+dy/n*16+5,L[i],'middle','font-size="15" font-weight="bold"')});
+  let b=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#000" stroke-width="1.6"/>`;
+  P.forEach((p,i)=>{const dx=p[0]-cxm,dy=p[1]-cym,n=Math.hypot(dx,dy)||1;b+=T(p[0]+dx/n*16,p[1]+dy/n*16+5,L[i],'middle','')});
   if(loai==='hcn'||loai==='vuong')P.forEach((p,i)=>{const q=P[(i+1)%4],r=P[(i+3)%4];const u=[(q[0]-p[0])/Math.hypot(q[0]-p[0],q[1]-p[1])*10,(q[1]-p[1])/Math.hypot(q[0]-p[0],q[1]-p[1])*10],v=[(r[0]-p[0])/Math.hypot(r[0]-p[0],r[1]-p[1])*10,(r[1]-p[1])/Math.hypot(r[0]-p[0],r[1]-p[1])*10];b+=`<path d="M${p[0]+u[0]} ${p[1]+u[1]} L${p[0]+u[0]+v[0]} ${p[1]+u[1]+v[1]} L${p[0]+v[0]} ${p[1]+v[1]}" fill="none" stroke="#000" stroke-width="1.5"/>`});
   return svg(300,175,b)}
  const H={
