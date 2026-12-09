@@ -8,12 +8,12 @@ window.TLGV_CFG = {
      Khi có Giấy chứng nhận hộ kinh doanh, sửa DON_VI và thêm MA_SO. Đổi PHIEN_BAN khi sửa nội dung điều khoản
      (người dùng sẽ được yêu cầu đồng ý lại). */
   PHAP_LY: {
-    DON_VI: 'Lương Văn Chung',
-    MA_SO: '',
+    DON_VI: 'Hộ kinh doanh Phần mềm và Cổng thông tin Lương Văn Chung',
+    MA_SO: '031089003040',
     DIA_CHI: 'Thôn Nội Đơn, xã Vĩnh Bảo, thành phố Hải Phòng',
     EMAIL: 'luongvanchungbdshl@gmail.com',
     SDT: '081.363.1111',
-    PHIEN_BAN: '1.2',
-    NGAY: '09/11/2026'
+    PHIEN_BAN: '1.3',
+    NGAY: '09/12/2026'
   }
 };
