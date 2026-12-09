@@ -126,4 +126,55 @@
     }
     return { text: _cuoi, chuDe: '' };
   };
+
+  /* ===== v15.9.112: MẪU BÀI ĐĂNG cho công cụ đăng bài (chỉ tài khoản quản trị) =====
+     Xuất dạng spintax {a|b|c}: 4 trường – câu mở đầu, câu kết, kho bài viết (===BAI===), kho bình luận (===CMT===).
+     Bình luận: lịch sự, không chèn link, không nhận là phụ huynh/khách hàng, không bịa trải nghiệm – nói thật là người làm công cụ ôn tập,
+     mời xem trang cá nhân một cách nhẹ nhàng. */
+  const MO_CHAO = ['Chào các bố mẹ', 'Xin chào các bậc phụ huynh', 'Chào cả nhà', 'Chào thầy cô và các bố mẹ', 'Gửi các bố mẹ đang có con học Tiểu học, THCS', 'Chào mọi người', 'Xin chào thầy cô', 'Chào các phụ huynh'];
+  const MO_DAN = ['Mình chia sẻ nhanh một công cụ hỗ trợ việc học và kiểm tra của các con khá thực tế', 'Hôm nay mình gửi tới các phụ huynh thông tin về một công cụ giúp theo dõi việc học của con rõ ràng hơn', 'Chia sẻ với bố mẹ một giải pháp hỗ trợ luyện tập và đánh giá học tập gọn nhẹ cho học sinh',
+    'Mình giới thiệu một ứng dụng giúp con ôn bài theo đúng từng bài học trên lớp', 'Có một cách để bố mẹ biết con đang vững phần nào, cần ôn phần nào mà không mất nhiều thời gian', 'Mình gửi thầy cô một công cụ giúp ra phiếu, ra đề và tổng hợp kết quả nhanh hơn',
+    'Bố mẹ nào đang tìm tài liệu ôn tập theo đúng chương trình mới thì tham khảo nhé', 'Mình xin phép chia sẻ một công cụ học tập mình đang phát triển cho học sinh lớp 1 đến lớp 9'];
+  const KET = [['Bố mẹ quan tâm cứ để lại bình luận hoặc nhắn riêng để mình gửi thêm thông tin nhé.', 'Cần trao đổi thêm về cách áp dụng cho việc học của con, phụ huynh cứ inbox mình ạ.', 'Ai cần hướng dẫn chi tiết cứ nhắn mình, mình hỗ trợ ngay nhé.'],
+    ['Cảm ơn các bố mẹ đã theo dõi bài chia sẻ.', 'Cảm ơn thầy cô và các bố mẹ đã đọc bài.', 'Chúc các con học tốt, bố mẹ nhẹ lòng hơn mỗi ngày.'],
+    ['Phụ huynh nào cần tìm hiểu thêm cứ nhắn mình hỗ trợ ngay nhé.', 'Thầy cô cần dùng thử cho lớp mình cứ nhắn để mình hướng dẫn ạ.', 'Mọi thắc mắc bố mẹ cứ để lại bình luận, mình trả lời từng người.'],
+    ['Đăng ký trải nghiệm 10 ngày, dùng thấy hợp thì hãy tiếp tục nhé.', 'Cứ trải nghiệm 10 ngày trước, phù hợp với con thì dùng tiếp ạ.', 'Bố mẹ dùng thử 10 ngày rồi tự đánh giá nhé.'],
+    ['Chúc cả nhà một tuần học tập hiệu quả!', 'Chúc các con ôn tập thật tốt!', 'Chúc thầy cô và các con một năm học nhẹ nhàng, hiệu quả!']];
+  const CM_A = [['Bài chia sẻ hữu ích quá', 'Đọc thấy rất thực tế', 'Nội dung bài viết rất thiết thực', 'Chia sẻ rất có tâm'],
+    ['Theo dõi được kết quả từng bài thì kèm con dễ hơn nhiều', 'Biết con hổng phần nào thì ôn mới trúng', 'Chia nhỏ phần ôn mỗi ngày đúng là hiệu quả hơn học dồn', 'Có dữ liệu rõ ràng thì bố mẹ đỡ phải đoán'],
+    ['Giảm được việc giấy tờ thì thầy cô có thêm thời gian cho học trò', 'Chấm và tổng hợp điểm nhanh thì đỡ vất vả hẳn', 'Soạn đề sát bài học trên lớp là điều nhiều thầy cô cần', 'Thầy cô bớt việc thủ công thì các con được quan tâm sát hơn'],
+    ['Cách làm này áp dụng cho con ở nhà rất hợp', 'Ý này rất đáng để bố mẹ tham khảo', 'Mình rất đồng tình với góc nhìn này', 'Lưu lại để áp dụng dần'],
+    ['Học mà có trò chơi thì các con hào hứng hơn hẳn', 'Ôn từng phần nhỏ rồi xem lại câu sai thì các con nhớ lâu hơn', 'Cho con làm bài ngắn mỗi tối, đều đặn là quan trọng nhất', 'Ôn đúng chương trình trên lớp thì con đỡ bị quá tải']];
+  const CM_B = [['mình đang làm một công cụ ra phiếu ôn tập theo từng bài cho học sinh Tiểu học, THCS', 'mình cũng đang phát triển ứng dụng hỗ trợ ôn tập theo chương trình mới', 'mình là người làm học liệu và công cụ ôn tập cho các con'],
+    ['mình hay chia sẻ phiếu luyện tập theo từng bài trên trang cá nhân', 'trên trang cá nhân mình có chia sẻ thêm cách giúp con tự ôn ở nhà', 'mình thường đăng các gợi ý ôn tập theo chủ đề trên trang cá nhân'],
+    ['mình cũng đang tổng hợp các dạng bài ôn bám sát từng bài học trên lớp', 'mình cũng đang soạn bộ câu hỏi ôn tập theo lớp, theo môn', 'mình làm về mảng hỗ trợ ôn luyện và kiểm tra cho học sinh']];
+  const CM_C = [['ai cần tham khảo thì ghé trang cá nhân mình', 'bố mẹ nào quan tâm có thể xem thêm ở trang cá nhân mình', 'ai cần tài liệu cứ xem trang cá nhân mình', 'thầy cô, bố mẹ cần thì xem thêm trên trang cá nhân mình'],
+    ['nếu thấy hữu ích mình cùng trao đổi thêm', 'rất vui được trao đổi thêm với mọi người', 'mong được học hỏi thêm từ mọi người']];
+  const sp = a => '{' + a.join('|') + '}';
+  window.taoMauDang = function (o) {
+    o = o || {};
+    const nMo = Math.max(1, Math.min(200, o.soMo || 20)), nKet = Math.max(1, Math.min(200, o.soKet || 20)), nBai = Math.max(1, Math.min(300, o.soBai || 30)), nCmt = Math.max(1, Math.min(500, o.soCmt || 50));
+    const duy = (n, f) => { const S = new Set(); let k = 0; while (S.size < n && k++ < n * 40) S.add(f()); return [...S]; };
+    /* 1. câu mở đầu */
+    const mo = duy(nMo, () => sp(tron(MO_CHAO).slice(0, 3)) + ',\n' + sp(tron(MO_DAN).slice(0, 2 + Math.floor(Math.random() * 2))) + ':').map(x => x.replace(/\n/g, ' '));
+    /* 2. câu kết */
+    const ket = duy(nKet, () => tron(KET).slice(0, 2).map(g => sp(tron(g).slice(0, 2 + Math.floor(Math.random() * 2)))).join(' '));
+    /* 3. kho bài viết (spintax giữ nguyên để công cụ tự trộn tiếp) */
+    const link = o.link || 'trolygiaovienonline.vn';
+    const bai = duy(nBai, () => {
+      const k = R(Object.keys(CD)), c = CD[k], so = 4 + Math.floor(Math.random() * 3);
+      const uu = tron(c.cn.slice(0, 4)).slice(0, 3), cns = tron(uu.concat(tron(c.cn.slice(4).concat(Object.keys(CN).filter(x => c.cn.indexOf(x) < 0))).slice(0, so - uu.length)));
+      const tags = [...new Set(TAG_TH.slice(0, 2).concat(tron(TAG_CD[k] || []).slice(0, 4), tron(TAG_LOP_TH.concat(TAG_LOP_CS)).slice(0, 2), tron(TAG_MON).slice(0, 2), tron(TAG)))].slice(0, 15);
+      return [R(c.mo), R(c.dan), cns.map(x => CN[x]).join('\n'), R(c.loi), R(MOI) + '\n🔗 ' + link + (o.lienHe ? '\n📞 ' + o.lienHe : ''), tags.join(' ')].join('\n');
+    });
+    /* 4. kho bình luận: [ý kiến về bài] + (thỉnh thoảng) [giới thiệu thật về mình] + [lời mời nhẹ] – không link */
+    const cmt = duy(nCmt, () => {
+      const a = sp(tron(R(CM_A)).slice(0, 2 + Math.floor(Math.random() * 2))), r = Math.random();
+      if (r < .25) return a + ', ' + sp(tron(CM_C[1]).slice(0, 2)) + ' {ạ|nhé}!';
+      if (r < .4) return a + '. {Cảm ơn bạn đã chia sẻ|Cảm ơn bài viết hữu ích|Cảm ơn chia sẻ của bạn} ạ!';
+      const b = sp(tron(R(CM_B)).slice(0, 2));
+      return a + ', ' + b + (Math.random() < .8 ? ', ' + sp(tron(CM_C[0]).slice(0, 2)) : '') + ' {ạ|nhé}!';
+    });
+    return { mo: mo.join('\n'), ket: ket.join('\n'), bai: bai.join('\n===BAI===\n'), cmt: cmt.join('\n===CMT===\n'), so: [mo.length, ket.length, bai.length, cmt.length] };
+  };
 })();
