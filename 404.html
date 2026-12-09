@@ -10,6 +10,7 @@
 <script>
 (function(){var m=location.pathname.match(/^\/(?:gt|ref)\/([A-Za-z0-9]{4,12})\/?$/);
 if(m){location.replace('/?ref='+m[1].toUpperCase()+location.hash);return}
+var t=location.pathname.match(/^\/(0\d{9})\/?$/);if(t){location.replace('/?ref='+t[1]+location.hash);return}
 })();
 </script>
 <style>body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#f4f8f7;color:#1f2a2a;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:16px}a{color:#0f766e;font-weight:600}</style>
