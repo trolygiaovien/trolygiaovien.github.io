@@ -83,8 +83,22 @@
     '🎁 Trải nghiệm 10 ngày – đăng ký {1 phút|nhanh} bằng số điện thoại:',
     '📌 {Đăng ký trải nghiệm 10 ngày tại|Dùng thử ngay tại}:'
   ];
-  const TAG = ['#TroLyGiaoVien', '#TroLyGiaoVienPhuHuynh', '#GiaoDuc', '#HocTot', '#KemConHoc', '#OnTap', '#PhieuBaiTap', '#DeKiemTra', '#TieuHoc', '#THCS', '#GDPT2018', '#KetNoiTriThuc'];
-  const TAG_CD = { ph: ['#KemConHoc', '#PhuHuynh'], gv: ['#GiaoVien', '#SoanDe'], nh: ['#NganHangCauHoi'], cham: ['#ChamBai'], choi: ['#VuaHocVuaChoi', '#RungChuongVang'], on: ['#OnThi', '#OnTapHocKi'], ga: ['#GiaoAn', '#KeHoachBaiDay'], ta: ['#TiengAnh'], thcs: ['#THCS', '#OnThiVao10'] };
+  /* v15.9.111: hashtag phủ rộng – thương hiệu + chủ đề + cấp học/lớp + môn + nhu cầu tìm kiếm phổ biến */
+  const TAG_TH = ['#TroLyGiaoVien', '#TroLyGiaoVienPhuHuynh', '#trolygiaovienonline'];
+  const TAG = ['#GiaoDuc', '#HocTot', '#HocTap', '#HocOnline', '#HocTaiNha', '#KemConHoc', '#DayConHoc', '#OnTap', '#OnTapTaiNha', '#LuyenTap', '#BaiTap', '#BaiTapVeNha', '#PhieuBaiTap', '#DeKiemTra', '#DeThi', '#DeThiHocKi', '#NganHangCauHoi', '#TracNghiem', '#TieuHoc', '#THCS', '#HocSinh', '#HocSinhTieuHoc', '#PhuHuynh', '#GiaoVien', '#GiaoVienTieuHoc', '#GiaoVienTHCS', '#GDPT2018', '#ChuongTrinhMoi', '#KetNoiTriThuc', '#SachMoi', '#NamHocMoi', '#UngDungHocTap', '#EdTech', '#ChuyenDoiSo', '#ChuyenDoiSoGiaoDuc', '#MeoHocTot', '#PhuongPhapHocTap', '#TuHoc'];
+  const TAG_LOP_TH = ['#Lop1', '#Lop2', '#Lop3', '#Lop4', '#Lop5'], TAG_LOP_CS = ['#Lop6', '#Lop7', '#Lop8', '#Lop9'];
+  const TAG_MON = ['#Toan', '#ToanTieuHoc', '#TiengViet', '#NguVan', '#TiengAnh', '#KhoaHoc', '#KHTN', '#LichSuDiaLi', '#TinHoc', '#CongNghe'];
+  const TAG_CD = {
+    ph: ['#PhuHuynh', '#KemConHoc', '#DayConHoc', '#NuoiDayCon', '#MeVaBe', '#BoMeThongThai', '#ConHocGioi', '#HocTaiNha'],
+    gv: ['#GiaoVien', '#SoanDe', '#SoanBai', '#GiaoVienTieuHoc', '#GiaoVienTHCS', '#DayHoc', '#TaiLieuGiaoVien', '#CongCuDayHoc'],
+    nh: ['#NganHangCauHoi', '#CauHoiTracNghiem', '#BoCauHoi', '#TaiLieuHocTap', '#TaiLieuOnTap', '#PhieuBaiTap'],
+    cham: ['#ChamBai', '#ChamBaiTuDong', '#DanhGiaHocSinh', '#SoDiem', '#QuanLyLopHoc', '#ThongTu22', '#ThongTu27'],
+    choi: ['#VuaHocVuaChoi', '#RungChuongVang', '#TroChoiHocTap', '#GameGiaoDuc', '#HocMaChoi', '#ChoiMaHoc'],
+    on: ['#OnThi', '#OnTapHocKi', '#OnThiHocKi', '#DeThiGiuaKi', '#DeThiCuoiKi', '#OnThiCuoiKi', '#LuyenDe'],
+    ga: ['#GiaoAn', '#KeHoachBaiDay', '#GiaoAn5512', '#SoanGiaoAn', '#TaiLieuGiaoVien', '#GiaoAnMoi'],
+    ta: ['#TiengAnh', '#HocTiengAnh', '#TiengAnhTieuHoc', '#TiengAnhTHCS', '#TuVungTiengAnh', '#EnglishForKids', '#GlobalSuccess'],
+    thcs: ['#THCS', '#HocSinhTHCS', '#OnThiVao10', '#Lop6', '#Lop7', '#Lop8', '#Lop9', '#KHTN', '#NguVan']
+  };
 
   let _cuoi = '';
   window.BV_CHU_DE = Object.keys(CD).map(k => ({ ma: k, ten: CD[k].ten }));
@@ -97,7 +111,9 @@
       const uu = tron(c.cn.slice(0, 4)).slice(0, Math.min(soCN, 3)), them = tron(c.cn.slice(4).concat(Object.keys(CN).filter(x => c.cn.indexOf(x) < 0)));
       const cns = tron(uu.concat(them.slice(0, Math.max(0, soCN - uu.length))));
       const lh = [o.ten, o.sdt].filter(Boolean).join(' – ');
-      const tags = [...new Set(['#TroLyGiaoVien'].concat(TAG_CD[k] || [], tron(TAG)))].slice(0, nt === 'zalo' ? 3 : nt === 'tiktok' ? 5 : 6);
+      const soTag = nt === 'zalo' ? 10 : nt === 'tiktok' ? 12 : 18,
+        lop = k === 'thcs' ? tron(TAG_LOP_CS).slice(0, 2) : tron(TAG_LOP_TH.concat(TAG_LOP_CS)).slice(0, 2),
+        tags = [...new Set(TAG_TH.slice(0, 2).concat(tron(TAG_CD[k] || []).slice(0, 5), lop, tron(TAG_MON).slice(0, 2), tron(TAG)))].slice(0, soTag);
       const p = [];
       p.push(spin(R(c.mo)));
       if (nt !== 'tiktok') p.push(spin(R(c.dan)));
