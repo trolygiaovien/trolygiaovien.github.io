@@ -345,9 +345,9 @@ S.them({id:'t6_dogoc',mon:'Toán',lop:[6],bai:'Bài 37',ten:'Đo góc bằng th�
   s+=K.mui(O[0],O[1],O[0]+295,O[1],'#1565c0',2.4)+K.mui(O[0],O[1],ax,ay,'#e53935',2.4)+K.tron(O[0],O[1],4,{f:'#000'});
   s+=K.chu(O[0],O[1]+22,'O',{c:15,dam:1,ng:1})+K.chu(O[0]+292,O[1]+20,'x',{c:15,dam:1,ng:1})+K.chu(ax+(v.g>90?-12:12),ay-4,'y',{c:15,dam:1,ng:1,m:'#c62828'});
   const [lx,ly]=pt(80,v.g/2);s+=K.chu(lx,ly+5,v.g+'°',{c:14,dam:1,m:'#c62828'});
-  const loai=v.g===0?'Hai tia trùng nhau':v.g<90?'Góc nhọn':v.g===90?'Góc vuông':v.g<180?'Góc tù':'Góc bẹt';s+=K.chu(310,365,'∠xOy = '+v.g+'° → '+loai,{c:16,dam:1});return s},
+  const loai=v.g===0?'Hai tia trùng nhau':v.g<90?'Góc nhọn':v.g===90?'Góc vuông':v.g<180?'Góc tù':'Góc bẹt';s+=K.chu(310,365,'xÔy = '+v.g+'° → '+loai,{c:16,dam:1});return s},
  diem:[{id:'A',vitri:v=>[310+220*Math.cos(v.g*Math.PI/180),320-220*Math.sin(v.g*Math.PI/180)],keo:(v,st,x,y)=>{let d=Math.atan2(320-y,x-310)*180/Math.PI;if(d<0)d=x>310?0:180;v.g=Math.round(d)}}],
- so:v=>[['Số đo ∠xOy',v.g+'°'],['Loại góc',v.g===0?'–':v.g<90?'nhọn':v.g===90?'vuông':v.g<180?'tù':'bẹt'],['So với góc vuông',v.g<90?'nhỏ hơn 90°':v.g===90?'bằng 90°':'lớn hơn 90°']]});
+ so:v=>[['Số đo xÔy',v.g+'°'],['Loại góc',v.g===0?'–':v.g<90?'nhọn':v.g===90?'vuông':v.g<180?'tù':'bẹt'],['So với góc vuông',v.g<90?'nhỏ hơn 90°':v.g===90?'bằng 90°':'lớn hơn 90°']]});
 })();
 ;
 /* TLGV_SIM – nhóm t7: Toán 7 (Kết nối tri thức) – số hữu tỉ, số thực, thống kê, tỉ lệ, đa thức, xác suất, tam giác, hình khối */
