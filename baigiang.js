@@ -6,6 +6,7 @@
  const $=s=>document.querySelector(s),F='Arial',sach=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
  const cat=(t,n)=>{t=sach(t);return t.length>n?t.slice(0,n-1)+'…':t};
  const soBai=t=>{const m=String(t||'').match(/Bài\s*(\d+)/i);return m?+m[1]:null};
+ const laQT=()=>{try{return typeof laAdmin==='function'&&!!laAdmin()}catch(e){return false}};
  const laPH=()=>{try{return typeof laPhuHuynh==='function'&&laPhuHuynh()}catch(e){return false}};
  const napPptx=()=>window.PptxGenJS?Promise.resolve(window.PptxGenJS):(window._pptxP||(window._pptxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';s.onload=()=>res(window.PptxGenJS);s.onerror=()=>{window._pptxP=null;rej(new Error('Không tải được thư viện PowerPoint (kiểm tra mạng).'))};document.head.appendChild(s)})));
 
@@ -37,11 +38,9 @@
  const URL_APP='https://trolygiaovienonline.vn/';
 
  /* ---------- dựng bài giảng ---------- */
- async function tai(o){const st=o.st||{textContent:''};const {lop:l,mon:m,ten}=o;
-  try{if(!ten){st.textContent='Hãy chọn bài trước.';return}
-   if(typeof ccSk==='function'&&!(await ccSk('xuat',m,l,'Giáo án điện tử '+ten)))return;
-   st.textContent='⏳ Đang dựng giáo án điện tử…';
-   const [P,g]=await Promise.all([napPptx(),layGA(l,m,ten)]);
+ /* dữ liệu + kế hoạch trang dùng chung cho PowerPoint và trình chiếu trong ứng dụng */
+ async function duLieu(l,m,ten){
+   const g=await layGA(l,m,ten);
    let cau=[];const nd=ndKhop(l,m,ten);try{if(typeof cauTu==='function')cau=(cauTu(nd,12,'chuan')||[]).filter(x=>x&&x.q)}catch(e){}
    if(!cau.length)try{nd.filter(x=>x.kind==='gen'&&x.s).slice(0,8).forEach(x=>{try{const it=genItem(x.s,true)||genItem(x.s,false);if(it&&it.q)cau.push(it)}catch(e){}})}catch(e){}
    const mc=cau.filter(x=>Array.isArray(x.mc)&&x.mc.length>=2&&x.mc.length<=4&&x.mc.includes(x.right)),tl=cau.filter(x=>!(Array.isArray(x.mc)&&x.mc.length>=2));
@@ -69,6 +68,13 @@
    /* trang kế tiếp (không ẩn) sau trang n */
    const tiep=n=>{for(let i=n;i<plan.length;i++)if(!plan[i].hide)return i+1;return KET};
 
+   return {g,kd,lt,tl2,S,mps,yc,kp,chot,vd,plan,KET,tiep}}
+ async function tai(o){const st=o.st||{textContent:''};const {lop:l,mon:m,ten}=o;
+  try{if(!ten){st.textContent='Hãy chọn bài trước.';return}
+   if(!laQT())return trinhChieu(o);   /* chỉ quản trị được tải .pptx; người dùng khác xem trực tiếp trong ứng dụng */
+   if(typeof ccSk==='function'&&!(await ccSk('xuat',m,l,'Giáo án điện tử '+ten)))return;
+   st.textContent='⏳ Đang dựng giáo án điện tử…';
+   const [P,D]=await Promise.all([napPptx(),duLieu(l,m,ten)]);const {g,kd,lt,tl2,S,mps,plan,KET,tiep}=D;
    /* --- dựng --- */
    const p=new P();p.layout='LAYOUT_WIDE';p.title=ten;p.author=S.gv||'Trợ lý Giáo viên';p.company='trolygiaovienonline.vn';
    const NEN='E3F2FD',XANH='0D47A1',W=13.33,H=7.5;
@@ -164,9 +170,75 @@
    return true}
   catch(e){st.textContent='⚠️ '+(e&&e.message||e);console.warn(e)}}
 
+ /* ---------- TRÌNH CHIẾU TRONG ỨNG DỤNG (không tải về) ---------- */
+ const HX=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ async function trinhChieu(o){const st=o.st||{textContent:''};const {lop:l,mon:m,ten}=o;
+  try{if(!ten){st.textContent='Hãy chọn bài trước.';return}
+   if(!window.TLGV_BV){st.textContent='⚠️ Chưa tải xong bộ trình chiếu, thử lại sau giây lát.';return}
+   st.textContent='⏳ Đang dựng bài giảng…';const D=await duLieu(l,m,ten);const {g,S,plan}=D;
+   const tt=t=>HX(cat(t,400)),bl=(a,ic)=>'<ul class="ds">'+a.map(x=>`<li><span>${ic||'•'}</span>${tt(x)}</li>`).join('')+'</ul>';
+   const nenCo='<div class="co"></div><div class="troi">☺</div><div class="may m1"></div><div class="may m2"></div>';
+   const sl=[];
+   plan.forEach(x=>{if(x.hide)return;let h='';
+    if(x.k==='bia')h=`${nenCo}<div class="khung bia"><div class="mon">${HX(m.toUpperCase())}</div><h1>${tt(ten)}</h1><div class="sub">Lớp ${l}${S.truong?' · '+HX(S.truong):''}</div>${S.gv?`<div class="sub">Giáo viên: ${HX(S.gv)}</div>`:''}</div>`;
+    else if(x.k==='muc')h=`${nenCo}<div class="muc" style="color:#${x.c}">${HX(x.t)}</div>${x.sub?`<div class="sub c">${tt(x.sub)}</div>`:''}`;
+    else if(x.k==='yc')h=`${nenCo}<div class="khung"><h2 style="color:#E53935">🎯 Yêu cầu cần đạt</h2>${bl((x.ds.length?x.ds:['Nắm được kiến thức trọng tâm của bài và vận dụng giải bài tập.']).slice(0,6))}</div>`;
+    else if(x.k==='hd'){const hd=x.h;const hs=(hd.buoc||[]).map(b=>b.hs||b.gv).filter(Boolean).slice(0,5);h=`${nenCo}<div class="khung"><h2 style="color:#7B1FA2">🔍 ${tt(hd.ten)}</h2>${bl(hs.length?hs:[hd.muc_tieu||''],'▸')}${hd.chot?`<div class="chot">📌 ${tt(hd.chot)}</div>`:''}</div>`}
+    else if(x.k==='chot')h=`${nenCo}<div class="khung"><h2 style="color:#7B1FA2">📌 Ghi nhớ</h2>${bl(x.ds.slice(0,5))}</div>`;
+    else if(x.k==='mp')h=`${nenCo}<div class="khung"><h2 style="color:#2E7D32">🧪 Khám phá với mô phỏng</h2>${x.ds.map(y=>`<div class="mpi"><b>▶ ${tt(y.ten)}</b><div>${tt(y.mota)}</div></div>`).join('')}<div class="chot xanh"><b>Cách dùng:</b> mở mục Mô phỏng của ứng dụng → HS dự đoán → thay đổi dữ liệu → quan sát → rút ra kết luận.</div></div>`;
+    else if(x.k==='quiz'){const it=x.it;const cl=['#E53935','#1E88E5','#43A047','#FB8C00'];
+     h=`<div class="tag" style="background:${x.tag==='Khởi động'?'#EF6C00':'#2E7D32'}">${HX(x.tag)} · Câu ${x.n}</div><div class="qbox${it._h?'':' rong'}"><div class="qq">${tt(it.q)}</div>${it._h?`<img src="${it._h.d}" alt="">`:''}</div>
+      <div class="opts">${it.mc.map((op,j)=>`<button class="op" data-ok="${op===it.right?1:0}"><i style="background:${cl[j]}">${'ABCD'[j]}</i><span>${tt(op)}</span></button>`).join('')}</div>
+      <div class="fb ok"><div class="lon">🎉 Đúng rồi!</div><div>Đáp án: <b>${tt(it.right)}</b></div>${it.g?`<div class="lg">${tt(it.g)}</div>`:''}<button class="nx">Tiếp tục ➜</button></div>
+      <div class="fb sai"><div class="lon">🤔 Chưa đúng rồi!</div><div>Em đọc lại đề, suy nghĩ thêm và chọn lại nhé!</div><button class="lai">↺ Chọn lại</button></div>`}
+    else if(x.k==='tl'){const it=x.it;h=`<div class="tag" style="background:#2E7D32">Luyện tập · Bài ${x.n}</div><div class="qbox${it._h?'':' rong'}"><div class="qq">${tt(it.q)}</div>${it._h?`<img src="${it._h.d}" alt="">`:''}</div><button class="xem">👀 Xem đáp án</button><div class="fb ok da"><div class="lon">✅ Đáp án</div><div>${tt(it.a)}</div>${it.g?`<div class="lg">${tt(it.g)}</div>`:''}<button class="nx">Tiếp tục ➜</button></div>`}
+    else if(x.k==='vd'){const hd=x.hd;const ds=hd?(hd.buoc||[]).map(b=>b.hs||b.gv).filter(Boolean).slice(0,4):['Em hãy tìm trong cuộc sống quanh em những ví dụ liên quan đến bài học “'+cat(ten,60)+'”.','Chia sẻ với bạn bên cạnh và với người thân.'];h=`${nenCo}<div class="khung"><h2 style="color:#00838F">🌱 Vận dụng</h2>${bl(ds,'★')}${hd&&hd.chot?`<div class="chot">📌 ${tt(hd.chot)}</div>`:''}</div>`}
+    else if(x.k==='dando')h=`${nenCo}<div class="khung hep"><div class="muc nho" style="color:#1E88E5">Dặn dò</div>${bl(['Ôn lại bài vừa học','Hoàn thành bài tập trong vở','Chuẩn bị bài tiếp theo'])}</div>`;
+    else if(x.k==='ket')h=`${nenCo}<div class="muc" style="color:#E53935">Chúc các em học tốt!</div>`;
+    if(h)sl.push(`<section class="sl${x.k==='quiz'||x.k==='tl'?' trang':''}" data-k="${x.k}">${h}</section>`)});
+   const css=`*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#000;-webkit-user-select:none;user-select:none}
+   .deck{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.sl{position:absolute;width:min(100vw,177.7vh);height:min(56.25vw,100vh);background:#E3F2FD radial-gradient(#BBDEFB 1.2px,transparent 1.3px) 0 0/48px 48px;opacity:0;transition:opacity .5s;pointer-events:none;overflow:hidden;font-size:min(2.2vw,3.9vh)}.sl.on{opacity:1;pointer-events:auto}
+   .co{position:absolute;left:0;right:0;top:0;height:6%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 0h20L10 30z' fill='%23E53935'/%3E%3Cpath d='M20 0h20L30 30z' fill='%23FDD835'/%3E%3Cpath d='M40 0h20L50 30z' fill='%2343A047'/%3E%3Cpath d='M60 0h20L70 30z' fill='%231E88E5'/%3E%3Cpath d='M80 0h20L90 30z' fill='%23FB8C00'/%3E%3Cpath d='M100 0h20L110 30z' fill='%238E24AA'/%3E%3C/svg%3E") repeat-x 0 0/auto 100%;border-top:3px solid #795548}
+   .troi{position:absolute;right:3%;top:7%;width:8%;aspect-ratio:1;border-radius:50%;background:#FFD54F;border:3px solid #FFB300;display:flex;align-items:center;justify-content:center;font-size:2.2em;color:#F57F17}
+   .may{position:absolute;width:10%;height:7%;background:#fff;border-radius:50px;box-shadow:2.5em -0.8em 0 .3em #fff}.m1{left:2%;bottom:5%}.m2{right:10%;bottom:4%}
+   .khung{position:absolute;left:5%;right:5%;top:15%;bottom:8%;background:#fff;border:3px dashed #64B5F6;border-radius:26px;padding:3% 4%;box-shadow:0 6px 18px rgba(30,136,229,.18);overflow:auto}.khung.hep{left:18%;right:18%}
+   .khung.bia{top:14%;bottom:16%;left:9%;right:9%;text-align:center;display:flex;flex-direction:column;justify-content:center}.bia .mon{color:#E53935;font-weight:bold;font-size:1.7em}.bia h1{color:#1565C0;font-size:2.3em;margin:.4em 0}
+   .sub{color:#455A64;font-size:.95em;margin:.2em 0}.sub.c{position:absolute;top:62%;left:0;right:0;text-align:center}
+   .muc{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:4.2em;font-weight:bold;font-style:italic;-webkit-text-stroke:3px #fff;paint-order:stroke;text-shadow:4px 4px 0 rgba(21,101,192,.35)}.muc.nho{position:static;font-size:2.4em}
+   h2{margin:0 0 .6em;font-size:1.5em}.ds{list-style:none;padding:0;margin:0}.ds li{display:flex;gap:.6em;margin:.45em 0;line-height:1.35}.ds li span{color:#1E88E5}
+   .chot{margin-top:.8em;padding:.6em .9em;background:#FFF8E1;border:2px solid #FFB300;border-radius:14px;font-weight:bold;color:#0D47A1}.chot.xanh{background:#E8F5E9;border-color:#A5D6A7;color:#2E7D32;font-weight:normal}
+   .mpi{margin:.5em 0}.mpi div{font-size:.75em;color:#546E7A;margin-left:1.2em}
+   .tag{position:absolute;left:2%;top:3%;color:#fff;font-weight:bold;border-radius:30px;padding:.3em 1.1em;font-size:.8em}
+   .qbox{position:absolute;left:3%;right:3%;top:11%;height:36%;background:#FFF8E1;border:2px solid #FFCC80;border-radius:14px;display:flex;align-items:center;gap:3%;padding:1.5% 2%}.qq{flex:1;font-weight:bold;font-size:1.15em;line-height:1.35;color:#263238}.qbox img{height:100%;max-width:42%;object-fit:contain;background:#fff;border-radius:8px}
+   .opts{position:absolute;left:7%;right:7%;top:51%;bottom:4%;display:flex;flex-direction:column;justify-content:space-around}
+   .op{display:flex;align-items:center;gap:1em;background:#263238;color:#fff;border:3px solid #fff;border-radius:50px;padding:.35em .5em;font-size:1.05em;cursor:pointer;text-align:left;font-family:inherit}.op:hover{background:#37474F}.op i{font-style:normal;width:1.9em;height:1.9em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}.op span{flex:1;text-align:center}
+   .op.dung{background:#2E7D32}.op.sai{background:#C62828}
+   .fb{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6em;padding:6%;font-size:1.1em;z-index:3}.fb.on{display:flex}.fb.ok{background:rgba(232,245,233,.97)}.fb.sai{background:rgba(255,235,238,.97)}.fb .lon{font-size:2.6em;font-weight:bold;color:#2E7D32}.fb.sai .lon{color:#C62828}.lg{background:#fff;border:2px solid #A5D6A7;border-radius:12px;padding:.6em 1em;max-width:85%;font-size:.85em;text-align:left}
+   .fb button,.xem{font:inherit;font-weight:bold;color:#fff;background:#2E7D32;border:0;border-radius:40px;padding:.4em 1.4em;cursor:pointer}.fb.sai button{background:#C62828}.xem{position:absolute;right:4%;bottom:5%;background:#EF6C00}.fb.da{background:rgba(255,248,225,.98)}.fb.da .lon{color:#2E7D32}
+   .nav{position:fixed;bottom:10px;right:12px;display:flex;gap:6px;z-index:9}.nav button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:20px;cursor:pointer}.so{position:fixed;bottom:18px;left:14px;color:#fff;font-size:13px;opacity:.7;z-index:9}
+   @media print{body{display:none!important}}`;
+   const js=`(function(){var S=[].slice.call(document.querySelectorAll('.sl')),i=0,so=document.getElementById('so');
+    function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===i)});so.textContent=(i+1)+' / '+S.length}
+    var AC;function am(ns,kieu){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;ns.forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type=kieu||'sine';o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+n[1]+.02);t+=n[1]*.85})}catch(e){}}
+    var DUNG=[[784,.13],[988,.13],[1175,.13],[1568,.4]],SAI=[[220,.2],[165,.35]];
+    document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.closest('.sl');
+     if(b.classList.contains('op')){var ok=b.dataset.ok==='1';b.classList.add(ok?'dung':'sai');am(ok?DUNG:SAI,ok?'sine':'square');setTimeout(function(){s.querySelector(ok?'.fb.ok':'.fb.sai').classList.add('on')},450);return}
+     if(b.classList.contains('lai')){b.closest('.fb').classList.remove('on');[].forEach.call(s.querySelectorAll('.op'),function(x){x.classList.remove('sai','dung')});return}
+     if(b.classList.contains('xem')){s.querySelector('.fb').classList.add('on');am(DUNG);return}
+     if(b.classList.contains('nx')){show(i+1);return}
+     if(b.id==='truoc')show(i-1);if(b.id==='sau')show(i+1)});
+    document.addEventListener('keydown',function(e){var k=e.key;if((e.ctrlKey||e.metaKey)&&/^[spu]$/i.test(k)){e.preventDefault();return}if(k==='ArrowRight'||k==='PageDown'||k===' ')show(i+1);else if(k==='ArrowLeft'||k==='PageUp')show(i-1);else if(k==='Home')show(0);else if(k==='End')show(S.length-1)});
+    document.addEventListener('contextmenu',function(e){e.preventDefault()});document.addEventListener('dragstart',function(e){e.preventDefault()});show(0)})();`;
+   const doc=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div class="deck">${sl.join('')}</div><div class="so" id="so"></div><div class="nav"><button id="truoc">‹</button><button id="sau">›</button></div><script>${js}<\/script></body></html>`;
+   TLGV_BV.xemHTML(doc,'Giáo án điện tử – '+cat(ten,60));
+   st.textContent=`▶ Đang trình chiếu giáo án điện tử (${sl.length} trang) ngay trên ứng dụng. Dùng phím ← → hoặc nút ‹ › để chuyển trang; bấm đáp án để học sinh nghe âm thanh Đúng/Chưa đúng.`;return true}
+  catch(e){st.textContent='⚠️ '+(e&&e.message||e);console.warn(e)}}
  /* ---------- nút trong Soạn bài ---------- */
- function nutSoan(){const k=$('#k-slide');if(!k||$('#k-gadt'))return;const b=document.createElement('button');b.className='btn';b.id='k-gadt';b.style.background='#c43e1c';b.textContent='📊 Giáo án điện tử (.pptx)';k.parentNode.insertBefore(b,k.nextSibling);
-  b.onclick=()=>{const ten=(($('#k-bai')||{}).value||'').trim();tai({lop:+$('#k-lop').value,mon:$('#k-mon').value,ten,st:$('#k-st')})}}
+ function nutSoan(){const k=$('#k-slide');if(!k||$('#k-gadt'))return;const b=document.createElement('button');b.className='btn';b.id='k-gadt';b.style.background='#c43e1c';b.textContent='📊 Giáo án điện tử';k.parentNode.insertBefore(b,k.nextSibling);
+  const thamSo=()=>({lop:+$('#k-lop').value,mon:$('#k-mon').value,ten:(($('#k-bai')||{}).value||'').trim(),st:$('#k-st')});
+  b.onclick=()=>trinhChieu(thamSo());
+  const d=document.createElement('button');d.className='btn sec';d.id='k-gadt-dl';d.textContent='⬇ .pptx (quản trị)';d.style.display='none';b.parentNode.insertBefore(d,b.nextSibling);d.onclick=()=>tai(thamSo());
+  const hien=()=>{d.style.display=laQT()?'':'none'};hien();setInterval(hien,5000)}
  /* ---------- liên kết sâu: ?gadt=lop|mon|ci.bi  ·  ?mp=k:id ---------- */
  function lienKet(){let u;try{u=new URL(location.href)}catch(e){return}const ga=u.searchParams.get('gadt'),mp=u.searchParams.get('mp');if(!ga&&!mp)return;
   const xoa=()=>{try{u.searchParams.delete('gadt');u.searchParams.delete('mp');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}};
@@ -174,9 +246,9 @@
   const [l,m,v]=ga.split('|');const can=(+l>=6)?'thcs':'th';try{if(localStorage.getItem('tlgv_cap')!==can){localStorage.setItem('tlgv_cap',can);store.set('lop',String(l));location.reload();return}}catch(e){}
   setTimeout(()=>{xoa();const nb=$('#nav button[data-t="ai"]');if(!nb)return;nb.click();const set=(id,val)=>{const s=document.getElementById(id);if(s&&[...s.options].some(o=>o.value==val||o.text==val)){s.value=val;s.dispatchEvent(new Event('change'))}};
    set('k-lop',l);set('k-mon',m);set('k-baisgk',v);const go=$('#k-go');if(go)go.click();
-   const st=$('#k-st');if(st)st.insertAdjacentHTML('afterend','<div id="k-gadt-mo" class="note" style="margin:8px 0;padding:8px 12px;border:2px solid #c43e1c;border-radius:10px;background:#fff3e0">📊 <b>Giáo án điện tử của bài này:</b> <button class="btn" type="button" onclick="document.getElementById(\'k-slide\').click()">▶ Trình chiếu ngay</button> <button class="btn sec" type="button" onclick="document.getElementById(\'k-gadt\').click()">⬇ Tải PowerPoint</button></div>')},1500)}
+   const st=$('#k-st');if(st)st.insertAdjacentHTML('afterend','<div id="k-gadt-mo" class="note" style="margin:8px 0;padding:8px 12px;border:2px solid #c43e1c;border-radius:10px;background:#fff3e0">📊 <b>Giáo án điện tử của bài này:</b> <button class="btn" type="button" onclick="document.getElementById(\'k-gadt\').click()">▶ Trình chiếu giáo án điện tử</button> </div>')},1500)}
  /* link dùng trong KHBD */
- window.TLGV_BG={tai,linkBai:(l,m,v)=>URL_APP+'?gadt='+encodeURIComponent([l,m,v].join('|'))};
+ window.TLGV_BG={tai,trinhChieu,linkBai:(l,m,v)=>URL_APP+'?gadt='+encodeURIComponent([l,m,v].join('|'))};
  const khoi=()=>{nutSoan();setTimeout(lienKet,2500)};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',khoi);else khoi();
 })();

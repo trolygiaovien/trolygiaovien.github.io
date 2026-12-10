@@ -29,7 +29,7 @@
   const b=document.createElement('button');b.dataset.t='hl';b.textContent='📚 Học liệu số';nb.parentNode.insertBefore(b,nb);
   const sgk=$('#t-sgk');const sec=document.createElement('section');sec.id='t-hl';sec.className='hide';
   sec.innerHTML=`<div class="card"><h2>📚 Học liệu số</h2>
-   <p class="note">Toàn bộ tài nguyên số của hệ thống, sắp theo <b>Lớp · Môn · Bài</b> và theo <b>4 mục đích sử dụng</b>: học đúng chuẩn kiến thức, luyện tập & kiểm tra, hỗ trợ giảng dạy & kèm con, bổ trợ & mở rộng. Chọn bài để có ngay <b>bộ học liệu của bài</b> (slide, PowerPoint, thẻ kiến thức, mô phỏng, luyện tập).</p>
+   <p class="note">Toàn bộ tài nguyên số của hệ thống, sắp theo <b>Lớp · Môn · Bài</b> và theo <b>4 mục đích sử dụng</b>: học đúng chuẩn kiến thức, luyện tập & kiểm tra, hỗ trợ giảng dạy & kèm con, bổ trợ & mở rộng. Chọn bài để có ngay <b>bộ học liệu của bài</b> (slide, giáo án điện tử, thẻ kiến thức, mô phỏng, luyện tập).</p>
    <div class="hl-sel"><label>Lớp<select id="hl-lop"></select></label><label>Môn<select id="hl-mon"></select></label><label class="rong">Bài (theo SGK)<select id="hl-bai"></select></label></div>
    <div class="hl-tom" id="hl-tom"></div><div id="hl-baibox"></div><div id="hl-ds"></div></div>`;
   (sgk&&sgk.parentNode?sgk.parentNode:document.querySelector('main')).insertBefore(sec,sgk||null);
@@ -119,14 +119,14 @@
   box.innerHTML=`<div class="hl-bai"><b style="font-size:16px">📦 Bộ học liệu của bài: ${E(ten)}</b> <span class="note">(${E(m)} ${l})</span>
    <div class="btns">
     <button class="btn" data-hl="slide">🎞 Slide trình chiếu</button>
-    ${ph?'':'<button class="btn" data-hl="pptx" style="background:#c43e1c">📊 Tải PowerPoint (.pptx)</button><button class="btn sec" data-hl="khbd">📝 Kế hoạch bài dạy</button>'}
+    ${ph?'':'<button class="btn" data-hl="pptx" style="background:#c43e1c">📊 Giáo án điện tử</button><button class="btn sec" data-hl="khbd">📝 Kế hoạch bài dạy</button>'}
     <button class="btn sec" data-hl="the">🗂 Thẻ kiến thức (in A4)</button>
     <button class="btn sec" data-hl="nghe">🔊 Nghe tóm tắt bài</button>
     <button class="btn sec" data-hl="pbt">📝 Phiếu bài tập bài này</button>
     <button class="btn sec" data-hl="lt">✏️ Luyện tập trực tuyến</button></div>
    <div class="hl-st" id="hl-st"></div>
    ${mps.length?`<div style="margin-top:8px"><b>🧪 Mô phỏng dùng cho bài (${mps.length})</b><div class="hl-g" style="margin-top:6px">${mps.map(mpCard).join('')}</div></div>`:'<p class="note" style="margin:6px 0 0">Bài này chưa có mô phỏng riêng — xem thêm mục Mô phỏng của môn.</p>'}</div>`;
-  if(!ph){const g=await layGA(l,m,ten);if(lan!==_lan)return;const s=$('#hl-st');if(s)s.textContent=g?`✅ Có giáo án soạn sẵn (${(g.tiet||[]).length} tiết, ${(g.yccd||[]).length} yêu cầu cần đạt) — PowerPoint và thẻ kiến thức lấy từ giáo án này.`:'ℹ️ Bài này chưa có giáo án soạn sẵn: PowerPoint và thẻ kiến thức sẽ dựng từ nội dung bài và ngân hàng câu hỏi.'}
+  if(!ph){const g=await layGA(l,m,ten);if(lan!==_lan)return;const s=$('#hl-st');if(s)s.textContent=g?`✅ Có giáo án soạn sẵn (${(g.tiet||[]).length} tiết, ${(g.yccd||[]).length} yêu cầu cần đạt) — giáo án điện tử và thẻ kiến thức lấy từ giáo án này.`:'ℹ️ Bài này chưa có giáo án soạn sẵn: giáo án điện tử và thẻ kiến thức sẽ dựng từ nội dung bài và ngân hàng câu hỏi.'}
  }
 
  /* ---------- nội dung bài khi chưa có giáo án: lấy từ chương trình + ngân hàng ---------- */
@@ -143,7 +143,7 @@
  const napPptx=()=>window.PptxGenJS?Promise.resolve(window.PptxGenJS):(window._pptxP||(window._pptxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';s.onload=()=>res(window.PptxGenJS);s.onerror=()=>{window._pptxP=null;rej(new Error('Không tải được thư viện PowerPoint (kiểm tra mạng).'))};document.head.appendChild(s)})));
  const cat=(t,n)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'…':t};
  async function taoPptx(){const st=$('#hl-st'),l=+$('#hl-lop').value,m=$('#hl-mon').value,ten=tenBai();
-  try{if(typeof ccSk==='function'&&!(await ccSk('xuat',m,l,'PowerPoint '+ten)))return;
+  try{if(window.TLGV_BV&&!TLGV_BV.qt())return;if(typeof ccSk==='function'&&!(await ccSk('xuat',m,l,'PowerPoint '+ten)))return;
    st.textContent='Đang dựng bài giảng PowerPoint…';const [P,g]=await Promise.all([napPptx(),layGA(l,m,ten)]);
    const S=(typeof store!=='undefined'&&store.get('cfg',{}))||{};const p=new P();p.layout='LAYOUT_WIDE';p.title=ten;p.author=S.gv||'Trợ lý Giáo viên';
    const XANH='0D47A1',CAM='EF6C00',NEN='F5F9FF',F='Arial';
@@ -213,7 +213,7 @@
  /* ---------- sự kiện ---------- */
  document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#t-hl [data-di]');if(c){di(c.dataset.di);return}
   const b=e.target.closest&&e.target.closest('#t-hl [data-hl]');if(!b)return;const k=b.dataset.hl,l=$('#hl-lop').value,m=$('#hl-mon').value,v=$('#hl-bai').value;
-  if(k==='pptx')return window.TLGV_BG?TLGV_BG.tai({lop:+l,mon:m,ten:tenBai(),st:$('#hl-st')}):taoPptx();if(k==='the')return inThe();if(k==='nghe')return nghe();
+  if(k==='pptx')return window.TLGV_BG?TLGV_BG.trinhChieu({lop:+l,mon:m,ten:tenBai(),st:$('#hl-st')}):taoPptx();if(k==='the')return inThe();if(k==='nghe')return nghe();
   if(k==='slide'||k==='khbd'){di('ai',()=>{datSel('k-lop',l);datSel('k-mon',m);datSel('k-baisgk',v)});if(k==='slide'){const s=$('#k-slide');if(s)s.click()}else{const g=$('#k-go');if(g)g.click()}return}
   if(k==='pbt'||k==='lt'){di(k);return}});
  window.TLGV_HL={ve,di,taoPptx};
