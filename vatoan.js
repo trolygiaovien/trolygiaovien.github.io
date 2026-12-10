@@ -1323,6 +1323,711 @@
  },0.1);
 })();
 ;
+/* va_67.js – vá bộ sinh Toán cũ lớp 6 và lớp 7: tăng biến tấu, thêm trắc nghiệm, sửa lỗi kiểm định (t7_tgbangnhau sinh tam giác không tồn tại – sửa tận gốc).
+   Tự biên soạn theo dạng bài SGK Toán 6, Toán 7 – KNTT (chỉ học DẠNG, không chép chữ/ảnh SGK).
+   Mỗi bộ: giữ dạng cũ (g0, ~10–15%), thêm nhiều dạng mới đúng bài; câu mới tự mang hình (img + imgId), lời giải (g), phương án TN (n/fm hoặc opts).
+   Câu mới gắn cờ _v → luật HG/SG cũ (đọc chữ trong đề bằng regex) không áp lên câu mới. Mọi vòng lặp có giới hạn. */
+(function(){if(typeof TOAN==='undefined')return;const G=(L,id)=>(TOAN[L]||[]).find(s=>s.id===id);
+ const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[Math.floor(Math.random()*a.length)];
+ const SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a};
+ /* số: dấu phẩy thập phân, khoảng trắng nghìn, dấu trừ "–" */
+ const so=x=>{x=Math.round(x*1000)/1000;const ng=x<0;let [i,d]=String(Math.abs(x)).split('.');if(i.length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (ng?'–':'')+i+(d?','+d:'')};
+ const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);for(let k=0;k<60&&b;k++){const t=a%b;a=b;b=t}return a||1};
+ const frs=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q);p/=g;q/=g;return q===1?so(p):(p<0?'–':'')+Math.abs(p)+'/'+q};
+ const HM=sp=>{try{return (typeof anhTheoMa==='function'&&anhTheoMa(sp))||''}catch(e){return ''}};
+ const U=(r,ds)=>{const o=[String(r)];for(const d of ds){if(o.length>=4)break;const t=d==null?'':String(d);if(t&&!o.includes(t))o.push(t)}return o};
+ const DS=['Đúng','Sai'],CK=['Có','Không'];
+ /* giá trị của chuỗi phân số/số ("–3/4", "-2", "0,5") – để loại phương án nhiễu TRÙNG GIÁ TRỊ với đáp án */
+ const VF=z=>{const t=String(z).replace(/[–−]/g,'-').replace(',','.').trim();const m=t.match(/^(-?[\d.]+)(?:\/(\d+))?$/);return m?(+m[1])/(m[2]?+m[2]:1):NaN};
+ const KHACGT=(r,ds)=>ds.filter(z=>{const a=VF(z),b=VF(r);return !(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-12)&&String(z)!==String(r)});
+ const SUPD={'-':'⁻',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};const sp=n=>String(n).split('').map(c=>SUPD[c]||c).join('');
+ const cm=z=>so(z)+' cm';
+ const boc=id=>{if(typeof HG!=='undefined'){const h=HG[id];HG[id]=it=>it&&it._v?'':(typeof h==='function'?h(it):'')}
+  if(typeof SG!=='undefined'){const s=SG[id];SG[id]=it=>it&&it._v?null:(typeof s==='function'?s(it):null)}
+  if(typeof LG!=='undefined'&&typeof LG[id]==='function'){const l=LG[id];LG[id]=it=>it&&it._v&&it.g?it.g:l(it)}};
+ const NOPT=(n,fm)=>{fm=fm||so;const c=[n+1,n-1,n+2,2*n,n+3,n*3,n/2].filter(x=>x>0&&x!==n&&Number.isInteger(x)===Number.isInteger(n));return U(fm(n),SH(c).map(fm))};
+ const DEG=o=>{if(o.opts||typeof o.n!=='number'||String(o.a).trim()!==o.n+'°'||!(o.n>0&&o.n<180))return false;const n=o.n,c=[180-n,n+10,n-10,n+5,n-5,n+20,n-20,90-n].filter(v=>v>=5&&v<180&&v!==n&&Number.isInteger(v));const x=U(String(o.a),SH(c).map(v=>v+'°'));if(x.length>=4){o.opts=x;return true}return false};
+ const I=o=>{o._v=1;DEG(o);if(typeof o.n==='number'&&!o.opts&&o.n>0&&(o.n<=2||o.n===10||o.n===100)){o.opts=NOPT(o.n,o.fm);o.a=(o.fm||so)(o.n)}if(o.sp){const s=o.sp.startsWith('@img:')?o.sp:'@img:'+o.sp;const im=HM(s);if(im){o.img=im;o.imgId=s}delete o.sp}return o};
+ const fixN=o=>{try{if(DEG(o))return;if(o.opts||typeof o.n!=='number'||!(o.n>0)||!(o.n<=2||o.n===10||o.n===100))return;const A=String(o.a),f0=o.fm||so,h=f0(o.n),i=A.indexOf(h);if(i<0)return;const pre=A.slice(0,i),suf=A.slice(i+h.length),fm=z=>pre+f0(z)+suf;const x=NOPT(o.n,fm);if(x.length>=4&&x[0]===A)o.opts=x}catch(e){}};
+ /* VA: thay gen – giữ dạng cũ (g0) với xác suất p; còn lại chọn một dạng mới theo trọng số. needImg: bộ cũ luôn có hình → câu mới thiếu hình thì sinh lại */
+ const VA=(L,id,p,ds,needImg,post,g0x)=>{const s=G(L,id);if(!s)return;const g0=g0x||s.gen;boc(id);const W=ds.reduce((t,d)=>t+d[0],0);
+  s.gen=function(){if(Math.random()<p){const o=g0.call(this);if(o&&post&&!o.opts){try{const x=post(o);if(x&&x.length>=3&&x.includes(String(o.a)))o.opts=x}catch(e){}}if(o)fixN(o);return o}
+   for(let k=0;k<40;k++){let x=Math.random()*W,fn=ds[ds.length-1][1];for(const d of ds){if(x<d[0]){fn=d[1];break}x-=d[0]}let r=null;try{r=fn()}catch(e){r=null}
+    if(r&&r.q!=null&&r.a!=null){I(r);if(!needImg||r.img)return r}}return g0.call(this)}};
+ /* ===== hình phẳng tổng quát n11_h: dựng từ điểm + lệnh ===== */
+ const r3=v=>Math.round(v*1000)/1000;
+ const HID='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('').map(c=>'_'+c);
+ const FIG=()=>{const pts={},cmd=[];let h=0;const F={
+   pt(n,x,y){pts[n]=[x,y];return n},get(n){return pts[n]},hid(x,y){const n=HID[h++];pts[n]=[x,y];return n},c(s){if(s)cmd.push(s);return F},
+   /* vạch đánh dấu điểm trên đường thẳng nằm ngang (vạch đứng, cao e) */
+   tick(n,e){const p=pts[n];const a=F.hid(p[0],p[1]-e),b=F.hid(p[0],p[1]+e);cmd.push('s~'+a+b);return F},
+   /* dấu × đánh dấu điểm tự do */
+   dot(n,e){const p=pts[n];const a=F.hid(p[0]-e,p[1]-e),b=F.hid(p[0]+e,p[1]+e),c=F.hid(p[0]-e,p[1]+e),d=F.hid(p[0]+e,p[1]-e);cmd.push('s~'+a+b,'s~'+c+d);return F},
+   up(n){cmd.push('o~'+n+'~0,1');return F},
+   code(){return 'n11_h:'+Object.keys(pts).map(k=>k+'='+r3(pts[k][0])+','+r3(pts[k][1])).join(';')+'|'+cmd.join(';')}};return F};
+ /* các điểm thẳng hàng trên một đường nằm ngang: ds=[[tên,x]], kieu: 'doan' (đoạn từ điểm đầu đến cuối) | 'dt' (đường thẳng, kéo dài hai phía) | 'tia' (tia gốc điểm đầu) */
+ const THANG=(ds,kieu,lb,kk)=>{const F=FIG();const xs=ds.map(d=>d[1]),x0=Math.min(...xs),x1=Math.max(...xs),W=(x1-x0)||1,e=W*0.025;
+  ds.forEach(d=>{F.pt(d[0],d[1],0);F.up(d[0])});
+  const so_=ds.slice().sort((a,b)=>a[1]-b[1]);
+  if(kieu==='dt'){const a=F.hid(x0-W*0.15,0),b=F.hid(x1+W*0.15,0);F.c('s~'+a+b)}
+  else if(kieu==='tia'){const b=F.hid(x1+W*0.2,0);F.c('s~'+so_[0][0]+b);F.c('c~(tia Ox)')}
+  else{for(let i=0;i+1<so_.length;i++)F.c('s~'+so_[i][0]+so_[i+1][0])}
+  ds.forEach(d=>F.tick(d[0],e));(lb||[]).forEach(l=>F.c('l~'+l[0]+'~'+l[1]+(l[2]?'~0~36':'')));(kk||[]).forEach(k=>{/* vạch bằng nhau dạng gạch xiên (khác vạch đánh dấu điểm) */const u=F.get(k[0][0]),v=F.get(k[0][1]);if(!u||!v)return;const c=Math.max(1,Math.min(3,+k[1]||1)),mx=(u[0]+v[0])/2;
+   for(let i=0;i<c;i++){const o=(i-(c-1)/2)*e*0.7,a=F.hid(mx+o-e*0.3,-e*0.6),b=F.hid(mx+o+e*0.3,e*0.6);F.c('s~'+a+b)}});return F.code()};
+ const triS=(a,b,c)=>{/* BC=a, CA=b, AB=c → B(0,0), C(a,0), A */const x=(c*c-b*b+a*a)/(2*a),y=Math.sqrt(Math.max(c*c-x*x,0));return {A:[x,y],B:[0,0],C:[a,0]}};
+ const tgOK=(a,b,c)=>a>0&&b>0&&c>0&&a+b>c&&a+c>b&&b+c>a;
+ const gocMin=(a,b,c)=>{const f=(x,y,z)=>Math.acos(Math.max(-1,Math.min(1,(y*y+z*z-x*x)/(2*y*z))))*180/Math.PI;return Math.min(f(a,b,c),f(b,c,a),f(c,a,b))};
+ const tgDep=(a,b,c)=>tgOK(a,b,c)&&gocMin(a,b,c)>=22;
+ /* hai tam giác bằng nhau cạnh nhau (S: 3 đỉnh), tên n1, n2; ex: lệnh thêm */
+ const TWO=(S,n1,n2,ex)=>{const xs=S.map(p=>p[0]),x0=Math.min(...xs),w=Math.max(...xs)-x0,gap=Math.max(w*0.35,0.8);const pts={};
+  S.forEach((p,i)=>{pts[n1[i]]=[p[0]-x0,p[1]];pts[n2[i]]=[p[0]-x0+w+gap,p[1]]});
+  const c=['s~'+n1[0]+n1[1],'s~'+n1[1]+n1[2],'s~'+n1[2]+n1[0],'s~'+n2[0]+n2[1],'s~'+n2[1]+n2[2],'s~'+n2[2]+n2[0]].concat(ex||[]);
+  return 'n11_h:'+Object.keys(pts).map(k=>k+'='+r3(pts[k][0])+','+r3(pts[k][1])).join(';')+'|'+c.join(';')};
+ const TRI=(S,n,ex)=>{const pts={};S.forEach((p,i)=>{pts[n[i]]=p});const c=['s~'+n[0]+n[1],'s~'+n[1]+n[2],'s~'+n[2]+n[0]].concat(ex||[]);
+  return 'n11_h:'+Object.keys(pts).map(k=>k+'='+r3(pts[k][0])+','+r3(pts[k][1])).join(';')+'|'+c.join(';')};
+ const POLY=(pts,ex)=>{const ks=Object.keys(pts);const c=ks.map((k,i)=>'s~'+k+ks[(i+1)%ks.length]).concat(ex||[]);
+  return 'n11_h:'+ks.map(k=>k+'='+r3(pts[k][0])+','+r3(pts[k][1])).join(';')+'|'+c.join(';')};
+ const isP=x=>{if(x<2)return false;for(let d=2;d*d<=x;d++)if(x%d===0)return false;return true};
+ const TEN=(k,bo)=>{const L=(bo||'ABCDEFGHIKMNOPQRST').split('');return SH(L).slice(0,k)};
+ const TEN3=[['A','B','C'],['D','E','F'],['M','N','P'],['H','I','K'],['E','F','G'],['P','Q','R'],['M','N','Q'],['O','P','Q']];
+ const TEN4=[['A','B','C','D'],['M','N','P','Q'],['E','F','G','H'],['P','Q','R','S']];
+ const NG=['An','Bình','Chi','Dũng','Hà','Lan','Minh','Nam','Mai','Hùng','Linh','Tú','Vy','Khoa','Ngọc','Phúc'];
+ /* sự kiện trên thẻ số 1..n: [mô tả, danh sách kết quả thuận lợi] */
+ const CARDEV=n=>{const all=[...Array(n).keys()].map(i=>i+1),k=R(0,8);
+  if(k===0)return ['là số chẵn',all.filter(x=>x%2===0)];if(k===1)return ['là số lẻ',all.filter(x=>x%2===1)];
+  if(k===2){const m=P([3,4,5]);return ['chia hết cho '+m,all.filter(x=>x%m===0)]}if(k===3)return ['là số nguyên tố',all.filter(isP)];
+  if(k===4){const a=R(2,n-2);return ['lớn hơn '+a,all.filter(x=>x>a)]}if(k===5){const a=R(2,n-1);return ['nhỏ hơn '+a,all.filter(x=>x<a)]}
+  if(k===6){const a=R(2,n-2);return ['không vượt quá '+a,all.filter(x=>x<=a)]}if(k===7){const m=P([6,8,10,12]);return ['là ước của '+m,all.filter(x=>m%x===0)]}
+  return n>=10?['là số có hai chữ số',all.filter(x=>x>=10)]:['là bội của 3',all.filter(x=>x%3===0)]};
+ const SODEM=['0','1','2','3','4','5','6','vô số'];
+
+ /* ================= LỚP 6 ================= */
+
+ /* ---- t6_tructdx: hình có trục đối xứng ---- */
+ {const TDG={3:'tam giác đều',4:'hình vuông',5:'ngũ giác đều',6:'lục giác đều',8:'bát giác đều'};
+  const hcn=(n,a,b,ex)=>POLY({[n[0]]:[0,b],[n[1]]:[a,b],[n[2]]:[a,0],[n[3]]:[0,0]},ex);
+  const lb4=(n,a,b)=>['l~'+n[0]+n[1]+'~'+cm(a),'l~'+n[1]+n[2]+'~'+cm(b)];
+  VA('6','t6_tructdx',.12,[
+   [2,()=>{const k=P([3,4,6]),t=TDG[k];return {q:`${P(['Hình vẽ là một','Cho'])} ${t}. ${t[0].toUpperCase()+t.slice(1)} có bao nhiêu trục đối xứng?`,a:String(k),opts:U(String(k),SH(['1','2',String(k-1),String(k+1),'vô số','0'])),sp:'n12_deu:'+k,
+     g:`${k===3?'Tam giác đều có 3 trục đối xứng: mỗi trục đi qua một đỉnh và trung điểm cạnh đối diện.':k===4?'Hình vuông có 4 trục đối xứng: hai đường chéo và hai đường thẳng nối trung điểm các cặp cạnh đối.':'Lục giác đều có 6 trục đối xứng: 3 đường chéo chính và 3 đường thẳng nối trung điểm các cặp cạnh đối.'}\nVậy có ${k} trục đối xứng.`}}],
+   [3,()=>{const n=P(TEN4);let a=R(3,9),b=R(2,8);if(a===b)a++;return {q:`Hình chữ nhật ${n.join('')} có ${n[0]}${n[1]} = ${a} cm, ${n[1]}${n[2]} = ${b} cm. Hình chữ nhật này có bao nhiêu trục đối xứng?`,a:'2',opts:U('2',SH(['4','1','0','vô số'])),sp:hcn(n,a,b,lb4(n,a,b)),
+     g:`Hình chữ nhật (không phải hình vuông) có 2 trục đối xứng: hai đường thẳng đi qua trung điểm của hai cặp cạnh đối.\nHai đường chéo KHÔNG phải trục đối xứng.\nVậy có 2 trục đối xứng.`}}],
+   [3,()=>{const n=P(TEN3);let b=R(3,8),l=R(4,9);if(2*l<=b+1||l===b)l=b+R(1,3);const h=Math.sqrt(l*l-b*b/4);
+     return {q:`Tam giác ${n.join('')} cân tại ${n[0]} có ${n[0]}${n[1]} = ${n[0]}${n[2]} = ${l} cm, ${n[1]}${n[2]} = ${b} cm. Tam giác này có bao nhiêu trục đối xứng?`,a:'1',opts:U('1',SH(['0','2','3'])),sp:TRI([[b/2,h],[0,0],[b,0]],n,['k~'+n[0]+n[1]+'~1','k~'+n[0]+n[2]+'~1','l~'+n[1]+n[2]+'~'+cm(b)]),
+     g:`Tam giác cân (không đều) có đúng 1 trục đối xứng: đường thẳng đi qua đỉnh ${n[0]} và trung điểm của cạnh đáy ${n[1]}${n[2]}.\nVậy có 1 trục đối xứng.`}}],
+   [2,()=>{let d1=R(4,9)*2,d2=R(2,7)*2;if(d1===d2)d1+=2;return {q:`Hình thoi ABCD có hai đường chéo AC = ${d1} cm và BD = ${d2} cm (như hình). Hình thoi này có bao nhiêu trục đối xứng?`,a:'2',opts:U('2',SH(['4','1','0'])),sp:'n06_thoi:'+d1+':'+d2,
+     g:`Hình thoi (không phải hình vuông) có 2 trục đối xứng là hai đường thẳng chứa hai đường chéo AC và BD.`}}],
+   [2,()=>{const a=R(4,9),h=R(2,5);return {q:`Hình bình hành ABCD có đáy ${a} cm, chiều cao ${h} cm (không phải hình chữ nhật, không phải hình thoi). Hình này có bao nhiêu trục đối xứng?`,a:'0',opts:U('0',SH(['1','2','4'])),sp:'n06_hbh:'+a+':'+h,
+     g:`Hình bình hành không phải hình chữ nhật, không phải hình thoi thì không có trục đối xứng nào (gấp theo đường nào hai nửa cũng không chồng khít).\nVậy có 0 trục đối xứng.`}}],
+   [2,()=>{const n=P(TEN4);const d=R(4,8),c=R(2,d-1),h=R(2,4);const x=(d-c)/2;return {q:`Hình thang cân ${n.join('')} có đáy lớn ${n[3]}${n[2]} = ${d} cm, đáy nhỏ ${n[0]}${n[1]} = ${c} cm. Hình này có bao nhiêu trục đối xứng?`,a:'1',opts:U('1',SH(['0','2','4'])),
+     sp:POLY({[n[0]]:[x,h],[n[1]]:[x+c,h],[n[2]]:[d,0],[n[3]]:[0,0]},['k~'+n[0]+n[3]+'~1','k~'+n[1]+n[2]+'~1','l~'+n[0]+n[1]+'~'+cm(c),'l~'+n[3]+n[2]+'~'+cm(d)]),
+     g:`Hình thang cân có 1 trục đối xứng: đường thẳng đi qua trung điểm của hai đáy ${n[0]}${n[1]} và ${n[3]}${n[2]}.`}}],
+   [4,()=>{/* Đúng/Sai: đường nét đứt có là trục đối xứng không */const n=P(TEN4),k=R(0,5);let a=R(4,9),b=R(2,7);if(a===b)a++;const cmds=[];let pts,ten,dung,ly;
+     if(k===0){pts={[n[0]]:[0,b],[n[1]]:[a,b],[n[2]]:[a,0],[n[3]]:[0,0]};cmds.push('d~'+n[0]+n[2]);ten=`hình chữ nhật ${n.join('')}`;dung=false;ly=`Đường chéo ${n[0]}${n[2]} chia hình chữ nhật thành hai tam giác bằng nhau nhưng khi gấp theo ${n[0]}${n[2]} hai nửa KHÔNG chồng khít lên nhau (vì ${n[0]}${n[1]} ≠ ${n[1]}${n[2]}).\nVậy đường chéo không phải trục đối xứng của hình chữ nhật.`}
+     else if(k===1){pts={[n[0]]:[0,b],[n[1]]:[a,b],[n[2]]:[a,0],[n[3]]:[0,0]};const A=['_A',a/2,b+b*0.25],B=['_B',a/2,-b*0.25];pts[A[0]]=[A[1],A[2]];pts[B[0]]=[B[1],B[2]];cmds.push('d~_A_B');ten=`hình chữ nhật ${n.join('')}`;dung=true;ly=`Đường nét đứt đi qua trung điểm của hai cạnh ${n[0]}${n[1]} và ${n[3]}${n[2]}; gấp theo đường này hai nửa chồng khít lên nhau.\nVậy đó là một trục đối xứng.`}
+     else if(k===2){pts={[n[0]]:[0,a],[n[1]]:[a,a],[n[2]]:[a,0],[n[3]]:[0,0]};cmds.push('d~'+n[0]+n[2]);ten=`hình vuông ${n.join('')}`;dung=true;ly=`Hình vuông có 4 trục đối xứng: hai đường chéo và hai đường nối trung điểm các cạnh đối.\nĐường chéo ${n[0]}${n[2]} là một trục đối xứng.`}
+     else if(k===3){const s=R(1,3);pts={[n[0]]:[s,b],[n[1]]:[a+s,b],[n[2]]:[a,0],[n[3]]:[0,0]};cmds.push('d~'+n[0]+n[2]);ten=`hình bình hành ${n.join('')}`;dung=false;ly=`Hình bình hành (không phải hình thoi, hình chữ nhật) không có trục đối xứng nào, nên đường chéo ${n[0]}${n[2]} không phải trục đối xứng.`}
+     else if(k===4){const m=P(TEN3);const bb=R(3,8),l=bb+R(1,3),h=Math.sqrt(l*l-bb*bb/4);pts={[m[0]]:[bb/2,h],[m[1]]:[0,0],[m[2]]:[bb,0],'_A':[bb/2,-h*0.2]};cmds.push('d~'+m[0]+'_A','k~'+m[0]+m[1]+'~1','k~'+m[0]+m[2]+'~1');ten=`tam giác ${m.join('')} cân tại ${m[0]}`;dung=true;ly=`Đường nét đứt đi qua đỉnh ${m[0]} và trung điểm cạnh đáy ${m[1]}${m[2]}; gấp theo đường này hai nửa tam giác chồng khít.\nVậy đó là trục đối xứng.`;
+      return {q:`Đường nét đứt trong hình có phải là trục đối xứng của ${ten} không?`,a:'Có',opts:CK.slice(),sp:'n11_h:'+Object.keys(pts).map(z=>z+'='+r3(pts[z][0])+','+r3(pts[z][1])).join(';')+'|s~'+m[0]+m[1]+';s~'+m[1]+m[2]+';s~'+m[2]+m[0]+';'+cmds.join(';'),g:ly}}
+     else{const d1=R(3,6)*2,d2=d1+R(1,3)*2;pts={[n[0]]:[0,d2/2],[n[1]]:[d1/2,d2],[n[2]]:[d1,d2/2],[n[3]]:[d1/2,0]};cmds.push('d~'+n[0]+n[2]);ten=`hình thoi ${n.join('')}`;dung=true;ly=`Hình thoi có hai trục đối xứng là hai đường chéo. Đường chéo ${n[0]}${n[2]} là một trục đối xứng.`}
+     const pk=Object.keys(pts);const vs=pk.filter(z=>z[0]!=='_');
+     return {q:`Đường nét đứt trong hình có phải là trục đối xứng của ${ten} không?`,a:dung?'Có':'Không',opts:CK.slice(),sp:'n11_h:'+pk.map(z=>z+'='+r3(pts[z][0])+','+r3(pts[z][1])).join(';')+'|'+vs.map((z,i)=>'s~'+z+vs[(i+1)%vs.length]).join(';')+';'+cmds.join(';'),g:ly}}],
+  ],true);}
+
+ /* ---- t6_tamdx: hình có tâm đối xứng ---- */
+ {const TDG={3:'tam giác đều',4:'hình vuông',5:'ngũ giác đều',6:'lục giác đều',8:'bát giác đều'};
+
+  /* hình có tâm O = giao hai đường chéo */
+  const DCH=()=>{const k=R(0,3),n=P(TEN4);let a=R(4,9),b=R(3,7);if(a===b)a++;let pts,t;
+   if(k===0){const s=R(1,3);t='hình bình hành';pts={[n[0]]:[s,b],[n[1]]:[a+s,b],[n[2]]:[a,0],[n[3]]:[0,0]}}
+   else if(k===1){t='hình chữ nhật';pts={[n[0]]:[0,b],[n[1]]:[a,b],[n[2]]:[a,0],[n[3]]:[0,0]}}
+   else if(k===2){t='hình vuông';pts={[n[0]]:[0,a],[n[1]]:[a,a],[n[2]]:[a,0],[n[3]]:[0,0]}}
+   else{t='hình thoi';pts={[n[0]]:[0,b/2],[n[1]]:[a/2,b],[n[2]]:[a,b/2],[n[3]]:[a/2,0]}}
+   const O=[(pts[n[0]][0]+pts[n[2]][0])/2,(pts[n[0]][1]+pts[n[2]][1])/2];return {t,n,pts,O}};
+  const VE=(h,ex)=>{const pts=Object.assign({},h.pts,{O:h.O});const n=h.n;return 'n11_h:'+Object.keys(pts).map(z=>z+'='+r3(pts[z][0])+','+r3(pts[z][1])).join(';')+'|'+[0,1,2,3].map(i=>'s~'+n[i]+n[(i+1)%4]).concat(['d~'+n[0]+n[2],'d~'+n[1]+n[3],'o~O~1,-0.35']).concat(ex||[]).join(';')};
+  VA('6','t6_tamdx',.12,[
+   [2,()=>{const k=P([3,4,6]),t=TDG[k],c=k%2===0;return {q:`${t[0].toUpperCase()+t.slice(1)} trong hình có tâm đối xứng không?`,a:c?'Có':'Không',opts:CK.slice(),sp:'n12_deu:'+k,
+     g:c?`Quay ${t} nửa vòng (180°) quanh tâm của nó thì hình trùng với chính nó.\nVậy ${t} có tâm đối xứng.`:`Quay tam giác đều nửa vòng quanh tâm thì mỗi đỉnh rơi vào vị trí đối diện (không phải đỉnh), hình không trùng với chính nó.\nVậy tam giác đều không có tâm đối xứng.`}}],
+   [4,()=>{const h=DCH(),n=h.n,i=R(0,1),A=n[i],C=n[i+2],x=R(2,12),gT=R(0,1);
+     if(gT){const v=2*x;return {q:`Cho ${h.t} ${n.join('')} có tâm đối xứng O. Biết ${A}${C} = ${v} cm. Tính O${A}.`,a:cm(x),n:x,fm:cm,sp:VE(h),
+       g:`Tâm đối xứng O của ${h.t} là giao điểm hai đường chéo, O là trung điểm của ${A}${C}.\nO${A} = ${A}${C} : 2 = ${v} : 2 = ${x} (cm).`}}
+     return {q:`Cho ${h.t} ${n.join('')} có tâm đối xứng O. Biết O${A} = ${x} cm. Tính độ dài đường chéo ${A}${C}.`,a:cm(2*x),n:2*x,fm:cm,sp:VE(h),
+       g:`O là tâm đối xứng nên O là trung điểm của ${A}${C}: O${C} = O${A} = ${x} cm.\n${A}${C} = 2 · O${A} = 2 · ${x} = ${2*x} (cm).`}}],
+   [3,()=>{const h=DCH(),n=h.n,i=R(0,3),A=n[i],C=n[(i+2)%4];return {q:`O là tâm đối xứng của ${h.t} ${n.join('')}. Điểm đối xứng với điểm ${A} qua O là điểm nào?`,a:'Điểm '+C,opts:U('Điểm '+C,SH(n.filter(z=>z!==C).map(z=>'Điểm '+z))),sp:VE(h),
+     g:`O là trung điểm của đường chéo ${A}${C}, nên điểm đối xứng với ${A} qua O là ${C}.`}}],
+   [2,()=>{const n=P(TEN3);let a=R(4,9),b=R(3,8),c=R(3,8);for(let t=0;t<20&&!tgDep(a,b,c);t++){a=R(4,9);b=R(3,8);c=R(3,8)}if(!tgDep(a,b,c)){a=5;b=6;c=7}const S=triS(a,b,c);
+     return {q:`Tam giác ${n.join('')} trong hình có tâm đối xứng không?`,a:'Không',opts:CK.slice(),sp:TRI([S.A,S.B,S.C],n),g:`Không có điểm nào mà quay tam giác nửa vòng quanh điểm đó thì tam giác trùng với chính nó.\nVậy tam giác không có tâm đối xứng.`}}],
+   [2,()=>{const n=P(TEN4);const d=R(5,9),c=R(2,d-2),h=R(2,4),x=(d-c)/2;return {q:`Hình thang cân ${n.join('')} (đáy ${n[0]}${n[1]} = ${c} cm, đáy ${n[3]}${n[2]} = ${d} cm) có tâm đối xứng không?`,a:'Không',opts:CK.slice(),
+     sp:POLY({[n[0]]:[x,h],[n[1]]:[x+c,h],[n[2]]:[d,0],[n[3]]:[0,0]},['k~'+n[0]+n[3]+'~1','k~'+n[1]+n[2]+'~1']),g:`Hai đáy của hình thang cân không bằng nhau (${c} cm ≠ ${d} cm), nên quay hình nửa vòng quanh bất kì điểm nào hình cũng không trùng với chính nó.\nHình thang cân không có tâm đối xứng (nó chỉ có trục đối xứng).`}}],
+   [3,()=>{const h=DCH(),n=h.n,i=R(0,1),B=n[i+1],D=n[(i+3)%4],x=R(2,9)+P([0,0,0.5]);return {q:`Cho ${h.t} ${n.join('')} có tâm đối xứng O. Biết O${B} = ${so(x)} cm. Tính O${D}.`,a:cm(x),n:x,fm:cm,sp:VE(h),
+     g:`O là giao điểm hai đường chéo, cũng là trung điểm của ${B}${D}.\nO${D} = O${B} = ${so(x)} cm.`}}],
+  ],true);}
+
+ /* ---- t6_diemdt: điểm và đường thẳng ---- */
+ {const L9='ABCDEFGHI';
+  VA('6','t6_diemdt',.12,[
+   [3,()=>{const n=R(3,9),v=n*(n-1)/2;return {q:`Cho ${n} điểm ${L9.slice(0,n).split('').join(', ')} như hình, trong đó không có ba điểm nào thẳng hàng. Kẻ các đường thẳng đi qua từng cặp điểm. Có tất cả bao nhiêu đường thẳng?`,a:String(v),n:v,sp:'n06_diem:'+n,
+     g:`Mỗi điểm nối với ${n-1} điểm còn lại được ${n-1} đường thẳng; ${n} điểm được ${n} · ${n-1} = ${n*(n-1)} đường, nhưng mỗi đường được đếm hai lần.\nSố đường thẳng: ${n} · ${n-1} : 2 = ${v}.`}}],
+   [2,()=>{const n=R(3,9),X=L9[R(0,n-1)];return {q:`Cho ${n} điểm như hình, không có ba điểm nào thẳng hàng. Có bao nhiêu đường thẳng đi qua điểm ${X} và một điểm khác trong các điểm đã cho?`,a:String(n-1),n:n-1,sp:'n06_diem:'+n,
+     g:`Điểm ${X} nối với mỗi điểm trong ${n-1} điểm còn lại được một đường thẳng (không có ba điểm thẳng hàng nên các đường này khác nhau).\nCó ${n-1} đường thẳng.`}}],
+   [4,()=>{/* 5–6 điểm, đúng 3 điểm thẳng hàng; hỏi bộ ba thẳng hàng */const k=R(5,6),N=TEN(k,'ABCDEMNPQKH');const on=N.slice(0,3),off=N.slice(3);const F=FIG();
+     const xs=SH([0,R(3,4),R(7,9)]).sort((a,b)=>a-b),th=R(-20,20)*Math.PI/180;on.forEach((z,i)=>F.pt(z,xs[i]*Math.cos(th),xs[i]*Math.sin(th)));
+     const ps=[[2,3.5],[6,-3],[4,4.5],[8,3],[1,-3.5]];SH(ps).slice(0,off.length).forEach((p,i)=>F.pt(off[i],p[0]+R(-5,5)/10,p[1]+R(-5,5)/10));
+     /* hình không được có bộ ba "gần thẳng hàng" nào khác (tránh nhìn nhầm) */for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)for(let l=j+1;l<k;l++){if(l<3)continue;const [p1,p2,p3]=[N[i],N[j],N[l]].map(z=>F.get(z));if(Math.abs((p2[0]-p1[0])*(p3[1]-p1[1])-(p3[0]-p1[0])*(p2[1]-p1[1]))<4)return null}
+     const a=F.hid(-1.5*Math.cos(th),-1.5*Math.sin(th)),b=F.hid((xs[2]+1.5)*Math.cos(th),(xs[2]+1.5)*Math.sin(th));F.c('s~'+a+b);N.forEach(z=>F.dot(z,0.12));
+     const r=on.slice().sort().join(', ');const sai=[];for(let t=0;t<30&&sai.length<5;t++){const b3=SH(N).slice(0,3);if(b3.every(z=>on.includes(z)))continue;{const [p1,p2,p3]=b3.map(z=>F.get(z));if(Math.abs((p2[0]-p1[0])*(p3[1]-p1[1])-(p3[0]-p1[0])*(p2[1]-p1[1]))<4)continue}const s=b3.sort().join(', ');if(!sai.includes(s))sai.push(s)}
+     return {q:`Quan sát hình vẽ. Bộ ba điểm nào sau đây thẳng hàng?`,a:r,opts:U(r,sai),sp:F.code(),g:`Ba điểm ${r} cùng nằm trên một đường thẳng (đường thẳng đã vẽ) nên chúng thẳng hàng.\nCác bộ ba còn lại đều có ít nhất một điểm nằm ngoài đường thẳng đó.`}}],
+   [3,()=>{const k=R(5,6),N=TEN(k,'ABCDEMNPQKH');const m=3,on=N.slice(0,m),off=N.slice(m);const F=FIG();const th=R(-15,15)*Math.PI/180,xs=[0,R(3,4),R(7,9)];
+     on.forEach((z,i)=>F.pt(z,xs[i]*Math.cos(th),xs[i]*Math.sin(th)));let okp=false;for(let t=0;t<30&&!okp;t++){const ps=[[2,3.5],[6,-3],[4,4.5],[8,3],[1,-3.5],[5,3],[3,-4]];SH(ps).slice(0,off.length).forEach((p,i)=>F.pt(off[i],p[0]+R(-6,6)/10,p[1]+R(-6,6)/10));okp=true;for(let a=0;a<k&&okp;a++)for(let b=a+1;b<k&&okp;b++)for(let c=b+1;c<k&&okp;c++){if(a<3&&b<3&&c<3)continue;const [p1,p2,p3]=[N[a],N[b],N[c]].map(z=>F.get(z));if(Math.abs((p2[0]-p1[0])*(p3[1]-p1[1])-(p3[0]-p1[0])*(p2[1]-p1[1]))<4)okp=false}}if(!okp)return null;N.forEach(z=>F.dot(z,0.12));
+     const v=k*(k-1)/2-m*(m-1)/2+1;return {q:`Cho ${k} điểm như hình, trong đó chỉ có ba điểm ${on.join(', ')} thẳng hàng. Có bao nhiêu đường thẳng đi qua ít nhất hai trong ${k} điểm đó?`,a:String(v),n:v,sp:F.code(),
+     g:`Nếu không có ba điểm nào thẳng hàng thì có ${k} · ${k-1} : 2 = ${k*(k-1)/2} đường thẳng.\nBa điểm ${on.join(', ')} thẳng hàng nên 3 đường ${on[0]}${on[1]}, ${on[1]}${on[2]}, ${on[0]}${on[2]} chỉ là 1 đường: bớt 3 – 1 = 2.\nSố đường thẳng: ${k*(k-1)/2} – 2 = ${v}.`}}],
+   [3,()=>{/* điểm thuộc / không thuộc đường thẳng */const N=TEN(5,'ABCDEMNPQK');const on=N.slice(0,2),c3=N[2],x3=N[3],x4=N[4];const F=FIG();const th=R(-15,15)*Math.PI/180;const xs=SH([0,4,8]);
+     const onAll=[on[0],on[1],c3];onAll.forEach((z,i)=>{F.pt(z,xs[i]*Math.cos(th),xs[i]*Math.sin(th));F.up(z)});F.pt(x3,2+R(-3,3)/10,3.2);F.pt(x4,6+R(-3,3)/10,-3);
+     const a=F.hid(-1.5*Math.cos(th),-1.5*Math.sin(th)),b=F.hid(9.5*Math.cos(th),9.5*Math.sin(th));F.c('s~'+a+b);N.forEach(z=>F.dot(z,0.12));
+     const hoi=P([c3,x3,x4]),thuoc=hoi===c3,dt=on[0]+on[1];const kieu=R(0,1);
+     if(kieu)return {q:`Quan sát hình vẽ. Điểm nào sau đây thuộc đường thẳng ${dt}?`,a:'Điểm '+c3,opts:U('Điểm '+c3,['Điểm '+x3,'Điểm '+x4,'Không có điểm nào']),sp:F.code(),g:`Điểm ${c3} nằm trên đường thẳng ${dt}: ${c3} ∈ ${dt}.\nCác điểm ${x3}, ${x4} nằm ngoài đường thẳng ${dt}: ${x3} ∉ ${dt}, ${x4} ∉ ${dt}.`};
+     const ki=P(['∈','∉']),dung=(ki==='∈')===thuoc;
+     return {q:`Quan sát hình vẽ. Khẳng định "${hoi} ${ki} ${dt}" đúng hay sai?`,a:dung?'Đúng':'Sai',opts:DS.slice(),sp:F.code(),
+      g:`Điểm ${hoi} ${thuoc?'nằm trên':'nằm ngoài'} đường thẳng ${dt}, viết ${hoi} ${thuoc?'∈':'∉'} ${dt}.\nVậy khẳng định "${hoi} ${ki} ${dt}" là ${dung?'đúng':'sai'}.`}}],
+   [2,()=>{const N=TEN(4,'ABCDEMNPQK'),xs=[0,R(2,3),R(5,6),R(8,9)];return {q:`Bốn điểm ${N.join(', ')} cùng nằm trên một đường thẳng như hình. Có bao nhiêu đường thẳng phân biệt đi qua hai trong bốn điểm đó?`,a:'1',opts:U('1',['4','6','2']),
+     sp:'n06_dthang:'+N.join(','),g:`Bốn điểm cùng nằm trên một đường thẳng nên mọi cặp điểm đều xác định cùng một đường thẳng đó.\nChỉ có 1 đường thẳng.`}}],
+  ],true);
+ }
+
+
+ /* ---- t6_tia: điểm nằm giữa hai điểm, tia ---- */
+ {const NM='ABCDEFHKMNOPQ';
+  VA('6','t6_tia',.12,[
+   [3,()=>{const N=TEN(3,NM);return {q:`Ba điểm ${SH(N).join(', ')} cùng nằm trên một đường thẳng như hình. Điểm nào nằm giữa hai điểm còn lại?`,a:'Điểm '+N[1],opts:U('Điểm '+N[1],N.filter(z=>z!==N[1]).map(z=>'Điểm '+z).concat(['Không có điểm nào'])),sp:'n06_dthang:'+N.join(','),
+     g:`Trên hình, theo thứ tự từ trái sang phải là ${N.join(', ')}.\nĐiểm ${N[1]} nằm giữa hai điểm ${N[0]} và ${N[2]}.`}}],
+   [3,()=>{const N=TEN(4,NM),i=R(0,1),X=N[i],Y=N[i+2];return {q:`Bốn điểm ${N.join(', ')} nằm trên một đường thẳng theo thứ tự như hình. Điểm nào nằm giữa hai điểm ${X} và ${Y}?`,a:'Điểm '+N[i+1],opts:U('Điểm '+N[i+1],N.filter(z=>z!==N[i+1]).map(z=>'Điểm '+z)),sp:'n06_dthang:'+N.join(','),
+     g:`Giữa ${X} và ${Y} trên đường thẳng chỉ có điểm ${N[i+1]}.\nVậy điểm ${N[i+1]} nằm giữa hai điểm ${X} và ${Y}.`}}],
+   [4,()=>{const k=R(3,4),N=TEN(k,NM),j=R(1,k-2),O=N[j],l=N[j-1],r=N[j+1];const hoi=R(0,1)?[O+l,O+r]:[O+r,O+l];return {q:`Các điểm ${N.join(', ')} nằm trên một đường thẳng theo thứ tự như hình. Tia đối của tia ${hoi[0]} là tia nào?`,a:'Tia '+hoi[1],
+     opts:U('Tia '+hoi[1],SH(['Tia '+hoi[0][1]+O,'Tia '+hoi[1][1]+O,'Tia '+hoi[0],'Tia '+N[0]+N[k-1]])),sp:'n06_dthang:'+N.join(','),
+     g:`Hai tia chung gốc ${O} tạo thành một đường thẳng là hai tia đối nhau.\nĐiểm ${O} nằm giữa ${l} và ${r} nên tia ${O}${l} và tia ${O}${r} là hai tia đối nhau.\nTia đối của tia ${hoi[0]} là tia ${hoi[1]}.`}}],
+   [4,()=>{const N=TEN(4,NM),O=N[0];const kq=['trùng nhau','đối nhau','không trùng nhau, không đối nhau'];let X,Y,a,g;const t=R(0,2);
+     if(t===0){O;X=N[1+R(0,1)];Y=N[3];a=kq[0];g=`Hai tia ${O}${X} và ${O}${Y} có chung gốc ${O} và các điểm ${X}, ${Y} nằm cùng phía đối với ${O}.\nVậy hai tia ${O}${X} và ${O}${Y} trùng nhau.`;return {q:`Bốn điểm ${N.join(', ')} nằm trên một đường thẳng theo thứ tự như hình. Hai tia ${O}${X} và ${O}${Y} là hai tia:`,a,opts:kq.slice(),sp:'n06_dthang:'+N.join(','),g}}
+     const j=R(1,2),M=N[j];X=N[j-1];Y=N[j+1+R(0,2-j)];
+     if(t===1){a=kq[1];g=`Điểm ${M} nằm giữa ${X} và ${Y}, nên hai tia ${M}${X} và ${M}${Y} chung gốc ${M} và tạo thành đường thẳng ${X}${Y}.\nVậy chúng là hai tia đối nhau.`;return {q:`Bốn điểm ${N.join(', ')} nằm trên một đường thẳng theo thứ tự như hình. Hai tia ${M}${X} và ${M}${Y} là hai tia:`,a,opts:kq.slice(),sp:'n06_dthang:'+N.join(','),g}}
+     a=kq[2];return {q:`Bốn điểm ${N.join(', ')} nằm trên một đường thẳng theo thứ tự như hình. Hai tia ${X}${M} và ${M}${Y} là hai tia:`,a,opts:kq.slice(),sp:'n06_dthang:'+N.join(','),g:`Hai tia ${X}${M} (gốc ${X}) và ${M}${Y} (gốc ${M}) không chung gốc.\nHai tia trùng nhau hoặc đối nhau thì phải chung gốc, nên chúng không trùng nhau, cũng không đối nhau.`}}],
+   [2,()=>{const k=R(2,4),N=TEN(k,NM),v=2*k;return {q:`Trên một đường thẳng lấy ${k} điểm ${N.join(', ')} như hình. Có tất cả bao nhiêu tia có gốc là một trong các điểm đó (các tia nằm trên đường thẳng đã cho)?`,a:String(v),n:v,sp:'n06_dthang:'+N.join(','),
+     g:`Mỗi điểm trên đường thẳng là gốc của đúng 2 tia đối nhau.\n${k} điểm cho ${k} · 2 = ${v} tia.`}}],
+   [3,()=>{const N=TEN(4,NM);const ST=[[`Điểm ${N[1]} nằm giữa hai điểm ${N[0]} và ${N[2]}`,true],[`Điểm ${N[3]} nằm giữa hai điểm ${N[1]} và ${N[2]}`,false],[`Tia ${N[1]}${N[2]} và tia ${N[1]}${N[3]} trùng nhau`,true],[`Tia ${N[2]}${N[1]} và tia ${N[2]}${N[3]} đối nhau`,true],[`Tia ${N[1]}${N[0]} và tia ${N[1]}${N[3]} trùng nhau`,false],[`Hai điểm ${N[0]} và ${N[3]} nằm cùng phía đối với điểm ${N[2]}`,false],[`Hai điểm ${N[0]} và ${N[1]} nằm cùng phía đối với điểm ${N[3]}`,true]];const s=P(ST);
+     return {q:`Bốn điểm ${N.join(', ')} nằm trên một đường thẳng theo thứ tự như hình. Khẳng định "${s[0]}" đúng hay sai?`,a:s[1]?'Đúng':'Sai',opts:DS.slice(),sp:'n06_dthang:'+N.join(','),
+     g:`Thứ tự các điểm trên đường thẳng: ${N.join(', ')}.\nĐối chiếu với hình: khẳng định "${s[0]}" là ${s[1]?'đúng':'sai'}.`}}],
+  ],true);}
+
+ /* ---- t6_doandai: đoạn thẳng, độ dài đoạn thẳng ---- */
+ {const NM='ABCDEHKMNOPQI';const DV=[['cm',1],['cm',1],['mm',1],['dm',1],['m',1]];
+  const v1=()=>P([R(2,9),R(2,9),R(10,25),R(2,9)+0.5,R(1,9)+R(1,9)/10]);
+  VA('6','t6_doandai',.12,[
+   [4,()=>{const N=TEN(3,NM),[A,M,B]=[N[0],N[2],N[1]];const u=P(DV)[0],a=v1(),b=v1(),v=r3(a+b),f=z=>so(z)+' '+u;
+     return {q:`Điểm ${M} nằm giữa hai điểm ${A} và ${B}. Biết ${A}${M} = ${so(a)} ${u}, ${M}${B} = ${so(b)} ${u}. Tính độ dài đoạn thẳng ${A}${B}.`,a:f(v),n:v,fm:f,sp:THANG([[A,0],[M,a],[B,a+b]],'doan',[[A+M,so(a)+' '+u],[M+B,so(b)+' '+u],[A+B,'?','-1']]),
+      g:`Vì ${M} nằm giữa ${A} và ${B} nên ${A}${M} + ${M}${B} = ${A}${B}.\n${A}${B} = ${so(a)} + ${so(b)} = ${so(v)} (${u}).`}}],
+   [4,()=>{const N=TEN(3,NM),[A,M,B]=[N[0],N[2],N[1]];const u=P(DV)[0],b=v1(),a=v1(),ab=r3(a+b),f=z=>so(z)+' '+u;const hoiMB=R(0,1);
+     const [X,Y]=hoiMB?[A,B]:[B,A];const xm=hoiMB?a:b,my=hoiMB?b:a;
+     return {q:`Điểm ${M} nằm giữa hai điểm ${A} và ${B}. Biết ${A}${B} = ${so(ab)} ${u}, ${X}${M} = ${so(xm)} ${u}. Tính độ dài đoạn thẳng ${M}${Y}.`,a:f(my),n:my,fm:f,
+      sp:THANG([[A,0],[M,a],[B,ab]],'doan',[[X+M,so(xm)+' '+u],[M+Y,'?'],[A+B,so(ab)+' '+u,'-1']]),g:`Vì ${M} nằm giữa ${A} và ${B} nên ${X}${M} + ${M}${Y} = ${A}${B}.\n${M}${Y} = ${so(ab)} – ${so(xm)} = ${so(my)} (${u}).`}}],
+   [3,()=>{const N=TEN(2,'ABCDEMNPQK'),[A,B]=N;let a=R(2,8),b=R(a+1,12);const v=b-a;return {q:`Trên tia Ox lấy hai điểm ${A} và ${B} sao cho O${A} = ${a} cm, O${B} = ${b} cm. Tính độ dài đoạn thẳng ${A}${B}.`,a:cm(v),n:v,fm:cm,
+     sp:THANG([['O',0],[A,a],[B,b]],'tia',[['O'+A,cm(a)],[A+B,'?'],['O'+B,cm(b),'-1']]),g:`Hai điểm ${A}, ${B} cùng thuộc tia Ox và O${A} < O${B} (${a} < ${b}) nên ${A} nằm giữa O và ${B}.\nO${A} + ${A}${B} = O${B} ⇒ ${A}${B} = ${b} – ${a} = ${v} (cm).`}}],
+   [3,()=>{const N=TEN(3,NM),[A,C,B]=[N[0],N[2],N[1]];const k=R(2,4),x=R(1,5),ab=(k+1)*x,ac=k*x;return {q:`Điểm ${C} nằm giữa hai điểm ${A} và ${B} sao cho ${A}${C} = ${k} · ${C}${B}. Biết ${A}${B} = ${ab} cm. Tính độ dài đoạn thẳng ${A}${C}.`,a:cm(ac),n:ac,fm:cm,
+     sp:THANG([[A,0],[C,ac],[B,ab]],'doan',[[A+B,cm(ab),'-1'],[A+C,'?']]),g:`${C} nằm giữa ${A} và ${B} nên ${A}${C} + ${C}${B} = ${A}${B}.\nThay ${A}${C} = ${k} · ${C}${B}: ${k} · ${C}${B} + ${C}${B} = ${k+1} · ${C}${B} = ${ab} ⇒ ${C}${B} = ${ab} : ${k+1} = ${x} (cm).\n${A}${C} = ${k} · ${x} = ${ac} (cm).`}}],
+   [3,()=>{const N=TEN(3,NM),[A,M,B]=[N[0],N[2],N[1]];let a=R(2,12),b=R(2,12);if(a===b)b++;const ab=a+b;const r=a<b?`${A}${M} < ${M}${B}`:`${A}${M} > ${M}${B}`;
+     return {q:`Điểm ${M} nằm giữa hai điểm ${A} và ${B}, ${A}${B} = ${ab} cm, ${A}${M} = ${a} cm. So sánh hai đoạn thẳng ${A}${M} và ${M}${B}.`,a:r,opts:[`${A}${M} < ${M}${B}`,`${A}${M} > ${M}${B}`,`${A}${M} = ${M}${B}`],
+      sp:THANG([[A,0],[M,a],[B,ab]],'doan',[[A+M,cm(a)],[A+B,cm(ab),'-1']]),g:`${M}${B} = ${A}${B} – ${A}${M} = ${ab} – ${a} = ${b} (cm).\nVì ${a} ${a<b?'<':'>'} ${b} nên ${r}.`}}],
+   [2,()=>{const nm=P(NG),N=TEN(3,'ABCHKMNP');const [A,C,B]=[N[0],N[2],N[1]];const a=R(3,15)*100,b=R(3,15)*100,v=a+b;const noi=P([['nhà','trường'],['nhà','thư viện'],['cổng làng','chợ']]);
+     return {q:`Nhà ${nm} ở điểm ${A}, ${noi[1]} ở điểm ${B}; cửa hàng ở điểm ${C} nằm giữa ${A} và ${B} trên cùng một con đường thẳng. Biết ${A}${C} = ${so(a)} m, ${C}${B} = ${so(b)} m. Hỏi quãng đường ${A}${B} dài bao nhiêu mét?`,a:so(v)+' m',n:v,fm:z=>so(z)+' m',
+      sp:THANG([[A,0],[C,a],[B,v]],'doan',[[A+C,so(a)+' m'],[C+B,so(b)+' m'],[A+B,'?','-1']]),g:`${C} nằm giữa ${A} và ${B} nên ${A}${B} = ${A}${C} + ${C}${B} = ${so(a)} + ${so(b)} = ${so(v)} (m).`}}],
+  ],true);}
+
+ /* ---- t6_trungdiem: trung điểm của đoạn thẳng ---- */
+ {const NM='ABCDEHKNOPQ';const MN='MIOK';
+  VA('6','t6_trungdiem',.12,[
+   [4,()=>{const N=TEN(2,NM),[A,B]=N,M=P(MN.split('').filter(z=>!N.includes(z)));const x=P([R(2,15),R(2,15),R(2,9)+0.5]),ab=2*x;const hoi=P([A+M,M+B]);
+     return {q:`${M} là trung điểm của đoạn thẳng ${A}${B}. Biết ${A}${B} = ${so(ab)} cm. Tính ${hoi}.`,a:cm(x),n:x,fm:cm,sp:THANG([[A,0],[M,x],[B,ab]],'doan',[[A+B,cm(ab),'-1'],[hoi,'?']],[[A+M,1],[M+B,1]]),
+      g:`${M} là trung điểm của ${A}${B} nên ${A}${M} = ${M}${B} = ${A}${B} : 2.\n${hoi} = ${so(ab)} : 2 = ${so(x)} (cm).`}}],
+   [4,()=>{const N=TEN(2,NM),[A,B]=N,M=P(MN.split('').filter(z=>!N.includes(z)));const x=P([R(2,15),R(2,9)+0.5,R(2,12)]),ab=2*x;const cho=P([A+M,M+B]);
+     return {q:`${M} là trung điểm của đoạn thẳng ${A}${B}. Biết ${cho} = ${so(x)} cm. Tính độ dài đoạn thẳng ${A}${B}.`,a:cm(ab),n:ab,fm:cm,sp:THANG([[A,0],[M,x],[B,ab]],'doan',[[cho,cm(x)],[A+B,'?','-1']],[[A+M,1],[M+B,1]]),
+      g:`${M} là trung điểm của ${A}${B} nên ${A}${M} = ${M}${B} = ${so(x)} cm.\n${A}${B} = 2 · ${so(x)} = ${so(ab)} (cm).`}}],
+   [3,()=>{const N=TEN(2,'ABCDEHKNPQ'),[A,B]=N,M=P(['M','I']);let a=R(1,8),b=a+2*R(1,5);const om=(a+b)/2;return {q:`Trên tia Ox lấy hai điểm ${A}, ${B} sao cho O${A} = ${a} cm, O${B} = ${b} cm. Gọi ${M} là trung điểm của ${A}${B}. Tính O${M}.`,a:cm(om),n:om,fm:cm,
+     sp:THANG([['O',0],[A,a],[M,om],[B,b]],'tia',[['O'+A,cm(a)],['O'+B,cm(b),'-1']],[[A+M,1],[M+B,1]]),g:`O${A} < O${B} nên ${A} nằm giữa O và ${B}: ${A}${B} = ${b} – ${a} = ${b-a} (cm).\n${M} là trung điểm ${A}${B}: ${A}${M} = ${b-a} : 2 = ${(b-a)/2} (cm).\n${A} nằm giữa O và ${M}: O${M} = O${A} + ${A}${M} = ${a} + ${(b-a)/2} = ${so(om)} (cm).`}}],
+   [3,()=>{const N=TEN(2,'BCDEHKMNPQ'),A=N[0],B=N[1];const ob=2*R(2,9),dung=R(0,1),oa=dung?ob/2:ob/2+P([-1,1])*R(1,2);return {q:`Trên tia Ox lấy hai điểm ${A} và ${B} sao cho O${A} = ${oa} cm, O${B} = ${ob} cm. Điểm ${A} có phải là trung điểm của đoạn thẳng O${B} không?`,a:dung?'Có':'Không',opts:CK.slice(),
+     sp:THANG([['O',0],[A,oa],[B,ob]],'tia',[['O'+A,cm(oa)],['O'+B,cm(ob),'-1']]),g:`${A}, ${B} cùng thuộc tia Ox, O${A} < O${B} nên ${A} nằm giữa O và ${B}: ${A}${B} = ${ob} – ${oa} = ${ob-oa} (cm).\n${dung?`O${A} = ${A}${B} = ${oa} cm nên ${A} là trung điểm của O${B}.`:`O${A} = ${oa} cm ≠ ${A}${B} = ${ob-oa} cm nên ${A} không phải trung điểm của O${B}.`}`}}],
+   [2,()=>{const nm=P(NG),L=P([R(3,9)*20,R(5,15)*10,R(2,9)*10]),v=L/2,vt=P(['sợi dây','thanh gỗ','dải ruy băng']);return {q:`${nm} gấp đôi một ${vt} dài ${L} cm sao cho hai đầu dây trùng nhau, nếp gấp là điểm M. Hỏi M cách mỗi đầu ${vt} bao nhiêu xăng-ti-mét?`,a:cm(v),n:v,fm:cm,
+     sp:THANG([['A',0],['M',v],['B',L]],'doan',[['AB',cm(L),'-1'],['AM','?']],[['AM',1],['MB',1]]),g:`Gấp đôi sao cho hai đầu trùng nhau thì nếp gấp M là trung điểm của ${vt} AB.\nAM = MB = ${L} : 2 = ${v} (cm).`}}],
+   [2,()=>{const N=TEN(2,NM),[A,B]=N,M=P(['M','I']);const x=R(2,9);const ST=[[`Nếu ${M} là trung điểm của ${A}${B} thì ${A}${M} = ${M}${B} = ${A}${B} : 2`,true],[`Nếu ${A}${M} = ${M}${B} thì ${M} luôn là trung điểm của ${A}${B}`,false],[`Nếu ${M} nằm giữa ${A}, ${B} và ${A}${M} = ${M}${B} thì ${M} là trung điểm của ${A}${B}`,true],[`Mỗi đoạn thẳng có đúng một trung điểm`,true],[`Nếu ${M} là trung điểm của ${A}${B} thì ${A}${B} = ${M}${A} : 2`,false]];const s=P(ST);
+     return {q:`Khẳng định "${s[0]}" đúng hay sai?`,a:s[1]?'Đúng':'Sai',opts:DS.slice(),sp:THANG([[A,0],[M,x],[B,2*x]],'doan',[],[[A+M,1],[M+B,1]]),
+      g:s[1]?`Khẳng định đúng (theo định nghĩa, tính chất trung điểm: ${M} nằm giữa ${A}, ${B} và ${M}${A} = ${M}${B}).`:`Khẳng định sai. ${/luôn/.test(s[0])?`Điểm ${M} có ${A}${M} = ${M}${B} nhưng có thể không nằm trên đoạn ${A}${B} (không thẳng hàng với ${A}, ${B}).`:`Đúng phải là ${A}${B} = 2 · ${M}${A}.`}`}}],
+  ],true);}
+
+ /* ---- t6_bangtk: bảng thống kê, biểu đồ tranh ---- */
+ {const DT=[['học sinh','bạn'],['cây','cây'],['quyển sách','quyển'],['chiếc xe đạp','chiếc'],['kg giấy vụn','kg'],['con gà','con'],['hộp sữa','hộp'],['bông hoa','bông']];
+  const CHUDE=[['Môn thể thao yêu thích',['Bóng đá','Cầu lông','Bơi','Cờ vua','Bóng rổ'],'Số học sinh'],['Loại quả yêu thích',['Cam','Táo','Xoài','Chuối','Nho'],'Số học sinh'],['Số sách thư viện cho mượn',['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu'],'Số sách'],['Màu sắc yêu thích',['Đỏ','Xanh','Vàng','Tím','Trắng'],'Số học sinh'],['Số cây trồng được',['Lớp 6A','Lớp 6B','Lớp 6C','Lớp 6D'],'Số cây'],['Phương tiện đến trường',['Đi bộ','Xe đạp','Xe buýt','Bố mẹ đưa'],'Số học sinh']];
+  const BANG=(cd,ks,vs,hoi)=>'@img:bang:'+cd[0].replace(/[;|:]/g,'')+';'+cd[2]+'|'+ks.map((k,i)=>k+';'+(hoi===i?'?':vs[i])).join('|');
+  const mk=()=>{const cd=P(CHUDE),k=R(4,Math.min(5,cd[1].length));const ks=SH(cd[1]).slice(0,k);let vs;for(let t=0;t<30;t++){vs=ks.map(()=>R(2,30));if(new Set(vs).size===k)break}return {cd,ks,vs}};
+  VA('6','t6_bangtk',.1,[
+   [4,()=>{const d=P(DT),u=P([2,3,4,5,10,20,50]),n=R(2,12),v=u*n;return {q:`Trong một biểu đồ tranh, mỗi biểu tượng ★ ứng với ${u} ${d[0]}. Một hàng có ${n} biểu tượng ★. Hàng đó biểu diễn bao nhiêu ${d[0]}?`,a:so(v),n:v,sp:'b30_tranh:'+u+'|'+d[0]+'|'+n,
+     g:`Mỗi ★ ứng với ${u} ${d[0]}, hàng có ${n} ★.\nSố ${d[0]}: ${u} · ${n} = ${so(v)} (${d[1]}).`}}],
+   [3,()=>{const d=P(DT),u=P([2,4,5,10,20]),n=R(3,12),h=P([2,4]),v=u*n+u/h*0;const k=R(1,Math.min(5,n-1)),them=u*k;return {q:`Trong biểu đồ tranh như hình (mỗi ★ ứng với ${u} ${d[0]}), nếu hàng này được thêm ${them} ${d[0]} thì phải vẽ thêm bao nhiêu biểu tượng ★?`,a:String(k),n:k,sp:'b30_tranh:'+u+'|'+d[0]+'|'+n,
+     g:`Mỗi ★ ứng với ${u} ${d[0]}.\nSố ★ cần vẽ thêm: ${them} : ${u} = ${k}.`}}],
+   [4,()=>{const {cd,ks,vs}=mk(),mx=Math.max(...vs),mn=Math.min(...vs),t=R(0,1);const i=vs.indexOf(t?mx:mn),r=ks[i];return {q:`Quan sát bảng thống kê "${cd[0]}". ${t?'Mục nào có số lượng nhiều nhất?':'Mục nào có số lượng ít nhất?'}`,a:r,opts:U(r,SH(ks)),sp:BANG(cd,ks,vs),
+     g:`So sánh các số trong bảng: ${ks.map((k,j)=>k+': '+vs[j]).join('; ')}.\nSố ${t?'lớn':'nhỏ'} nhất là ${t?mx:mn} ứng với "${r}".`}}],
+   [4,()=>{const {cd,ks,vs}=mk(),v=vs.reduce((a,b)=>a+b,0);return {q:`Quan sát bảng thống kê "${cd[0]}". Tính tổng ${cd[2].toLowerCase()} trong bảng.`,a:so(v),n:v,sp:BANG(cd,ks,vs),g:`Tổng: ${vs.join(' + ')} = ${v}.`}}],
+   [3,()=>{const {cd,ks,vs}=mk();const [i,j]=SH([...ks.keys()]).slice(0,2);const v=Math.abs(vs[i]-vs[j]);const [x,y]=vs[i]>vs[j]?[i,j]:[j,i];return {q:`Quan sát bảng thống kê "${cd[0]}". "${ks[x]}" nhiều hơn "${ks[y]}" bao nhiêu?`,a:so(v),n:v,sp:BANG(cd,ks,vs),
+     g:`"${ks[x]}": ${vs[x]}; "${ks[y]}": ${vs[y]}.\nHiệu: ${vs[x]} – ${vs[y]} = ${v}.`}}],
+   [3,()=>{const {cd,ks,vs}=mk(),i=R(0,ks.length-1),T=vs.reduce((a,b)=>a+b,0);return {q:`Bảng thống kê "${cd[0]}" bị mờ một ô (dấu ?). Biết tổng của cả bảng là ${T}. Tìm số còn thiếu ở mục "${ks[i]}".`,a:so(vs[i]),n:vs[i],sp:BANG(cd,ks,vs,i),
+     g:`Tổng các mục còn lại: ${vs.filter((_,j)=>j!==i).join(' + ')} = ${T-vs[i]}.\nSố còn thiếu: ${T} – ${T-vs[i]} = ${vs[i]}.`}}],
+  ],true);}
+
+ /* ---- t6_ketqua: kết quả có thể và sự kiện ---- */
+ {const MAU=['đỏ','xanh dương','xanh lá','vàng','cam','tím','hồng','nâu'];
+  const SKX=[['số chấm là số chẵn',[2,4,6]],['số chấm là số lẻ',[1,3,5]],['số chấm là số nguyên tố',[2,3,5]],['số chấm chia hết cho 3',[3,6]],['số chấm lớn hơn 4',[5,6]],['số chấm nhỏ hơn 3',[1,2]],['số chấm không nhỏ hơn 3',[3,4,5,6]],['số chấm là ước của 6',[1,2,3,6]],['số chấm lớn hơn 1',[2,3,4,5,6]],['số chấm khác 6',[1,2,3,4,5]],['số chấm là hợp số',[4,6]],['số chấm lớn hơn 2 và nhỏ hơn 6',[3,4,5]],['số chấm chia hết cho 2 và 3',[6]],['số chấm nhỏ hơn 4',[1,2,3]],['số chấm lớn hơn 3',[4,5,6]]];
+  VA('6','t6_ketqua',.1,[
+   [3,()=>{const s=P(SKX),v=s[1].length;return {q:`${P(['Gieo một con xúc xắc 6 mặt.','Bạn '+P(NG)+' gieo một con xúc xắc.','Gieo ngẫu nhiên một con xúc xắc.'])} Có bao nhiêu kết quả có thể làm cho sự kiện "${s[0]}" xảy ra?`,a:String(v),n:v,sp:'b31_xucxac',g:`Các kết quả có thể: 1, 2, 3, 4, 5, 6 chấm.\nKết quả làm sự kiện xảy ra: ${s[1].join(', ')}.\nCó ${v} kết quả.`}}],
+   [3,()=>{const s=P(SKX),r='{'+s[1].join('; ')+'}';const sai=[];for(let t=0;t<30&&sai.length<5;t++){const z=SH([1,2,3,4,5,6]).slice(0,R(2,4)).sort((a,b)=>a-b),zz='{'+z.join('; ')+'}';if(zz!==r&&!sai.includes(zz))sai.push(zz)}
+     return {q:`Gieo một con xúc xắc 6 mặt. Tập hợp các kết quả (số chấm) làm cho sự kiện "${s[0]}" xảy ra là:`,a:r,opts:U(r,sai),sp:'b31_xucxac',g:`Xét từng mặt 1, 2, 3, 4, 5, 6: những mặt thỏa mãn "${s[0]}" là ${s[1].join(', ')}.\nTập hợp: ${r}.`}}],
+   [3,()=>{const n=R(3,8),ms=MAU.slice(0,n);return {q:`Một hộp có ${n} quả bóng: ${ms.join(', ')} (mỗi màu một quả). Lấy ngẫu nhiên 1 quả. Có bao nhiêu kết quả có thể xảy ra?`,a:String(n),n:n,sp:'b31_hop:'+n,g:`Mỗi quả bóng là một kết quả có thể: ${ms.join(', ')}.\nCó ${n} kết quả có thể.`}}],
+   [2,()=>{const n=R(5,12);return {q:`Một hộp có ${n} tấm thẻ ghi các số 1, 2, …, ${n}. Rút ngẫu nhiên 1 thẻ. Có bao nhiêu kết quả có thể xảy ra?`,a:String(n),n:n,sp:'b34_the:'+n,g:`Mỗi tấm thẻ là một kết quả có thể: 1, 2, …, ${n}.\nCó ${n} kết quả có thể.`}}],
+   [7,()=>{const n=R(5,12),[t,ds]=CARDEV(n);if(!ds.length)return null;
+     return {q:`Một hộp có ${n} tấm thẻ ghi các số 1, 2, …, ${n}. Rút ngẫu nhiên 1 thẻ. Có bao nhiêu kết quả có thể làm cho sự kiện "Số ghi trên thẻ ${t}" xảy ra?`,a:String(ds.length),n:ds.length,sp:'b34_the:'+n,g:`Các kết quả có thể: 1, 2, …, ${n}.\nKết quả làm sự kiện xảy ra: ${ds.join(', ')}.\nCó ${ds.length} kết quả.`}}],
+   [4,()=>{const n=R(5,12),[t,ds]=CARDEV(n);if(!ds.length||ds.length>6)return null;const r='{'+ds.join('; ')+'}';const all=[...Array(n).keys()].map(i=>i+1);const sai=[];
+     for(let z=0;z<30&&sai.length<4;z++){let c=ds.slice();const m=R(0,2);if(m===0&&c.length>1)c.splice(R(0,c.length-1),1);else{const x=P(all.filter(v=>!c.includes(v)));if(x==null)continue;if(m===1)c.push(x);else c[R(0,c.length-1)]=x}c=[...new Set(c)].sort((a,b)=>a-b);const cs='{'+c.join('; ')+'}';if(cs!==r&&!sai.includes(cs))sai.push(cs)}
+     return {q:`Một hộp có ${n} tấm thẻ ghi các số 1, 2, …, ${n}. Rút ngẫu nhiên 1 thẻ. Tập hợp các kết quả làm cho sự kiện "Số ghi trên thẻ ${t}" xảy ra là:`,a:r,opts:U(r,sai),sp:'b34_the:'+n,g:`Xét lần lượt các số 1, 2, …, ${n}: các số ${t} là ${ds.join(', ')}.\nTập hợp cần tìm: ${r}.`}}],
+   [3,()=>{const d=R(0,6),x=R(0,6);if(d+x<1)return null;const k=R(0,2);let t,a,g;const kq=['Chắc chắn xảy ra','Không thể xảy ra','Có thể xảy ra'];
+     if(k===0){t='lấy được quả bóng màu vàng';a=kq[1];g=`Trong hộp chỉ có bóng đỏ và bóng xanh, không có bóng vàng.\nSự kiện "${t}" không thể xảy ra.`}
+     else if(k===1){t='lấy được quả bóng màu đỏ';a=d===0?kq[1]:x===0?kq[0]:kq[2];g=d===0?`Hộp không có bóng đỏ nên sự kiện không thể xảy ra.`:x===0?`Hộp chỉ có bóng đỏ nên chắc chắn lấy được bóng đỏ.`:`Hộp có cả bóng đỏ (${d} quả) và bóng xanh (${x} quả) nên có thể lấy được bóng đỏ, cũng có thể không.\nSự kiện có thể xảy ra.`}
+     else{t='lấy được quả bóng màu đỏ hoặc màu xanh';a=kq[0];g=`Mọi quả bóng trong hộp đều màu đỏ hoặc màu xanh.\nSự kiện chắc chắn xảy ra.`}
+     return {q:`Một hộp ${d&&x?`có ${d} quả bóng đỏ và ${x} quả bóng xanh`:d?`chỉ có ${d} quả bóng đỏ`:`chỉ có ${x} quả bóng xanh`} (như hình). Lấy ngẫu nhiên 1 quả. Sự kiện "${t}" là:`,a,opts:kq.slice(),sp:'b28_hop:'+d+':'+x,g}}],
+   [2,()=>{const n=R(5,12),a=R(1,n+3),cmp=P(['lớn hơn','không vượt quá']);const v=cmp==='lớn hơn'?Math.max(0,n-a):Math.min(n,a);const kq=['Chắc chắn xảy ra','Không thể xảy ra','Có thể xảy ra'];const r=v===0?kq[1]:v===n?kq[0]:kq[2];
+     return {q:`Một hộp có ${n} tấm thẻ ghi các số 1, 2, …, ${n}. Rút ngẫu nhiên 1 thẻ. Sự kiện "số ghi trên thẻ ${cmp} ${a}" là:`,a:r,opts:kq.slice(),sp:'b34_the:'+n,
+      g:`Có ${v} trong ${n} thẻ thỏa mãn "số ${cmp} ${a}".\n${v===0?'Không thẻ nào thỏa mãn nên sự kiện không thể xảy ra.':v===n?'Mọi thẻ đều thỏa mãn nên sự kiện chắc chắn xảy ra.':'Có thẻ thỏa mãn, có thẻ không nên sự kiện có thể xảy ra.'}`}}],
+  ],true);}
+
+ /* ---- t6_luythua: lũy thừa với số mũ tự nhiên ---- */
+ {const KH=(a,m)=>m===2&&a<=8?'th6_khoi:'+Array(a).fill(a).join(',')+':1':(m===3&&a<=6?'th6_khoi:'+Array(a).fill(a).join(',')+':'+a:'');
+  VA('6','t6_luythua',.12,[
+   [6,()=>{const a=R(2,6),m=P([2,2,3]),v=a**m,t=R(0,2);const hinh=m===2?P(['một tấm hình vuông','một lớp hình vuông']):P(['một khối lập phương','một khối hình lập phương']);
+     const dau=`Hình bên gồm các khối lập phương nhỏ xếp thành ${hinh} có mỗi cạnh gồm ${a} khối.`;
+     if(t===0)return {q:`${dau} Số khối lập phương nhỏ là ${a}${sp(m)}. Tính ${a}${sp(m)}.`,a:so(v),n:v,sp:KH(a,m),g:`${a}${sp(m)} = ${Array(m).fill(a).join(' · ')} = ${so(v)}.\nVậy có ${so(v)} khối lập phương nhỏ.`};
+     if(t===1){const r=a+sp(m);return {q:`${dau} Viết số khối lập phương nhỏ dưới dạng một lũy thừa.`,a:r,opts:U(r,SH([m+sp(a),a+sp(m===2?3:2),String(a*m),a+' · '+m])),sp:KH(a,m),g:`Số khối là ${Array(m).fill(a).join(' · ')} = ${r}.`}}
+     return {q:`${dau} Có tất cả bao nhiêu khối lập phương nhỏ?`,a:so(v),n:v,sp:KH(a,m),g:`Số khối: ${Array(m).fill(a).join(' · ')} = ${a}${sp(m)} = ${so(v)}.`}}],
+   [4,()=>{const a=R(3,15),v=a*a,t=R(0,1);if(t){const r=a+'²';return {q:`Diện tích hình vuông cạnh ${a} cm (như hình) viết dưới dạng lũy thừa là:`,a:r+' cm²',opts:U(r+' cm²',SH(['2'+sp(a)+' cm²',a+'³ cm²',(2*a)+' cm²',(4*a)+'² cm²'])),sp:'n06_deu:4:'+a,g:`Diện tích hình vuông = cạnh · cạnh = ${a} · ${a} = ${a}² (cm²).`}}
+     return {q:`Một hình vuông có cạnh ${a} cm. Diện tích của nó bằng ${a}${sp(2)} cm². Tính diện tích đó.`,a:so(v)+' cm²',n:v,fm:z=>so(z)+' cm²',sp:'n06_deu:4:'+a,g:`Diện tích hình vuông = cạnh · cạnh = ${a}${sp(2)} = ${a} · ${a} = ${v} (cm²).`}}],
+   [3,()=>{const a=P([2,2,3,3,4,5,6,7,8,9,10,11,12]),m=R(2,a<=3?7:a<=5?4:a===10?6:a<=9?3:2),v=a**m;return {q:`Tính giá trị của lũy thừa ${a}${sp(m)}.`,a:so(v),n:v,g:`${a}${sp(m)} = ${Array(m).fill(a).join(' · ')} = ${so(v)}.`}}],
+   [2,()=>{const a=R(2,12),m=R(2,6),r=`${a}${sp(m)}`;return {q:`Viết gọn tích sau dưới dạng lũy thừa: ${Array(m).fill(a).join(' · ')}`,a:r,opts:U(r,SH([`${m}${sp(a)}`,`${a}${sp(m+1)}`,`${a*m}`,`${a}${sp(m-1)}`,`${a} · ${m}`])),g:`Tích của ${m} thừa số bằng nhau, mỗi thừa số bằng ${a}, viết là ${a}${sp(m)} (cơ số ${a}, số mũ ${m}).`}}],
+   [2,()=>{const a=P([2,3,4,5,10]),m=R(2,a===2?9:a===3?6:4),v=a**m,t=R(0,1);if(t)return {q:`Tìm số tự nhiên n, biết ${a}ⁿ = ${so(v)}.`,a:'n = '+m,n:m,fm:z=>'n = '+z,g:`${so(v)} = ${Array(m).fill(a).join(' · ')} = ${a}${sp(m)}.\nVậy ${a}ⁿ = ${a}${sp(m)} ⇒ n = ${m}.`};
+     const r=a+sp(m);return {q:`Viết số ${so(v)} dưới dạng lũy thừa với cơ số ${a}.`,a:r,opts:U(r,SH([a+sp(m+1),a+sp(m-1),m+sp(a),(a*a)+sp(m)])),g:`${so(v)} = ${Array(m).fill(a).join(' · ')} = ${r}.`}}],
+   [1,()=>{const k=R(2,9),v=10**k;return {q:`Viết số ${so(v)} dưới dạng lũy thừa của 10.`,a:'10'+sp(k),opts:U('10'+sp(k),SH(['10'+sp(k+1),'10'+sp(k-1),k+'¹⁰','10 · '+k])),g:`${so(v)} là chữ số 1 theo sau ${k} chữ số 0, nên ${so(v)} = 10${sp(k)}.`}}],
+   [2,()=>{let a=R(2,5),m=R(2,4),b=R(2,5),n=R(2,4);for(let t=0;t<20&&(a===b||a**m===b**n);t++){b=R(2,6)}const x=a**m,y=b**n,r=x>y?'>':x<y?'<':'=';return {q:`So sánh: ${a}${sp(m)} … ${b}${sp(n)}`,a:r,opts:['<','>','='],g:`${a}${sp(m)} = ${x}; ${b}${sp(n)} = ${y}.\nVì ${x} ${r} ${y} nên ${a}${sp(m)} ${r} ${b}${sp(n)}.`}}],
+   [3,()=>{const a=R(2,6),m=R(2,3),b=R(2,9),n=2,t=R(0,2);const x=a**m,y=b**n;let e,v,gg;if(t===0){e=`${a}${sp(m)} + ${b}${sp(n)}`;v=x+y;gg=`${x} + ${y}`}else if(t===1){if(x===y)return null;e=x>y?`${a}${sp(m)} – ${b}${sp(n)}`:`${b}${sp(n)} – ${a}${sp(m)}`;v=Math.abs(x-y);gg=x>y?`${x} – ${y}`:`${y} – ${x}`}else{const c=R(2,9);e=`${c} · ${a}${sp(m)}`;v=c*x;gg=`${c} · ${x}`}
+     return {q:`Tính giá trị biểu thức: ${e}`,a:so(v),n:v,g:`Tính lũy thừa trước: ${e} = ${gg} = ${so(v)}.`}}],
+  ],false);}
+
+ /* ---- t6_luythua2: nhân, chia hai lũy thừa cùng cơ số ---- */
+ {const BS=['2','3','5','7','10','a','x','b'];
+  VA('6','t6_luythua2',.12,[
+   [4,()=>{const a=P(BS),m=R(2,9),n=R(1,9),r=a+sp(m+n);return {q:`Viết kết quả dưới dạng một lũy thừa: ${a}${sp(m)} · ${a}${n===1?'':sp(n)}`,a:r,opts:U(r,SH([a+sp(m*n),/\d/.test(a)?(a*a)+sp(m+n):a+sp(m+n-1),a+sp(m),a+sp(Math.abs(m-n)||m+n+1)])),
+     g:`aᵐ · aⁿ = aᵐ⁺ⁿ (giữ nguyên cơ số, cộng các số mũ).\n${a}${sp(m)} · ${a}${n===1?'':sp(n)} = ${a}${sp(m)}⁺${sp(n)} = ${r}.`}}],
+   [4,()=>{const a=P(BS),n=R(1,6),m=n+R(1,7),r=a+(m-n===1?'':sp(m-n));return {q:`Viết kết quả dưới dạng một lũy thừa: ${a}${sp(m)} : ${a}${n===1?'':sp(n)}${/[a-z]/.test(a)?` (${a} ≠ 0)`:''}`,a:r,opts:U(r,SH([a+sp(m+n),m%n===0&&m/n>1?a+sp(m/n):a+sp(m-n+1),a+sp(m),'1'])),
+     g:`aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0, m ≥ n): giữ nguyên cơ số, trừ các số mũ.\n${a}${sp(m)} : ${a}${n===1?'':sp(n)} = ${a}${sp(m)}⁻${sp(n)} = ${r}.`}}],
+   [3,()=>{const a=P(BS),m=R(2,6),n=R(2,6),k=R(1,5),r=a+sp(m+n+k);return {q:`Viết kết quả dưới dạng một lũy thừa: ${a}${sp(m)} · ${a}${sp(n)} · ${a}${k===1?'':sp(k)}`,a:r,opts:U(r,SH([a+sp(m*n*k),a+sp(m+n),a+sp(m+n+k+1),a+sp(m*n+k)])),g:`Cộng các số mũ: ${m} + ${n} + ${k} = ${m+n+k}.\nKết quả: ${r}.`}}],
+   [3,()=>{const a=P(['2','3','5','10']),m=R(2,6),n=R(1,m),t=R(0,1);const e=t?m+n:m-n;if(e===0)return null;const v=(+a)**e;if(v>100000)return null;return {q:`Tính giá trị: ${a}${sp(m)} ${t?'·':':'} ${a}${n===1?'':sp(n)}`,a:so(v),n:v,g:`${a}${sp(m)} ${t?'·':':'} ${a}${n===1?'':sp(n)} = ${a}${sp(e)} = ${so(v)}.`}}],
+   [3,()=>{const a=P(['2','3','5','7','x','a']),m=R(2,8),n=R(1,8),t=R(0,1);if(t)return {q:`Tìm số tự nhiên n, biết ${a}${sp(m)} · ${a}ⁿ = ${a}${sp(m+n)}.`,a:'n = '+n,n:n,fm:z=>'n = '+z,g:`${a}${sp(m)} · ${a}ⁿ = ${a}${sp(m)}⁺ⁿ = ${a}${sp(m+n)} ⇒ ${m} + n = ${m+n} ⇒ n = ${n}.`};
+     const M=m+n;return {q:`Tìm số tự nhiên n, biết ${a}${sp(M)} : ${a}ⁿ = ${a}${sp(m)}${/[a-z]/.test(a)?` (${a} ≠ 0)`:''}.`,a:'n = '+n,n:n,fm:z=>'n = '+z,g:`${a}${sp(M)} : ${a}ⁿ = ${a}${sp(M)}⁻ⁿ = ${a}${sp(m)} ⇒ ${M} – n = ${m} ⇒ n = ${n}.`}}],
+   [2,()=>{const a=P(['2','3','5','x','a']),m=R(2,6),n=R(2,6),k=R(1,m+n-1),r=a+(m+n-k===1?'':sp(m+n-k));return {q:`Viết kết quả dưới dạng một lũy thừa: ${a}${sp(m)} · ${a}${sp(n)} : ${a}${k===1?'':sp(k)}${/[a-z]/.test(a)?` (${a} ≠ 0)`:''}`,a:r,opts:U(r,SH([a+sp(m+n+k),a+sp(m*n-k>0?m*n-k:m*n),a+sp(m+n),a+sp(m+n-k+1)])),
+     g:`${a}${sp(m)} · ${a}${sp(n)} = ${a}${sp(m+n)}.\n${a}${sp(m+n)} : ${a}${k===1?'':sp(k)} = ${a}${sp(m+n)}⁻${sp(k)} = ${r}.`}}],
+  ],false);}
+
+ /* ---- t6_chiahet: dấu hiệu chia hết cho 2, 3, 5, 9 ---- */
+ {const ds=x=>String(x).split('').reduce((s,c)=>s+ +c,0);
+  const TC=[['2',x=>x%2===0,x=>`chữ số tận cùng là ${x%10}`],['5',x=>x%5===0,x=>`chữ số tận cùng là ${x%10}`],['3',x=>x%3===0,x=>`tổng các chữ số bằng ${ds(x)}`],['9',x=>x%9===0,x=>`tổng các chữ số bằng ${ds(x)}`],
+   ['cả 2 và 5',x=>x%10===0,x=>`chữ số tận cùng là ${x%10}`],['cả 2 và 3',x=>x%6===0,x=>`chữ số tận cùng là ${x%10}, tổng các chữ số bằng ${ds(x)}`],['3 nhưng không chia hết cho 9',x=>x%3===0&&x%9!==0,x=>`tổng các chữ số bằng ${ds(x)}`],['cả 5 và 9',x=>x%45===0,x=>`chữ số tận cùng là ${x%10}, tổng các chữ số bằng ${ds(x)}`]];
+  const LY={'2':'Số chia hết cho 2 khi chữ số tận cùng là 0, 2, 4, 6, 8.','5':'Số chia hết cho 5 khi chữ số tận cùng là 0 hoặc 5.','3':'Số chia hết cho 3 khi tổng các chữ số chia hết cho 3.','9':'Số chia hết cho 9 khi tổng các chữ số chia hết cho 9.'};
+  const lyOf=t=>Object.keys(LY).filter(k=>t.includes(k)).map(k=>LY[k]).join('\n');
+  const mkN=(f,ok,lo,hi)=>{for(let t=0;t<200;t++){const x=R(lo,hi);if(!!f(x)===ok)return x}return null};
+  VA('6','t6_chiahet',.1,[
+   [5,()=>{const c=P(TC),lo=P([100,1000,10000]),hi=lo*10-1;const r=mkN(c[1],true,lo,hi);if(r==null)return null;const w=[];for(let t=0;t<30&&w.length<3;t++){const x=mkN(c[1],false,lo,hi);if(x!=null&&!w.includes(x))w.push(x)}if(w.length<3)return null;
+     const L4=SH([r,...w]).map(so);return {q:`Trong các số ${L4.join('; ')}, số nào chia hết cho ${c[0]}?`,a:so(r),opts:L4,g:`${lyOf(c[0])}\n${so(r)}: ${c[2](r)} ⇒ chia hết cho ${c[0]}.\n${w.map(x=>so(x)+': '+c[2](x)).join('; ')} ⇒ không thỏa mãn.`}}],
+   [4,()=>{/* điền chữ số */const d=P(['3','9']),m=+d;const a=R(1,9),c=R(0,9),b0=R(0,9);const s0=a+c;const ok=[];for(let x=0;x<=9;x++)if((s0+x)%m===0)ok.push(x);const t=R(0,1);const v=t?Math.min(...ok):Math.max(...ok);
+     return {q:`Thay □ bằng chữ số ${t?'nhỏ':'lớn'} nhất để số ${a}□${c} chia hết cho ${d}.`,a:'□ = '+v,n:v,fm:z=>'□ = '+z,g:`Số ${a}□${c} chia hết cho ${d} khi ${a} + □ + ${c} = ${s0} + □ chia hết cho ${d}.\nCác chữ số thỏa mãn: ${ok.join(', ')}.\nChữ số ${t?'nhỏ':'lớn'} nhất là ${v}.`}}],
+   [3,()=>{const a=R(1,9),b=R(0,9),t=P(['2','5','cả 2 và 5']);const ok=[...Array(10).keys()].filter(x=>t==='2'?x%2===0:t==='5'?x%5===0:x===0);const s=ok.join(', ');
+     return {q:`Thay □ bằng những chữ số nào để số ${a}${b}□ chia hết cho ${t}?`,a:s,opts:U(s,SH(['0; 2; 4; 6; 8'.replace(/; /g,', '),'0, 5','0','5','1, 3, 5, 7, 9','2, 4, 6, 8'])),g:`${t==='cả 2 và 5'?'Số chia hết cho cả 2 và 5 khi chữ số tận cùng là 0.':LY[t]}\nVậy □ ∈ {${ok.join('; ')}}.`}}],
+   [4,()=>{const c=P(TC.slice(0,4)),x=R(100,9999),ok=c[1](x);return {q:`Số ${so(x)} có chia hết cho ${c[0]} không?`,a:ok?'Có':'Không',opts:CK.slice(),g:`${LY[c[0]]}\n${so(x)} có ${c[2](x)} ⇒ ${ok?'chia hết':'không chia hết'} cho ${c[0]}.`}}],
+   [3,()=>{const c=P(TC),xs=[];for(let t=0;t<30&&xs.length<6;t++){const x=R(10,999);if(!xs.includes(x))xs.push(x)}const v=xs.filter(c[1]).length;return {q:`Trong các số ${xs.join('; ')}, có bao nhiêu số chia hết cho ${c[0]}?`,a:String(v),n:v,
+     g:`${lyOf(c[0])}\nCác số chia hết cho ${c[0]}: ${xs.filter(c[1]).join('; ')||'không có'}.\nCó ${v} số.`}}],
+   [2,()=>{const m=P([3,9]),a=m*R(5,60),b=R(10,300),ok=(a+b)%m===0;return {q:`Không tính tổng, cho biết tổng ${a} + ${b} có chia hết cho ${m} không?`,a:ok?'Có':'Không',opts:CK.slice(),
+     g:`${a} có tổng các chữ số ${ds(a)} ⇒ ${a} chia hết cho ${m}.\n${b} có tổng các chữ số ${ds(b)} ⇒ ${b%m===0?'chia hết':'không chia hết'} cho ${m}.\nVậy tổng ${ok?'chia hết':'không chia hết'} cho ${m}.`}}],
+  ],false);}
+
+ /* ---- t6_snt: số nguyên tố, hợp số ---- */
+ {const PR=[...Array(100).keys()].filter(isP),HS=[...Array(100).keys()].filter(x=>x>3&&!isP(x)),BAY=[51,57,87,91,93,49,77,39,27,33,21,69,81,63,95,85];
+  const pt=x=>{const f={};let n=x;for(let d=2;d<=n&&d<100;d++)while(n%d===0){f[d]=(f[d]||0)+1;n/=d}return Object.keys(f).map(k=>k+(f[k]>1?sp(f[k]):'')).join(' · ')};
+  const uocNho=x=>{for(let d=2;d*d<=x;d++)if(x%d===0)return d;return x};
+  VA('6','t6_snt',.1,[
+   [4,()=>{const r=P(PR.filter(x=>x>10)),w=SH(BAY).slice(0,3);const L4=SH([r,...w]).map(String);return {q:`Trong các số ${L4.join('; ')}, số nào là số nguyên tố?`,a:String(r),opts:L4,g:`${r} chỉ có hai ước là 1 và ${r} ⇒ số nguyên tố.\n${w.map(x=>`${x} = ${uocNho(x)} · ${x/uocNho(x)}`).join('; ')} ⇒ hợp số.`}}],
+   [4,()=>{const r=P(BAY),w=SH(PR.filter(x=>x>10)).slice(0,3);const L4=SH([r,...w]).map(String);return {q:`Trong các số ${L4.join('; ')}, số nào là hợp số?`,a:String(r),opts:L4,g:`${r} = ${uocNho(r)} · ${r/uocNho(r)} nên ${r} có ước khác 1 và chính nó ⇒ hợp số.\n${w.join(', ')} là các số nguyên tố.`}}],
+   [4,()=>{const x=P([12,18,20,24,28,30,36,40,42,45,48,50,54,56,60,63,72,75,80,84,90,96,98,100,108,120,126,140,150,168,180,200,210,225,252,300,360]);const r=pt(x);
+     const f=r.split(' · ');const s1=r.replace(/[²³⁴⁵⁶]/g,''),s2=f.length>1?f.slice(1).join(' · ')+' · '+f[0].replace(/[²³⁴⁵⁶]/,''):'',s3=x%4===0?'4 · '+pt(x/4):'',s4=x%6===0?'6 · '+pt(x/6):'',s5=x%10===0?'10 · '+pt(x/10):'';
+     const SUPB={'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6},dungPT=z=>{let t=1,ok=true;for(const w of z.split(' · ')){const m=w.match(/^(\d+)([²³⁴⁵⁶]?)$/);if(!m)return false;const b=+m[1];if(uocNho(b)!==b||b<2)ok=false;t*=Math.pow(b,m[2]?SUPB[m[2]]:1)}return ok&&t===x};
+     return {q:`Phân tích số ${x} ra thừa số nguyên tố.`,a:r,opts:U(r,SH([s1,s3,s4,s5,s2,f.length>2?f.slice(0,-1).join(' · '):'',(()=>{const m=f[0].match(/^(\d+)([²³⁴⁵⁶]?)$/);if(!m)return '';const e=(m[2]?SUPB[m[2]]:1)+1;return [m[1]+(e>6?'':sp(e))].concat(f.slice(1)).join(' · ')})()].filter(z=>z&&z!==r&&!dungPT(z)))),g:`Chia lần lượt cho các số nguyên tố: ${(()=>{let n=x,o=[];for(let d=2;n>1&&o.length<20;)if(n%d===0){o.push(n+' : '+d+' = '+n/d);n/=d}else d++;return o.join('; ')})()}.\nVậy ${x} = ${r}.`}}],
+   [3,()=>{const n=R(10,90);let p=n+1;while(!isP(p)&&p<200)p++;return {q:`Tìm số nguyên tố nhỏ nhất lớn hơn ${n}.`,a:String(p),n:p,g:`Xét lần lượt: ${(()=>{const o=[];for(let x=n+1;x<=p;x++)o.push(x+(isP(x)?' là số nguyên tố':' = '+uocNho(x)+' · '+x/uocNho(x)));return o.join('; ')})()}.\nVậy số cần tìm là ${p}.`}}],
+   [3,()=>{const a=R(1,8)*10,b=a+R(10,20),ds=PR.filter(x=>x>a&&x<b);return {q:`Có bao nhiêu số nguyên tố lớn hơn ${a} và nhỏ hơn ${b}?`,a:String(ds.length),n:ds.length,g:`Các số nguyên tố trong khoảng đó: ${ds.join(', ')||'không có'}.\nCó ${ds.length} số.`}}],
+   [3,()=>{const ST=[['Số 1 là số nguyên tố',false,'Số 1 chỉ có một ước nên không là số nguyên tố, cũng không là hợp số.'],['Số 0 là hợp số',false,'Số 0 không là số nguyên tố, cũng không là hợp số.'],['Số 2 là số nguyên tố chẵn duy nhất',true,'2 chỉ có hai ước 1 và 2; mọi số chẵn lớn hơn 2 đều chia hết cho 2 nên là hợp số.'],['Mọi số nguyên tố đều là số lẻ',false,'Số 2 là số nguyên tố nhưng là số chẵn.'],['Mọi số lẻ đều là số nguyên tố',false,P(BAY)+' là số lẻ nhưng là hợp số.'],[`Số ${P(BAY)} là số nguyên tố`,false,''],[`Số ${P(PR.filter(x=>x>20))} là số nguyên tố`,true,''],['Tích của hai số nguyên tố là một hợp số',true,'Tích p · q có ít nhất các ước 1, p, q, p · q nên là hợp số.']];const s=P(ST);
+     let g=s[2];if(!g){const x=+s[0].match(/\d+/)[0];g=isP(x)?`${x} chỉ có hai ước là 1 và ${x}.`:`${x} = ${uocNho(x)} · ${x/uocNho(x)} nên ${x} là hợp số.`}
+     return {q:`Khẳng định "${s[0]}" đúng hay sai?`,a:s[1]?'Đúng':'Sai',opts:DS.slice(),g}}],
+   [2,()=>{const x=P([12,18,20,28,30,42,45,50,60,66,70,84,90,98,105,110,126,130,150,165,210]);const ds=[];for(let d=2;d<=x;d++)if(x%d===0&&isP(d))ds.push(d);const r=ds.join('; ');
+     return {q:`Tập hợp các ước nguyên tố của ${x} là:`,a:'{'+r+'}',opts:U('{'+r+'}',SH(['{1; '+r+'}','{'+ds.slice(0,-1).join('; ')+'}','{'+r+'; '+x+'}','{'+ds.concat([4]).sort((a,b)=>a-b).join('; ')+'}'])),g:`${x} = ${pt(x)}.\nCác ước nguyên tố của ${x}: ${r}.`}}],
+  ],false);}
+
+ /* ---- t6_boinguyen: bội và ước của số nguyên ---- */
+ {const sz=x=>x<0?'–'+(-x):String(x);const uoc=n=>{const o=[];for(let d=1;d<=n;d++)if(n%d===0)o.push(d);return o};
+  VA('6','t6_boinguyen',.1,[
+   [4,()=>{const b=P([-9,-8,-7,-6,-5,-4,-3,3,4,5,6,7,8,9,11,12]),k=P([-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8]),r=b*k;const w=[];for(let t=0;t<60&&w.length<3;t++){const x=R(-80,80);if(x!==0&&x%b!==0&&!w.includes(x))w.push(x)}
+     const L4=SH([r,...w]).map(sz);return {q:`Trong các số ${L4.join('; ')}, số nào là bội của ${sz(b)}?`,a:sz(r),opts:L4,g:`${sz(r)} = ${sz(b)} · ${k<0?'('+sz(k)+')':k} nên ${sz(r)} là bội của ${sz(b)}.\nCác số còn lại không chia hết cho ${sz(b)}.`}}],
+   [4,()=>{const n=P([12,15,18,20,24,28,30,36,40,42,45,48,-12,-18,-20,-24,-30,-36]),us=uoc(Math.abs(n)),d=P(us)*P([1,-1]);const w=[];for(let t=0;t<60&&w.length<3;t++){const x=R(2,Math.abs(n))*P([1,-1]);if(n%x!==0&&!w.includes(x))w.push(x)}
+     const L4=SH([d,...w]).map(sz);return {q:`Trong các số ${L4.join('; ')}, số nào là ước của ${sz(n)}?`,a:sz(d),opts:L4,g:`${sz(n)} = ${sz(d)} · ${n/d<0?'('+sz(n/d)+')':n/d} nên ${sz(d)} là ước của ${sz(n)}.`}}],
+   [3,()=>{const n=P([4,6,8,9,10,12,14,15,16,18,20,21,-6,-8,-10,-12,-15]),us=uoc(Math.abs(n)),v=2*us.length;return {q:`Số ${sz(n)} có bao nhiêu ước nguyên?`,a:String(v),n:v,
+     g:`Các ước tự nhiên của ${Math.abs(n)}: ${us.join('; ')} (${us.length} ước).\nMỗi ước dương a cho thêm ước âm –a.\nSố ước nguyên: 2 · ${us.length} = ${v}.`}}],
+   [3,()=>{const n=P([6,8,10,12,15,9,14,4]),us=uoc(n),r='{'+us.map(x=>'–'+x).reverse().concat(us.map(String)).join('; ')+'}';
+     return {q:`Tập hợp các ước nguyên của ${n} là:`,a:r,opts:U(r,SH(['{'+us.join('; ')+'}','{'+us.slice(1).map(x=>'–'+x).reverse().concat(us.slice(1).map(String)).join('; ')+'}','{'+us.map(x=>'–'+x).reverse().join('; ')+'}','{0; '+us.join('; ')+'}'])),g:`Ước tự nhiên của ${n}: ${us.join('; ')}.\nƯớc nguyên của ${n} gồm các số đó và các số đối của chúng: ${r}.`}}],
+   [4,()=>{const b=R(2,9),lo=-R(2,6)*b-R(0,b-1),hi=R(2,6)*b+R(0,b-1);const ds=[];for(let x=lo+1;x<hi;x++)if(x%b===0)ds.push(x);return {q:`Có bao nhiêu bội của ${b} lớn hơn ${sz(lo)} và nhỏ hơn ${sz(hi)}?`,a:String(ds.length),n:ds.length,
+     g:`Bội của ${b} có dạng ${b}k (k ∈ ℤ).\nCác bội thỏa mãn: ${ds.map(sz).join('; ')}.\nCó ${ds.length} số.`}}],
+   [3,()=>{const b=P([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]),k=P([-9,-6,-5,-4,-3,-2,2,3,4,5,6,9]),a=b*k;return {q:`Biết ${sz(a)} là bội của ${sz(b)}. Tính thương ${sz(a)} : ${b<0?'('+sz(b)+')':b}.`,a:sz(k),n:k,fm:sz,g:`${sz(a)} = ${sz(b)} · ${k<0?'('+sz(k)+')':k}.\nVậy ${sz(a)} : ${b<0?'('+sz(b)+')':b} = ${sz(k)}.`}}],
+   [2,()=>{const n=P([10,12,15,18,20,24]),us=uoc(n);const t=R(0,1);const ds=t?us.filter(x=>x>1):us;const v=ds.length*2;return {q:`Có bao nhiêu số nguyên x là ước của ${n}${t?' và x khác 1, khác –1':''}?`,a:String(v),n:v,
+     g:`Ước nguyên của ${n}: ±${us.join('; ±')} (${2*us.length} số).${t?'\nBỏ 1 và –1: còn '+v+' số.':''}\nVậy có ${v} số nguyên x.`}}],
+  ],false);}
+
+ /* ---- t6_chuvi: chu vi, diện tích tam giác đều, hình vuông, lục giác đều ---- */
+ {const TN={3:['tam giác đều','tam giác'],4:['hình vuông','hình vuông'],6:['lục giác đều','lục giác']};
+  const cv=()=>P([R(3,20),R(3,20),R(2,9)+0.5,R(2,12)+R(1,9)/10]);
+  VA('6','t6_chuvi',.12,[
+   [5,()=>{const k=P([3,4,6]),a=cv(),v=r3(k*a);return {q:`Tính chu vi ${k===6?'hình lục giác đều':TN[k][0]} có cạnh ${so(a)} cm.`,a:cm(v),n:v,fm:cm,sp:'n06_deu:'+k+':'+a,g:`${TN[k][0][0].toUpperCase()+TN[k][0].slice(1)} có ${k} cạnh bằng nhau.\nChu vi: ${k} · ${so(a)} = ${so(v)} (cm).`}}],
+   [3,()=>{const a=P([R(3,20),R(2,9)+0.5]),v=r3(a*a);return {q:`Tính diện tích hình vuông có cạnh ${so(a)} cm.`,a:so(v)+' cm²',n:v,fm:z=>so(z)+' cm²',sp:'n06_deu:4:'+a,g:`Diện tích hình vuông: S = a · a = ${so(a)} · ${so(a)} = ${so(v)} (cm²).`}}],
+   [4,()=>{const k=P([3,4,6]),a=R(3,25),C=k*a;return {q:`${TN[k][0][0].toUpperCase()+TN[k][0].slice(1)} trong hình có chu vi ${C} cm. Tính độ dài mỗi cạnh.`,a:cm(a),n:a,fm:cm,sp:'n12_deu:'+k,g:`${TN[k][0][0].toUpperCase()+TN[k][0].slice(1)} có ${k} cạnh bằng nhau.\nĐộ dài mỗi cạnh: ${C} : ${k} = ${a} (cm).`}}],
+   [3,()=>{const a=R(2,15),S=a*a;return {q:`Hình vuông trong hình có diện tích ${S} cm². Tính chu vi hình vuông đó.`,a:cm(4*a),n:4*a,fm:cm,sp:'n12_deu:4',g:`Diện tích = cạnh · cạnh = ${S} = ${a} · ${a} ⇒ cạnh = ${a} cm.\nChu vi: 4 · ${a} = ${4*a} (cm).`}}],
+   [3,()=>{const s=R(4,30),S=6*s;return {q:`Một hình lục giác đều được ghép từ 6 tam giác đều bằng nhau, mỗi tam giác có diện tích ${s} cm². Tính diện tích hình lục giác đều.`,a:S+' cm²',n:S,fm:z=>so(z)+' cm²',sp:'n12_deu:6',g:`Diện tích lục giác đều = 6 · diện tích một tam giác đều = 6 · ${s} = ${S} (cm²).`}}],
+   [3,()=>{const k=P([3,4,6]),a=R(2,9)*10,v=k*a,vt=P(['khung ảnh','bồn hoa','mặt bàn','tấm thảm']),gia=P([5,8,10,12,15]);const t=R(0,1);
+     if(t)return {q:`Một ${vt} có dạng ${TN[k][0]} cạnh ${a} cm. Người ta viền dây trang trí quanh ${vt}. Cần bao nhiêu xăng-ti-mét dây?`,a:cm(v),n:v,fm:cm,sp:'n06_deu:'+k+':'+a,g:`Độ dài dây bằng chu vi ${TN[k][0]}: ${k} · ${a} = ${v} (cm).`};
+     const m=R(2,9),g2=P([20,25,30,40,50]),vm=P(['bồn hoa','vườn rau','sân chơi','ao cá']),tien=m*k*g2;return {q:`Một ${vm} có dạng ${TN[k][0]} cạnh ${m} m. Làm hàng rào quanh ${vm} hết bao nhiêu tiền, biết mỗi mét rào giá ${g2} nghìn đồng?`,a:so(tien)+' nghìn đồng',n:tien,fm:z=>so(z)+' nghìn đồng',sp:'n12_deu:'+k,
+      g:`Chu vi: ${k} · ${m} = ${k*m} (m).\nSố tiền: ${k*m} · ${g2} = ${so(tien)} (nghìn đồng).`}}],
+  ],true);}
+
+ /* ================= LỚP 7 ================= */
+
+ /* ---- t7_stptuanhoan: số thập phân vô hạn tuần hoàn ---- */
+ {const DEC=(t,d)=>{/* t/d với 0<t, trả "a,b(c)" */const ip=Math.floor(t/d);let r=t%d;const seen={},dg=[];let k=0;while(r&&seen[r]==null&&k<60){seen[r]=k++;r*=10;dg.push(Math.floor(r/d));r%=d}
+   if(!r)return {s:ip+(dg.length?','+dg.join(''):''),hh:true,pre:dg.join(''),per:''};const i=seen[r];const pre=dg.slice(0,i).join(''),per=dg.slice(i).join('');return {s:ip+','+pre+'('+per+')',hh:false,pre,per}};
+  const tg=d=>{let x=d;while(x%2===0)x/=2;while(x%5===0)x/=5;return x===1};
+  const pickF=hh=>{for(let k=0;k<50;k++){const d=hh?P([2,4,5,8,10,16,20,25,40,50]):P([3,6,7,9,11,12,15,18,22,27,33]);const t=R(1,d*2-1);if(gcd(t,d)!==1)continue;return [t,d]}return hh?[1,4]:[1,3]};
+  VA('7','t7_stptuanhoan',.1,[
+   [4,()=>{const hh=R(0,1),[t,d]=pickF(hh);const k=R(1,3),T=t*k,D=d*k;const a=hh?'hữu hạn':'vô hạn tuần hoàn';const dp=d===1?[]:(()=>{const o=[];let x=d;for(let p=2;p<=x&&p<50;p++)while(x%p===0){if(!o.includes(p))o.push(p);x/=p}return o})();
+     return {q:`Phân số ${T}/${D} viết được dưới dạng số thập phân hữu hạn hay vô hạn tuần hoàn?`,a,opts:['hữu hạn','vô hạn tuần hoàn'],
+      g:`${k>1?`Rút gọn: ${T}/${D} = ${t}/${d}.\n`:''}Mẫu ${d} có các ước nguyên tố: ${dp.join(', ')}.\n${hh?'Mẫu chỉ có ước nguyên tố 2 và 5 ⇒ số thập phân hữu hạn':'Mẫu có ước nguyên tố khác 2 và 5 ⇒ số thập phân vô hạn tuần hoàn'}: ${t}/${d} = ${DEC(t,d).s}.`}}],
+   [5,()=>{const [t,d]=pickF(0),x=DEC(t,d);if(x.per.length>6)return null;const ip=Math.floor(t/d);/* phương án nhiễu phải KHÁC GIÁ TRỊ với đáp án (vd. 1,1(1) = 1,(1) → loại) */
+     const VAL=z=>{const m=String(z).match(/^(\d+),(\d*)(?:\((\d+)\))?$/);if(!m)return null;const a=BigInt(10)**BigInt(m[2].length),b=m[3]?BigInt(10)**BigInt(m[3].length)-1n:1n,den=a*b;return [BigInt(m[1])*den+BigInt(m[2]||'0')*b+BigInt(m[3]||'0'),den]};
+     const v0=VAL(x.s),khac=z=>{const v=VAL(z);return v&&v[0]*v0[1]!==v0[0]*v[1]};const pr=x.per,rot=pr.length>1?pr.slice(1)+pr[0]:'',rev=pr.split('').reverse().join('');
+     const cand=[ip+','+x.pre+pr,x.pre?ip+',('+x.pre+pr+')':'',rot?ip+','+x.pre+'('+rot+')':'',rev!==pr?ip+','+x.pre+'('+rev+')':'',ip+',0'+x.pre+'('+pr+')',ip+','+x.pre+'('+pr+pr[0]+')',ip+','+x.pre+pr[0]+'('+pr+')',(ip+1)+','+x.pre+'('+pr+')'].filter(z=>z&&z!==x.s&&khac(z));
+     const op=U(x.s,SH(cand));if(op.length<4)return null;
+     return {q:`Viết phân số ${t}/${d} dưới dạng số thập phân.`,a:x.s,opts:op,g:`Chia ${t} cho ${d}: ${t} : ${d} = ${ip},${x.pre}${x.per}${x.per}…, phần ${x.per} lặp lại mãi.\nVậy ${t}/${d} = ${x.s} (chu kì ${x.per}).`}}],
+   [3,()=>{const [t,d]=pickF(0),x=DEC(t,d);if(x.per.length>6)return null;return {q:`Chu kì của số thập phân vô hạn tuần hoàn ${x.s} là:`,a:x.per,opts:U(x.per,SH([x.pre+x.per,x.per+x.per,x.per[0],x.per.length>1?x.per.split('').reverse().join(''):x.per+'0',x.pre||'0'])),g:`Trong ${x.s}, nhóm chữ số đặt trong ngoặc là nhóm lặp lại mãi, gọi là chu kì.\nChu kì là ${x.per}.`}}],
+   [3,()=>{const t=R(1,2),per=t===1?String(R(1,8)):String(R(10,98));const q=t===1?9:99;const g=gcd(+per,q),r=frs(+per,q);return {q:`Viết số 0,(${per}) dưới dạng phân số tối giản.`,a:r,opts:U(r,SH([per+'/'+(t===1?10:100),frs(+per,q*10),(+per)+'/'+(q+1),'0,'+per+'/'+q,frs(+per,q-1)])),
+     g:`0,(${per}) = ${per}/${q} (chu kì có ${t} chữ số ⇒ mẫu là ${q}).\n${g>1?`Rút gọn: ${per}/${q} = ${r}.`:`Phân số ${r} đã tối giản.`}`}}],
+   [3,()=>{const [t,d]=pickF(0),x=DEC(t,d),k=R(1,2);const v=Math.round(t/d*10**k)/10**k;const r=so(v);if(String(v).split('.')[1]?.length!==k&&k>0){}const fx=v.toFixed(k).replace('.',',');const tr=(Math.floor(t/d*10**k)/10**k).toFixed(k).replace('.',',');const up=(Math.ceil(t/d*10**k)/10**k).toFixed(k).replace('.',',');
+     return {q:`Làm tròn số ${x.s} đến ${k===1?'hàng phần mười':'hàng phần trăm'}.`,a:fx,opts:U(fx,SH(KHACGT(fx,[tr,up,(t/d).toFixed(k+1).replace('.',','),(Math.round(t/d*10**(k-1))/10**(k-1)).toFixed(Math.max(k-1,0)).replace('.',','),(Math.floor(t/d*10**(k+1))/10**(k+1)).toFixed(k+1).replace('.',',')]))),
+      g:`${x.s} = ${(t/d).toFixed(k+3).replace('.',',')}…\nChữ số ngay sau hàng làm tròn là ${Math.floor(t/d*10**(k+1))%10} ${Math.floor(t/d*10**(k+1))%10>=5?'≥ 5 nên cộng thêm 1 vào hàng làm tròn':'< 5 nên giữ nguyên hàng làm tròn'}.\nKết quả: ${fx}.`}}],
+   [2,()=>{const fs=[];for(let t=0;t<40&&fs.length<4;t++){const h=fs.length===0?1:0,[a,b]=pickF(h),k=R(1,3);const s=(a*k)+'/'+(b*k);if(!fs.some(f=>f[0]===s))fs.push([s,h])}if(fs.length<4)return null;
+     return {q:'Phân số nào sau đây viết được dưới dạng số thập phân hữu hạn?',a:fs[0][0],opts:fs.map(f=>f[0]),g:`Rút gọn phân số rồi xét mẫu: mẫu chỉ có ước nguyên tố 2 và 5 thì viết được dưới dạng số thập phân hữu hạn.\n${fs.map(f=>{const [a,b]=f[0].split('/').map(Number),g=gcd(a,b);return f[0]+' = '+(a/g)+'/'+(b/g)+(f[1]?' (hữu hạn)':' (vô hạn tuần hoàn)')}).join('; ')}.`}}],
+  ],false);}
+
+ /* ---- t7_tgbangnhau: hai tam giác bằng nhau (sửa tận gốc: chỉ sinh bộ ba cạnh thỏa mãn bất đẳng thức tam giác) ---- */
+ {const CAP=[[['A','B','C'],['M','N','P']],[['A','B','C'],['D','E','F']],[['A','B','C'],['A′','B′','C′']],[['M','N','P'],['H','I','K']],[['D','E','F'],['P','Q','R']],[['H','I','K'],['M','N','Q']]];
+  const ba=()=>{for(let k=0;k<60;k++){const a=R(3,10),b=R(3,10),c=R(3,10);if(tgDep(a,b,c))return [a,b,c]}return [5,6,7]};
+  const cap=()=>P(CAP.filter(x=>!x[1][0].includes('′')));
+  const ves=(n1,n2,ab,bc,ca,ex)=>{const S=triS(bc,ca,ab);return TWO([S.A,S.B,S.C],n1,n2,ex)};
+  const old=function(){/* dạng cũ (đề y hệt), nay chỉ sinh tam giác tồn tại */const [ab,bc,ca]=ba(),hoi=P([['MN',ab],['NP',bc],['MP',ca]]);
+   return {q:`Cho ΔABC = ΔMNP với AB = ${ab} cm, BC = ${bc} cm, CA = ${ca} cm. Tính độ dài cạnh ${hoi[0]}.`,a:hoi[1]+' cm',n:hoi[1],fm:z=>z+' cm'}};
+  VA('7','t7_tgbangnhau',.15,[
+   [5,()=>{const [n1,n2]=cap(),[ab,bc,ca]=ba();const S=[[n1[0]+n1[1],n2[0]+n2[1],ab],[n1[1]+n1[2],n2[1]+n2[2],bc],[n1[2]+n1[0],n2[2]+n2[0],ca]];const h=P(S);const v=h[2];
+     return {q:`Cho Δ${n1.join('')} = Δ${n2.join('')} với ${S.map(s=>s[0]+' = '+s[2]+' cm').join(', ')}. Tính độ dài cạnh ${h[1]}.`,a:cm(v),n:v,fm:cm,
+      sp:ves(n1,n2,ab,bc,ca,['l~'+n1[0]+n1[1]+'~'+ab+' cm','l~'+n1[1]+n1[2]+'~'+bc+' cm','l~'+n1[2]+n1[0]+'~'+ca+' cm','l~'+h[1]+'~?']),
+      g:`Δ${n1.join('')} = Δ${n2.join('')} nên các cạnh tương ứng bằng nhau: ${S.map(s=>s[1]+' = '+s[0]).join(', ')}.\nVậy ${h[1]} = ${h[0]} = ${v} cm.`}}],
+   [4,()=>{const [n1,n2]=cap();let x=R(30,100),y=R(30,110);for(let k=0;k<20&&x+y>=160;k++){x=R(30,90);y=R(30,90)}const z=180-x-y;const i=R(0,2);/* biết góc tại 2 đỉnh của Δ1, hỏi góc tương ứng với đỉnh còn lại ở Δ2 */
+     const A=[x,y,z];const kn=[0,1,2].filter(j=>j!==i);
+     return {q:`Cho Δ${n1.join('')} = Δ${n2.join('')}, biết góc ${n1[kn[0]]} = ${A[kn[0]]}°, góc ${n1[kn[1]]} = ${A[kn[1]]}°. Tính số đo góc ${n2[i]}.`,a:A[i]+'°',n:A[i],fm:v=>v+'°',
+      sp:'n09_tg2:'+y+':'+z+':n='+n1.join('')+':mn='+n2.join('')+':'+(kn.map(j=>'g'+j+'='+A[j]+'°').join(':'))+':mg'+i+'=?',
+      g:`Trong Δ${n1.join('')}: góc ${n1[i]} = 180° – ${A[kn[0]]}° – ${A[kn[1]]}° = ${A[i]}°.\nΔ${n1.join('')} = Δ${n2.join('')} nên góc ${n2[i]} = góc ${n1[i]} = ${A[i]}°.`}}],
+   [3,()=>{const [n1,n2]=cap(),[ab,bc,ca]=ba(),p=ab+bc+ca;return {q:`Cho Δ${n1.join('')} = Δ${n2.join('')}. Biết ${n1[0]}${n1[1]} = ${ab} cm, ${n2[1]}${n2[2]} = ${bc} cm, ${n1[0]}${n1[2]} = ${ca} cm. Tính chu vi tam giác ${n2.join('')}.`,a:cm(p),n:p,fm:cm,
+     sp:ves(n1,n2,ab,bc,ca,['l~'+n1[0]+n1[1]+'~'+ab+' cm','l~'+n2[1]+n2[2]+'~'+bc+' cm','l~'+n1[2]+n1[0]+'~'+ca+' cm']),
+     g:`Δ${n1.join('')} = Δ${n2.join('')} ⇒ ${n2[0]}${n2[1]} = ${n1[0]}${n1[1]} = ${ab} cm, ${n2[0]}${n2[2]} = ${n1[0]}${n1[2]} = ${ca} cm.\nChu vi Δ${n2.join('')}: ${ab} + ${bc} + ${ca} = ${p} (cm).`}}],
+   [3,()=>{const [n1,n2]=cap(),[ab,bc,ca]=ba(),i=R(0,2),j=(i+1)%3;const r=n2[i]+n2[j];
+     return {q:`Cho Δ${n1.join('')} = Δ${n2.join('')}. Cạnh tương ứng với cạnh ${n1[i]}${n1[j]} là cạnh nào?`,a:r,opts:U(r,SH([n2[j]+n2[(j+1)%3],n2[(j+1)%3]+n2[i],n2[i]+n1[j]])),sp:ves(n1,n2,ab,bc,ca),
+      g:`Viết theo thứ tự đỉnh tương ứng: ${n1[0]} ↔ ${n2[0]}, ${n1[1]} ↔ ${n2[1]}, ${n1[2]} ↔ ${n2[2]}.\nCạnh ${n1[i]}${n1[j]} tương ứng với cạnh ${r}.`}}],
+   [2,()=>{const [n1,n2]=cap(),[ab,bc,ca]=ba();const ST=[[`${n1[0]}${n1[1]} = ${n2[0]}${n2[1]}`,true],[`${n1[1]}${n1[2]} = ${n2[0]}${n2[2]}`,false],[`góc ${n1[1]} = góc ${n2[1]}`,true],[`góc ${n1[0]} = góc ${n2[2]}`,false],[`${n1[2]}${n1[0]} = ${n2[2]}${n2[0]}`,true],[`Δ${n1[1]}${n1[0]}${n1[2]} = Δ${n2[1]}${n2[0]}${n2[2]}`,true],[`Δ${n1[1]}${n1[0]}${n1[2]} = Δ${n2[0]}${n2[1]}${n2[2]}`,false]];const s=P(ST);
+     return {q:`Cho Δ${n1.join('')} = Δ${n2.join('')}. Khẳng định "${s[0]}" đúng hay sai?`,a:s[1]?'Đúng':'Sai',opts:DS.slice(),sp:ves(n1,n2,ab,bc,ca),
+      g:`Các đỉnh tương ứng: ${n1[0]} ↔ ${n2[0]}, ${n1[1]} ↔ ${n2[1]}, ${n1[2]} ↔ ${n2[2]}.\nĐối chiếu: khẳng định "${s[0]}" là ${s[1]?'đúng':'sai'}.`}}],
+  ],true,null,old);}
+
+ /* ---- t7_tgvuongbang: các trường hợp bằng nhau của tam giác vuông ---- */
+ {const TV=[['A','B','C'],['D','E','F'],['M','N','P'],['H','I','K'],['O','P','Q']];
+  const CASE=['cạnh huyền – cạnh góc vuông','cạnh huyền – góc nhọn','hai cạnh góc vuông','cạnh góc vuông – góc nhọn kề'];
+  const hai=()=>{for(let k=0;k<30;k++){const [a,b]=SH(TV).slice(0,2);if(!a.some(z=>b.includes(z)))return [a,b]}return [TV[0],TV[2]]};
+  VA('7','t7_tgvuongbang',.12,[
+   [4,()=>{const n=P(TV),x=R(15,75),i=R(1,2),j=3-i;return {q:`Tam giác ${n.join('')} vuông tại ${n[0]} có góc ${n[i]} = ${x}°. Tính số đo góc ${n[j]}.`,a:(90-x)+'°',n:90-x,fm:z=>z+'°',sp:'n09_tg:'+(i===1?x:90-x)+':'+(i===1?90-x:x)+':n='+n.join('')+':v0:g'+i+'='+x+'°:g'+j+'=?',
+     g:`Trong tam giác vuông, hai góc nhọn phụ nhau: góc ${n[1]} + góc ${n[2]} = 90°.\nGóc ${n[j]} = 90° – ${x}° = ${90-x}°.`}}],
+   [4,()=>{const [n1,n2]=hai();const t=R(0,3);const b=R(3,8),c=R(3,8);const F=[[0,0],[b*1.0,0],[0,c]];
+     /* đỉnh 0 vuông; cạnh góc vuông 01, 02; cạnh huyền 12 */
+     const ex=['v~'+n1[1]+n1[0]+n1[2],'v~'+n2[1]+n2[0]+n2[2]];let gt;
+     if(t===0){ex.push('k~'+n1[1]+n1[2]+'~1','k~'+n2[1]+n2[2]+'~1','k~'+n1[0]+n1[1]+'~2','k~'+n2[0]+n2[1]+'~2');gt=`${n1[1]}${n1[2]} = ${n2[1]}${n2[2]}, ${n1[0]}${n1[1]} = ${n2[0]}${n2[1]}`}
+     else if(t===1){ex.push('k~'+n1[1]+n1[2]+'~1','k~'+n2[1]+n2[2]+'~1','g~'+n1[0]+n1[1]+n1[2]+'~1','g~'+n2[0]+n2[1]+n2[2]+'~1');gt=`${n1[1]}${n1[2]} = ${n2[1]}${n2[2]}, góc ${n1[1]} = góc ${n2[1]}`}
+     else if(t===2){ex.push('k~'+n1[0]+n1[1]+'~1','k~'+n2[0]+n2[1]+'~1','k~'+n1[0]+n1[2]+'~2','k~'+n2[0]+n2[2]+'~2');gt=`${n1[0]}${n1[1]} = ${n2[0]}${n2[1]}, ${n1[0]}${n1[2]} = ${n2[0]}${n2[2]}`}
+     else{ex.push('k~'+n1[0]+n1[1]+'~1','k~'+n2[0]+n2[1]+'~1','g~'+n1[0]+n1[1]+n1[2]+'~1','g~'+n2[0]+n2[1]+n2[2]+'~1');gt=`${n1[0]}${n1[1]} = ${n2[0]}${n2[1]}, góc ${n1[1]} = góc ${n2[1]}`}
+     return {q:`Hai tam giác ${n1.join('')} vuông tại ${n1[0]} và ${n2.join('')} vuông tại ${n2[0]} có ${gt} (như hình). Hai tam giác này bằng nhau theo trường hợp nào?`,a:CASE[t],opts:CASE.slice(),sp:TWO(F,n1,n2,ex),
+      g:`${t===0?`${n1[1]}${n1[2]}, ${n2[1]}${n2[2]} là cạnh huyền; ${n1[0]}${n1[1]}, ${n2[0]}${n2[1]} là cạnh góc vuông.`:t===1?`${n1[1]}${n1[2]}, ${n2[1]}${n2[2]} là cạnh huyền; góc ${n1[1]}, góc ${n2[1]} là góc nhọn.`:t===2?`Các cạnh bằng nhau đều là cạnh góc vuông.`:`${n1[0]}${n1[1]} là cạnh góc vuông, góc ${n1[1]} là góc nhọn kề cạnh đó.`}\nVậy Δ${n1.join('')} = Δ${n2.join('')} (${CASE[t]}).`}}],
+   [4,()=>{const [n1,n2]=hai();const tr=P([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]]);const [b,c,h]=tr;const ask=R(0,2);
+     const cho=[`${n1[0]}${n1[1]} = ${b} cm`,`${n1[0]}${n1[2]} = ${c} cm`,`${n1[1]}${n1[2]} = ${h} cm`];const hoi=[n2[0]+n2[1],n2[0]+n2[2],n2[1]+n2[2]][ask],v=[b,c,h][ask];
+     return {q:`Cho Δ${n1.join('')} vuông tại ${n1[0]} và Δ${n2.join('')} vuông tại ${n2[0]} bằng nhau (Δ${n1.join('')} = Δ${n2.join('')}). Biết ${cho.join(', ')}. Tính ${hoi}.`,a:cm(v),n:v,fm:cm,
+      sp:TWO([[0,0],[b,0],[0,c]],n1,n2,['v~'+n1[1]+n1[0]+n1[2],'v~'+n2[1]+n2[0]+n2[2],'l~'+n1[0]+n1[1]+'~'+b+' cm','l~'+n1[0]+n1[2]+'~'+c+' cm','l~'+n1[1]+n1[2]+'~'+h+' cm','l~'+hoi+'~?']),
+      g:`Δ${n1.join('')} = Δ${n2.join('')} nên các cạnh tương ứng bằng nhau.\n${hoi} = ${[n1[0]+n1[1],n1[0]+n1[2],n1[1]+n1[2]][ask]} = ${v} cm.`}}],
+   [3,()=>{const [n1,n2]=hai();const x=R(20,70);return {q:`Cho Δ${n1.join('')} vuông tại ${n1[0]} bằng Δ${n2.join('')} vuông tại ${n2[0]}. Biết góc ${n1[1]} = ${x}°. Tính góc ${n2[2]}.`,a:(90-x)+'°',n:90-x,fm:z=>z+'°',
+     sp:'n09_tg2:'+x+':'+(90-x)+':n='+n1.join('')+':v0:g1='+x+'°:mn='+n2.join('')+':mv0:mg2=?',g:`Δ${n1.join('')} = Δ${n2.join('')} ⇒ góc ${n2[1]} = góc ${n1[1]} = ${x}°.\nTrong Δ${n2.join('')} vuông tại ${n2[0]}: góc ${n2[2]} = 90° – ${x}° = ${90-x}°.`}}],
+   [3,()=>{const [n1,n2]=hai();const t=R(0,2);const cho=[`${n1[1]}${n1[2]} = ${n2[1]}${n2[2]}`,`${n1[0]}${n1[1]} = ${n2[0]}${n2[1]}`,`${n1[1]}${n1[2]} = ${n2[1]}${n2[2]}`][t];
+     const can=[[`${n1[0]}${n1[1]} = ${n2[0]}${n2[1]}`,CASE[0]],[`${n1[0]}${n1[2]} = ${n2[0]}${n2[2]}`,CASE[2]],[`góc ${n1[1]} = góc ${n2[1]}`,CASE[1]]][t];
+     const w=[`góc ${n1[0]} = góc ${n2[0]}`,`${n1[1]}${n1[2]} = ${n2[0]}${n2[1]}`,`góc ${n1[1]} = góc ${n2[2]}`,`${n1[0]}${n1[1]} = ${n2[0]}${n2[2]}`];
+     return {q:`Hai tam giác ${n1.join('')} vuông tại ${n1[0]} và ${n2.join('')} vuông tại ${n2[0]} có ${cho}. Cần thêm điều kiện nào để Δ${n1.join('')} = Δ${n2.join('')} theo trường hợp ${can[1]}?`,a:can[0],opts:U(can[0],SH(w)),
+      sp:TWO([[0,0],[R(4,7),0],[0,R(3,6)]],n1,n2,['v~'+n1[1]+n1[0]+n1[2],'v~'+n2[1]+n2[0]+n2[2]]),g:`Trường hợp ${can[1]}: cần ${can[1].replace('–','và')} tương ứng bằng nhau.\nĐã có ${cho}, cần thêm ${can[0]}.`}}],
+  ],true);}
+
+ /* ---- t7_thuthap: thu thập và phân loại dữ liệu ---- */
+ {const BO=[['nhóm máu',['A','B','AB','O']],['loại quả yêu thích',['cam','táo','xoài','nho']],['phương tiện đến trường',['xe đạp','đi bộ','xe buýt','xe máy']],['môn thể thao yêu thích',['bóng đá','cầu lông','bơi','cờ vua']],['màu sắc yêu thích',['đỏ','xanh','vàng','tím']],['xếp loại học tập',['Tốt','Khá','Đạt','Chưa đạt']],['cỡ áo',['S','M','L','XL']]];
+  const DL=[['Chiều cao (cm) của các bạn trong lớp','định lượng'],['Cân nặng (kg) của học sinh','định lượng'],['Số anh chị em ruột của mỗi bạn','định lượng'],['Nhiệt độ trung bình các ngày trong tuần','định lượng'],['Số điểm kiểm tra Toán của học sinh','định lượng'],['Thời gian tự học mỗi ngày (phút)','định lượng'],['Số sách mỗi bạn đọc trong tháng','định lượng'],
+   ['Màu sắc yêu thích của các bạn','định tính'],['Môn học yêu thích','định tính'],['Nơi sinh của học sinh','định tính'],['Loại nhạc cụ các bạn chơi','định tính'],['Xếp loại hạnh kiểm','định tính'],['Tên các loài hoa trong vườn trường','định tính'],['Phương tiện đến trường','định tính']];
+  const day=(ks,n)=>{const a=[];for(let i=0;i<n;i++)a.push(P(ks));for(const k of ks)if(!a.includes(k))a[R(0,n-1)]=k;return a};
+  /* dạng cũ ghi nhóm máu "C" (không có nhóm máu C) → đổi thành nhóm O */
+  const T7S=G('7','t7_thuthap'),T7O=T7S&&T7S.gen,T7G=T7O?function(){const o=T7O.call(this);if(o&&typeof o.q==='string')o.q=o.q.replace(/(^|[\s,:])C(?=[,?.\s]|$)/g,'$1O');return o}:null;
+  VA('7','t7_thuthap',.1,[
+   [5,()=>{const b=P(BO),n=R(10,16),a=day(b[1],n),c=P(b[1]),v=a.filter(x=>x===c).length;return {q:`Khảo sát ${b[0]} của một nhóm bạn, thu được dãy dữ liệu: ${a.join(', ')}. Có bao nhiêu bạn chọn "${c}"?`,a:String(v),n:v,
+     g:`Đếm số lần "${c}" xuất hiện trong dãy: ${v} lần.\nVậy có ${v} bạn.`}}],
+   [4,()=>{const b=P(BO),n=R(10,16);let a,cnt;for(let t=0;t<30;t++){a=day(b[1],n);cnt=b[1].map(k=>a.filter(x=>x===k).length);const m=Math.max(...cnt);if(cnt.filter(x=>x===m).length===1)break}const m=Math.max(...cnt),r=b[1][cnt.indexOf(m)];
+     return {q:`Khảo sát ${b[0]} của một nhóm bạn, thu được dãy dữ liệu: ${a.join(', ')}. Lựa chọn nào được nhiều bạn chọn nhất?`,a:r,opts:U(r,SH(b[1])),g:`Đếm số lần xuất hiện: ${b[1].map((k,i)=>k+': '+cnt[i]).join('; ')}.\nNhiều nhất là "${r}" (${m} bạn).`}}],
+   [4,()=>{const d=P(DL);return {q:`Dữ liệu "${d[0]}" là dữ liệu định tính hay định lượng?`,a:d[1],opts:['định tính','định lượng'],g:d[1]==='định lượng'?`Dữ liệu được biểu diễn bằng số thực (số đo, số đếm) ⇒ dữ liệu định lượng.`:`Dữ liệu không phải là số, mà là tên gọi, tính chất hoặc phân loại ⇒ dữ liệu định tính.`}}],
+   [3,()=>{const xs=SH(DL).slice(0,4),t=R(0,1),k=t?'định lượng':'định tính';const r=xs.find(x=>x[1]===k);if(!r)return null;if(xs.filter(x=>x[1]===k).length!==1)return null;
+     return {q:`Trong các dữ liệu sau, dữ liệu nào là dữ liệu ${k}?`,a:r[0],opts:xs.map(x=>x[0]),g:`${r[0]}: ${k==='định lượng'?'là số (số đo, số đếm)':'không phải là số'} ⇒ dữ liệu ${k}.\nCác dữ liệu còn lại là dữ liệu ${t?'định tính':'định lượng'}.`}}],
+   [3,()=>{const b=P(BO),n=R(5,8),hs=SH(NG).slice(0,n);const a=hs.map(()=>P(b[1]));const T=R(n+1,n+4),loai=R(0,1);
+     if(loai){const v=T-n;return {q:`Lớp có ${T} học sinh được hỏi về ${b[0]}. Bạn lớp trưởng ghi được ý kiến của ${n} bạn: ${hs.map((h,i)=>h+' – '+a[i]).join('; ')}. Còn bao nhiêu bạn chưa được ghi ý kiến?`,a:String(v),n:v,g:`Số bạn chưa được ghi: ${T} – ${n} = ${v}.`}}
+     const c=P(b[1]),v=a.filter(x=>x===c).length;return {q:`Kết quả hỏi ${b[0]} của ${n} bạn: ${hs.map((h,i)=>h+' – '+a[i]).join('; ')}. Có bao nhiêu bạn chọn "${c}"?`,a:String(v),n:v,g:`Các bạn chọn "${c}": ${hs.filter((h,i)=>a[i]===c).join(', ')||'không có'}.\nCó ${v} bạn.`}}],
+   [2,()=>{const tong=R(30,45),ks=['Tốt','Khá','Đạt','Chưa đạt'];let v=ks.map(()=>R(2,15));const s=v.reduce((a,b)=>a+b,0);const hop=R(0,1);if(hop){const d=tong-s+v[3];if(d<0)return null;v[3]=d}const S=v.reduce((a,b)=>a+b,0);
+     return {q:`Lớp 7A có ${tong} học sinh. Bảng kết quả học tập ghi: ${ks.map((k,i)=>k+': '+v[i]).join('; ')}. Dữ liệu này có hợp lí không?`,a:S===tong?'Có':'Không',opts:CK.slice(),g:`Tổng số học sinh trong bảng: ${v.join(' + ')} = ${S}.\n${S===tong?`Bằng sĩ số ${tong} ⇒ hợp lí.`:`Khác sĩ số ${tong} ⇒ không hợp lí.`}`}}],
+  ],false,null,T7G);}
+
+ /* ---- t7_bdquat: biểu đồ hình quạt tròn ---- */
+ {const CD=[['Môn thể thao yêu thích',['Bóng đá','Cầu lông','Bơi','Cờ vua','Bóng rổ']],['Loại quả yêu thích',['Cam','Táo','Xoài','Chuối','Nho']],['Phương tiện đến trường',['Xe đạp','Đi bộ','Xe buýt','Bố mẹ đưa']],['Xếp loại học tập',['Tốt','Khá','Đạt','Chưa đạt']],['Thể loại sách yêu thích',['Truyện','Khoa học','Lịch sử','Thơ']],['Chi tiêu gia đình',['Ăn uống','Học tập','Đi lại','Tiết kiệm','Khác']]];
+  const mk=()=>{const c=P(CD),k=R(3,Math.min(5,c[1].length)),ks=SH(c[1]).slice(0,k);let ps;for(let t=0;t<50;t++){ps=ks.map(()=>R(1,8)*5);const s=ps.reduce((a,b)=>a+b,0);const d=100-s+ps[k-1];if(d>=5&&d<=60){ps[k-1]=d;if(new Set(ps).size===k)return {c,ks,ps}}}return null};
+  const IM=(ks,ps,q)=>'bdtron:'+ks.map((k,i)=>k+'='+(i===q?'?':ps[i])).join(',');
+  VA('7','t7_bdquat',.1,[
+   [4,()=>{const d=mk();if(!d)return null;const {c,ks,ps}=d,i=R(0,ks.length-1);return {q:`Biểu đồ hình quạt tròn biểu diễn "${c[0]}". Phần "${ks[i]}" (ghi ?) chiếm bao nhiêu phần trăm?`,a:ps[i]+'%',n:ps[i],fm:z=>z+'%',sp:IM(ks,ps,i),
+     g:`Tổng các phần của biểu đồ là 100%.\n"${ks[i]}": 100% – (${ps.filter((_,j)=>j!==i).map(x=>x+'%').join(' + ')}) = ${ps[i]}%.`}}],
+   [4,()=>{const d=mk();if(!d)return null;const {c,ks,ps}=d,i=R(0,ks.length-1),T=P([40,60,80,100,120,200,400,500]);const v=T*ps[i]/100;if(v%1)return null;const dv=/Chi tiêu/.test(c[0])?['triệu đồng (tổng '+T/10+' triệu)',0]:null;if(dv)return null;
+     return {q:`Biểu đồ hình quạt tròn biểu diễn "${c[0]}" của ${T} học sinh. Có bao nhiêu học sinh chọn "${ks[i]}"?`,a:String(v),n:v,sp:IM(ks,ps),g:`"${ks[i]}" chiếm ${ps[i]}%.\nSố học sinh: ${T} · ${ps[i]}% = ${T} · ${ps[i]} : 100 = ${v}.`}}],
+   [3,()=>{const d=mk();if(!d)return null;const {c,ks,ps}=d,i=R(0,ks.length-1),v=ps[i]*3.6;return {q:`Trong biểu đồ hình quạt tròn "${c[0]}", hình quạt "${ks[i]}" có góc ở tâm bằng bao nhiêu độ?`,a:so(v)+'°',n:v,fm:z=>so(z)+'°',sp:IM(ks,ps),
+     g:`Cả hình tròn (100%) ứng với 360°, nên 1% ứng với 3,6°.\n"${ks[i]}" chiếm ${ps[i]}% ⇒ góc ở tâm: ${ps[i]} · 3,6° = ${so(v)}°.`}}],
+   [3,()=>{const d=mk();if(!d)return null;const {c,ks,ps}=d,t=R(0,1),m=t?Math.max(...ps):Math.min(...ps),r=ks[ps.indexOf(m)];return {q:`Quan sát biểu đồ hình quạt tròn "${c[0]}". Mục nào chiếm tỉ lệ ${t?'lớn':'nhỏ'} nhất?`,a:r,opts:U(r,SH(ks)),sp:IM(ks,ps),
+     g:`So sánh các tỉ lệ: ${ks.map((k,i)=>k+' '+ps[i]+'%').join('; ')}.\n${t?'Lớn':'Nhỏ'} nhất là "${r}" (${m}%).`}}],
+   [3,()=>{const d=mk();if(!d)return null;const {c,ks,ps}=d;const [i,j]=SH([...ks.keys()]).slice(0,2);const T=P([200,400,500,1000]);const v=Math.abs(ps[i]-ps[j])*T/100;if(v%1||v===0)return null;const [x,y]=ps[i]>ps[j]?[i,j]:[j,i];
+     return {q:`Biểu đồ hình quạt tròn "${c[0]}" của ${T} người. Số người chọn "${ks[x]}" nhiều hơn số người chọn "${ks[y]}" là bao nhiêu?`,a:String(v),n:v,sp:IM(ks,ps),g:`Chênh lệch tỉ lệ: ${ps[x]}% – ${ps[y]}% = ${ps[x]-ps[y]}%.\nSố người: ${T} · ${ps[x]-ps[y]} : 100 = ${v}.`}}],
+  ],true);}
+
+ /* ---- t7_chiada1: phép chia đa thức một biến ---- */
+ {const SP=e=>e===0?'':e===1?'x':'x'+sp(e);
+  const PX=cs=>{/* cs: [[hệ số, mũ]] */let s='';for(const [c,e] of cs){if(!c)continue;const a=Math.abs(c),b=(a===1&&e>0?'':String(a))+SP(e);s+=s?(c<0?' – ':' + ')+b:(c<0?'–':'')+b}return s||'0'};
+  const MN=(c,e)=>PX([[c,e]]);const par=t=>/^–/.test(t)?'('+t+')':t;const sz7=x=>x<0?'–'+(-x):String(x);
+  const old=function(){const c=P([2,3,4]),m=R(1,4),n2=R(1,4);return {q:`Thực hiện phép chia: (${c*m}x³ + ${c*n2}x²) : (${c}x).`,a:PX([[m,2],[n2,1]]),opts:U(PX([[m,2],[n2,1]]),SH([PX([[m,3],[n2,2]]),PX([[c*m,2],[c*n2,1]]),PX([[m,2],[n2,0]]),PX([[m+1,2],[n2,1]])]))}};
+  VA('7','t7_chiada1',.12,[
+   [4,()=>{const a=P([-6,-5,-4,-3,-2,2,3,4,5,6,7,8]),e=R(1,4),b=P([-4,-3,-2,-1,1,2,3,4]),f=R(0,Math.min(e,3)),A=a*b,E=e+f,r=MN(a,e);
+     return {q:`Thực hiện phép chia: ${par(MN(A,E))} : ${par(MN(b,f))}.`,a:r,opts:U(r,SH([MN(-a,e),MN(a,E+f),MN(A,e),MN(a,e+1),MN(a,Math.max(e-1,0))])),g:`Chia hệ số cho hệ số, lũy thừa của x cho lũy thừa của x (xᵐ : xⁿ = xᵐ⁻ⁿ):\n(${MN(A,E)}) : (${MN(b,f)}) = [${sz7(A)} : ${par(sz7(b))}] · ${f?`(${SP(E)} : ${SP(f)})`:SP(E)} = ${r}.`}}],
+   [5,()=>{const c=P([-3,-2,2,3,4,5]),f=R(1,2),k=R(2,3);const qs=[];for(let i=0;i<k;i++)qs.push([P([-5,-4,-3,-2,-1,1,2,3,4,5]),R(0,3)]);const es=[...new Set(qs.map(z=>z[1]))];if(es.length!==k)return null;qs.sort((a,b)=>b[1]-a[1]);
+     const A=qs.map(([q,e])=>[q*c,e+f]),r=PX(qs);return {q:`Thực hiện phép chia: (${PX(A)}) : ${par(MN(c,f))}.`,a:r,opts:U(r,SH([PX(qs.map(([q,e])=>[q,e+1])),PX(qs.map(([q,e])=>[-q,e])),PX(qs.map(([q,e],i)=>[i?q:q*c,e])),PX(qs.map(([q,e],i)=>[i===k-1?-q:q,e]))])),
+      g:`Chia từng hạng tử của đa thức cho ${MN(c,f)} rồi cộng các kết quả:\n${A.map(([a,e],i)=>`(${MN(a,e)}) : (${MN(c,f)}) = ${MN(qs[i][0],qs[i][1])}`).join('\n')}\nVậy kết quả là ${r}.`}}],
+   [4,()=>{let p=P([-5,-4,-3,-2,-1,1,2,3,4,5]),q=P([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);const B=[[1,2],[p+q,1],[p*q,0]],D=PX([[1,1],[p,0]]),r=PX([[1,1],[q,0]]);
+     return {q:`Thực hiện phép chia: (${PX(B)}) : (${D}).`,a:r,opts:U(r,SH([PX([[1,1],[-q,0]]),PX([[1,1],[p,0]]),PX([[1,1],[p+q,0]]),PX([[1,2],[q,0]])])),
+      g:`Đặt phép chia: x² : x = x; x · (${D}) = ${PX([[1,2],[p,1]])}.\nLấy (${PX(B)}) – (${PX([[1,2],[p,1]])}) = ${PX([[q,1],[p*q,0]])}.\n${MN(q,1)} : x = ${so(q)}; ${q<0?'('+so(q)+')':q} · (${D}) = ${PX([[q,1],[p*q,0]])}; dư 0.\nVậy (${PX(B)}) : (${D}) = ${r}.`}}],
+   [3,()=>{const a=P([-3,-2,-1,1,2,3]),b=P([-4,-3,-2,2,3,4]),c=P([-5,-3,-1,1,2,4,5]);const r0=a*a+b*a+c;const T=PX([[1,2],[b,1],[c,0]]),D=PX([[1,1],[-a,0]]);
+     return {q:`Tìm số dư khi chia đa thức ${T} cho ${D}.`,a:so(r0),n:r0,fm:so,g:`Chia ${T} cho ${D} được thương ${PX([[1,1],[a+b,0]])}.\n(${D})(${PX([[1,1],[a+b,0]])}) = ${PX([[1,2],[b,1],[-a*(a+b),0]])}.\nSố dư: ${so(c)} – (${so(-a*(a+b))}) = ${so(r0)}.\n(Kiểm tra: thay x = ${so(a)} vào đa thức: ${so(a*a)} + ${b*a<0?'('+so(b*a)+')':so(b*a)} + ${c<0?'('+so(c)+')':so(c)} = ${so(r0)}.)`}}],
+   [3,()=>{const a=P([2,3,4,5,6]),k=R(1,3),m=R(2,6),B=PX([[a*m,k+2],[a*(m-1),k+1]]);const r=PX([[m,2],[m-1,1]]);return {q:`Tìm đa thức Q(x), biết Q(x) · ${a}x${k===1?'':sp(k)} = ${B}.`,a:'Q(x) = '+r,opts:U('Q(x) = '+r,SH(['Q(x) = '+PX([[m,3],[m-1,2]]),'Q(x) = '+PX([[a*m,2],[a*(m-1),1]]),'Q(x) = '+PX([[m,1],[m-1,0]]),'Q(x) = '+PX([[m,2],[m-1,0]])])),
+     g:`Q(x) = (${B}) : ${a}x${k===1?'':sp(k)}\n= ${a*m}x${sp(k+2)} : ${a}x${k===1?'':sp(k)} + ${a*(m-1)}x${sp(k+1)} : ${a}x${k===1?'':sp(k)}\n= ${r}.`}}],
+  ],false,null,old);}
+
+ /* ---- t7_biencolam: làm quen với biến cố ---- */
+ {const KQ=['chắc chắn','không thể','ngẫu nhiên'];
+  const XX=[['số chấm không vượt quá 6',0],['số chấm nhỏ hơn 7',0],['số chấm lớn hơn 0',0],['số chấm bằng 7',1],['số chấm lớn hơn 6',1],['số chấm bằng 0',1],['số chấm là 5',2],['số chấm là số chẵn',2],['số chấm là số nguyên tố',2],['số chấm chia hết cho 3',2],['số chấm lớn hơn 4',2],['số chấm là số có hai chữ số',1],['số chấm là số tự nhiên khác 0',0]];
+  const LYK=['Biến cố luôn xảy ra khi thực hiện phép thử ⇒ biến cố chắc chắn.','Biến cố không bao giờ xảy ra ⇒ biến cố không thể.','Biến cố có thể xảy ra, cũng có thể không xảy ra ⇒ biến cố ngẫu nhiên.'];
+  VA('7','t7_biencolam',.1,[
+   [3,()=>{const e=P(XX);return {q:`Gieo một con xúc xắc 6 mặt. Biến cố "Gieo được mặt có ${e[0]}" là biến cố loại nào?`,a:KQ[e[1]],opts:KQ.slice(),sp:'b31_xucxac',g:`Số chấm có thể là 1, 2, 3, 4, 5, 6.\n${LYK[e[1]]}`}}],
+   [5,()=>{const d=R(0,9),x=R(0,9);if(d+x<1)return null;const m=P(['đỏ','xanh']);const c=m==='đỏ'?d:x,o=m==='đỏ'?x:d;const t=c===0?1:o===0?0:2;
+     return {q:`Một hộp ${d&&x?`có ${d} quả bóng đỏ và ${x} quả bóng xanh`:d?`chỉ có ${d} quả bóng đỏ`:`chỉ có ${x} quả bóng xanh`}. Lấy ngẫu nhiên 1 quả. Biến cố "Lấy được quả bóng màu ${m}" là biến cố loại nào?`,a:KQ[t],opts:KQ.slice(),sp:'b28_hop:'+d+':'+x,g:`Hộp có ${d} bóng đỏ, ${x} bóng xanh; lấy được bóng ${m} khi trong hộp có bóng ${m}.\n${LYK[t]}`}}],
+   [4,()=>{const n=R(5,12),k=R(0,5);let t,ev;if(k===0){const a=R(n,n+5);ev=`số ghi trên thẻ không vượt quá ${a}`;t=0}else if(k===1){const a=R(n,n+5);ev=`số ghi trên thẻ lớn hơn ${a}`;t=1}else if(k===2){ev='số ghi trên thẻ là số chẵn';t=2}else if(k===3){const a=R(2,n-1);ev=`số ghi trên thẻ nhỏ hơn ${a}`;t=2}else if(k===4){ev='số ghi trên thẻ là số tự nhiên khác 0';t=0}else{ev='số ghi trên thẻ bằng 0';t=1}
+     return {q:`Trong hộp có ${n} tấm thẻ ghi các số 1, 2, …, ${n}. Rút ngẫu nhiên 1 thẻ. Biến cố "${ev[0].toUpperCase()+ev.slice(1)}" là biến cố loại nào?`,a:KQ[t],opts:KQ.slice(),sp:'b34_the:'+n,g:`Số ghi trên thẻ có thể là 1, 2, …, ${n}.\n${LYK[t]}`}}],
+   [3,()=>{const n=R(3,8),M=['đỏ','xanh dương','xanh lá','vàng','cam','tím','hồng','nâu'].slice(0,n),k=R(0,2);const ev=k===0?`Lấy được quả bóng màu ${P(M)}`:k===1?`Lấy được quả bóng màu ${P(['đen','trắng','bạc'])}`:'Lấy được một quả bóng có màu trong các màu '+M.join(', ');const t=k===0?2:k===1?1:0;
+     return {q:`Trong hộp có ${n} quả bóng màu ${M.join(', ')} (mỗi màu một quả). Lấy ngẫu nhiên 1 quả. Biến cố "${ev}" là biến cố loại nào?`,a:KQ[t],opts:KQ.slice(),sp:'b31_hop:'+n,g:LYK[t]}}],
+   [5,()=>{const n=R(5,12),[t,ds]=CARDEV(n);const k=ds.length===0?1:ds.length===n?0:2;return {q:`Trong hộp có ${n} tấm thẻ ghi các số 1, 2, …, ${n}. Rút ngẫu nhiên 1 thẻ. Biến cố "Số ghi trên thẻ ${t}" là biến cố loại nào?`,a:KQ[k],opts:KQ.slice(),sp:'b34_the:'+n,
+     g:`Số ghi trên thẻ có thể là 1, 2, …, ${n}; ${ds.length?'các số '+t+' là '+ds.join(', '):'không có số nào '+t}.\n${LYK[k]}`}}],
+   [1,()=>{const E=[['Ngày mai trời mưa',2],['Mặt Trời mọc ở hướng Tây',1],['Tháng Hai năm sau có 30 ngày',1],['Một năm có 12 tháng',0],['Tung đồng xu được mặt sấp',2],['Một tuần có 7 ngày',0]],e=P(E);return {q:`Biến cố "${e[0]}" là biến cố loại nào?`,a:KQ[e[1]],opts:KQ.slice(),g:LYK[e[1]]}}],
+  ],false);}
+
+ /* ---- t7_trongtam: trọng tâm tam giác ---- */
+ {const S6=[['AM','AG',2/3],['AM','GM',1/3],['AG','AM',3/2],['AG','GM',1/2],['GM','AG',2],['GM','AM',3]];
+  /* tam giác bất kì, trung tuyến từ đỉnh V tới trung điểm T của cạnh đối, trọng tâm G (vẽ n11_h) */
+  const TT=()=>{const n=TEN(3,'ABCDEFHIKQRS');let a=R(5,9),b=R(4,8),c=R(4,8);for(let t=0;t<30&&!tgDep(a,b,c);t++){a=R(5,9);b=R(4,8);c=R(4,8)}if(!tgDep(a,b,c))return null;const S=triS(a,b,c);
+   const pts={[n[0]]:S.A,[n[1]]:S.B,[n[2]]:S.C};const vi=R(0,2),V=n[vi],X=n[(vi+1)%3],Y=n[(vi+2)%3],T=P(['M','N','P']);const PX=pts[X],PY=pts[Y],PV=pts[V];
+   pts[T]=[(PX[0]+PY[0])/2,(PX[1]+PY[1])/2];pts.G=[(S.A[0]+S.B[0]+S.C[0])/3,(S.A[1]+S.B[1]+S.C[1])/3];return {n,V,X,Y,T,pts}};
+  const VT=(o,ex)=>'n11_h:'+Object.keys(o.pts).map(k=>k+'='+r3(o.pts[k][0])+','+r3(o.pts[k][1])).join(';')+'|'+[`s~${o.n[0]}${o.n[1]}`,`s~${o.n[1]}${o.n[2]}`,`s~${o.n[2]}${o.n[0]}`,`s~${o.V}${o.T}`,`k~${o.X}${o.T}~1`,`k~${o.T}${o.Y}~1`,'o~G~1,0.2'].concat(ex||[]).join(';');
+  VA('7','t7_trongtam',.1,[
+   [4,()=>{const s=P(S6),u=R(2,9),am=3*u*P([1,1,1,0.5]);const V={AM:am,AG:am*2/3,GM:am/3};if(V.GM%0.5)return null;const cho=s[0],hoi=s[1];
+     const lb={am:'',ag:'',gm:''};lb[cho.toLowerCase()]=so(V[cho])+' cm';lb[hoi.toLowerCase()]='?';const spx='n10_trongtam:'+Object.keys(lb).filter(k=>lb[k]).map(k=>k+'='+lb[k]).join(':');
+     const ct={AM:'AG = 2/3 AM, GM = 1/3 AM',AG:'AG = 2/3 AM ⇒ AM = 3/2 AG; GM = AG : 2',GM:'GM = 1/3 AM ⇒ AM = 3 · GM; AG = 2 · GM'};
+     return {q:`G là trọng tâm tam giác ABC, AM là đường trung tuyến. Biết ${cho} = ${so(V[cho])} cm. Tính ${hoi}.`,a:cm(V[hoi]),n:V[hoi],fm:cm,sp:spx,g:`Trọng tâm G nằm trên trung tuyến AM và AG = 2/3 AM, GM = 1/3 AM (AG = 2 · GM).\n${ct[cho]}.\n${hoi} = ${({AMAG:'2/3 · AM',AMGM:'1/3 · AM',AGAM:'3/2 · AG',AGGM:'AG : 2',GMAM:'3 · GM',GMAG:'2 · GM'})[cho+hoi].replace(cho,so(V[cho]))} = ${so(V[hoi])} (cm).`}}],
+   [6,()=>{const o=TT();if(!o)return null;const {n,V,X,Y,T}=o;const u=R(2,9)*P([1,1,0.5]),s=P(S6);const val={AM:3*u,AG:2*u,GM:u};const nm=z=>z.replace('A',V).replace('M',T);
+     const cho=s[0],hoi=s[1];if(val[cho]%1&&val[cho]*2%1)return null;
+     return {q:`Cho tam giác ${n.join('')} có trọng tâm G, đường trung tuyến ${V}${T} (${T} là trung điểm của ${X}${Y}). Biết ${nm(cho)} = ${so(val[cho])} cm. Tính ${nm(hoi)}.`,a:cm(val[hoi]),n:val[hoi],fm:cm,
+      sp:VT(o,[`l~${nm(cho)}~${so(val[cho])} cm`,`l~${nm(hoi)}~?`]),g:`G là trọng tâm nên G thuộc trung tuyến ${V}${T} và ${V}G = 2/3 ${V}${T}, G${T} = 1/3 ${V}${T} (${V}G = 2 · G${T}).\n${nm(cho)} = ${so(val[cho])} cm ⇒ ${[['AM',V+T],['AG',V+'G'],['GM','G'+T]].filter(z=>z[0]!==cho).map(z=>z[1]+' = '+so(val[z[0]])+' cm').join(', ')}.\nVậy ${nm(hoi)} = ${so(val[hoi])} cm.`}}],
+   [3,()=>{const o=TT();if(!o)return null;const {n,V,T}=o;const R2=[['AG/AM','2/3'],['GM/AM','1/3'],['AG/GM','2'],['GM/AG','1/2'],['AM/GM','3'],['AM/AG','3/2']],r=P(R2);const nm=z=>z.replace(/A/g,V).replace(/M/g,T);
+     return {q:`Cho G là trọng tâm tam giác ${n.join('')} với đường trung tuyến ${V}${T}. Tỉ số ${nm(r[0])} bằng:`,a:r[1],opts:U(r[1],SH(['2/3','1/3','2','1/2','3','3/2'])),sp:VT(o),
+      g:`Trọng tâm G cách đỉnh ${V} một khoảng bằng 2/3 độ dài trung tuyến ${V}${T}: ${V}G = 2/3 ${V}${T}, G${T} = 1/3 ${V}${T}.\nSuy ra ${nm(r[0])} = ${r[1]}.`}}],
+   [2,()=>{const o=TT();if(!o)return null;const {n,V,T}=o;const ST=[['Trọng tâm của tam giác là giao điểm ba đường trung tuyến',true],[`G${T} = 1/2 ${V}G`,true],[`${V}G = 1/3 ${V}${T}`,false],[`G là trung điểm của ${V}${T}`,false],[`${V}G = 2 · G${T}`,true],['Trọng tâm là giao điểm ba đường phân giác',false],[`${V}${T} = 3 · G${T}`,true]],s=P(ST);
+     return {q:`Cho G là trọng tâm tam giác ${n.join('')}, ${V}${T} là đường trung tuyến. Khẳng định "${s[0]}" đúng hay sai?`,a:s[1]?'Đúng':'Sai',opts:DS.slice(),sp:VT(o),g:`Ba đường trung tuyến cùng đi qua trọng tâm G; ${V}G = 2/3 ${V}${T}, G${T} = 1/3 ${V}${T}, ${V}G = 2 · G${T}.\nKhẳng định là ${s[1]?'đúng':'sai'}.`}}],
+  ],true);}
+
+ /* ---- t7_dongquy: sự đồng quy của ba đường trung trực, ba đường cao (và phân giác, trung tuyến) ---- */
+ {const TC=[['trung trực','cách đều ba đỉnh','trungtruc'],['phân giác','cách đều ba cạnh','phangiac'],['trung tuyến','là trọng tâm','trungtuyen']];
+  /* tam giác nhọn ngẫu nhiên */
+  const NHON=()=>{for(let t=0;t<40;t++){const a=R(6,9),b=R(5,8),c=R(5,8);const gM=Math.max(...[[a,b,c],[b,c,a],[c,a,b]].map(([x,y,z])=>Math.acos((y*y+z*z-x*x)/(2*y*z))*180/Math.PI));if(tgDep(a,b,c)&&gocMin(a,b,c)>=40&&gM<=76)return triS(a,b,c)}return null};
+  const ft=(P0,Q,R0)=>{const dx=R0[0]-Q[0],dy=R0[1]-Q[1],t=((P0[0]-Q[0])*dx+(P0[1]-Q[1])*dy)/(dx*dx+dy*dy);return [Q[0]+t*dx,Q[1]+t*dy]};
+  const COD=(pts,cmd)=>'n11_h:'+Object.keys(pts).map(k=>k+'='+r3(pts[k][0])+','+r3(pts[k][1])).join(';')+'|'+cmd.join(';');
+  VA('7','t7_dongquy',.08,[
+   [2,()=>{const k=P(TC),r=k[1];return {q:`Giao điểm ba đường ${k[0]} của tam giác có tính chất gì?`,a:r,opts:['cách đều ba đỉnh','cách đều ba cạnh','là trọng tâm','là trực tâm'],sp:'n07_dongquy:'+k[2],
+     g:`Ba đường ${k[0]} của tam giác cùng đi qua một điểm; điểm đó ${r}.`}}],
+   [5,()=>{/* giao điểm ba đường trung trực */const n=TEN(3,'ABCDEFHKMNPQR'),S=NHON();if(!S)return null;const O=P(['O','I']);const [A,B,C]=n;const Pa=S.A,Pb=S.B,Pc=S.C;
+     const d=2*(Pa[0]*(Pb[1]-Pc[1])+Pb[0]*(Pc[1]-Pa[1])+Pc[0]*(Pa[1]-Pb[1])),q=p=>p[0]*p[0]+p[1]*p[1];const ox=(q(Pa)*(Pb[1]-Pc[1])+q(Pb)*(Pc[1]-Pa[1])+q(Pc)*(Pa[1]-Pb[1]))/d,oy=(q(Pa)*(Pc[0]-Pb[0])+q(Pb)*(Pa[0]-Pc[0])+q(Pc)*(Pb[0]-Pa[0]))/d;
+     const mid=(u,v)=>[(u[0]+v[0])/2,(u[1]+v[1])/2];const pts={[A]:Pa,[B]:Pb,[C]:Pc,[O]:[ox,oy],_A:mid(Pb,Pc),_B:mid(Pa,Pc),_C:mid(Pa,Pb)};
+     const x=P([R(3,12),R(2,9)+0.5]),cho=P(n),hoi=P(n.filter(z=>z!==cho)),t=R(0,1);
+     const cmd=[`s~${A}${B}`,`s~${B}${C}`,`s~${C}${A}`,`d~${O}_A`,`d~${O}_B`,`d~${O}_C`,`v~${B}_A${O}`,`v~${A}_B${O}`,`v~${A}_C${O}`,`o~${O}~0.9,0.5`,`d~${O}${cho}`,`l~${O}${cho}~${so(x)} cm`];
+     if(t)return {q:`Gọi ${O} là giao điểm ba đường trung trực của tam giác ${n.join('')}. Biết ${O}${cho} = ${so(x)} cm. Tính ${O}${hoi}.`,a:cm(x),n:x,fm:cm,sp:COD(pts,cmd.concat([`d~${O}${hoi}`,`l~${O}${hoi}~?`])),
+      g:`Giao điểm ba đường trung trực của tam giác cách đều ba đỉnh: ${O}${A} = ${O}${B} = ${O}${C}.\nVậy ${O}${hoi} = ${O}${cho} = ${so(x)} cm.`};
+     const s3=r3(3*x);return {q:`Gọi ${O} là giao điểm ba đường trung trực của tam giác ${n.join('')}, ${O}${cho} = ${so(x)} cm. Tính ${O}${A} + ${O}${B} + ${O}${C}.`,a:cm(s3),n:s3,fm:cm,sp:COD(pts,cmd),
+      g:`${O} cách đều ba đỉnh: ${O}${A} = ${O}${B} = ${O}${C} = ${so(x)} cm.\nTổng: 3 · ${so(x)} = ${so(s3)} (cm).`}}],
+   [5,()=>{/* giao điểm ba đường phân giác */const n=TEN(3,'ABCDEFHKMNPQR'),S=NHON();if(!S)return null;const I=P(['I','K'].filter(z=>!n.includes(z)));const [A,B,C]=n;const Pa=S.A,Pb=S.B,Pc=S.C;
+     const la=Math.hypot(Pb[0]-Pc[0],Pb[1]-Pc[1]),lb=Math.hypot(Pa[0]-Pc[0],Pa[1]-Pc[1]),lc=Math.hypot(Pa[0]-Pb[0],Pa[1]-Pb[1]),p=la+lb+lc;const Pi=[(la*Pa[0]+lb*Pb[0]+lc*Pc[0])/p,(la*Pa[1]+lb*Pb[1]+lc*Pc[1])/p];
+     const D=ft(Pi,Pb,Pc),E=ft(Pi,Pa,Pc),F=ft(Pi,Pa,Pb);const pts={[A]:Pa,[B]:Pb,[C]:Pc,[I]:Pi,_D:D,_E:E,_F:F};const SD={[B+C]:'_D',[A+C]:'_E',[A+B]:'_F'};
+     const sides=[A+B,B+C,A+C],c1=P(sides),c2=P(sides.filter(z=>z!==c1)),x=P([R(2,9),R(1,6)+0.5]);
+     const cmd=[`s~${A}${B}`,`s~${B}${C}`,`s~${C}${A}`,`d~${A}${I}`,`d~${B}${I}`,`d~${C}${I}`,`s~${I}${SD[c1]}`,`s~${I}${SD[c2]}`,`v~${c1[0]}${SD[c1]}${I}`,`v~${c2[0]}${SD[c2]}${I}`,`l~${I}${SD[c1]}~${so(x)} cm`,`l~${I}${SD[c2]}~?`,`o~${I}~-0.9,0.5`];
+     return {q:`Gọi ${I} là giao điểm ba đường phân giác của tam giác ${n.join('')}. Biết khoảng cách từ ${I} đến cạnh ${c1} bằng ${so(x)} cm. Tính khoảng cách từ ${I} đến cạnh ${c2}.`,a:cm(x),n:x,fm:cm,sp:COD(pts,cmd),
+      g:`Giao điểm ba đường phân giác của tam giác cách đều ba cạnh của tam giác.\nKhoảng cách từ ${I} đến ${c2} bằng khoảng cách từ ${I} đến ${c1}: ${so(x)} cm.`}}],
+   [4,()=>{/* trực tâm */const n=TEN(3,'ABCKMNPQR'),S=NHON();if(!S)return null;const [A,B,C]=n;const Ap=S.A,Bp=S.B,Cp=S.C;const D=ft(Bp,Ap,Cp),E=ft(Cp,Ap,Bp);
+     const H=[Ap[0],(()=>{const t=(Ap[0]-Bp[0])/(D[0]-Bp[0]);return Bp[1]+t*(D[1]-Bp[1])})()];const F=[Ap[0],0];
+     const pts={[A]:Ap,[B]:Bp,[C]:Cp,D,E,H};const t=R(0,1);
+     const cmd=[`s~${A}${B}`,`s~${B}${C}`,`s~${C}${A}`,`s~${B}D`,`s~${C}E`,`v~${B}D${C}`,`v~${C}E${B}`,'o~H~0.9,0.4'];
+     if(t){const r=B+C;return {q:`Tam giác ${n.join('')} có hai đường cao ${B}D và ${C}E cắt nhau tại H. Đường thẳng ${A}H vuông góc với đường thẳng nào?`,a:r,opts:U(r,SH([A+B,A+C,'DE',B+'D'])),sp:COD(pts,cmd.concat([`d~${A}H`])),
+      g:`Ba đường cao của tam giác cùng đi qua một điểm (trực tâm).\nH là giao điểm hai đường cao ${B}D, ${C}E nên H là trực tâm; do đó ${A}H nằm trên đường cao thứ ba: ${A}H ⊥ ${B}${C}.`}}
+     const ST=[[`H là trực tâm của tam giác ${n.join('')}`,true],[`H là trọng tâm của tam giác ${n.join('')}`,false],[`${A}H ⊥ ${B}${C}`,true],[`H cách đều ba đỉnh của tam giác`,false],[`${A}H ⊥ ${A}${B}`,false]],s=P(ST);
+     return {q:`Tam giác ${n.join('')} có hai đường cao ${B}D và ${C}E cắt nhau tại H. Khẳng định "${s[0]}" đúng hay sai?`,a:s[1]?'Đúng':'Sai',opts:DS.slice(),sp:COD(pts,cmd),
+      g:`H là giao điểm của hai đường cao nên H là trực tâm; đường cao thứ ba đi qua ${A} và H, tức ${A}H ⊥ ${B}${C}.\nKhẳng định là ${s[1]?'đúng':'sai'}.`}}],
+   [2,()=>{const L=[['vuông','trung điểm của cạnh huyền',[[0,0],[R(4,7),0],[0,R(3,5)]]],['nhọn','bên trong tam giác',[[R(2,3),R(4,5)],[0,0],[R(5,6),0]]],['tù','bên ngoài tam giác',[[-R(2,3),R(2,3)],[0,0],[R(5,7),0]]]],l=P(L);const nn=TEN(3,'ABCDEFHKMNPQ');const op=['trung điểm của cạnh huyền','bên trong tam giác','bên ngoài tam giác','trùng với một đỉnh'];
+     return {q:`Tam giác ${nn.join('')} trong hình là tam giác ${l[0]}. Giao điểm ba đường trung trực của nó nằm ở đâu?`,a:l[1],opts:l[0]==='vuông'?op:op.slice(1).concat(['trên một cạnh của tam giác']),sp:TRI(l[2],nn,l[0]==='vuông'?['v~'+nn[1]+nn[0]+nn[2]]:[]),
+     g:`Giao điểm ba đường trung trực: nằm trong tam giác nhọn, là trung điểm cạnh huyền của tam giác vuông, nằm ngoài tam giác tù.\nVới tam giác ${l[0]}: ${l[1]}.`}}],
+  ],true);}
+
+ /* ---- t7_luythuahuuti: lũy thừa của một số hữu tỉ ---- */
+ {const FR=(p,q)=>{const s=frs(p,q);return s};const BR=(p,q)=>q===1?(p<0?'('+so(p)+')':so(p)):'('+FR(p,q)+')';
+const PLT=o=>{const m=String(o.q).match(/^Tính: \(([–-]?)(\d+)\/(\d+)\)([²³⁴⁵])$/);if(!m)return null;const e={'²':2,'³':3,'⁴':4,'⁵':5}[m[4]],a=+m[2],b=+m[3],sg=m[1]&&e%2?-1:1,A=a**e,B=b**e;
+   return U(String(o.a),SH(KHACGT(o.a,[[sg*a,B],[sg*A,b],[sg*a*e,b],[-sg*A,B],[sg*A,b*e]].map(([x,y])=>frs(x,y)))))};
+  VA('7','t7_luythuahuuti',.1,[
+   [5,()=>{let p=P([-3,-2,-1,1,2,3,4,5]),q=P([2,3,4,5,7]);if(gcd(p,q)!==1||Math.abs(p)===q)return null;const n=R(2,p===1||p===-1?4:3);const r=FR(p**n,q**n);
+     return {q:`Tính: ${BR(p,q)}${sp(n)}`,a:r,opts:U(r,SH([FR(Math.abs(p)**n,q**n)===r?FR(-(p**n),q**n):FR(Math.abs(p)**n,q**n),FR(p*n,q*n),FR(p**n,q),FR(p,q**n),FR(p*n,q)])),g:`(a/b)ⁿ = aⁿ/bⁿ.\n${BR(p,q)}${sp(n)} = ${p<0?'(–'+(-p)+')':p}${sp(n)}/${q}${sp(n)} = ${r}.`}}],
+   [4,()=>{const b=P(['(2/3)','(–1/2)','(3/5)','(–2/7)','0,5','(–0,3)','1,2','(5/4)']),m=R(2,7),n=R(2,7),t=R(0,2);const r=t===0?b+sp(m+n):t===1?b+sp(m*n):b+sp(m+n);const ex=t===0?`${b}${sp(m)} · ${b}${sp(n)}`:t===1?`[${b}${sp(m)}]${sp(n)}`:`${b}${sp(m+2*n)} : ${b}${sp(n)}`;
+     return {q:`Viết dưới dạng một lũy thừa: ${ex}`,a:r,opts:U(r,SH([b+sp(m*n),b+sp(m+n),b+sp(m+3*n),b+sp(Math.abs(m-n)||m+n+2),b+sp(m+n+1)])),g:t===0?`xᵐ · xⁿ = xᵐ⁺ⁿ ⇒ ${ex} = ${b}${sp(m)}⁺${sp(n)} = ${r}.`:t===1?`(xᵐ)ⁿ = xᵐ·ⁿ ⇒ ${ex} = ${b}${sp(m)}·${sp(n)} = ${r}.`:`xᵐ : xⁿ = xᵐ⁻ⁿ ⇒ ${ex} = ${b}${sp(m+2*n)}⁻${sp(n)} = ${r}.`}}],
+   [3,()=>{const d=P([['0,5',0.5],['0,2',0.2],['1,5',1.5],['0,3',0.3],['–0,4',-0.4],['–1,2',-1.2],['0,1',0.1]]),n=R(2,3);const v=Math.round(d[1]**n*1e6)/1e6;const r=so(v);/* nhiễu: sai dấu, nhân cơ số với số mũ, sai vị trí dấu phẩy */const w=[so(-v),so(Math.round(d[1]*n*1e6)/1e6),so(Math.round(v*10*1e6)/1e6),so(Math.round(v/10*1e6)/1e6),so(Math.round(-d[1]*n*1e6)/1e6)].filter(z=>z!==r);
+     return {q:`Tính: (${d[0]})${sp(n)}`,a:r,opts:U(r,SH(w)),g:`(${d[0]})${sp(n)} = ${Array(n).fill('('+d[0]+')').join(' · ')} = ${r}.`}}],
+   [3,()=>{const a=P([2,3,5]),q=R(2,4);const m=R(2,4);const r=frs(1,a**(m));const ex=`(1/${a})${sp(m+q)} · ${a}${sp(q)}`;return {q:`Tính: ${ex}`,a:r,opts:U(r,SH([frs(1,a**(m+q)),frs(a,a**(m+q)),frs(1,a**(m+2*q)),String(a**m),frs(a,a**m)])),
+     g:`(1/${a})${sp(m+q)} = (1/${a})${sp(m)} · (1/${a})${sp(q)}.\n(1/${a})${sp(m+q)} · ${a}${sp(q)} = (1/${a})${sp(m)} · (1/${a} · ${a})${sp(q)} = (1/${a})${sp(m)} · 1 = ${r}.`}}],
+   [3,()=>{let p=P([-3,-2,2,3]),q=P([3,4,5,7]);if(gcd(p,q)!==1)return null;const n=R(2,4),v=FR(p**n,q**n);const r=`x = ${FR(p,q)}`,both=n%2===0;const ans=both?`x = ${FR(Math.abs(p),q)} hoặc x = ${FR(-Math.abs(p),q)}`:r;
+     return {q:`Tìm x, biết x${sp(n)} = ${v}.`,a:ans,opts:U(ans,SH([`x = ${FR(Math.abs(p),q)}`,`x = ${FR(-Math.abs(p),q)}`,`x = ${FR(p*n,q*n)}`,`x = ${FR(-p,q)}`,`x = ${FR(p**n,q)}`])),
+      g:both?`${v} = (${FR(Math.abs(p),q)})${sp(n)} = (${FR(-Math.abs(p),q)})${sp(n)} (số mũ chẵn).\nVậy ${ans}.`:`${v} = (${FR(p,q)})${sp(n)} (số mũ lẻ giữ nguyên dấu).\nVậy ${r}.`}}],
+   [2,()=>{let p=P([-5,-3,-2,-1,1,2,3]),q=P([2,3,4,5]);if(gcd(p,q)!==1)return null;const n=R(2,6),neg=p<0&&n%2===1;const r=neg?'Số âm':(p**n===0?'Bằng 0':'Số dương');
+     return {q:`Lũy thừa ${BR(p,q)}${sp(n)} là số âm hay số dương?`,a:r,opts:['Số âm','Số dương','Bằng 0'],g:p<0?`Cơ số âm, số mũ ${n} ${n%2?'lẻ':'chẵn'} ⇒ lũy thừa là ${neg?'số âm':'số dương'}.`:`Cơ số dương ⇒ lũy thừa là số dương.`}}],
+  ],false,PLT);}
+
+ /* ---- t7_c.bachai: căn bậc hai số học ---- */
+ {VA('7','t7_c.bachai',.1,[
+   [4,()=>{const n=R(2,30),v=n*n;return {q:P([`√${v} = ?`,`Tính √${v}.`,`Căn bậc hai số học của ${v} là bao nhiêu?`]),a:String(n),n:n,g:`${n} ≥ 0 và ${n}² = ${v} nên √${v} = ${n}.`}}],
+   [2,()=>{const n=R(2,20),t=R(0,1);const e=t?`√((–${n})²)`:`–√(${n}²)`,v=t?n:-n;return {q:`Tính: ${e}`,a:so(v),n:v,fm:so,g:t?`(–${n})² = ${n*n} nên √((–${n})²) = √${n*n} = ${n}.`:`√(${n}²) = √${n*n} = ${n} nên –√(${n}²) = –${n}.`}}],
+   [2,()=>{const k=R(2,20);return {q:`Tìm số x không âm, biết √x = ${k}.`,a:'x = '+(k*k),n:k*k,fm:z=>'x = '+z,g:`√x = ${k} (x ≥ 0) ⇔ x = ${k}² = ${k*k}.`}}],
+   [2,()=>{const n=R(3,15),v=n*n+P([-1,1])*R(1,n-1),r=Math.sqrt(v)>n?'>':'<';return {q:`So sánh √${v} và ${n}.`,a:`√${v} ${r} ${n}`,opts:[`√${v} > ${n}`,`√${v} < ${n}`,`√${v} = ${n}`],g:`${n} = √${n*n}. Vì ${v} ${v>n*n?'>':'<'} ${n*n} nên √${v} ${r} ${n}.`}}],
+   [3,()=>{const n=R(1,9),k=P([1,2]),v=n*n,d=k===1?100:10000;const s=so(v/d),r=so(n/(k===1?10:100));const dv=k===1?10:100;return {q:`Tính √${s}.`,a:r,opts:U(r,SH([so(n*10/dv),so(n/dv/10),s,so(r3(v/d/2))])),g:`${r} ≥ 0 và ${r}² = ${s} nên √${s} = ${r}.`}}],
+   [4,()=>{let a=R(1,12),b=R(2,15);if(gcd(a,b)!==1||a===b)return null;const r=a+'/'+b;return {q:`Tính √(${a*a}/${b*b}).`,a:r,opts:U(r,SH([(a*a)+'/'+b,a+'/'+(b*b),a>1?b+'/'+a:(a+1)+'/'+b,frs(a,2*b)])),g:`${r} ≥ 0 và (${r})² = ${a*a}/${b*b} nên √(${a*a}/${b*b}) = ${r}.`}}],
+   [3,()=>{const n=R(2,20),v=n*n;return {q:`Tìm x, biết x² = ${v}.`,a:`x = ${n} hoặc x = –${n}`,opts:[`x = ${n} hoặc x = –${n}`,`x = ${n}`,`x = –${n}`,`x = ${v*2}`],g:`x² = ${v} = ${n}² ⇒ x = ${n} hoặc x = –${n}.`}}],
+   [3,()=>{const a=R(2,12),b=R(2,12),t=R(0,2);let ex,v;if(t===0){ex=`√${a*a} + √${b*b}`;v=a+b}else if(t===1){if(a===b)return null;const [x,y]=a>b?[a,b]:[b,a];ex=`√${x*x} – √${y*y}`;v=x-y}else{ex=`√${a*a} · √${b*b}`;v=a*b}
+     return {q:`Tính giá trị biểu thức: ${ex}.`,a:String(v),n:v,g:`√${a*a} = ${a}; √${b*b} = ${b}.\n${ex} = ${t===0?a+' + '+b:t===1?Math.max(a,b)+' – '+Math.min(a,b):a+' · '+b} = ${v}.`}}],
+   [3,()=>{const n=R(3,15),v=n*n+R(1,2*n),r=`${n} < √${v} < ${n+1}`;return {q:`Số √${v} nằm giữa hai số tự nhiên liên tiếp nào?`,a:r,opts:U(r,[`${n-1} < √${v} < ${n}`,`${n+1} < √${v} < ${n+2}`,`${Math.floor(v/2)} < √${v} < ${Math.floor(v/2)+1}`]),g:`${n}² = ${n*n} < ${v} < ${(n+1)*(n+1)} = ${n+1}² ⇒ ${n} < √${v} < ${n+1}.`}}],
+   [2,()=>{const n=R(2,12),v=n*n,w=[`–${v}`];const xs=SH([String(v),String(v+R(1,3)),'0',`–${v}`]);return {q:`Số nào sau đây KHÔNG có căn bậc hai số học?`,a:`–${v}`,opts:xs,g:`Chỉ số không âm mới có căn bậc hai số học.\n–${v} < 0 nên không có căn bậc hai số học.`}}],
+  ],false);}
+
+ /* ---- t7_nghiemda: nghiệm của đa thức bậc nhất ---- */
+ {const sz=x=>x<0?'–'+(-x):String(x);const PB=(a,b,v)=>`${a===1?'':a===-1?'–':sz(a)}${v||'x'}${b?(b<0?' – '+(-b):' + '+b):''}`;
+  /* dạng cũ: dấu trừ "-" → "–", bỏ trường hợp nghiệm 0 (đề "P(x) = 3x + 0"), lời giải tự viết */
+  const NGS=G('7','t7_nghiemda'),NGO=NGS&&NGS.gen,NGW=NGO?function(){let o=null;for(let t=0;t<12;t++){o=NGO.call(this);if(o&&o.n!==0)break}if(!o||o.n===0)return o;
+   const m=String(o.q).match(/= (\d+)x ([+–]) (\d+)\./);o.a='x = '+sz(o.n);o.fm=z=>'x = '+sz(z);if(m){const a=+m[1],b=(m[2]==='–'?-1:1)*(+m[3]);o.g=`P(x) = 0 ⇔ ${a}x ${m[2]} ${m[3]} = 0 ⇔ ${a}x = ${sz(-b)} ⇔ x = ${sz(-b)} : ${a} = ${sz(o.n)}.\nVậy nghiệm của đa thức P(x) là x = ${sz(o.n)}.`}return o}:null;
+  VA('7','t7_nghiemda',.1,[
+   [5,()=>{const a=P([-7,-6,-5,-4,-3,-2,-1,2,3,4,5,6,7,8,9]),x=R(-9,9);if(!x)return null;const b=-a*x,F=P(['P','Q','A','f']);return {q:`Tìm nghiệm của đa thức ${F}(x) = ${PB(a,b)}.`,a:'x = '+sz(x),n:x,fm:z=>'x = '+sz(z),
+     g:`${F}(x) = 0 ⇔ ${PB(a,b)} = 0 ⇔ ${a===1?'':a===-1?'–':sz(a)}x = ${sz(-b)} ⇔ x = ${sz(-b)} : ${a<0?'('+sz(a)+')':a} = ${sz(x)}.\nVậy nghiệm của đa thức là x = ${sz(x)}.`}}],
+   [3,()=>{let a=P([2,3,4,5,6,-2,-3,-4]),b=P([-7,-5,-3,-1,1,3,5,7,9]);if(gcd(a,b)!==1)return null;const r='x = '+frs(-b,a);return {q:`Tìm nghiệm của đa thức P(x) = ${PB(a,b)}.`,a:r,opts:U(r,SH(['x = '+frs(b,a),'x = '+frs(-a,b),'x = '+frs(a,b),'x = '+sz(-b-a)])),
+     g:`P(x) = 0 ⇔ ${sz(a)}x = ${sz(-b)} ⇔ x = ${frs(-b,a)}.`}}],
+   [4,()=>{const a=P([-5,-4,-3,-2,2,3,4,5]),x0=R(-6,6),b=-a*x0,k=P([x0,x0,x0+P([-2,-1,1,2])]);const v=a*k+b,ok=v===0;return {q:`x = ${sz(k)} có phải là nghiệm của đa thức P(x) = ${PB(a,b)} không?`,a:ok?'Có':'Không',opts:CK.slice(),
+     g:`P(${sz(k)}) = ${sz(a)} · ${k<0?'('+sz(k)+')':k}${b?(b<0?' – '+(-b):' + '+b):''} = ${sz(v)}.\n${ok?`P(${sz(k)}) = 0 nên x = ${sz(k)} là nghiệm.`:`P(${sz(k)}) ≠ 0 nên x = ${sz(k)} không là nghiệm.`}`}}],
+   [3,()=>{const a=P([-5,-4,-3,-2,2,3,4,5,6]),k=R(-6,6);if(!k)return null;const m=-a*k;return {q:`Tìm m để đa thức P(x) = ${PB(a,0)} + m có nghiệm x = ${sz(k)}.`,a:'m = '+sz(m),n:m,fm:z=>'m = '+sz(z),
+     g:`x = ${sz(k)} là nghiệm ⇔ P(${sz(k)}) = 0 ⇔ ${sz(a)} · ${k<0?'('+sz(k)+')':k} + m = 0 ⇔ ${sz(a*k)} + m = 0 ⇔ m = ${sz(m)}.`}}],
+   [2,()=>{const a=P([2,3,4,5]),p=R(-6,6),c=P([-3,-2,2,3]);const b=-a*p;const t=`${sz(c)}(${PB(a,b)})`;return {q:`Tìm nghiệm của đa thức Q(x) = ${t}.`,a:'x = '+sz(p),n:p,fm:z=>'x = '+sz(z),g:`Q(x) = 0 ⇔ ${PB(a,b)} = 0 (vì ${sz(c)} ≠ 0) ⇔ x = ${sz(p)}.`}}],
+   [2,()=>{const a=R(2,9),b=R(1,30),t=R(0,1);const x=t?b:-b;const ex=t?`x – ${b}`:`x + ${b}`;const f=`${a}(${ex})`;return {q:`Đa thức ${f} có nghiệm là:`,a:'x = '+sz(x),opts:U('x = '+sz(x),SH(['x = '+sz(-x),'x = '+sz(a),'x = '+sz(a*x),'x = '+sz(-a)])),g:`${f} = 0 ⇔ ${ex} = 0 ⇔ x = ${sz(x)}.`}}],
+  ],false,null,NGW);}
+
+ /* ---- t7_bdt_tg: bất đẳng thức tam giác ---- */
+ {const SEG3=(a,b,c)=>{/* ba đoạn thẳng nằm ngang xếp chồng, ghi độ dài */const F=FIG();const L=[['A','B',a],['C','D',b],['E','F',c]];const YY=[0,-1.5,-3.4];L.forEach((l,i)=>{F.pt(l[0],0,YY[i]);F.pt(l[1],l[2],YY[i]);F.c('s~'+l[0]+l[1]);F.c('l~'+l[0]+l[1]+'~'+so(l[2])+' cm'+(i===2?'~-1~12':'~0~12'));F.c('o~'+l[0]+'~-1,0');F.c('o~'+l[1]+'~1,0')});return F.code()};
+  const two=()=>{let a=R(3,12),b=R(3,12);if(a===b)b++;return [a,b]};
+  VA('7','t7_bdt_tg',.12,[
+   [4,()=>{const [a,b]=two(),lo=Math.abs(a-b),hi=a+b,r=`${lo} cm < BC < ${hi} cm`;return {q:`Tam giác ABC có AB = ${a} cm, AC = ${b} cm. Độ dài cạnh BC thỏa mãn điều kiện nào?`,a:r,opts:U(r,SH([`${lo} cm ≤ BC ≤ ${hi} cm`,`BC > ${hi} cm`,`BC < ${lo} cm`,`${Math.min(a,b)} cm < BC < ${Math.max(a,b)} cm`])),sp:'n07_tg2c:'+a+':'+b,
+     g:`Theo bất đẳng thức tam giác: |AB – AC| < BC < AB + AC.\n|${a} – ${b}| < BC < ${a} + ${b} ⇒ ${r}.`}}],
+   [4,()=>{const [a,b]=two(),lo=Math.abs(a-b),hi=a+b,v=hi-lo-1;return {q:`Tam giác ABC có AB = ${a} cm, AC = ${b} cm và độ dài BC (tính theo cm) là một số tự nhiên. Có bao nhiêu giá trị có thể của BC?`,a:String(v),n:v,sp:'n07_tg2c:'+a+':'+b,
+     g:`${lo} < BC < ${hi} (bất đẳng thức tam giác).\nBC ∈ {${[...Array(v).keys()].map(i=>lo+1+i).join('; ')}} ⇒ có ${v} giá trị.`}}],
+   [4,()=>{const [a,b]=two(),lo=Math.abs(a-b),hi=a+b,ok=R(lo+1,hi-1);const w=SH([lo,hi,hi+R(1,3),Math.max(1,lo-R(1,2))].filter(z=>z>0)).slice(0,3);return {q:`Tam giác có hai cạnh dài ${a} cm và ${b} cm. Độ dài nào sau đây có thể là độ dài cạnh thứ ba?`,a:ok+' cm',opts:U(ok+' cm',w.map(z=>z+' cm')),sp:'n07_tg2c:'+a+':'+b,
+     g:`Cạnh thứ ba x thỏa mãn |${a} – ${b}| < x < ${a} + ${b}, tức ${lo} < x < ${hi}.\nChỉ có ${ok} cm thỏa mãn.`}}],
+   [3,()=>{const a=R(2,6),b=R(2*a+1,2*a+8);const p=a+2*b;return {q:`Tam giác ABC cân có AB = ${a} cm, AC = ${b} cm. Tính chu vi tam giác ABC.`,a:cm(p),n:p,fm:cm,sp:'n07_tg2c:'+a+':'+b,
+     g:`Tam giác cân có hai cạnh bằng nhau, nên cạnh BC bằng ${a} cm hoặc ${b} cm.\nNếu BC = ${a} cm: ${a} + ${a} = ${2*a} < ${b}, vi phạm bất đẳng thức tam giác (loại).\nVậy BC = ${b} cm; chu vi: ${a} + ${b} + ${b} = ${p} (cm).`}}],
+   [4,()=>{const bo=[];for(let t=0;t<60&&bo.length<4;t++){const x=R(2,12),y=R(2,12),z=R(2,12);const ok=tgOK(x,y,z);if(bo.length===0&&!ok)continue;if(bo.length>0&&ok)continue;const s=`${x} cm, ${y} cm, ${z} cm`;if(!bo.some(o=>o[0]===s))bo.push([s,[x,y,z]])}if(bo.length<4)return null;const r=bo[0];
+     return {q:`Bộ ba độ dài nào sau đây có thể là độ dài ba cạnh của một tam giác?`,a:r[0],opts:bo.map(o=>o[0]),sp:SEG3(...r[1]),g:`Ba độ dài là ba cạnh của tam giác khi độ dài lớn nhất nhỏ hơn tổng hai độ dài còn lại.\n${bo.map(o=>{const s=o[1].slice().sort((p,q)=>p-q);return `${o[0]}: ${s[0]} + ${s[1]} = ${s[0]+s[1]} ${s[0]+s[1]>s[2]?'>':'≤'} ${s[2]}`}).join('\n')}\nChỉ có bộ ${r[0]} thỏa mãn.`}}],
+   [3,()=>{const x=R(2,12),y=R(2,12),z=R(2,15),ok=tgOK(x,y,z),s=[x,y,z].sort((p,q)=>p-q);return {q:`Có tồn tại tam giác có độ dài ba cạnh là ${x} cm, ${y} cm, ${z} cm hay không?`,a:ok?'Có':'Không',opts:CK.slice(),sp:SEG3(x,y,z),
+     g:`So sánh cạnh lớn nhất với tổng hai cạnh còn lại: ${s[0]} + ${s[1]} = ${s[0]+s[1]} ${s[0]+s[1]>s[2]?'>':'≤'} ${s[2]}.\n${ok?'Thỏa mãn bất đẳng thức tam giác ⇒ có tồn tại tam giác.':'Không thỏa mãn bất đẳng thức tam giác ⇒ không tồn tại tam giác.'}`}}],
+  ],true);}
+
+ /* ---- t7_xacsuat7: xác suất của biến cố (đơn giản) ---- */
+ {const WR=(r,p,q)=>U(r,SH([frs(q-p,q),frs(p,q+1),frs(p+1,q),frs(1,q),frs(p,2*q)].filter(z=>z!==r&&z!=='0'||false).concat(['1/2','1/3','2/3'])));
+const PXS=o=>{const m=String(o.a).match(/^(\d+)\/(\d+)$/);if(!m)return null;const v=(+m[1])/(+m[2]),N=+((String(o.q).match(/từ 1 đến (\d+)/)||[])[1]||m[2]),k=Math.round(v*N);
+   const c=[[N-k,N],[k-1,N],[k+1,N],[1,N],[k,N+1],[k,N-1]].filter(([x,y])=>x>0&&x<y).map(([x,y])=>frs(x,y)).filter(z=>z.includes('/'));return U(String(o.a),SH(KHACGT(o.a,c)))};
+  VA('7','t7_xacsuat7',.1,[
+   [5,()=>{const n=R(5,20),[t,ds]=CARDEV(n);if(!ds.length||ds.length===n)return null;const r=frs(ds.length,n);const vt=P(['tấm thẻ','quả bóng','lá phiếu']);
+     return {q:`Một hộp có ${n} ${vt} cùng loại được đánh số từ 1 đến ${n}. Lấy ngẫu nhiên 1 ${vt.split(' ')[0]==='tấm'?'thẻ':vt}. Tính xác suất của biến cố "Số ghi trên ${vt.split(' ')[0]==='tấm'?'thẻ':vt} ${t}".`,a:r,opts:WR(r,ds.length,n),
+      g:`Có ${n} kết quả đồng khả năng.\nCác kết quả thuận lợi: ${ds.join(', ')} (${ds.length} kết quả).\nXác suất: ${ds.length}/${n}${gcd(ds.length,n)>1?' = '+r:''}.`}}],
+   [4,()=>{const E=[['mặt có số chấm chẵn',3],['mặt có số chấm lẻ',3],['mặt 6 chấm',1],['mặt có số chấm là số nguyên tố',3],['mặt có số chấm chia hết cho 3',2],['mặt có số chấm lớn hơn 4',2],['mặt có số chấm nhỏ hơn 5',4],['mặt có số chấm là ước của 6',4]],e=P(E),r=frs(e[1],6);return {q:`Gieo một con xúc xắc cân đối. Tính xác suất của biến cố "Gieo được ${e[0]}".`,a:r,opts:WR(r,e[1],6),
+     g:`Có 6 kết quả đồng khả năng (1 đến 6 chấm), trong đó có ${e[1]} kết quả thuận lợi.\nXác suất: ${e[1]}/6${gcd(e[1],6)>1?' = '+r:''}.`}}],
+   [5,()=>{const d=R(1,9),x=R(1,9),v=R(0,6),m=P(['đỏ','xanh','vàng']);const T=d+x+v;const c=m==='đỏ'?d:m==='xanh'?x:v;if(!c||c===T)return null;const r=frs(c,T);
+     return {q:`Một túi có ${d} viên bi đỏ, ${x} viên bi xanh${v?' và '+v+' viên bi vàng':''}, các viên bi cùng kích thước. Lấy ngẫu nhiên 1 viên. Tính xác suất lấy được viên bi màu ${m}.`,a:r,opts:WR(r,c,T),
+      g:`Tổng số bi: ${d} + ${x}${v?' + '+v:''} = ${T}; mỗi viên có cùng khả năng được lấy.\nSố bi ${m}: ${c}.\nXác suất: ${c}/${T}${gcd(c,T)>1?' = '+r:''}.`}}],
+   [3,()=>{const d=R(1,9),x=R(1,9),v=R(1,6),m=P(['đỏ','xanh','vàng']);const T=d+x+v;const c=T-(m==='đỏ'?d:m==='xanh'?x:v);const r=frs(c,T);
+     return {q:`Một túi có ${d} viên bi đỏ, ${x} viên bi xanh và ${v} viên bi vàng cùng kích thước. Lấy ngẫu nhiên 1 viên. Tính xác suất của biến cố "Viên bi lấy ra không phải màu ${m}".`,a:r,opts:WR(r,c,T),
+      g:`Tổng số bi: ${d} + ${x} + ${v} = ${T}.\nSố bi không phải màu ${m}: ${T} – ${T-c} = ${c}.\nXác suất: ${c}/${T}${gcd(c,T)>1?' = '+r:''}.`}}],
+   [2,()=>{const k=R(0,2),n=R(5,12);const E=[[`Số ghi trên thẻ nhỏ hơn ${n+R(1,5)}`,'1','Biến cố chắc chắn có xác suất bằng 1.'],[`Số ghi trên thẻ lớn hơn ${n+R(0,5)}`,'0','Biến cố không thể có xác suất bằng 0.'],[`Số ghi trên thẻ là số tự nhiên khác 0`,'1','Mọi thẻ đều thỏa mãn: biến cố chắc chắn, xác suất bằng 1.']][k];
+     return {q:`Một hộp có ${n} tấm thẻ đánh số từ 1 đến ${n}. Rút ngẫu nhiên 1 thẻ. Xác suất của biến cố "${E[0]}" bằng:`,a:E[1],opts:U(E[1],['0','1','1/2',frs(1,n)]),g:E[2]}}],
+   [1,()=>{const t=R(0,1);return {q:`Tung một đồng xu cân đối. Xác suất xuất hiện mặt ${t?'sấp':'ngửa'} là:`,a:'1/2',opts:['1/2','1','0','1/4'],g:`Có 2 kết quả đồng khả năng (sấp, ngửa), 1 kết quả thuận lợi.\nXác suất: 1/2.`}}],
+  ],false,PXS);}
+})();
+;
 /* va_8.js – vá bộ sinh Toán cũ lớp 8: tăng biến tấu, thêm trắc nghiệm, giữ hình và lời giải. Tự biên soạn theo dạng bài SGK Toán 8 – KNTT (chỉ học DẠNG, không chép chữ/ảnh SGK).
    Mỗi bộ: giữ dạng cũ (g0, ~15%), thêm nhiều dạng mới đúng bài; câu mới tự mang hình (img + imgId), lời giải (g), phương án TN (n/fm hoặc opts).
    Câu mới gắn cờ _v → luật HG/SG cũ (đọc chữ trong đề bằng regex) không áp lên câu mới. Mọi vòng lặp có giới hạn. */
