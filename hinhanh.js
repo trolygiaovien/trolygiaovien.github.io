@@ -3170,8 +3170,8 @@ b00_tiaso:p=>b00_tiaso(p),
    for(let y=Math.ceil(y0/by)*by;y<=y1+1e-9;y+=by)if(Math.abs(y)>1e-9&&!o.anSo)s+=`<line x1="${ox-3}" y1="${py(y)}" x2="${ox+3}" y2="${py(y)}" stroke="#000"/>`+K_.chu(ox-6,py(y)+4,md_so(y,2),{c:10,a:'end'});
    return {s,px,py,x0,x1,y0,y1,X,Y,W,H,ix:p=>x0+(p-X)/W*(x1-x0),iy:p=>y0+(Y+H-p)/H*(y1-y0)}},
   ham:(f,ax,o={})=>{let d='',pen=false;const n=o.n||200;for(let k=0;k<=n;k++){const x=ax.x0+(ax.x1-ax.x0)*k/n,y=f(x);if(!isFinite(y)||y<ax.y0-1e-6||y>ax.y1+1e-6){pen=false;continue}d+=(pen?'L':'M')+ax.px(x).toFixed(1)+' '+ax.py(y).toFixed(1)+' ';pen=true}return `<path d="${d}" fill="none" stroke="${o.m||'#1565c0'}" stroke-width="${o.w||2.2}"/>`}};
- function sim_mo(id){const sm=SIM_DS.find(x=>x.id===id);if(!sm)return false;const old=document.getElementById('mp-modal');if(old)old.remove();
-  const v={};for(const k in (sm.tham||{}))v[k]=sm.tham[k].mac;let st=sm.trangthai?sm.trangthai():{},t=0,chay=false,raf=0,keo=null,tc=1;const [W,H]=sm.kt||[600,380];
+ function sim_mo(id,dat){const sm=SIM_DS.find(x=>x.id===id);if(!sm)return false;const old=document.getElementById('mp-modal');if(old)old.remove();
+  const v={};for(const k in (sm.tham||{}))v[k]=sm.tham[k].mac;const _dat=(dat&&typeof dat==='object')?dat:null;const _nap=()=>{if(_dat)for(const k in _dat)if(sm.tham&&sm.tham[k]&&isFinite(+_dat[k])){const q=sm.tham[k],bb=q.buoc||1;v[k]=+Math.max(q.min,Math.min(q.max,Math.round((+_dat[k]-q.min)/bb)*bb+q.min)).toFixed(6)}};_nap();let st=sm.trangthai?sm.trangthai():{},t=0,chay=false,raf=0,keo=null,tc=1;const [W,H]=sm.kt||[600,380];
   const md=document.createElement('div');md.id='mp-modal';md.className='noprint';md.setAttribute('style','position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:8px');
   md.innerHTML=`<div style="background:#fff;border-radius:14px;max-width:820px;width:100%;max-height:97vh;overflow:auto;padding:12px 14px;font-family:Arial,sans-serif"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:18px">${ESC(sm.ten)}</b><button type="button" class="sim-x">Đóng</button></div><div style="font-size:13px;color:#455a64;margin:4px 0 6px">${ESC(sm.mota||'')}</div>
    <div class="sim-ve" style="touch-action:none;user-select:none;text-align:center;border-radius:10px;background:#fafafa"></div>
@@ -3193,7 +3193,7 @@ b00_tiaso:p=>b00_tiaso(p),
   md.addEventListener('click',e=>{const b=e.target;if(!b||!b.getAttribute)return;if(b.classList.contains('sim-x')||b===md){cancelAnimationFrame(raf);chay=false;md.remove();return}
    if(b.classList.contains('sim-chay')){chay=!chay;b.textContent=chay?'⏸ Dừng':'▶ Chạy';if(chay){vong.l=0;raf=requestAnimationFrame(vong)}else cancelAnimationFrame(raf)}
    if(b.classList.contains('sim-lai')){t=0;st=sm.trangthai?sm.trangthai():{};ve_()}
-   if(b.classList.contains('sim-dl')){for(const k in (sm.tham||{}))v[k]=sm.tham[k].mac;st=sm.trangthai?sm.trangthai():{};t=0;ve_()}
+   if(b.classList.contains('sim-dl')){for(const k in (sm.tham||{}))v[k]=sm.tham[k].mac;_nap();st=sm.trangthai?sm.trangthai():{};t=0;ve_()}
    const n=b.getAttribute('data-nut');if(n!=null){try{sm.nut[+n].lam(v,st)}catch(_){}ve_()}});
   md.querySelector('.sim-tc')&&md.querySelector('.sim-tc').addEventListener('change',e=>{tc=+e.target.value});
   ve_();return true}
