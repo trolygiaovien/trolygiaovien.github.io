@@ -300,7 +300,7 @@ them(2,25,{id:'th2_thuoc_do',ten:'Đo độ dài đoạn thẳng bằng thước
  const sp='@img:th2_thuoc:'+a+':'+b+':'+t[0]+','+t[1],sim={id:'th2_thuoc',v:{dau:a,cuoi:b}};
  if(k===0)return {q:'Đặt thước sao cho vạch 0 trùng với đầu '+t[0]+' của đoạn thẳng '+t+', đầu '+t[1]+' trùng với vạch '+b+' (như hình). Đoạn thẳng '+t+' dài bao nhiêu xăng-ti-mét?',a:l+' cm',n:l,fm:z=>z+' cm',g:'Vạch 0 trùng đầu '+t[0]+', đầu '+t[1]+' ở vạch '+b+' nên '+t+' = '+l+' cm.',_sp:sp,sim};
  if(k===1)return {q:'Đầu '+t[0]+' của đoạn thẳng '+t+' ở vạch '+a+', đầu '+t[1]+' ở vạch '+b+' của thước (như hình). Đoạn thẳng '+t+' dài bao nhiêu xăng-ti-mét?',a:l+' cm',n:l,fm:z=>z+' cm',g:'Độ dài đoạn thẳng '+t+':\n'+b+' − '+a+' = '+l+' (cm)',_sp:sp,sim};
- const l2=l+P([-2,-1,1,2,3]);if(l2<1||l2===l)return null;const dai=l>l2;
+ const l2=l+P([-2,-1,1,2,3].filter(d=>l+d>=1));const dai=l>l2;
  return {q:'Đoạn thẳng '+t+' đặt trên thước như hình: đầu '+t[0]+' ở vạch '+a+', đầu '+t[1]+' ở vạch '+b+'. Đoạn thẳng '+t+' dài hơn hay ngắn hơn một băng giấy dài '+l2+' cm, và hơn kém bao nhiêu xăng-ti-mét?',a:(dai?'Dài hơn ':'Ngắn hơn ')+Math.abs(l-l2)+' cm',opts:['Dài hơn '+Math.abs(l-l2)+' cm','Ngắn hơn '+Math.abs(l-l2)+' cm','Dài hơn '+(Math.abs(l-l2)+1)+' cm','Ngắn hơn '+(Math.abs(l-l2)+1)+' cm'],g:t+' = '+b+' − '+a+' = '+l+' (cm)\n'+Math.max(l,l2)+' − '+Math.min(l,l2)+' = '+Math.abs(l-l2)+' (cm)',_sp:sp,sim}}},[27,34]);
 
 /* ===== 11) Bài 26, 28 – Độ dài đường gấp khúc ===== */
