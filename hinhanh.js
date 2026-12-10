@@ -1635,6 +1635,1262 @@
   const gx=S.reduce((s,p)=>s+p[0]/S.length,0),gy=S.reduce((s,p)=>s+p[1]/S.length,0);
   if(!q.includes('ten=0'))nm.forEach((t,i)=>{if(!S[i]||!t)return;let v=[S[i][0]-gx,S[i][1]-gy];const l=Math.hypot(v[0],v[1])||1;b+=T((S[i][0]+v[0]/l*14).toFixed(1),(S[i][1]+v[1]/l*14+5).toFixed(1),t)});
   return svg(Math.round((mxx-mnx)*s+2*M),Math.round((mxy-mny)*s+2*M),b)}
+/* ==== v15.9.128: HÀM VẼ HÌNH CHO BỘ SINH TOÁN (đã thẩm định) ==== */
+/* ---- b00.js ---- */
+/* ---- nhóm b00: hình Toán lớp 1 (tia số, bảng 100, tuần lễ, so sánh hai nhóm) ---- */
+ /* b00_tiaso:<nhãn>,<nhãn>,… — đoạn tia số vạch đều, nhãn '?' thành ô vàng, nhãn rỗng thì không ghi (2–8 vạch) */
+ function b00_tiaso(p){const a=String(p.join(':')).split(',').map(x=>x.trim()).slice(0,8);if(a.length<2)return '';const sp=Math.max(70,Math.max(...a.map(t=>t.length))*9+14),x0=Math.max(40,Math.max(...a.map(t=>t.length))*5),y=40,W=x0*2+(a.length-1)*sp+20;
+  let s=Ln(15,y,W-12,y)+`<polygon points="${W-8},${y} ${W-18},${y-5} ${W-18},${y+5}" fill="#000"/>`;
+  a.forEach((t,i)=>{const x=x0+i*sp;s+=Ln(x,y-8,x,y+8);if(t==='?')s+=`<rect x="${x-18}" y="${y+14}" width="36" height="26" rx="5" fill="#fff8e1" stroke="#f9a825" stroke-width="2" stroke-dasharray="5 3"/>`+T(x,y+33,'?','middle','font-size="17" font-weight="bold" fill="#e65100"');else if(t)s+=T(x,y+32,t,'middle','font-size="16"')});
+  return svg(W,90,s)}
+ /* b00_bang100:<số cần tìm>[:<từ>:<đến>] — trích các hàng của bảng số 1–100 chứa từ..đến, ô số cần tìm thành '?' */
+ function b00_bang100(p){const t=+p[0];let lo=+p[1]||t,hi=+p[2]||t;if(!(t>=1&&t<=100&&lo>=1&&hi<=100&&lo<=hi))return '';const r0=Math.floor((lo-1)/10),r1=Math.floor((hi-1)/10),c=46,h=38;let s='';
+  for(let r=r0;r<=r1;r++)for(let j=0;j<10;j++){const v=r*10+j+1,x=10+j*c,y=10+(r-r0)*h,q=v===t;s+=`<rect x="${x}" y="${y}" width="${c}" height="${h}" fill="${q?'#fff8e1':'#fff'}" stroke="#1f4e79" stroke-width="1.5"/>`+T(x+c/2,y+h/2+6,q?'?':String(v),'middle',`font-size="16"${q?' font-weight="bold" fill="#e65100"':''}`)}
+  return svg(20+10*c,20+(r1-r0+1)*h,s)}
+ /* b00_tuan:<ô tô 0..6 hoặc ->:<các ô '?' cách ,> — bảy ngày trong tuần, ô tô đậm là ngày đã cho */
+ const b00_TEN=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'];
+ function b00_tuan(p){const hl=p[0]===''||p[0]==='-'?-1:+p[0];const qs=new Set(String(p[1]||'').split(',').filter(x=>x!=='').map(Number));if(!(hl>=-1&&hl<=6))return '';const w=82,h=44;let s='';
+  b00_TEN.forEach((n,i)=>{const x=8+i*(w+4),q=qs.has(i),H=i===hl;s+=`<rect x="${x}" y="10" width="${w}" height="${h}" rx="6" fill="${q?'#fff8e1':H?'#bbdefb':'#fff'}" stroke="${q?'#f9a825':'#1f4e79'}" stroke-width="${H?3:2}" ${q?'stroke-dasharray="5 3"':''}/>`+T(x+w/2,10+h/2+6,q?'?':n,'middle',q?'font-size="18" font-weight="bold" fill="#e65100"':`font-size="14"${H?' font-weight="bold"':''}`)});
+  return svg(16+7*w+6*4,64,s)}
+ /* b00_hainhom:<vật>:<nA>:<nB> — hai hàng vật (Nhóm A, Nhóm B) xếp thẳng cột để so sánh (≤10 mỗi nhóm) */
+ function b00_hainhom(p){const f=own(OBJ,p[0])?OBJ[p[0]]:OBJ.sao,a=+p[1],b=+p[2];if(!(a>=0&&a<=10&&b>=0&&b<=10&&a+b>0))return '';const n=Math.max(a,b);let s='';
+  [['Nhóm A',a],['Nhóm B',b]].forEach(([t,k],r)=>{const y=34+r*50;s+=T(10,y+5,t,'start','font-size="14" font-weight="bold"');for(let i=0;i<k;i++)s+=f(100+i*40,y)});
+  s+=Ln(8,59,100+n*40-10,59,'stroke="#999" stroke-width="1" stroke-dasharray="6 4"');return svg(Math.max(200,90+n*40),110,s)}
+// DANG_KY: b00_tiaso:p=>b00_tiaso(p)
+// DANG_KY: b00_bang100:p=>b00_bang100(p)
+// DANG_KY: b00_tuan:p=>b00_tuan(p)
+// DANG_KY: b00_hainhom:p=>b00_hainhom(p)
+
+
+/* ---- b01.js ---- */
+/* ---- nhóm b01: tóm tắt bài toán có lời văn lớp 1 (kiểu SGK KNTT) ---- */
+ /* b01_tomtat:<Nhãn>=<giá trị>|<Nhãn>=<giá trị>|... (2–5 dòng) — khung "Tóm tắt", giá trị chứa '?' tô ô vàng */
+ function b01_tomtat(p){const rows=String(p.join(':')).split('|').map(s=>s.split('=')).filter(r=>r.length===2&&r[0].trim()&&r[1].trim()).slice(0,5);if(rows.length<2)return '';
+  const lw=Math.max(...rows.map(r=>r[0].trim().length)),vw=Math.max(...rows.map(r=>r[1].trim().length));const xL=24,xV=Math.min(360,xL+lw*8.2+18),W=Math.min(640,xV+vw*8.6+40),H=46+rows.length*32;
+  let b=`<rect x="6" y="6" width="${W-12}" height="${H-12}" rx="8" fill="#fff" stroke="#1f4e79" stroke-width="1.6"/>`+T(W/2,30,'Tóm tắt','middle','font-size="15" font-weight="bold" fill="#1f4e79"');
+  rows.forEach((r,i)=>{const y=58+i*32,l=r[0].trim(),v=r[1].trim();b+=T(xL,y,l+':','start','font-size="15"');
+   if(/\?/.test(v)){const w=v.length*8.6+16;b+=`<rect x="${xV-6}" y="${y-18}" width="${w}" height="25" rx="5" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6" stroke-dasharray="5 3"/>`+T(xV+2,y,v,'start','font-size="15" font-weight="bold" fill="#e65100"')}
+   else b+=T(xV,y,v,'start','font-size="15" font-weight="bold"')});
+  return svg(W,H,b)}
+ // DANG_KY: b01_tomtat:p=>b01_tomtat(p)
+
+
+/* ---- b03.js ---- */
+/* ---- nhóm b03: hình Toán lớp 2 kiểu SGK KNTT ---- */
+ /* b03_khoi:<dv|chuc|tram|nghin>:<n>[:<nhãn>] — khối đơn vị / thanh chục / tấm trăm / khối nghìn (n ≤ 10), nhãn dưới hình */
+ function b03_khoi(p){const k=p[0],n=Math.max(1,Math.min(10,+p[1]||0)),lb=p.slice(2).join(':');let b='',x=14,H=0;const C='#ffcc80',S='#e65100';
+  const cube=(x,y,s)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${C}" stroke="${S}" stroke-width="1"/>`;
+  if(k==='dv'){for(let i=0;i<n;i++){b+=cube(x,40,16);x+=24}H=80}
+  else if(k==='chuc'){for(let i=0;i<n;i++){for(let j=0;j<10;j++)b+=cube(x,12+j*11,11);x+=20}H=140}
+  else if(k==='tram'){const per=5;for(let i=0;i<n;i++){const c=i%per,r=Math.floor(i/per),x0=14+c*92,y0=12+r*92;for(let u=0;u<10;u++)for(let v=0;v<10;v++)b+=cube(x0+u*8,y0+v*8,8)}x=14+Math.min(n,per)*92;H=12+Math.ceil(n/per)*92+12}
+  else if(k==='nghin'){const s=8,d=4;const x0=30,y0=52;for(let v=0;v<10;v++)for(let u=0;u<10;u++)b+=cube(x0+u*s,y0+v*s,s);
+   for(let j=0;j<10;j++)for(let u=0;u<10;u++){const xx=x0+u*s+j*d,yy=y0-(j+1)*d;b+=`<polygon points="${xx},${yy+d} ${xx+d},${yy} ${xx+s+d},${yy} ${xx+s},${yy+d}" fill="#ffe0b2" stroke="${S}" stroke-width=".6"/>`}
+   for(let j=0;j<10;j++)for(let v=0;v<10;v++){const xx=x0+10*s+j*d,yy=y0+v*s-j*d;b+=`<polygon points="${xx},${yy} ${xx+d},${yy-d} ${xx+d},${yy+s-d} ${xx},${yy+s}" fill="#ffb74d" stroke="${S}" stroke-width=".6"/>`}
+   x=x0+10*s+10*d+16;H=y0+10*s+12}
+  else return '';
+  const W=Math.max(150,x+6);if(lb){b+=T(W/2,H+18,lb,'middle','font-size="15" font-weight="bold" fill="#1f4e79"');H+=28}
+  return svg(W,H,b)}
+ /* b03_vat:<bao|can>:<nhãn trên>=<nhãn dưới>,… (1–3 vật) — bao (gạo/ngô) hoặc can dầu có ghi nhãn */
+ function b03_vat(p){const k=p[0]==='can'?'can':'bao';const a=String(p.slice(1).join(':')).split(',').map(s=>s.split('=')).filter(r=>r.length===2).slice(0,3);if(!a.length)return '';let b='';const w=150;
+  const MAU=[['#fff3e0','#8d6e63'],['#fff9c4','#f9a825'],['#e3f2fd','#1565c0']];
+  a.forEach((r,i)=>{const cx=20+w/2+i*w,[f,s]=MAU[i%3];
+   if(k==='bao')b+=`<path d="M${cx-38} 40 q-12 50 0 96 h76 q12 -46 0 -96 z" fill="${f}" stroke="${s}" stroke-width="2.2"/><path d="M${cx-38} 40 q38 -18 76 0" fill="${f}" stroke="${s}" stroke-width="2.2"/><path d="M${cx-8} 30 l8 -10 l8 10" fill="none" stroke="${s}" stroke-width="2"/>`;
+   else b+=`<rect x="${cx-36}" y="40" width="72" height="96" rx="8" fill="#ef5350" stroke="#b71c1c" stroke-width="2.2"/><rect x="${cx+10}" y="26" width="16" height="16" rx="2" fill="#616161"/><path d="M${cx-30} 40 v-14 h30 v14" fill="none" stroke="#b71c1c" stroke-width="5"/><rect x="${cx-26}" y="64" width="52" height="40" rx="4" fill="#fff"/>`;
+   b+=T(cx,k==='bao'?82:82,r[0].trim(),'middle',`font-size="14" font-weight="bold" fill="${k==='bao'?s:'#b71c1c'}"`)+T(cx,k==='bao'?108:100,r[1].trim(),'middle',`font-size="16" font-weight="bold" fill="#000"`)});
+  return svg(40+a.length*w,150,b)}
+ /* b03_hop:<do|xanh|xu> — hộp chỉ có bi đỏ / chỉ có bi xanh; xu: đồng xu hai mặt (sấp, ngửa) */
+ function b03_hop(p){const k=p[0];if(k==='xu'){const coin=(x,t)=>`<circle cx="${x}" cy="62" r="40" fill="#ffd54f" stroke="#f9a825" stroke-width="3"/><circle cx="${x}" cy="62" r="32" fill="none" stroke="#f9a825" stroke-width="1.5"/>`+T(x,68,t,'middle','font-size="15" font-weight="bold" fill="#795548"');
+   return svg(240,140,coin(64,'Sấp')+coin(176,'Ngửa')+T(64,124,'Mặt sấp','middle','font-size="13"')+T(176,124,'Mặt ngửa','middle','font-size="13"'))}
+  const c=k==='xanh'?['#42a5f5','#1565c0']:k==='do'?['#e53935','#b71c1c']:null;if(!c)return '';let b=`<path d="M20 40 v80 h180 v-80" fill="#fff8e1" stroke="#8d6e63" stroke-width="3"/><path d="M20 40 l-14 -16 M200 40 l14 -16" stroke="#8d6e63" stroke-width="3"/>`;
+  const P=[[45,104],[75,104],[105,104],[135,104],[165,104],[60,80],[90,80],[120,80],[150,80],[105,58]];P.forEach(([x,y])=>b+=`<circle cx="${x}" cy="${y}" r="13" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.5"/><circle cx="${x-4}" cy="${y-4}" r="3" fill="#fff" opacity=".7"/>`);
+  return svg(220,130,b)}
+ /* b03_nhom:<banh|ban>:<số mỗi nhóm 1–5>:<số nhóm 1–10> — các hộp bánh / các bàn có bạn ngồi (nhóm bằng nhau) */
+ function b03_nhom(p){const k=p[0]==='ban'?'ban':'banh',a=Math.max(1,Math.min(5,+p[1]||0)),g=Math.max(1,Math.min(10,+p[2]||0));const gw=a<=2?78:a*24+20,gh=76,per=5;let b='';
+  for(let i=0;i<g;i++){const c=i%per,r=Math.floor(i/per),x0=12+c*(gw+12),y0=12+r*(gh+12);
+   if(k==='banh'){b+=`<rect x="${x0}" y="${y0+16}" width="${gw}" height="50" rx="4" fill="#fffde7" stroke="#8d6e63" stroke-width="2"/>`;
+    for(let j=0;j<a;j++){const cx=x0+gw/2+(j-(a-1)/2)*24,cy=y0+44;b+=`<path d="M${cx-10} ${cy+10} v-12 q10 -10 20 0 v12 z" fill="#f48fb1" stroke="#c2185b" stroke-width="1.2"/><circle cx="${cx}" cy="${cy-9}" r="3" fill="#e53935"/>`}}
+   else{b+=`<rect x="${x0}" y="${y0+40}" width="${gw}" height="10" rx="2" fill="#a1887f" stroke="#5d4037" stroke-width="1.5"/><line x1="${x0+6}" y1="${y0+50}" x2="${x0+6}" y2="${y0+70}" stroke="#5d4037" stroke-width="3"/><line x1="${x0+gw-6}" y1="${y0+50}" x2="${x0+gw-6}" y2="${y0+70}" stroke="#5d4037" stroke-width="3"/>`;
+    for(let j=0;j<a;j++){const cx=x0+gw/2+(j-(a-1)/2)*24;b+=`<circle cx="${cx}" cy="${y0+18}" r="8" fill="#ffcc80" stroke="#8d6e63"/><path d="M${cx-9} ${y0+40} q0 -14 9 -14 q9 0 9 14 z" fill="#4fc3f7" stroke="#0277bd"/>`}}}
+  return svg(24+Math.min(g,per)*(gw+12)-12,24+Math.ceil(g/per)*(gh+12)-12,b)}
+// DANG_KY: b03_khoi:p=>b03_khoi(p)
+// DANG_KY: b03_vat:p=>b03_vat(p)
+// DANG_KY: b03_hop:p=>b03_hop(p)
+// DANG_KY: b03_nhom:p=>b03_nhom(p)
+
+
+/* ---- b04.js ---- */
+/* ---- nhóm b04: hình Toán lớp 2 (khối trăm–chục–đơn vị, sơ đồ "máy" tìm số) ---- */
+ /* b04_tcd:<số trăm>:<số chục>:<số đơn vị> — tấm trăm (10×10), thanh chục, khối đơn vị như SGK; mỗi loại 0–9 */
+ function b04_tcd(p){const a=+p[0],b=+p[1],c=+p[2];if(![a,b,c].every(v=>Number.isInteger(v)&&v>=0&&v<=9)||a+b+c===0)return '';const u=7,S=10*u;let s='',x=14;const y=16;
+  const sq=(X,Y,f)=>`<rect x="${X}" y="${Y}" width="${u}" height="${u}" fill="${f}" stroke="#1565c0" stroke-width="0.8"/>`;
+  for(let i=0;i<a;i++){for(let r=0;r<10;r++)for(let k=0;k<10;k++)s+=sq(x+k*u,y+r*u,'#bbdefb');s+=`<rect x="${x}" y="${y}" width="${S}" height="${S}" fill="none" stroke="#0d47a1" stroke-width="1.6"/>`;x+=S+10}
+  if(a&&b)x+=10;for(let i=0;i<b;i++){for(let r=0;r<10;r++)s+=sq(x,y+r*u,'#c8e6c9').replace('#1565c0','#2e7d32');s+=`<rect x="${x}" y="${y}" width="${u}" height="${S}" fill="none" stroke="#1b5e20" stroke-width="1.6"/>`;x+=u+8}
+  if((a||b)&&c)x+=10;for(let i=0;i<c;i++){const X=x+(i%3)*(u+6),Y=y+S-u-Math.floor(i/3)*(u+6);s+=`<rect x="${X}" y="${Y}" width="${u}" height="${u}" fill="#ffe0b2" stroke="#e65100" stroke-width="1.4"/>`}if(c)x+=Math.min(3,c)*(u+6);
+  return svg(x+14,S+32,s)}
+ /* b04_may:<ô đầu>,<phép 1>,<phép 2>,…,<ô cuối> — sơ đồ ô số nối mũi tên ghi phép tính (vd ?,+ 17,− 14,46); ô giữa để trống, '?' tô vàng */
+ function b04_may(p){const a=String(p.join(':')).split(',').map(s=>s.trim());if(a.length<3||a.length>5)return '';const ops=a.slice(1,-1),bx=[a[0],...ops.slice(0,-1).map(()=>''),a[a.length-1]];const bw=58,bh=40,gap=96,y=34;let s='';
+  bx.forEach((t,i)=>{const x=12+i*(bw+gap),q=t==='?';s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${q?'#fff8e1':'#fff'}" stroke="${q?'#f9a825':'#1f4e79'}" stroke-width="2"${q?' stroke-dasharray="5 3"':''}/>`;if(t)s+=T(x+bw/2,y+bh/2+6,t,'middle',`font-size="17" font-weight="bold"${q?' fill="#e65100"':''}`);
+   if(i<ops.length){const x1=x+bw+6,x2=x+bw+gap-6,ym=y+bh/2;s+=Ln(x1,ym,x2-8,ym)+`<polygon points="${x2},${ym} ${x2-10},${ym-5} ${x2-10},${ym+5}" fill="#000"/>`+`<ellipse cx="${(x1+x2)/2}" cy="${ym-18}" rx="27" ry="13" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4"/>`+T((x1+x2)/2,ym-13,ops[i],'middle','font-size="15" font-weight="bold"')}});
+  return svg(24+bx.length*bw+(bx.length-1)*gap,y+bh+16,s)}
+ /* b04_hang:<số 3 chữ số> — bảng hàng Trăm|Chục|Đơn vị, tiêu đề ghi số đề cho, các ô chữ số để '?' (học sinh điền) */
+ function b04_hang(p){const n=String(p[0]).trim();if(!/^[1-9]\d{2}$/.test(n))return '';const r=toan_hangso(['???']);return r?r.replace('Số: ???','Số: '+n):''}
+ // DANG_KY: b04_hang:p=>b04_hang(p)
+ // DANG_KY: b04_tcd:p=>b04_tcd(p)
+ // DANG_KY: b04_may:p=>b04_may(p)
+
+
+/* ---- b06.js ---- */
+/* ---- nhóm b06: hình Toán lớp 2 – bảng nhân 2, 5 (các nhóm bằng nhau) ---- */
+ /* b06_nhom:<vật chứa>:<vật>:<số mỗi nhóm 1–5>:<số nhóm 1–10>
+    vật chứa: hop|hopbut|thung|tui|goi|ro|gio|dia|khay|lo|bo|chau|luong|chong ; vật: but|keo|vo|trung|bi|cam|hoa|cay */
+ const b06_BI=['#42a5f5','#ef5350','#66bb6a','#ffca28','#ab47bc'];
+ function b06_item(k,x,y,j){
+  if(k==='bi'){const c=b06_BI[j%5];return `<circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="#333" stroke-width="1"/><circle cx="${x-3}" cy="${y-3}" r="2.5" fill="#fff" opacity=".8"/>`}
+  if(k==='cay')return `<path d="M${x} ${y+12} V${y-2}" stroke="#2e7d32" stroke-width="2.2"/><path d="M${x} ${y} q-12 -2 -12 -12 q10 0 12 12z" fill="#66bb6a" stroke="#2e7d32"/><path d="M${x} ${y-2} q12 -2 12 -12 q-10 0 -12 12z" fill="#81c784" stroke="#2e7d32"/>`;
+  const m={but:'but',keo:'keo',vo:'sach',trung:'trung',cam:'cam',hoa:'hoa'}[k]||'sao';
+  return `<g transform="translate(${x} ${y}) scale(.68)">${OBJ[m](0,0)}</g>`}
+ function b06_nhom(p){const c=String(p[0]),k=String(p[1]),a=Math.max(1,Math.min(5,+p[2]||0)),g=Math.max(1,Math.min(10,+p[3]||0));if(!(+p[2]>=1&&+p[3]>=1))return '';
+  const sp=26,iw=Math.max(70,a*sp+18),ch=90,per=a<=2?5:4,gap=14;let b='';
+  for(let i=0;i<g;i++){const x0=10+(i%per)*(iw+gap),y0=8+Math.floor(i/per)*(ch+10),cx=x0+iw/2,xs=j=>cx+(j-(a-1)/2)*sp;let it='';
+   const S=(y)=>{let s='';for(let j=0;j<a;j++)s+=b06_item(k,xs(j),y,j);return s};
+   if(c==='hop'||c==='thung'||c==='hopbut'){const top=c==='hopbut'?34:24;b+=`<rect x="${x0}" y="${y0+top}" width="${iw}" height="${ch-top-6}" rx="${c==='hopbut'?12:3}" fill="${c==='thung'?'#efebe9':'#fffde7'}" stroke="#8d6e63" stroke-width="2"/>`;
+    if(c==='thung')b+=`<path d="M${x0} ${y0+top} l-8 -12 M${x0+iw} ${y0+top} l8 -12" stroke="#8d6e63" stroke-width="2"/>`;b+=S(y0+top+(ch-top-6)/2)}
+   else if(c==='tui'||c==='goi'){b+=`<path d="M${x0+6} ${y0+24} H${x0+iw-6} L${x0+iw} ${y0+ch-6} H${x0} Z" fill="${c==='goi'?'#fce4ec':'#e3f2fd'}" stroke="${c==='goi'?'#c2185b':'#1565c0'}" stroke-width="2"/>`;
+    if(c==='tui')b+=`<path d="M${cx-14} ${y0+24} q14 -22 28 0" fill="none" stroke="#1565c0" stroke-width="2"/>`;else b+=`<path d="M${x0+6} ${y0+24} l6 -6 l6 6 l6 -6 l6 6" fill="none" stroke="#c2185b" stroke-width="1.5"/>`;b+=S(y0+56)}
+   else if(c==='ro'||c==='gio'){it=S(y0+46);b+=it+`<path d="M${x0} ${y0+50} H${x0+iw} L${x0+iw-10} ${y0+ch-4} H${x0+10} Z" fill="#d7ccc8" stroke="#6d4c41" stroke-width="2"/><path d="M${x0+5} ${y0+62} H${x0+iw-5} M${x0+8} ${y0+74} H${x0+iw-8}" stroke="#6d4c41" stroke-width="1"/>`;
+    if(c==='gio')b+=`<path d="M${x0+4} ${y0+50} Q${cx} ${y0-2} ${x0+iw-4} ${y0+50}" fill="none" stroke="#6d4c41" stroke-width="2.5"/>`}
+   else if(c==='dia'){b+=`<ellipse cx="${cx}" cy="${y0+70}" rx="${iw/2}" ry="11" fill="#f5f5f5" stroke="#757575" stroke-width="2"/><ellipse cx="${cx}" cy="${y0+70}" rx="${iw/2-10}" ry="6" fill="none" stroke="#bdbdbd"/>`+S(y0+60)}
+   else if(c==='khay'){b+=S(y0+58)+`<path d="M${x0} ${y0+64} H${x0+iw} L${x0+iw-6} ${y0+78} H${x0+6} Z" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>`}
+   else if(c==='chau'){b+=S(y0+44)+`<path d="M${x0+2} ${y0+56} H${x0+iw-2} L${x0+iw-12} ${y0+ch-4} H${x0+12} Z" fill="#ffab91" stroke="#bf360c" stroke-width="2"/>`}
+   else if(c==='luong'){b+=S(y0+50)+`<rect x="${x0}" y="${y0+62}" width="${iw}" height="18" rx="9" fill="#a1887f" stroke="#5d4037" stroke-width="2"/>`}
+   else if(c==='lo'&&k==='bi'){b+=`<path d="M${x0+10} ${y0+20} H${x0+iw-10} V${y0+26} Q${x0+iw} ${y0+30} ${x0+iw} ${y0+40} V${y0+ch-6} H${x0} V${y0+40} Q${x0} ${y0+30} ${x0+10} ${y0+26} Z" fill="#e0f7fa" stroke="#00838f" stroke-width="2"/>`+S(y0+60)}
+   else if(c==='lo'||c==='bo'){const by=c==='lo'?y0+56:y0+70;for(let j=0;j<a;j++)b+=`<path d="M${cx} ${by} L${xs(j)} ${y0+24}" stroke="#2e7d32" stroke-width="2"/>`;b+=S(y0+22);
+    if(c==='lo')b+=`<path d="M${cx-14} ${y0+52} H${cx+14} Q${cx+24} ${y0+70} ${cx+12} ${y0+ch-4} H${cx-12} Q${cx-24} ${y0+70} ${cx-14} ${y0+52} Z" fill="#b39ddb" stroke="#4527a0" stroke-width="2"/>`;
+    else b+=`<path d="M${cx-8} ${y0+62} q-14 -6 -12 6 q6 4 12 -2 q6 6 12 2 q2 -12 -12 -6 z" fill="#ef5350" stroke="#b71c1c"/>`}
+   else if(c==='chong'){const C=['#5c6bc0','#26a69a','#ef5350','#ffa726','#8d6e63'];for(let j=0;j<a;j++){const y=y0+ch-16-j*13;b+=`<rect x="${cx-28}" y="${y}" width="56" height="12" rx="2" fill="${C[j%5]}" stroke="#333" stroke-width="1"/><rect x="${cx+20}" y="${y+2}" width="6" height="8" fill="#fff"/>`}}
+   else return ''}
+  const nc=Math.min(g,per),nr=Math.ceil(g/per);return svg(20+nc*iw+(nc-1)*gap,16+nr*ch+(nr-1)*10,b)}
+// DANG_KY: b06_nhom:p=>b06_nhom(p)
+
+
+/* ---- b07.js ---- */
+/* b07_chia:<vật>:<tổng 1–50>:<số phần 2–5>:<tên đồ chứa>[:<số phần lấy>:<tên người>]
+   Chia đều (lớp 2): trên là tất cả đồ vật (hàng 10), mũi tên xuống, dưới là các đồ chứa rỗng có ô "?" (không lộ đáp án).
+   Có <số phần lấy> → các đồ chứa đầu viền cam, ngoặc dưới ghi "<tên> lấy ?". vật: cam|sach|keo|hoa|cay|bi|trung|but */
+const b07_OBJ={
+ bi:(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#42a5f5" stroke="#1565c0" stroke-width="1.5"/><circle cx="${x-4}" cy="${y-4}" r="3" fill="#e3f2fd"/>`,
+ cay:(x,y)=>`<path d="M${x-9} ${y+6} h18 l-3 10 h-12z" fill="#a1887f" stroke="#5d4037" stroke-width="1.2"/><line x1="${x}" y1="${y+6}" x2="${x}" y2="${y-6}" stroke="#2e7d32" stroke-width="2.2"/><path d="M${x} ${y-4} q-12 -2 -12 -12 q10 0 12 12z" fill="#66bb6a" stroke="#2e7d32"/><path d="M${x} ${y-6} q12 -2 12 -12 q-10 0 -12 12z" fill="#66bb6a" stroke="#2e7d32"/>`};
+function b07_chia(p){const vk=p[0],f=b07_OBJ[vk]||OBJ[vk]||OBJ.sao,n=Math.max(1,Math.min(50,+p[1]||0)),k=Math.max(2,Math.min(5,+p[2]||2)),cn=String(p[3]||'phần'),m=p[4]!=null?Math.max(1,Math.min(k-1,+p[4]||1)):0,ten=String(p[5]||'');
+ const per=10,sp=36,rows=Math.ceil(n/per),cw=92,gap=14,W=Math.max(Math.min(n,per)*sp+30,k*(cw+gap)-gap+30);let b='';
+ const x0=(W-Math.min(n,per)*sp)/2+sp/2;
+ for(let i=0;i<n;i++){const r=Math.floor(i/per),c=i%per,x=x0+c*sp,y=24+r*sp;b+=`<g transform="translate(${x} ${y}) scale(0.78) translate(${-x} ${-y})">${f(x,y)}</g>`}
+ let y=24+rows*sp;b+=`<line x1="${W/2}" y1="${y-6}" x2="${W/2}" y2="${y+22}" stroke="#555" stroke-width="2.5"/><polygon points="${W/2-7},${y+18} ${W/2+7},${y+18} ${W/2},${y+28}" fill="#555"/>`;
+ b+=T(W/2+12,y+16,'chia đều','start','font-size="13" fill="#555" font-style="italic"');
+ y+=38;const cx0=(W-(k*(cw+gap)-gap))/2,ch=64,C=cn.charAt(0).toUpperCase()+cn.slice(1);
+ for(let j=0;j<k;j++){const x=cx0+j*(cw+gap),hl=j<m;
+  b+=`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="10" fill="${hl?'#fff3e0':'#fafafa'}" stroke="${hl?'#ef6c00':'#8d6e63'}" stroke-width="${hl?3:2}"/>`;
+  b+=`<rect x="${x+cw/2-13}" y="${y+16}" width="26" height="24" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2" stroke-dasharray="4 3"/>`+T(x+cw/2,y+34,'?','middle','font-size="17" font-weight="bold" fill="#f57f17"');
+  b+=T(x+cw/2,y+ch-7,C+' '+(j+1),'middle','font-size="12.5" fill="#5d4037"')}
+ y+=ch;let H=y+14;
+ if(m){const x1=cx0,x2=cx0+m*(cw+gap)-gap;b+=toan_ngoacN(x1,x2,y+6,1,'#ef6c00');b+=T((x1+x2)/2,y+34,(ten?ten+' ':'')+'lấy ?','middle','font-size="14" font-weight="bold" fill="#ef6c00"');H=y+44}
+ return svg(Math.round(W),Math.round(H),b)}
+// DANG_KY: b07_chia:p=>b07_chia(p)
+
+
+/* ---- b08.js ---- */
+/* b08_sd:<hàng>|<hàng>…[|T=<nhãn tổng>]   Sơ đồ đoạn thẳng (lớp 2) KHÔNG chia vạch đều (khác sodo).
+   hàng = <Tên>><nhãn cả đoạn>><phần>~<phần>…   phần = <giá trị>^<nhãn dưới>^<h>  (h=1 → phần bị bớt, gạch chéo nhạt)
+   Độ dài theo tỉ lệ giá trị (chung mọi hàng) nhưng mỗi phần đủ rộng cho nhãn. Nhãn cả đoạn: ngoặc trên; nhãn phần: ngoặc dưới.
+   Nhãn '?' → ô vàng. T=… → ngoặc dọc bên phải bao các hàng.  vd @img:b08_sd:Tuấn>647 quả>647|Nam>240 quả>240|T=? quả */
+function b08_sd(p){const raw=p.join(':').split('|').map(s=>s.trim()).filter(Boolean);let tong=null;const R=[];
+ for(const s of raw){if(/^T=/.test(s)){tong=s.slice(2).trim();continue}const a=s.split('>');if(a.length<3)return '';
+  const parts=a[2].split('~').map(x=>{const q=x.split('^');return{v:+q[0],lb:(q[1]||'').trim(),h:q[2]==='1'}});
+  if(parts.some(x=>!(x.v>0)))return '';R.push({ten:a[0].trim(),wl:a[1].trim(),parts})}
+ if(!R.length||R.length>3)return '';
+ const tot=r=>r.parts.reduce((s,x)=>s+x.v,0),M=Math.max(...R.map(tot));
+ const nameW=Math.max(...R.map(r=>toan_tw(r.ten+':',15,1))),x0=Math.round(16+nameW+12),L=380;
+ R.forEach(r=>{r.parts.forEach(x=>{x.w=Math.max(x.v/M*L,x.lb?toan_nhanW(x.lb)+14:14)});r.W=r.parts.reduce((s,x)=>s+x.w,0)});
+ const hasB=R.map(r=>r.parts.some(x=>x.lb));
+ const COL=[['#bbdefb','#1565c0'],['#ffcdd2','#c62828'],['#c8e6c9','#2e7d32']];
+ const bh=16;let y=8,b='',ys=[];
+ const rightM=tong!==null?30+toan_nhanW(tong)+10:20;
+ R.forEach((r,i)=>{const [fl,st]=COL[i%3];y+=r.wl?40:10;ys.push(y);
+  b+=T(16,y+bh/2+5,r.ten+':','start','font-size="15" font-weight="bold" fill="#263238"');
+  let x=x0;r.parts.forEach((pt,k)=>{
+   b+=`<rect x="${toan_f(x)}" y="${y}" width="${toan_f(pt.w)}" height="${bh}" fill="${pt.h?'#f5f5f5':fl}" stroke="${st}" stroke-width="2"${pt.h?' stroke-dasharray="5 3"':''}/>`;
+   if(pt.h)b+=b08_gach(x,y,pt.w,bh);
+   if(pt.lb){b+=toan_ngoacN(x,x+pt.w,y+bh+6,1,st);b+=toan_nhan(x+pt.w/2,y+bh+(toan_Q(pt.lb)?40:36),pt.lb,st)}
+   x+=pt.w});
+  for(const xx of [x0,...(()=>{let s=x0;return r.parts.map(pt=>s+=pt.w)})()])b+=`<line x1="${toan_f(xx)}" y1="${y-5}" x2="${toan_f(xx)}" y2="${y+bh+5}" stroke="${st}" stroke-width="2"/>`;
+  if(r.wl){b+=toan_ngoacN(x0,x0+r.W,y-8,-1,st);b+=toan_nhan(Math.max(x0+r.W/2,x0+toan_nhanW(r.wl)/2),y-23,r.wl,st)}
+  y+=bh+(hasB[i]?48:10)});
+ let W=Math.max(...R.map(r=>x0+r.W))+rightM;
+ if(tong!==null){const xb=Math.max(...R.map(r=>x0+r.W))+14,y1=ys[0]-4,y2=ys[ys.length-1]+bh+4;b+=toan_ngoacD(xb,y1,y2,'#4527a0');b+=toan_nhan(xb+18,(y1+y2)/2+6,tong,'#4527a0','start')}
+ return svg(Math.round(W),Math.round(y+6),b)}
+function b08_gach(x,y,w,h){let s='';for(let t=-h+3;t<w;t+=7){let x1=x+t,y1=y+h,x2=x+t+h,y2=y;if(x1<x){y1-=x-x1;x1=x}if(x2>x+w){y2+=x2-(x+w);x2=x+w}if(x2-x1>0.5)s+=`<line x1="${toan_f(x1)}" y1="${toan_f(y1)}" x2="${toan_f(x2)}" y2="${toan_f(y2)}" stroke="#9e9e9e" stroke-width="1.3"/>`}return s}
+// DANG_KY: b08_sd:p=>b08_sd(p)
+
+
+/* ---- b13.js ---- */
+/* ---- nhóm b13: hình Toán lớp 3 (bảng nhân/chia 7 có lời văn, thẻ số theo hàng) ---- */
+ /* b13_nhom:<vật>:<số mỗi nhóm 1–10>:<số nhóm 1–10>:<tên đồ chứa> — các nhóm bằng nhau, mỗi đồ chứa một nhóm vật (lớp 3, nhóm tới 10 vật)
+    b13_chia:<vật>:<tổng 1–90>:<số phần 2–10>:<tên đồ chứa> — tất cả vật ở trên, mũi tên, các đồ chứa rỗng có ô "?" (không lộ đáp án)
+    b13_the:<nghìn>:<trăm>:<chục>:<đơn vị> — các tấm thẻ 1000/100/10/1 theo từng hàng (như SGK KNTT lớp 3)
+    vật: sach|but|cam|hoa|bi|keo|trung|cay */
+ const b13_BI=['#42a5f5','#ef5350','#66bb6a','#ffca28','#ab47bc'];
+ function b13_item(k,x,y,j,sc){sc=sc||.62;
+  if(k==='bi'){const c=b13_BI[j%5];return `<circle cx="${x}" cy="${y}" r="${13*sc}" fill="${c}" stroke="#333" stroke-width="1"/><circle cx="${x-4*sc}" cy="${y-4*sc}" r="${4*sc}" fill="#fff" opacity=".8"/>`}
+  if(k==='cay')return `<g transform="translate(${x} ${y}) scale(${sc*1.3})"><path d="M0 12 V-2" stroke="#2e7d32" stroke-width="2.2"/><path d="M0 0 q-12 -2 -12 -12 q10 0 12 12z" fill="#66bb6a" stroke="#2e7d32"/><path d="M0 -2 q12 -2 12 -12 q-10 0 -12 12z" fill="#81c784" stroke="#2e7d32"/></g>`;
+  const f=OBJ[k]||OBJ.sao;return `<g transform="translate(${x} ${y}) scale(${sc})">${f(0,0)}</g>`}
+ function b13_hop(x,y,w,h,ten){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/>`+(ten?T(x+w/2,y+h+16,ten,'middle','font-size="13" fill="#5d4037"'):'')}
+ function b13_nhom(p){const k=String(p[0]),a=+p[1],g=+p[2],ten=String(p.slice(3).join(':')||'');if(!(a>=1&&a<=10&&g>=1&&g<=10))return '';
+  const per=a<=5?a:Math.ceil(a/2),rows=a<=5?1:2,sp=k==='keo'?30:25,w=per*sp+16,h=rows*sp+18,gap=14,pr=5,W=20+Math.min(g,pr)*(w+gap)-gap,rh=h+30;let b='';
+  for(let i=0;i<g;i++){const x0=10+(i%pr)*(w+gap),y0=8+Math.floor(i/pr)*rh;b+=b13_hop(x0,y0,w,h,ten);
+   for(let j=0;j<a;j++){const r=Math.floor(j/per),c=j%per,nr=r?a-per:per;const x=x0+w/2+(c-(nr-1)/2)*sp,y=y0+9+sp/2+r*sp;b+=b13_item(k,x,y,j)}}
+  return svg(W,8+Math.ceil(g/pr)*rh,b)}
+ function b13_chia(p){const k=String(p[0]),n=+p[1],m=+p[2],ten=String(p.slice(3).join(':')||'');if(!(n>=1&&n<=90&&m>=2&&m<=10))return '';
+  const per=10,sp=28,rows=Math.ceil(n/per),w=58,gap=12,W=Math.max(per*sp+40,20+m*(w+gap)-gap);let b='';const x0=(W-Math.min(n,per)*sp)/2+sp/2;
+  for(let i=0;i<n;i++){const r=Math.floor(i/per),c=i%per;b+=b13_item(k,x0+c*sp,18+r*sp,i,.58)}
+  const ya=18+rows*sp-4;b+=Ln(W/2,ya,W/2,ya+26)+`<polygon points="${W/2-6},${ya+22} ${W/2+6},${ya+22} ${W/2},${ya+32}" fill="#000"/>`;
+  const yb=ya+40,h=52,bx=(W-(m*(w+gap)-gap))/2;
+  for(let i=0;i<m;i++){const x=bx+i*(w+gap);b+=b13_hop(x,yb,w,h,ten)+`<rect x="${x+w/2-13}" y="${yb+h/2-13}" width="26" height="24" rx="4" fill="#fff" stroke="#f9a825" stroke-width="2" stroke-dasharray="4 3"/>`+T(x+w/2,yb+h/2+5,'?','middle','font-size="16" font-weight="bold" fill="#f57f17"')}
+  return svg(W,yb+h+26,b)}
+ function b13_the(p){const v=p.slice(0,4).map(Number);if(v.length<4||v.some(x=>!(x>=0&&x<=9)))return '';
+  const H=['Nghìn','Trăm','Chục','Đơn vị'],L=['1000','100','10','1'],C=[['#ffe0b2','#e65100'],['#c8e6c9','#2e7d32'],['#bbdefb','#1565c0'],['#f8bbd0','#ad1457']];
+  const cw=184,x0=10,top=10,hh=30,cardW=52,cardH=28,gx=6,gy=8;const mx=Math.ceil(Math.max(1,...v)/3),Hh=top+hh+12+mx*(cardH+gy)+10;let b='';
+  v.forEach((n,i)=>{const x=x0+i*cw;b+=`<rect x="${x}" y="${top}" width="${cw}" height="${Hh-top-6}" fill="#fff" stroke="#455a64" stroke-width="1.5"/><rect x="${x}" y="${top}" width="${cw}" height="${hh}" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>`+T(x+cw/2,top+20,H[i],'middle','font-size="14" font-weight="bold" fill="#263238"');
+   for(let j=0;j<n;j++){const cx=x+(cw-3*cardW-2*gx)/2+(j%3)*(cardW+gx),cy=top+hh+12+Math.floor(j/3)*(cardH+gy);b+=`<rect x="${cx}" y="${cy}" width="${cardW}" height="${cardH}" rx="4" fill="${C[i][0]}" stroke="${C[i][1]}" stroke-width="1.5"/>`+T(cx+cardW/2,cy+21,L[i],'middle',`font-size="15" font-weight="bold" fill="${C[i][1]}"`)}});
+  return svg(x0*2+4*cw,Hh,b)}
+// DANG_KY: b13_nhom:p=>b13_nhom(p)
+// DANG_KY: b13_chia:p=>b13_chia(p)
+// DANG_KY: b13_the:p=>b13_the(p)
+
+
+/* ---- b17.js ---- */
+/* ---- nhóm b17: nhóm đồ vật bằng nhau (nhân/chia lớp 3, kiểu SGK KNTT) ---- */
+ /* b17_nhom:<vật>:<số mỗi nhóm 1–10>:<số nhóm 1–10> — các hộp/khay, mỗi hộp có cùng số vật (vật theo bảng OBJ: bong, cam, but, sach, keo, trung, hoa, la…) */
+ const b17_vat=(k,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})">${(own(OBJ,k)?OBJ[k]:OBJ.sao)(x,y)}</g>`;
+ function b17_nhom(p){const k=p[0],a=Math.max(1,Math.min(10,+p[1]||0)),g=Math.max(1,Math.min(10,+p[2]||0));const cols=a<=5?a:Math.ceil(a/2),rows=a<=5?1:2,cw=30,gw=cols*cw+14,gh=rows*32+16,per=5;let b='';
+  for(let i=0;i<g;i++){const c=i%per,r=Math.floor(i/per),x0=10+c*(gw+12),y0=10+r*(gh+12);b+=`<rect x="${x0}" y="${y0}" width="${gw}" height="${gh}" rx="8" fill="#fffde7" stroke="#8d6e63" stroke-width="2"/>`;
+   for(let j=0;j<a;j++){const cc=j%cols,rr=Math.floor(j/cols);b+=b17_vat(k,x0+7+cw/2+cc*cw,y0+8+16+rr*32,0.74)}}
+  return svg(20+Math.min(g,per)*(gw+12)-12,20+Math.ceil(g/per)*(gh+12)-12,b)}
+ /* b17_chia:<vật>:<tổng số vật 1–50>:<số hộp 2–10> — hàng vật cần chia và các hộp rỗng có dấu ? (chưa chia, không lộ đáp án) */
+ function b17_chia(p){const k=p[0],n=Math.max(1,Math.min(50,+p[1]||0)),g=Math.max(2,Math.min(10,+p[2]||0));const per=10,cw=34;let b='';
+  for(let i=0;i<n;i++){const c=i%per,r=Math.floor(i/per);b+=b17_vat(k,28+c*cw,26+r*38,0.85)}
+  const yb=26+Math.ceil(n/per)*38+14,gw=64,gh=54;b+=`<path d="M${10} ${yb-8} h${Math.max(per>n?n:per,1)*cw+16}" stroke="#bbb" stroke-dasharray="5 4"/>`;
+  for(let i=0;i<g;i++){const c=i%5,r=Math.floor(i/5),x0=12+c*(gw+14),y0=yb+r*(gh+12);b+=`<rect x="${x0}" y="${y0}" width="${gw}" height="${gh}" rx="8" fill="#fffde7" stroke="#8d6e63" stroke-width="2" stroke-dasharray="6 3"/>`+T(x0+gw/2,y0+gh/2+7,'?','middle','font-size="20" font-weight="bold" fill="#f57f17"')}
+  const W=Math.max(20+Math.min(n,per)*cw,24+Math.min(g,5)*(gw+14)-14),H=yb+Math.ceil(g/5)*(gh+12)+2;return svg(W,H,b)}
+// DANG_KY: b17_nhom:p=>b17_nhom(p)
+// DANG_KY: b17_chia:p=>b17_chia(p)
+
+
+/* ---- b23.js ---- */
+/* ---- nhóm b23: sơ đồ đoạn thẳng tổng–hiệu, phân số của một số, tia số làm tròn (kiểu SGK KNTT lớp 4) ---- */
+ /* b23_tonghieu (độ dài vạch theo tỉ lệ số liệu khi tổng, hiệu là số):<Tên lớn>:<Tên bé>:<tổng>:<hiệu>[:<hỏi lớn>[:<hỏi bé>[:<tiêu đề>]]]  nhãn '?' → ô vàng, '' → bỏ */
+ function b23_tonghieu(p){const [A,B,tong,hieu,qa,qb,tt]=p.map(x=>String(x||'').trim());if(!A||!B||!tong||!hieu)return '';
+  const nW=Math.max(toan_tw(A+':',15,1),toan_tw(B+':',15,1)),x0=Math.round(16+nW+12),Lb=360,nT=parseFloat(tong),nH=parseFloat(hieu),Ls=(nT>nH&&nH>0)?Math.round(Math.max(60,Math.min(Lb-60,Lb*(nT-nH)/(nT+nH)))):200,bh=16,ty=tt?24:0;
+  const y1=ty+46,y2=y1+96,xr=x0+Lb,W=Math.round(xr+12+18+toan_nhanW(tong)+16),H=y2+bh+(qb?44:16);
+  let b='';if(tt)b+=T(16,20,tt,'start','font-size="14" font-style="italic" fill="#263238"');
+  const bar=(y,L,fl,st)=>`<rect x="${x0}" y="${y}" width="${L}" height="${bh}" fill="${fl}" stroke="${st}" stroke-width="2"/>`+`<line x1="${x0}" y1="${y-5}" x2="${x0}" y2="${y+bh+5}" stroke="${st}" stroke-width="2"/><line x1="${x0+L}" y1="${y-5}" x2="${x0+L}" y2="${y+bh+5}" stroke="${st}" stroke-width="2"/>`;
+  b+=T(16,y1+bh/2+5,A+':','start','font-size="15" font-weight="bold" fill="#263238"')+bar(y1,Lb,'#bbdefb','#1565c0');
+  b+=T(16,y2+bh/2+5,B+':','start','font-size="15" font-weight="bold" fill="#263238"')+bar(y2,Ls,'#ffcdd2','#c62828');
+  if(qa){b+=toan_ngoacN(x0,xr,y1-8,-1,'#1565c0')+toan_nhan(x0+Lb/2,y1-23,qa,'#1565c0')}
+  if(qb){b+=toan_ngoacN(x0,x0+Ls,y2+bh+8,1,'#c62828')+toan_nhan(x0+Ls/2,y2+bh+36,qb,'#c62828')}
+  const xs=x0+Ls;b+=`<line x1="${xs}" y1="${y1+bh}" x2="${xs}" y2="${y2-5}" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  b+=`<line x1="${xr}" y1="${y1+bh+5}" x2="${xr}" y2="${y2+bh}" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  b+=`<line x1="${xs}" y1="${y2+bh/2}" x2="${xr}" y2="${y2+bh/2}" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="2 4"/>`;
+  b+=toan_ngoacN(xs,xr,y2-8,-1,'#6a1b9a')+toan_nhan((xs+xr)/2,y2-23,hieu,'#6a1b9a');
+  const xb=xr+12;b+=toan_ngoacD(xb,y1-4,y2+bh+4,'#4527a0')+toan_nhan(xb+18,(y1+y2+bh)/2+6,tong,'#4527a0','start');
+  return svg(W,H,b)}
+ /* b23_psso:<nhãn cả đoạn>:<mẫu m>:<tử t>  đoạn chia m phần bằng nhau, tô t phần, ngoặc dưới t phần ghi '?' */
+ function b23_psso(p){const S=String(p[0]||'').trim(),m=+p[1],t=+p[2];if(!S||!(m>=2&&m<=12)||!(t>=1&&t<m))return '';
+  const x0=24,u=Math.min(90,520/m),L=u*m,y=54,bh=18,W=Math.round(Math.max(x0+L+24,x0+toan_nhanW(S)+40)),H=y+bh+52;
+  let b=toan_ngoacN(x0,x0+L,y-8,-1,'#1565c0')+toan_nhan(x0+L/2,y-23,S,'#1565c0');
+  for(let k=0;k<m;k++)b+=`<rect x="${toan_f(x0+k*u)}" y="${y}" width="${toan_f(u)}" height="${bh}" fill="${k<t?'#ffe0b2':'#fff'}" stroke="#1565c0" stroke-width="2"/>`;
+  for(let k=0;k<=m;k++){const x=toan_f(x0+k*u);b+=`<line x1="${x}" y1="${y-5}" x2="${x}" y2="${y+bh+5}" stroke="#1565c0" stroke-width="2"/>`}
+  b+=toan_ngoacN(x0,x0+t*u,y+bh+8,1,'#e65100')+toan_nhan(x0+t*u/2,y+bh+40,'?','#e65100');
+  return svg(W,H,b)}
+ /* b23_lamtron:<số>  tia số từ mốc trăm nghìn dưới tới mốc trên, vạch mỗi 10 000, đánh dấu vị trí số */
+ function b23_lamtron(p){const n=+String(p[0]||'').replace(/\D/g,'');if(!n)return '';const lo=Math.floor(n/1e5)*1e5,hi=lo+1e5,fm=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const x0=60,L=520,W=x0+L+70,y=70,X=v=>x0+(v-lo)/1e5*L;let b=Ln(x0-30,y,x0+L+40,y)+`<polygon points="${x0+L+40},${y} ${x0+L+32},${y-5} ${x0+L+32},${y+5}" fill="#000"/>`;
+  for(let k=0;k<=10;k++){const x=x0+k*L/10,big=k%5===0;b+=Ln(x,y-(big?9:5),x,y+(big?9:5));if(k===0||k===10)b+=T(x,y+30,fm(lo+k*1e4),'middle','font-size="13"')}
+  const xn=toan_f(X(n));b+=`<circle cx="${xn}" cy="${y}" r="5" fill="#e53935"/>`+`<line x1="${xn}" y1="${y-8}" x2="${xn}" y2="${y-26}" stroke="#e53935" stroke-width="1.5"/>`+T(xn,y-32,fm(n),'middle','font-size="13" font-weight="bold" fill="#c62828"');
+  return svg(W,y+44,b)}
+ // DANG_KY: b23_tonghieu:p=>b23_tonghieu(p)
+ // DANG_KY: b23_psso:p=>b23_psso(p)
+ // DANG_KY: b23_lamtron:p=>b23_lamtron(p)
+
+
+/* ---- b27.js ---- */
+ /* b27_daynha:<số1>,<số2>,…  dãy nhà bên phải phố, mỗi nhà một biển số; ô trống = chưa ghi, '?' = số cần tìm */
+ function b27_daynha(p){const v=String(p.join(':')).split(',').map(s=>s.trim());const n=v.length;if(n<2||n>8)return '';
+  const w=86,g=8,x0=16,W=x0*2+n*w+(n-1)*g,y0=20,H=170;let b='';
+  b+=`<rect x="0" y="${H-34}" width="${W}" height="22" fill="#e0e0e0"/><line x1="0" y1="${H-23}" x2="${W}" y2="${H-23}" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>`;
+  for(let i=0;i<n;i++){const x=x0+i*(w+g),cx=x+w/2,yb=y0+40,yf=H-36;
+   b+=`<polygon points="${x-3},${yb} ${cx},${y0} ${x+w+3},${yb}" fill="#ffccbc" stroke="#6d4c41" stroke-width="1.5"/>`;
+   b+=`<rect x="${x+4}" y="${yb}" width="${w-8}" height="${yf-yb}" fill="#fff8e1" stroke="#6d4c41" stroke-width="1.5"/>`;
+   b+=`<rect x="${cx-9}" y="${yf-30}" width="18" height="30" fill="#bcaaa4" stroke="#6d4c41" stroke-width="1.2"/>`;
+   b+=`<rect x="${cx-26}" y="${yb+8}" width="52" height="24" rx="3" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>`;
+   const t=v[i];if(t)b+=T(cx,yb+25,t,'middle',`font-size="16" font-weight="bold" fill="${t==='?'?'#c62828':'#0d47a1'}"`);
+   b+=T(cx,H-2,'Nhà thứ '+(i+1),'middle','font-size="11" fill="#455a64"')}
+  return svg(W,H+4,b)}
+ // DANG_KY: b27_daynha:p=>b27_daynha(p)
+ /* b27_ithon:<Tên lớn>:<Tên bé>:<số lớn>:<số ít hơn>:<nhãn lớn>:<nhãn ít hơn>:<nhãn tổng>  sơ đồ "bé ít hơn lớn" – vạch bé dài đúng tỉ lệ (lớn−hiệu)/lớn, số chỉ dùng để co giãn, không in ra */
+ function b27_ithon(p){const [A,B,sl,sh,qa,hieu,tong]=p.map(x=>String(x||'').trim());const nL=parseFloat(sl),nH=parseFloat(sh);if(!A||!B||!qa||!hieu||!tong||!(nL>nH&&nH>0))return '';
+  const nW=Math.max(toan_tw(A+':',15,1),toan_tw(B+':',15,1)),x0=Math.round(16+nW+12),Lb=360,Ls=Math.round(Math.max(40,Math.min(Lb-36,Lb*(nL-nH)/nL))),bh=16;
+  const y1=46,y2=y1+96,xr=x0+Lb,W=Math.round(xr+12+18+toan_nhanW(tong)+16),H=y2+bh+16;
+  const bar=(y,L,fl,st)=>`<rect x="${x0}" y="${y}" width="${L}" height="${bh}" fill="${fl}" stroke="${st}" stroke-width="2"/>`+`<line x1="${x0}" y1="${y-5}" x2="${x0}" y2="${y+bh+5}" stroke="${st}" stroke-width="2"/><line x1="${x0+L}" y1="${y-5}" x2="${x0+L}" y2="${y+bh+5}" stroke="${st}" stroke-width="2"/>`;
+  let b=T(16,y1+bh/2+5,A+':','start','font-size="15" font-weight="bold" fill="#263238"')+bar(y1,Lb,'#bbdefb','#1565c0');
+  b+=T(16,y2+bh/2+5,B+':','start','font-size="15" font-weight="bold" fill="#263238"')+bar(y2,Ls,'#ffcdd2','#c62828');
+  b+=toan_ngoacN(x0,xr,y1-8,-1,'#1565c0')+toan_nhan(x0+Lb/2,y1-23,qa,'#1565c0');
+  const xs=x0+Ls;b+=`<line x1="${xs}" y1="${y1+bh}" x2="${xs}" y2="${y2-5}" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  b+=`<line x1="${xr}" y1="${y1+bh+5}" x2="${xr}" y2="${y2+bh}" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  b+=`<line x1="${xs}" y1="${y2+bh/2}" x2="${xr}" y2="${y2+bh/2}" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="2 4"/>`;
+  b+=toan_ngoacN(xs,xr,y2-8,-1,'#6a1b9a')+toan_nhan((xs+xr)/2,y2-23,hieu,'#6a1b9a');
+  const xb=xr+12;b+=toan_ngoacD(xb,y1-4,y2+bh+4,'#4527a0')+toan_nhan(xb+18,(y1+y2+bh)/2+6,tong,'#4527a0','start');
+  return svg(W,H,b)}
+ // DANG_KY: b27_ithon:p=>b27_ithon(p)
+
+
+/* ---- b28.js ---- */
+/* ---- nhóm b28: phân số (có thể lớn hơn 1) bằng nhiều thanh; xúc xắc; hộp bóng ---- */
+ /* b28_ps:<tử>:<mẫu>  mỗi thanh = 1 đơn vị chia <mẫu> phần bằng nhau; tô <tử> phần (vẽ đủ số thanh cần, tối thiểu 1) */
+ function b28_ps(p){const a=+p[0],b=+p[1];if(!(b>=2&&b<=12)||!(a>=1&&a<=3*b))return '';const n=Math.max(1,Math.ceil(a/b)),u=Math.min(40,300/b),L=u*b,bh=34,gap=14,x0=20,y0=14;let s='',k=0;
+  for(let r=0;r<n;r++){const y=y0+r*(bh+gap);for(let i=0;i<b;i++,k++)s+=`<rect x="${toan_f(x0+i*u)}" y="${y}" width="${toan_f(u)}" height="${bh}" fill="${k<a?'#90caf9':'#fff'}" stroke="#000" stroke-width="1.8"/>`}
+  return svg(Math.round(x0*2+L),y0*2+n*bh+(n-1)*gap,s)}
+ /* b28_xx:<m1>,<m2>,…  hàng mặt xúc xắc (1–6 chấm), đánh số lần gieo bên dưới */
+ function b28_xx(p){const v=String(p.join(':')).split(',').map(x=>+x).filter(x=>x>=1&&x<=6);if(!v.length||v.length>10)return '';const S=46,g=14,x0=14,y0=12;
+  const D={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]};let s='';
+  v.forEach((m,i)=>{const x=x0+i*(S+g);s+=`<rect x="${x}" y="${y0}" width="${S}" height="${S}" rx="7" fill="#fff" stroke="#000" stroke-width="2"/>`;D[m].forEach(([c,r])=>{s+=`<circle cx="${x+11+c*12}" cy="${y0+11+r*12}" r="4.2" fill="${m===1?'#d32f2f':'#000'}"/>`});s+=T(x+S/2,y0+S+18,'Lần '+(i+1),'middle','font-size="12" fill="#444"')});
+  return svg(x0*2+v.length*S+(v.length-1)*g,y0+S+28,s)}
+ /* b28_hop:<số đỏ>:<số xanh>  hộp chứa các quả bóng đỏ và xanh */
+ function b28_hop(p){const d=+p[0],x=+p[1];if(!(d>=0&&x>=0&&d+x>=1&&d+x<=24))return '';const all=[...Array(d).fill('#e53935'),...Array(x).fill('#1e88e5')],per=Math.min(8,all.length),rows=Math.ceil(all.length/per),R=12,st=30;
+  const W=per*st+40,H=rows*st+36;let s=`<path d="M12 14 L12 ${H-8} L${W-12} ${H-8} L${W-12} 14" fill="#fffde7" stroke="#6d4c41" stroke-width="2.5"/>`;
+  all.forEach((c,i)=>{const r=Math.floor(i/per),k=i%per;s+=`<circle cx="${20+st/2+k*st}" cy="${26+R+r*st}" r="${R}" fill="${c}" stroke="#333" stroke-width="1"/><circle cx="${16+st/2+k*st}" cy="${22+R+r*st}" r="3" fill="#fff" opacity="0.6"/>`});
+  return svg(W,H,s)}
+ // DANG_KY: b28_ps:p=>b28_ps(p)
+ // DANG_KY: b28_xx:p=>b28_xx(p)
+ // DANG_KY: b28_hop:p=>b28_hop(p)
+ /* b28_cot:<đơn vị>|<Nhãn>=<số>,…  biểu đồ cột có lưới, trục chia đều theo bước tròn (10/20/50/100…) */
+ function b28_cot(p){const raw=p.join(':').split('|');const dv=raw.length>1?raw[0]:'';const it=(raw.length>1?raw[1]:raw[0]).split(',').map(x=>x.split('=')).filter(x=>x.length===2).map(([k,v])=>[k.trim(),+v]);if(!it.length||it.some(x=>!(x[1]>=0)))return '';
+  const mx=Math.max(...it.map(x=>x[1]),1),st=[1,2,5,10,20,25,50,100,200,500,1000].find(s=>mx/s<=7)||1000,top=Math.ceil(mx/st)*st,n=top/st,x0=56,y0=30,Hh=180,sp=78,bw=38,W=x0+it.length*sp+20,yb=y0+Hh;let b='';
+  for(let i=0;i<=n;i++){const y=yb-Hh*i/n;b+=`<line x1="${x0}" y1="${toan_f(y)}" x2="${W-10}" y2="${toan_f(y)}" stroke="#cfd8dc" stroke-width="1"/>`+T(x0-6,y+4,String(i*st),'end','font-size="12"')}
+  b+=Ln(x0,y0-12,x0,yb)+Ln(x0,yb,W-10,yb);if(dv)b+=T(x0-6,y0-18,dv,'start','font-size="12" font-style="italic"');
+  it.forEach(([k,v],i)=>{const x=x0+i*sp+(sp-bw)/2,h=Hh*v/top;b+=`<rect x="${toan_f(x)}" y="${toan_f(yb-h)}" width="${bw}" height="${toan_f(h)}" fill="#64b5f6" stroke="#1565c0"/>`+T(x+bw/2,yb+18,k,'middle','font-size="13"')+T(x+bw/2,yb-h-5,String(v),'middle','font-size="12" font-weight="bold"')});
+  return svg(W,yb+28,b)}
+ // DANG_KY: b28_cot:p=>b28_cot(p)
+
+
+/* ---- b29.js ---- */
+/* b29_cd:<nhãn AB>|<nhãn v1>|<nhãn v2>|<nhãn AC hoặc rỗng>|<tỉ lệ vị trí gặp 0.2-0.8>|<chú thích>
+   Sơ đồ chuyển động ngược chiều (lớp 5): đoạn AB, xe từ A → , xe từ B ←, điểm gặp C; ngoặc dưới AB, ngoặc trên AC. Nhãn '?' → ô vàng. */
+function b29_box(x,y,t,an){t=String(t);const w=Math.max(22,t.length*7.2+10);const x0=an==='start'?x:an==='end'?x-w:x-w/2;
+ if(t==='?'||/\?/.test(t)&&t.length<=8)return `<rect x="${x0}" y="${y-14}" width="${w}" height="19" rx="3" fill="#fff59d" stroke="#f9a825"/><text x="${x0+w/2}" y="${y}" text-anchor="middle" fill="#000">${ESC(t)}</text>`;
+ return `<text x="${an==='start'?x:an==='end'?x:x}" y="${y}" text-anchor="${an||'middle'}" fill="#000">${ESC(t)}</text>`}
+function b29_cd(p){const a=p.join(':').split('|');if(a.length<6)return '';const[sab,v1,v2,sac,rr,ct]=a;let r=+rr;if(!(r>0&&r<1))r=0.5;r=Math.min(0.8,Math.max(0.2,r));
+ const W=520,xA=40,xB=480,y=sac?146:120,xC=xA+(xB-xA)*r;let b='';
+ if(ct)b+=b29_box(W/2,22,ct);
+ b+=`<line x1="${xA}" y1="${y}" x2="${xB}" y2="${y}" stroke="#000" stroke-width="2"/>`;
+ [xA,xB].forEach(x=>b+=`<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}" stroke="#000" stroke-width="2"/>`);
+ b+=`<circle cx="${xC}" cy="${y}" r="4" fill="#000"/>`;
+ b+=T(xA,y+24,'A')+T(xB,y+24,'B')+T(xC,y+24,'C');
+ b+=`<text x="${xC}" y="${y+40}" text-anchor="middle" font-size="11" fill="#555">(chỗ gặp nhau)</text>`;
+ /* mũi tên hai xe */
+ const ay=sac?y-64:y-34,ar=(x1,x2)=>{const d=x2>x1?1:-1;return `<line x1="${x1}" y1="${ay}" x2="${x2}" y2="${ay}" stroke="#1565c0" stroke-width="2"/><polygon points="${x2},${ay} ${x2-9*d},${ay-5} ${x2-9*d},${ay+5}" fill="#1565c0"/>`};
+ b+=ar(xA,xA+Math.min(110,(xC-xA)-8))+b29_box(xA,ay-8,'Ô tô '+v1,'start');
+ b+=ar(xB,xB-Math.min(110,(xB-xC)-8))+b29_box(xB,ay-8,'Xe máy '+v2,'end');
+ const br=(x1,x2,yy,up,lb)=>{const s=up?-1:1,m=(x1+x2)/2;return `<path d="M${x1} ${yy} q0 ${8*s} 8 ${8*s} L${m-6} ${yy+8*s} q6 0 6 ${6*s} q0 ${-6*s} 6 ${-6*s} L${x2-8} ${yy+8*s} q8 0 8 ${-8*s}" fill="none" stroke="#000" stroke-width="1.3"/>`+b29_box(m,yy+(up?-20:30),lb)};
+ b+=br(xA,xB,y+48,false,sab);
+ if(sac)b+=br(xA,xC,y-10,true,sac);
+ return svg(W,y+95,b)}
+// DANG_KY: b29_cd:p=>b29_cd(p)
+
+
+/* ---- b30.js ---- */
+/* ---- nhóm b30: sơ đồ chuyển động (lớp 5), biểu đồ tranh có chú giải, biểu đồ cột kép ---- */
+ function b30_box(x,y,t,an,col){t=String(t);col=col||'#000';const w=Math.max(22,t.length*7.4+10);an=an||'middle';const x0=an==='start'?x:an==='end'?x-w:x-w/2;
+  if(/\?/.test(t))return `<rect x="${toan_f(x0)}" y="${y-15}" width="${toan_f(w)}" height="21" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5" stroke-dasharray="4 3"/>`+T(x0+w/2,y+1,t,'middle','font-size="13" font-weight="bold" fill="#f57f17"');
+  return T(x,y,t,an,`font-size="13" font-weight="bold" fill="${col}"`)}
+ function b30_ngoac(x1,x2,y,d,lb,col){col=col||'#000';const s=d,m=(x1+x2)/2;return `<path d="M${toan_f(x1)} ${y} q0 ${8*s} 8 ${8*s} L${toan_f(m-6)} ${y+8*s} q6 0 6 ${6*s} q0 ${-6*s} 6 ${-6*s} L${toan_f(x2-8)} ${y+8*s} q8 0 8 ${-8*s}" fill="none" stroke="${col}" stroke-width="1.4"/>`+b30_box(m,y+(d<0?-20:32),lb,'middle',col)}
+ function b30_mt(x1,x2,y,col){const d=x2>x1?1:-1;return `<line x1="${toan_f(x1)}" y1="${y}" x2="${toan_f(x2)}" y2="${y}" stroke="${col}" stroke-width="2"/><polygon points="${toan_f(x2)},${y} ${toan_f(x2-9*d)},${y-5} ${toan_f(x2-9*d)},${y+5}" fill="${col}"/>`}
+ /* b30_cc:<tên điểm sau>|<tên điểm trước>|<nhãn xe sau>|<nhãn xe trước>|<nhãn khoảng cách>|<nhãn quãng sau→gặp hoặc rỗng>|<tỉ lệ khoảng cách/quãng xe sau 0.1-0.7>|<chú thích>
+    Chuyển động cùng chiều: xe sau ở P, xe trước ở Q, cùng đi sang phải, gặp nhau ở C. */
+ function b30_cc(p){const a=p.join(':').split('|');if(a.length<8)return '';const[P,Q,l1,l2,gap,s1,rr,ct]=a;let r=+rr;if(!(r>0&&r<1))r=0.4;const W=560,xP=40,xC=510,lw=t=>String(t).length*7.4+10,rmin=(lw(l1)+16)/(xC-xP),rmax=Math.min(0.66,(W-8-lw(l2)-xP)/(xC-xP));r=Math.min(rmax,Math.max(0.22,rmin,r));
+  const xQ=xP+(xC-xP)*r,y=(ct?36:8)+(s1?96:62);let b='';
+  if(ct)b+=b30_box(W/2,20,ct);
+  b+=`<line x1="${xP}" y1="${y}" x2="${xC+25}" y2="${y}" stroke="#000" stroke-width="2"/>`;
+  [xP,xQ].forEach(x=>b+=`<line x1="${toan_f(x)}" y1="${y-6}" x2="${toan_f(x)}" y2="${y+6}" stroke="#000" stroke-width="2"/>`);
+  b+=`<circle cx="${xC}" cy="${y}" r="4" fill="#000"/>`+T(xP,y+22,P)+T(xQ,y+22,Q)+T(xC,y+22,'C');
+  b+=`<text x="${xC}" y="${y+38}" text-anchor="middle" font-size="11" fill="#555">(đuổi kịp)</text>`;
+  b+=b30_mt(xP,xP+Math.min(90,xQ-xP-10),y-30,'#1565c0')+b30_box(xP,y-38,l1,'start','#1565c0');
+  b+=b30_mt(xQ,xQ+90,y-30,'#c62828')+b30_box(xQ,y-38,l2,'start','#c62828');
+  b+=b30_ngoac(xP,xQ,y+46,1,gap);
+  if(s1)b+=b30_ngoac(xP,xC,y-58,-1,s1,'#1565c0');
+  return svg(W,y+92,b)}
+ // DANG_KY: b30_cc:p=>b30_cc(p)
+ /* b30_qd:<tên xe>|<nhãn vận tốc>|<nhãn quãng đường>|<nhãn thời gian>  sơ đồ quãng đường AB một xe đi từ A đến B */
+ function b30_qd(p){const a=p.join(':').split('|');if(a.length<4)return '';const[xe,v,s,t]=a;const W=520,xA=40,xB=480,y=96;let b='';
+  b+=`<line x1="${xA}" y1="${y}" x2="${xB}" y2="${y}" stroke="#000" stroke-width="2"/>`;[xA,xB].forEach(x=>b+=`<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}" stroke="#000" stroke-width="2"/>`);
+  b+=T(xA,y+22,'A')+T(xB,y+22,'B');
+  b+=b30_mt(xA,xA+120,y-30,'#1565c0')+T(xA,y-40,xe,'start','font-size="13" fill="#1565c0"')+b30_box(xA+132,y-25,'v = '+v,'start','#1565c0');
+  b+=b30_ngoac(xA,xB,y+30,1,'s = '+s);
+  b+=b30_box(W/2,22,'t = '+t);
+  return svg(W,y+80,b)}
+ // DANG_KY: b30_qd:p=>b30_qd(p)
+ /* b30_tranh:<số ứng với 1 ★>|<đối tượng>|<số ★>  biểu đồ tranh một hàng + chú giải */
+ function b30_tranh(p){const a=p.join(':').split('|');const u=+a[0],dt=a[1]||'',n=+a[2];if(!(u>0)||!(n>=1&&n<=12))return '';
+  const W=Math.max(330,124+n*34),H=110;let b=`<rect x="8" y="8" width="${W-16}" height="${H-16}" fill="none" stroke="#90a4ae"/>`;
+  b+=T(20,42,'Hàng','start','font-size="14" font-weight="bold"')+`<line x1="80" y1="18" x2="80" y2="62" stroke="#90a4ae"/>`;
+  for(let j=0;j<n;j++)b+=OBJ.sao(102+j*34,38);
+  b+=`<line x1="8" y1="62" x2="${W-8}" y2="62" stroke="#90a4ae"/>`+OBJ.sao(32,82)+T(54,88,'= '+u+' '+dt,'start','font-size="14" font-style="italic"');
+  return svg(W,H,b)}
+ // DANG_KY: b30_tranh:p=>b30_tranh(p)
+ /* b30_kep:<đơn vị>|<nhóm>|<Tên1>=<số>,<Tên2>=<số>  biểu đồ cột kép (2 cột, chú giải màu) */
+ function b30_kep(p){const a=p.join(':').split('|');if(a.length<3)return '';const dv=a[0],nh=a[1],it=a[2].split(',').map(x=>x.split('=')).filter(x=>x.length===2).map(([k,v])=>[k.trim(),+v]);if(it.length!==2||it.some(x=>!(x[1]>=0)))return '';
+  const mx=Math.max(...it.map(x=>x[1]),1),st=[1,2,5,10,20,25,50,100].find(s=>mx/s<=7)||100,top=Math.ceil(mx/st)*st,n=top/st,x0=56,y0=34,Hh=180,yb=y0+Hh,W=360,C=[['#64b5f6','#1565c0'],['#ffb74d','#e65100']];let b='';
+  for(let i=0;i<=n;i++){const y=yb-Hh*i/n;b+=`<line x1="${x0}" y1="${toan_f(y)}" x2="${x0+150}" y2="${toan_f(y)}" stroke="#cfd8dc"/>`+T(x0-6,y+4,String(i*st),'end','font-size="12"')}
+  b+=Ln(x0,y0-12,x0,yb)+Ln(x0,yb,x0+150,yb)+T(x0-6,y0-20,dv,'start','font-size="12" font-style="italic"');
+  it.forEach(([k,v],i)=>{const x=x0+35+i*40,h=Hh*v/top;b+=`<rect x="${x}" y="${toan_f(yb-h)}" width="40" height="${toan_f(h)}" fill="${C[i][0]}" stroke="${C[i][1]}"/>`+T(x+20,yb-h-5,String(v),'middle','font-size="12" font-weight="bold"');
+   b+=`<rect x="${x0+175}" y="${80+i*28}" width="18" height="14" fill="${C[i][0]}" stroke="${C[i][1]}"/>`+T(x0+200,92+i*28,'Lớp '+k,'start','font-size="13"')});
+  b+=T(x0+75,yb+18,nh,'middle','font-size="13"');
+  return svg(W,yb+28,b)}
+ // DANG_KY: b30_kep:p=>b30_kep(p)
+
+
+/* ---- b31.js ---- */
+/* b31_xucxac  : con xúc xắc 6 mặt (vẽ phối cảnh, thấy 3 mặt 1–2–3 chấm)
+   b31_hop:<n> : hộp đựng n quả bóng khác màu (3–8), mỗi quả một màu, có nhãn màu nhạt */
+function b31_xucxac(p){const d=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="4.5" fill="#000"/>`;
+ let s=`<polygon points="40,60 120,60 120,140 40,140" fill="#fff" stroke="#000" stroke-width="2"/>`+
+ `<polygon points="40,60 70,30 150,30 120,60" fill="#f5f5f5" stroke="#000" stroke-width="2"/>`+
+ `<polygon points="120,60 150,30 150,110 120,140" fill="#e8e8e8" stroke="#000" stroke-width="2"/>`;
+ s+=d(80,100);/* mặt trước 1 chấm */
+ s+=`<circle cx="75" cy="50" r="4" fill="#000"/><circle cx="115" cy="40" r="4" fill="#000"/>`;/* mặt trên 2 chấm */
+ s+=`<circle cx="127.5" cy="69" r="3.6" fill="#000"/><circle cx="135" cy="85" r="3.6" fill="#000"/><circle cx="142.5" cy="101" r="3.6" fill="#000"/>`;
+ return svg(190,160,s)}
+function b31_hop(p){const n=Math.max(1,Math.min(8,+p[0]||3));const C=['#e53935','#1e88e5','#43a047','#fdd835','#fb8c00','#8e24aa','#ec407a','#795548'];
+ const W=Math.max(200,n*44+40);let s=`<path d="M20 30 L20 110 L${W-20} 110 L${W-20} 30" fill="#fff8e1" stroke="#000" stroke-width="2"/>`;
+ const x0=(W-n*44)/2+22;for(let i=0;i<n;i++)s+=`<circle cx="${x0+i*44}" cy="88" r="17" fill="${C[i]}" stroke="#333" stroke-width="1.5"/><ellipse cx="${x0+i*44-6}" cy="82" rx="5" ry="3" fill="#fff" opacity=".6"/>`;
+ return svg(W,124,s)}
+// DANG_KY: b31_xucxac:p=>b31_xucxac(p)
+// DANG_KY: b31_hop:p=>b31_hop(p)
+
+
+/* ---- b32.js ---- */
+/* nhóm b32
+   b32_phan:<nhãn cả đoạn>:<mẫu m>:<tử t>:<nhãn phần>  đoạn chia m phần bằng nhau, tô t phần, ngoặc dưới t phần ghi nhãn phần
+   b32_ss2:<a1>/<m1>,<a2>/<m2>  hai thanh cùng độ dài chia m1, m2 phần, tô a1, a2 phần (so sánh phân số) */
+function b32_phan(p){const S=String(p[0]||'').trim(),m=+p[1],t=+p[2],Q=String(p.slice(3).join(':')||'?').trim();if(!S||!(m>=2&&m<=12)||!(t>=1&&t<m))return '';
+ const x0=24,u=Math.min(90,520/m),L=u*m,y=54,bh=18,W=Math.round(Math.max(x0+L+24,x0+toan_nhanW(S)+40,x0+toan_nhanW(Q)+40)),H=y+bh+52;
+ let b=toan_ngoacN(x0,x0+L,y-8,-1,'#1565c0')+toan_nhan(x0+L/2,y-23,S,'#1565c0');
+ for(let k=0;k<m;k++)b+=`<rect x="${toan_f(x0+k*u)}" y="${y}" width="${toan_f(u)}" height="${bh}" fill="${k<t?'#ffe0b2':'#fff'}" stroke="#1565c0" stroke-width="2"/>`;
+ for(let k=0;k<=m;k++){const x=toan_f(x0+k*u);b+=`<line x1="${x}" y1="${y-5}" x2="${x}" y2="${y+bh+5}" stroke="#1565c0" stroke-width="2"/>`}
+ const xc=Math.max(x0+t*u/2,x0+toan_nhanW(Q)/2);b+=toan_ngoacN(x0,x0+t*u,y+bh+8,1,'#e65100')+toan_nhan(xc,y+bh+40,Q,'#e65100');
+ return svg(W,H,b)}
+function b32_ss2(p){const v=String(p.join(':')).split(',').map(s=>s.split('/').map(Number));if(v.length!==2||v.some(([a,m])=>!(m>=1&&m<=12&&a>=0&&a<=m)))return '';
+ const x0=70,L=360,bh=34,g=22,y0=14;let s='';
+ v.forEach(([a,m],r)=>{const y=y0+r*(bh+g),u=L/m;s+=`<text x="${x0-14}" y="${y+bh/2+6}" text-anchor="end" font-size="17" fill="#000">${a}/${m}</text>`;
+  for(let i=0;i<m;i++)s+=`<rect x="${toan_f(x0+i*u)}" y="${y}" width="${toan_f(u)}" height="${bh}" fill="${i<a?'#90caf9':'#fff'}" stroke="#000" stroke-width="1.8"/>`});
+ return svg(x0+L+20,y0*2+2*bh+g,s)}
+// DANG_KY: b32_phan:p=>b32_phan(p)
+// DANG_KY: b32_ss2:p=>b32_ss2(p)
+
+
+/* ---- b34.js ---- */
+/* ---- nhóm b34 ----
+   b34_cd:<vận tốc>:<thời gian>:<nhãn AB>  sơ đồ chuyển động một xe từ A đến B: đoạn AB, ô tô ở A, mũi tên →, ghi v, t trên; ngoặc dưới AB ghi nhãn ('?' → ô vàng)
+   b34_the:<n>  n tấm thẻ (1–12) đánh số 1..n đặt trong hộp (như SGK) */
+function b34_cd(p){const v=String(p[0]||''),t=String(p[1]||''),lb=String(p[2]||'?');const xA=50,xB=470,y=100;let b='';
+ b+=`<line x1="${xA}" y1="${y}" x2="${xB}" y2="${y}" stroke="#000" stroke-width="2"/>`;
+ [xA,xB].forEach(x=>b+=`<line x1="${x}" y1="${y-7}" x2="${x}" y2="${y+7}" stroke="#000" stroke-width="2"/>`);
+ b+=T(xA,y-14,'A')+T(xB,y-14,'B');
+ /* ô tô nhỏ tại A */
+ const cx=xA+28,cy=y-30;b+=`<rect x="${cx-18}" y="${cy-4}" width="36" height="14" rx="4" fill="#90caf9" stroke="#1565c0" stroke-width="1.5"/><path d="M${cx-10} ${cy-4} l5 -8 h12 l5 8z" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/><circle cx="${cx-9}" cy="${cy+11}" r="4" fill="#333"/><circle cx="${cx+9}" cy="${cy+11}" r="4" fill="#333"/>`;
+ b+=`<line x1="${cx+26}" y1="${cy+3}" x2="${xB-40}" y2="${cy+3}" stroke="#1565c0" stroke-width="2"/><path d="M${xB-40} ${cy+3} l-10 -5 v10z" fill="#1565c0"/>`;
+ b+=`<text x="${(xA+xB)/2+20}" y="${cy-10}" text-anchor="middle" font-size="14" font-weight="bold" fill="#1565c0">v = ${ESC(v)}</text>`;
+ b+=`<text x="${(xA+xB)/2+20}" y="${cy+22}" text-anchor="middle" font-size="14" fill="#263238">thời gian: ${ESC(t)}</text>`;
+ b+=toan_ngoacN(xA,xB,y+12,1,'#c62828')+toan_nhan((xA+xB)/2,y+44,lb,'#c62828');
+ return svg(520,160,b)}
+function b34_the(p){const n=Math.max(1,Math.min(12,Math.round(+p[0]||0)));if(!n)return '';const per=n>6?Math.ceil(n/2):n,rows=Math.ceil(n/per),w=50,g=10;
+ const W=40+per*(w+g)-g,H=30+rows*70+10;let s=`<path d="M10 14 L10 ${H-8} L${W-10} ${H-8} L${W-10} 14" fill="#fafafa" stroke="#000" stroke-width="2"/>`;
+ for(let i=0;i<n;i++){const r=Math.floor(i/per),c=i%per,x=20+c*(w+g),y=26+r*70;s+=`<rect x="${x}" y="${y}" width="${w}" height="60" rx="6" fill="#fffde7" stroke="#f9a825" stroke-width="2"/>`+`<text x="${x+w/2}" y="${y+40}" text-anchor="middle" font-size="24" font-weight="bold" fill="#263238">${i+1}</text>`}
+ return svg(W,H,s)}
+// DANG_KY: b34_cd:p=>b34_cd(p)
+// DANG_KY: b34_the:p=>b34_the(p)
+
+
+/* ---- b35.js ---- */
+/* nhóm b35
+   b35_th:<tên lớn>|<tên nhỏ>|<giá trị lớn>|<giá trị nhỏ>|<nhãn tổng>|<nhãn hiệu>|<nhãn lớn>|<nhãn nhỏ>
+   Sơ đồ đoạn thẳng bài toán tổng – hiệu (SGK): đoạn lớn = đoạn nhỏ + phần hiệu (vẽ theo tỉ lệ giá trị; hai giá trị bằng nhau → hai đoạn bằng nhau, không ngoặc hiệu),
+   ngoặc trên mỗi đoạn ghi nhãn (bỏ trống → không ngoặc, '?' → ô ?), ngoặc hiệu trên phần chênh lệch ở hàng đoạn nhỏ,
+   ngoặc dọc bên phải ghi tổng. Không dùng '|' trong nhãn. */
+function b35_th(p){const a=String(p.join(':')).split('|');if(a.length<8)return '';const [tL,tS]=[a[0].trim(),a[1].trim()],vL=+a[2],vS=+a[3],tg=a[4].trim(),hi=a[5].trim(),lL=a[6].trim(),lS=a[7].trim();
+ if(!tL||!tS||!(vL>=vS&&vS>0))return '';
+ const nameW=Math.max(toan_tw(tL+':',15,1),toan_tw(tS+':',15,1)),x0=Math.round(16+nameW+12),rightM=tg?24+toan_nhanW(tg)+14:24;
+ const Lw=Math.max(220,560-x0-rightM);let Sw=Lw*vS/vL;Sw=vL===vS?Lw:Math.max(Lw*0.25,Math.min(Lw*0.85,Sw));
+ const xl=x0+Lw,xs=x0+Sw,bh=16,y1=54,y2=y1+76,W=Math.round(xl+rightM),H=y2+bh+18;const c1=['#bbdefb','#1565c0'],c2=['#ffcdd2','#c62828'],ch='#6a1b9a';let b='';
+ const bar=(y,t,xe,c,lb)=>{let s=T(16,y+bh/2+5,t+':','start','font-size="15" font-weight="bold" fill="#263238"');
+  s+=`<rect x="${x0}" y="${y}" width="${toan_f(xe-x0)}" height="${bh}" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`;
+  for(const x of [x0,xe])s+=`<line x1="${toan_f(x)}" y1="${y-5}" x2="${toan_f(x)}" y2="${y+bh+5}" stroke="${c[1]}" stroke-width="2"/>`;
+  if(lb){s+=toan_ngoacN(x0,xe,y-8,-1,c[1]);s+=toan_nhan((x0+xe)/2,y-23,lb,c[1])}return s};
+ b+=bar(y1,tL,xl,c1,lL);b+=bar(y2,tS,xs,c2,lS);
+if(xs<xl){b+=`<line x1="${toan_f(xl)}" y1="${y1+bh+5}" x2="${toan_f(xl)}" y2="${y2+bh}" stroke="${ch}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ b+=`<line x1="${toan_f(xs)}" y1="${y2+bh/2}" x2="${toan_f(xl)}" y2="${y2+bh/2}" stroke="${ch}" stroke-width="1.5" stroke-dasharray="2 4"/>`;
+if(hi){b+=toan_ngoacN(xs,xl,y2-8,-1,ch);b+=toan_nhan(Math.min((xs+xl)/2,xl-toan_nhanW(hi)/2-2),y2-23,hi,ch)}}
+ if(tg){const xb=xl+12,ya=y1-4,yb=y2+bh+4;b+=toan_ngoacD(xb,ya,yb,'#4527a0');b+=toan_nhan(xb+18,(ya+yb)/2+6,tg,'#4527a0','start')}
+ return svg(W,H,b)}
+// DANG_KY: b35_th:p=>b35_th(p)
+
+
+/* ---- b36.js ---- */
+/* ---- nhóm b36 ----
+   b36_bang:<bảng như bang:, dấu ~ trong ô được hiện thành ;>  (để ghi khoảng ghép nhóm [a; b) trong ô) */
+function b36_bang(p){try{const s=p.join(':');if(!s)return '';return bang(s.replace(/~/g,'\u0001')).replace(/\u0001/g,';')}catch(e){return ''}}
+// DANG_KY: b36_bang:p=>b36_bang(p)
+
+
+/* ---- n00.js ---- */
+/* ---- nhóm 00: hình cho bộ sinh lớp 1–2 (đoạn thẳng, băng giấy, đường gấp khúc, tứ giác, điểm, khối, tia số) ---- */
+ const n00_num=v=>{v=+v;return isFinite(v)?v:NaN};
+ /* n00_doan:a:b — đoạn thẳng a cm nối thêm b cm, ngoặc dưới ghi ? cm */
+ function n00_doan(p){const a=n00_num(p[0]),b=n00_num(p[1]);if(!(a>0&&b>0&&a<100&&b<100))return '';const L=440,k=L/(a+b),x0=30,xa=x0+a*k,xb=x0+L,y=50;
+  let s=Ln(x0,y,xa,y)+Ln(xa,y,xb,y,'stroke-dasharray="7 4"');[x0,xa,xb].forEach(x=>{s+=Ln(x,y-7,x,y+7)});
+  s+=T((x0+xa)/2,y-14,a+' cm')+T((xa+xb)/2,y-14,'thêm '+b+' cm');
+  s+=`<path d="M${x0} ${y+16} q0 10 10 10 L${(x0+xb)/2-8} ${y+26} q8 0 8 10 q0 -10 8 -10 L${xb-10} ${y+26} q10 0 10 -10" fill="none" stroke="#000" stroke-width="1.5"/>`+T((x0+xb)/2,y+54,'? cm');
+  return svg(500,115,s)}
+ /* n00_bang:a:b — hai băng giấy A, B vẽ theo tỉ lệ */
+ function n00_bang(p){const a=n00_num(p[0]),b=n00_num(p[1]);if(!(a>0&&b>0&&a<=50&&b<=50))return '';const k=380/Math.max(a,b);let s='';
+  [['A',a,'#fff59d'],['B',b,'#b3e5fc']].forEach(([n,v,c],i)=>{const y=20+i*50;s+=T(28,y+20,'Băng giấy '+n,'end','font-size="13"').replace('x="28"','x="100"')+`<rect x="110" y="${y}" width="${(v*k).toFixed(1)}" height="28" fill="${c}" stroke="#000" stroke-width="1.5"/>`+T(110+v*k/2,y+19,v+' cm')});
+  return svg(510,120,s)}
+ /* n00_gapkhuc:a:b:c — đường gấp khúc ABCD ba đoạn */
+ function n00_gapkhuc(p){const v=p.slice(0,3).map(n00_num);if(v.some(x=>!(x>0&&x<100)))return '';const tot=v[0]+v[1]+v[2],k=Math.min(26,330/tot);
+  const ang=[-50,30,-40].map(d=>d*Math.PI/180);let x=30,y=140;const P=[[x,y]];v.forEach((l,i)=>{const L=Math.max(45,l*k);x+=L*Math.cos(ang[i]);y+=L*Math.sin(ang[i]);P.push([x,y])});
+  const minY=Math.min(...P.map(q=>q[1])),maxX=Math.max(...P.map(q=>q[0]));const dy=40-minY;P.forEach(q=>q[1]+=dy);const H=Math.max(...P.map(q=>q[1]))+35;
+  let s='';for(let i=0;i<3;i++){const [x1,y1]=P[i],[x2,y2]=P[i+1];s+=Ln(x1,y1,x2,y2);const mx=(x1+x2)/2,my=(y1+y2)/2;let nx=-(y2-y1),ny=x2-x1;const d=Math.hypot(nx,ny);nx/=d;ny/=d;if((i===1)!==(ny>0)){nx=-nx;ny=-ny}
+   s+=T((mx+nx*16).toFixed(1),(my+ny*16+4).toFixed(1),v[i]+' cm',nx>0.3?'start':nx<-0.3?'end':'middle')}
+  'ABCD'.split('').forEach((n,i)=>{const [px,py]=P[i];s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="#000"/>`+T(px.toFixed(1),(i===0||i===2?py+20:py-10).toFixed(1),n)});
+  return svg(Math.ceil(maxX+60),Math.ceil(H),s)}
+ /* n00_tugiac — tứ giác ABCD bất kì */
+ function n00_tugiac(){const P=[[60,30],[210,45],[235,140],[35,125]];let s=`<polygon points="${P.map(q=>q.join(',')).join(' ')}" fill="#e3f2fd" stroke="#000" stroke-width="2"/>`;
+  const L=[[50,24],[218,38],[245,158],[24,142]];'ABCD'.split('').forEach((n,i)=>{s+=T(L[i][0],L[i][1],n)});return svg(270,170,s)}
+ /* n00_diem:hai|thang|doan */
+ function n00_diem(p){const k=p[0];const dot=(x,y,n,dy)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#000"/>`+T(x,y+dy,n);
+  if(k==='hai')return svg(260,90,dot(50,55,'A',-12)+dot(200,40,'B',-12));
+  if(k==='doan')return svg(260,80,Ln(40,45,220,45)+dot(40,45,'A',-12)+dot(220,45,'B',-12));
+  if(k==='thang')return svg(320,90,Ln(15,50,305,50)+dot(60,50,'A',-12)+dot(150,50,'B',-12)+dot(250,50,'C',-12)+T(300,72,'d'));
+  return ''}
+ /* n00_vat:xucxac|hopbanh|lonsua|bi|bongda */
+ function n00_vat(p){const k=p[0];
+  if(k==='xucxac'){const f=`<rect x="40" y="60" width="80" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><polygon points="40,60 75,28 155,28 120,60" fill="#f5f5f5" stroke="#000" stroke-width="2"/><polygon points="120,60 155,28 155,108 120,140" fill="#e0e0e0" stroke="#000" stroke-width="2"/>`;
+   const d=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="6" fill="${c||'#000'}"/>`;return svg(190,160,f+d(60,80)+d(80,100)+d(100,120)+`<ellipse cx="97" cy="44" rx="7" ry="4" fill="#e53935"/>`+d(130,68,'#000').replace('r="6"','r="4"')+d(145,95).replace('r="6"','r="4"'))}
+  if(k==='hopbanh')return svg(240,150,`<rect x="20" y="60" width="160" height="70" fill="#ffe0b2" stroke="#000" stroke-width="2"/><polygon points="20,60 60,28 220,28 180,60" fill="#ffcc80" stroke="#000" stroke-width="2"/><polygon points="180,60 220,28 220,98 180,130" fill="#ffb74d" stroke="#000" stroke-width="2"/><rect x="90" y="60" width="14" height="70" fill="#e53935"/><polygon points="90,60 104,60 144,28 130,28" fill="#e53935"/>`+T(55,100,'BÁNH','middle','font-weight="700" fill="#6d4c41"'));
+  if(k==='lonsua')return svg(160,180,`<ellipse cx="80" cy="150" rx="45" ry="14" fill="#90caf9" stroke="#000" stroke-width="2"/><rect x="35" y="35" width="90" height="115" fill="#bbdefb" stroke="none"/><line x1="35" y1="35" x2="35" y2="150" stroke="#000" stroke-width="2"/><line x1="125" y1="35" x2="125" y2="150" stroke="#000" stroke-width="2"/><rect x="36" y="70" width="88" height="45" fill="#fff"/><ellipse cx="80" cy="35" rx="45" ry="14" fill="#e0e0e0" stroke="#000" stroke-width="2"/>`+T(80,98,'SỮA','middle','font-weight="700" fill="#1565c0"'));
+  if(k==='bi')return svg(140,140,`<circle cx="70" cy="70" r="40" fill="#b3e5fc" stroke="#000" stroke-width="2"/><path d="M32 70 q19 -16 38 0 t38 0" stroke="#1e88e5" stroke-width="6" fill="none"/><ellipse cx="56" cy="52" rx="10" ry="6" fill="#fff"/>`);
+  if(k==='bongda')return coVat('bongda')?svg(150,150,VAT('bongda',75,75,130)):'';
+  return ''}
+ /* n00_tiaso:<nhãn>,<nhãn>,... — tia số các vạch liên tiếp, nhãn '?' thành ô vàng, nhãn rỗng thì không ghi */
+ function n00_tiaso(p){const L=p.join(':').split(',');if(L.length<2||L.length>12)return '';const sp=64,W=60+(L.length+1)*sp;let s=Ln(20,40,W-10,40)+`<polygon points="${W-10},40 ${W-20},34 ${W-20},46" fill="#000"/>`;
+  L.forEach((t,i)=>{const x=20+sp*(i+1)-sp/2;s+=Ln(x,32,x,48);t=t.trim();if(t==='?')s+=`<rect x="${x-17}" y="52" width="34" height="24" fill="#fff59d" stroke="#000" stroke-dasharray="4 3"/>`+T(x,69,'?','middle','font-weight="700"');else if(t)s+=T(x,69,t)});
+  return svg(W,85,s)}
+// DANG_KY: n00_doan:p=>n00_doan(p)
+// DANG_KY: n00_bang:p=>n00_bang(p)
+// DANG_KY: n00_gapkhuc:p=>n00_gapkhuc(p)
+// DANG_KY: n00_tugiac:p=>n00_tugiac(p)
+// DANG_KY: n00_diem:p=>n00_diem(p)
+// DANG_KY: n00_vat:p=>n00_vat(p)
+// DANG_KY: n00_tiaso:p=>n00_tiaso(p)
+
+
+/* ---- n01.js ---- */
+/* ===== nhóm 01: hình cho bộ sinh Toán lớp 3 (chu vi, hình tròn, hình phẳng, khối) ===== */
+/* n01hcn:<dài>:<rộng>:<nhãn dài>:<nhãn rộng>[:<ghi chú>]  hình chữ nhật đúng tỉ lệ (dài nằm ngang), nhãn '-' = không ghi */
+function n01_hcn(p){const d=+p[0],r=+p[1];if(!(d>0&&r>0))return '';const s=Math.min(220/d,110/r),W=Math.max(d*s,30),H=Math.max(r*s,22),x=24,y=18;
+ const ld=p[2]&&p[2]!=='-'?p[2]:'',lr=p[3]&&p[3]!=='-'?p[3]:'',gc=p[4]||'';const wr=lr?Math.max(40,String(lr).length*8+14):14;
+ let b=`<rect x="${x}" y="${y}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" fill="none" stroke="#000" stroke-width="2"/>`;
+ b+=[[x,y,1,1],[x+W,y,-1,1],[x+W,y+H,-1,-1],[x,y+H,1,-1]].map(([a,c,u,v])=>`<path d="M${a+u*9} ${c} v${v*9} h${-u*9}" fill="none" stroke="#000" stroke-width="1.2"/>`).join('');
+ if(ld)b+=T(x+W/2,y+H+18,ld);if(lr)b+=T(x+W+7,y+H/2+5,lr,'start');if(gc)b+=T(x+W/2,y+H+(ld?38:20),gc,'middle','font-size="13"');
+ return svg(Math.ceil(x+W+wr+6),Math.ceil(y+H+(gc?46:ld?28:14)),b)}
+/* n01vuong:<nhãn cạnh>  hình vuông, kí hiệu 4 cạnh bằng nhau, nhãn 1 cạnh */
+function n01_vuong(p){const x=30,y=18,a=110,l=p[0]||'';let b=`<rect x="${x}" y="${y}" width="${a}" height="${a}" fill="none" stroke="#000" stroke-width="2"/>`;
+ b+=[[x+a/2,y,0],[x+a,y+a/2,1],[x+a/2,y+a,0],[x,y+a/2,1]].map(([m,n,v])=>v?Ln(m-5,n,m+5,n,'stroke-width="1.5"'):Ln(m,n-5,m,n+5,'stroke-width="1.5"')).join('');
+ b+=[[x,y,1,1],[x+a,y,-1,1],[x+a,y+a,-1,-1],[x,y+a,1,-1]].map(([m,c,u,v])=>`<path d="M${m+u*9} ${c} v${v*9} h${-u*9}" fill="none" stroke="#000" stroke-width="1.2"/>`).join('');
+ if(l)b+=T(x+a/2,y+a+19,l);return svg(x+a+30,y+a+(l?28:14),b)}
+/* n01tg3:<a>:<b>:<c>:<đơn vị>  tam giác có 3 cạnh đúng tỉ lệ (a là đáy) — không thỏa bất đẳng thức tam giác thì '' */
+function n01_tg3(p){let [a,b2,c]=p.slice(0,3).map(Number);const u=p[3]||'cm';if(!(a>0&&b2>0&&c>0))return '';if(a>=b2+c||b2>=a+c||c>=a+b2)return '';
+ /* đáy a: B(0,0) C(a,0); A: AB=c, AC=b2 */const ax=(a*a+c*c-b2*b2)/(2*a),ay=Math.sqrt(Math.max(0,c*c-ax*ax));
+ const xs=[0,a,ax],mnx=Math.min(...xs),mxx=Math.max(...xs),s=Math.min(240/(mxx-mnx),130/Math.max(ay,1e-6),40);const ox=40-mnx*s,oy=20+ay*s;
+ const P=[[ox,oy],[ox+a*s,oy],[ox+ax*s,oy-ay*s]];const gx=(P[0][0]+P[1][0]+P[2][0])/3,gy=(P[0][1]+P[1][1]+P[2][1])/3;
+ let b=`<polygon points="${P.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+ [[0,1,a],[1,2,b2],[2,0,c]].forEach(([i,j,v])=>{const p1=P[i],q=P[j],mx=(p1[0]+q[0])/2,my=(p1[1]+q[1])/2;let nx=-(q[1]-p1[1]),ny=q[0]-p1[0];const d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;if(nx*(mx-gx)+ny*(my-gy)<0){nx=-nx;ny=-ny}
+  b+=T((mx+nx*10).toFixed(1),(my+ny*10+(ny>0.3?11:ny<-0.3?-2:5)).toFixed(1),v+' '+u,nx>0.3?'start':nx<-0.3?'end':'middle')});
+ return svg(Math.ceil(ox+mxx*s+75),Math.ceil(oy+30),b)}
+/* n01tron:<r|d>:<nhãn>  hình tròn tâm O; r: bán kính OA ghi nhãn; d: đường kính AB ghi nhãn */
+function n01_tron(p){const k=p[0]==='d'?'d':'r',l=p[1]||'',cx=110,cy=90,R=66;let b=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#000" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="2.6"/>`;
+ if(k==='r'){const ex=cx+R*Math.cos(-0.5),ey=cy+R*Math.sin(-0.5);b+=Ln(cx,cy,ex.toFixed(1),ey.toFixed(1),'stroke-width="1.6"')+`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="2.6"/>`+T(cx-4,cy+18,'O','end')+T(ex+8,ey-4,'A','start');if(l)b+=T((cx+ex)/2-4,(cy+ey)/2-8,l,'end')}
+ else{b+=Ln(cx-R,cy,cx+R,cy,'stroke-width="1.6"')+`<circle cx="${cx-R}" cy="${cy}" r="2.6"/><circle cx="${cx+R}" cy="${cy}" r="2.6"/>`+T(cx,cy+19,'O')+T(cx-R-10,cy+5,'A','end')+T(cx+R+10,cy+5,'B','start');if(l)b+=T(cx,cy-8,l)}
+ return svg(220,180,b)}
+/* n01hinh:<tamgiac|tugiac|hcn|vuong>  hình phẳng để nhận dạng/đếm (tô nhạt, không kí hiệu) */
+function n01_hinh(p){const P={tamgiac:[[30,130],[190,130],[80,25]],tugiac:[[25,120],[195,135],[170,30],[60,45]],hcn:[[25,35],[205,35],[205,130],[25,130]],vuong:[[55,25],[160,25],[160,130],[55,130]]}[p[0]];if(!P)return '';
+ return svg(230,155,`<polygon points="${P.map(q=>q.join(',')).join(' ')}" fill="#e3f2fd" stroke="#000" stroke-width="2"/>`+P.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.5"/>`).join(''))}
+/* n01xucxac  viên xúc xắc (khối có chấm) */
+function n01_xucxac(){const F=(cx,cy,pts)=>pts.map(([u,v])=>`<circle cx="${cx+u}" cy="${cy+v}" r="5" fill="#000"/>`).join('');
+ let b=`<rect x="30" y="60" width="90" height="90" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><polygon points="30,60 66,26 156,26 120,60" fill="#f5f5f5" stroke="#000" stroke-width="2"/><polygon points="120,60 156,26 156,116 120,150" fill="#e0e0e0" stroke="#000" stroke-width="2"/>`;
+ b+=F(75,105,[[-22,-22],[22,-22],[-22,0],[22,0],[-22,22],[22,22]])+F(93,43,[[0,0]])+`<circle cx="130" cy="70" r="4"/><circle cx="146" cy="104" r="4"/>`;return svg(180,170,b)}
+/* n01lapphuong  khối lập phương: nét thấy liền, 3 cạnh khuất nét đứt, chấm 8 đỉnh (để đếm mặt/đỉnh/cạnh) */
+function n01_lapphuong(){const a=84,dx=42,dy=-36,x=34,y=62;const A=[x,y+a],B=[x+a,y+a],C=[x+a,y],D=[x,y],A2=[x+dx,y+a+dy],B2=[x+a+dx,y+a+dy],C2=[x+a+dx,y+dy],D2=[x+dx,y+dy];
+ const L=(p,q,ex)=>Ln(p[0],p[1],q[0],q[1],ex||'');let b=`<polygon points="${[D,C,C2,D2].map(p=>p.join(',')).join(' ')}" fill="#f1f8ff" stroke="none"/><polygon points="${[B,C,C2,B2].map(p=>p.join(',')).join(' ')}" fill="#e3f2fd" stroke="none"/>`;
+ b+=[[A,B],[B,C],[C,D],[D,A],[D,D2],[C,C2],[B,B2],[D2,C2],[C2,B2]].map(([p,q])=>L(p,q)).join('');
+ b+=[[A,A2],[A2,B2],[A2,D2]].map(([p,q])=>L(p,q,'stroke-width="1.4" stroke-dasharray="5,4"')).join('');
+ b+=[A,B,C,D,A2,B2,C2,D2].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.8"/>`).join('');return svg(x+a+dx+24,y+a+16,b)}
+/* n01dongho:<giờ>:<phút>  mặt đồng hồ có vạch chia, kim ngắn hơn vòng số (không đè chữ số) */
+function n01_dongho(p){const hh=+p[0]||12,mm=+p[1]||0,c=84;let t='';for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;t+=T((c+52*Math.cos(a)).toFixed(1),(c+5+52*Math.sin(a)).toFixed(1),String(i))+Ln((c+66*Math.cos(a)).toFixed(1),(c+66*Math.sin(a)).toFixed(1),(c+72*Math.cos(a)).toFixed(1),(c+72*Math.sin(a)).toFixed(1),'stroke-width="2"')}
+ const am=(mm*6-90)*Math.PI/180,ah=((hh%12)*30+mm*0.5-90)*Math.PI/180;
+ return svg(168,168,`<circle cx="${c}" cy="${c}" r="76" fill="none" stroke="#000" stroke-width="3"/>`+t+`<line x1="${c}" y1="${c}" x2="${(c+28*Math.cos(ah)).toFixed(1)}" y2="${(c+28*Math.sin(ah)).toFixed(1)}" stroke="#000" stroke-width="5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${(c+40*Math.cos(am)).toFixed(1)}" y2="${(c+40*Math.sin(am)).toFixed(1)}" stroke="#000" stroke-width="3" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="4"/>`)}
+// DANG_KY: n01lapphuong:p=>n01_lapphuong(p)
+// DANG_KY: n01dongho:p=>n01_dongho(p)
+// DANG_KY: n01hcn:p=>n01_hcn(p)
+// DANG_KY: n01vuong:p=>n01_vuong(p)
+// DANG_KY: n01tg3:p=>n01_tg3(p)
+// DANG_KY: n01tron:p=>n01_tron(p)
+// DANG_KY: n01hinh:p=>n01_hinh(p)
+// DANG_KY: n01xucxac:p=>n01_xucxac(p)
+
+
+/* ---- n02.js ---- */
+/* ---- nhóm 02: trung điểm đoạn thẳng; hình chữ nhật dài hơn rộng / thành hình vuông ---- */
+ const n02_num=v=>{v=+v;return isFinite(v)?v:NaN};
+ /* n02_trungdiem:d — đoạn AB dài d cm, M là trung điểm (kí hiệu hai đoạn bằng nhau) */
+ function n02_trungdiem(p){const d=n02_num(p[0]);if(!(d>0&&d<1000))return '';const x0=40,x1=400,xm=(x0+x1)/2,y=50;
+  let s=Ln(x0,y,x1,y);[x0,xm,x1].forEach(x=>{s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#000"/>`});
+  s+=T(x0,y-14,'A')+T(xm,y-14,'M')+T(x1,y-14,'B');
+  [(x0+xm)/2,(xm+x1)/2].forEach(x=>{s+=Ln(x-3,y-7,x+3,y+7,'stroke-width="1.5"')});
+  s+=`<path d="M${x0} ${y+14} q0 10 10 10 L${xm-8} ${y+24} q8 0 8 10 q0 -10 8 -10 L${x1-10} ${y+24} q10 0 10 -10" fill="none" stroke="#000" stroke-width="1.5"/>`+T(xm,y+52,d+' cm');
+  return svg(440,115,s)}
+ /* n02_hcn:kieu:r:d:x:dv:chú thích — HCN dài d, rộng r (vẽ theo tỉ lệ, KHÔNG ghi d, r).
+    kieu=hon: dài hơn rộng x (đường đứt chia, ghi x); giam: bớt x ở chiều dài thì thành hình vuông (phần bớt gạch đứt);
+    tang: thêm x ở chiều rộng thì thành hình vuông (phần thêm vẽ đứt) */
+ function n02_hcn(p){const k=p[0],r=n02_num(p[1]),d=n02_num(p[2]),x=n02_num(p[3]),dv=String(p[4]||'m').slice(0,3),cap=String(p.slice(5).join(':')).slice(0,60);
+  if(!(['hon','giam','tang'].includes(k)&&r>0&&d>r&&x>0&&Math.abs(d-r-x)<1e-9))return '';
+  const tall=k==='tang'?d:r,s=Math.min(300/d,130/tall),W=d*s,H=r*s,X=r*s,x0=40,top=(cap?54:34)+(k==='tang'?(d-r)*s:0),y0=top;
+  let b='';if(cap)b+=T(x0+W/2,20,cap,'middle','font-size="14"');if(k!=='tang')b+=T(x0+W/2,y0-8,'chiều dài','middle','font-size="12"');else b+=T(x0+W/2,y0+H+18,'chiều dài','middle','font-size="12"');
+  b+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="none" stroke="#000" stroke-width="2"/>`;
+  const br=(xa,xb,y,t)=>{const q=Math.max(1,Math.min(8,(xb-xa)/4)),m=(xa+xb)/2;return `<path d="M${xa} ${y} q0 8 ${q} 8 L${m-q} ${y+8} q${q} 0 ${q} 8 q0 -8 ${q} -8 L${xb-q} ${y+8} q${q} 0 ${q} -8" fill="none" stroke="#000" stroke-width="1.3"/>`+T(m,y+30,t)};
+  let hgt=y0+H;
+  if(k==='hon'||k==='giam'){b+=Ln(x0+X,y0,x0+X,y0+H,'stroke-dasharray="6 4" stroke-width="1.5"');
+   if(k==='giam')b+=`<rect x="${x0+X}" y="${y0}" width="${W-X}" height="${H}" fill="#eceff1" stroke="none"/>`+`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="none" stroke="#000" stroke-width="2"/>`+Ln(x0+X,y0,x0+X,y0+H,'stroke-dasharray="6 4" stroke-width="1.5"');
+   b+=br(x0+X,x0+W,y0+H+4,x+' '+dv);hgt=y0+H+40}
+  else{const E=(d-r)*s;b+=`<rect x="${x0}" y="${y0-E}" width="${W}" height="${E}" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+   b+=`<path d="M${x0+W+4} ${y0-E} q8 0 8 8 L${x0+W+12} ${y0-E/2-6} q0 6 8 6 q-8 0 -8 6 L${x0+W+12} ${y0-8} q0 8 -8 8" fill="none" stroke="#000" stroke-width="1.3"/>`+T(x0+W+24,y0-E/2+5,x+' '+dv,'start');
+   b+=T(x0+W+10,y0+H/2+5,'chiều rộng','start','font-size="12"');hgt=y0+H+24}
+  if(k!=='tang')b+=T(x0+W+8,y0+H/2+5,'chiều rộng','start','font-size="12"');
+  return svg(Math.max(x0+W+110,200),hgt+8,b)}
+ /* n02_dongho:h:m — mặt đồng hồ, kim phút ngắn hơn vòng số để không đè chữ */
+ function n02_dongho(p){const hh=+p[0],mm=+p[1]||0;if(!(hh>=1&&hh<=12&&mm>=0&&mm<60))return '';let t='';for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;t+=T(80+54*Math.cos(a),84+54*Math.sin(a),String(i))}
+  const am=(mm*6-90)*Math.PI/180,ah=((hh%12)*30+mm*0.5-90)*Math.PI/180;
+  return svg(160,160,`<circle cx="80" cy="80" r="70" fill="none" stroke="#000" stroke-width="3"/>`+t+`<line x1="80" y1="80" x2="${80+28*Math.cos(ah)}" y2="${80+28*Math.sin(ah)}" stroke="#000" stroke-width="5" stroke-linecap="round"/><line x1="80" y1="80" x2="${80+40*Math.cos(am)}" y2="${80+40*Math.sin(am)}" stroke="#000" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="80" r="4"/>`)}
+ // DANG_KY: n02_dongho:p=>n02_dongho(p)
+ // DANG_KY: n02_trungdiem:p=>n02_trungdiem(p)
+ // DANG_KY: n02_hcn:p=>n02_hcn(p)
+
+
+/* ---- n03.js ---- */
+/* ---- nhóm 03: hình cho bộ sinh lớp 4 (vuông góc, song song, tứ giác có tên đỉnh) ---- */
+ /* n03_tg:<hcn|vuong|hbh|thoi>:A:B:C:D — tứ giác có tên đỉnh, KHÔNG kí hiệu góc vuông (tránh lộ đáp án câu đếm góc vuông / cạnh vuông góc) */
+ function n03_tg(p){const l=p[0];if(!['hcn','vuong','hbh','thoi'].includes(l))return '';const L=p.slice(1,5);if(L.length<4||L.some(x=>!/^[A-Z]$/.test(x)))return '';
+  return tugiac(l,L[0],L[1],L[2],L[3]).replace('height="175" viewBox="0 0 300 175"','height="195" viewBox="0 -14 300 195"').replace('<rect width="300" height="175"','<rect y="-14" width="300" height="195"').replace(/<path d="M[^"]*" fill="none" stroke="#000" stroke-width="1.5"\/>/g,'')}
+ /* n03_catvg — hai đường thẳng cắt nhau và vuông góc tại O (một kí hiệu góc vuông) */
+ function n03_catvg(){return svg(240,180,Ln(20,95,220,95)+Ln(120,10,120,170)+`<path d="M120 81 h14 v14" fill="none" stroke="#000" stroke-width="1.5"/><circle cx="120" cy="95" r="3"/>`+T(110,113,'O')+T(226,99,'a','start')+T(126,22,'b','start'))}
+// DANG_KY: n03_tg:p=>n03_tg(p)
+// DANG_KY: n03_catvg:()=>n03_catvg()
+
+
+/* ---- n04.js ---- */
+/* ---- nhóm 04: hình cho bộ sinh lớp 4–5 (góc nhọn/tù/bẹt, diện tích hình thang, tam giác) ---- */
+ /* n04_goc4:<độ>,<độ>,… — dãy góc (2–4 góc), dưới mỗi góc ghi số đo */
+ function n04_goc4(p){const a=String(p[0]||'').split(',').map(x=>+x).filter(x=>x>0&&x<=180).slice(0,4);if(a.length<2)return '';const W=150;let b='';
+  a.forEach((d,i)=>{const ox=i*W,vy=100;let s='';if(d===180){s=Ln(ox+15,vy,ox+135,vy)+`<circle cx="${ox+75}" cy="${vy}" r="3"/><path d="M${ox+57} ${vy} A18 18 0 0 1 ${ox+93} ${vy}" fill="none" stroke="#000" stroke-width="1.5"/>`}
+   else{const vx=ox+(d>90?85:25),r=d*Math.PI/180,L=d>90?70:105;s=Ln(vx,vy,vx+(d>90?55:110),vy)+Ln(vx,vy,vx+L*Math.cos(r),vy-L*Math.sin(r))+`<circle cx="${vx}" cy="${vy}" r="3"/>`+(d===90?`<path d="M${vx+14} ${vy} v-14 h-14" fill="none" stroke="#000" stroke-width="1.5"/>`:`<path d="M${vx+18} ${vy} A18 18 0 0 0 ${vx+18*Math.cos(r)} ${vy-18*Math.sin(r)}" fill="none" stroke="#000" stroke-width="1.5"/>`)}
+   b+=s+T(ox+75,vy+26,d+'°')});
+  return svg(a.length*W,135,b)}
+ /* n04_thang:<đáy lớn>:<đáy bé>:<cao>:<đv> — hình thang ABCD, đáy lớn DC, đáy bé AB, đường cao AH nét đứt (tỉ lệ được giới hạn để hình dễ nhìn) */
+ function n04_thang(p){const a=+p[0],c=+p[1],h=+p[2],u=p[3]||'cm';if(!(a>0&&c>0&&h>0&&c<a))return '';const A=220,B=Math.max(50,Math.min(A-50,A*c/a)),H=Math.max(70,Math.min(140,A*h/a)),x=40,y=30,bx=x+(A-B)*0.3;
+  return svg(A+130,H+70,`<polygon points="${x},${y+H} ${x+A},${y+H} ${bx+B},${y} ${bx},${y}" fill="none" stroke="#000" stroke-width="2"/>`+Ln(bx,y,bx,y+H,'stroke-dasharray="5 4" stroke-width="1.5"')+`<path d="M${bx} ${y+H-10} h10 v10" fill="none" stroke="#000" stroke-width="1.5"/>`
+   +T(bx-6,y-6,'A','end')+T(bx+B+6,y-6,'B','start')+T(x+A+6,y+H+14,'C','start')+T(x-6,y+H+14,'D','end')+T(bx,y+H+16,'H')
+   +T(x+A/2+20,y+H+18,a+' '+u)+T(bx+B/2,y-8,c+' '+u)+T(bx+6,y+H/2+4,h+' '+u,'start'))}
+ /* n04_tg:<đáy>:<cao|?>:<đv> — tam giác ABC đáy BC, đường cao AH nét đứt; cao = '?' khi đề hỏi chiều cao */
+ function n04_tg(p){const d=+p[0],hs=p[1],u=p[2]||'cm',h=hs==='?'?d*0.6:+hs;if(!(d>0&&h>0))return '';const D=220,H=Math.max(70,Math.min(150,D*h/d)),x=40,y=25,ax=x+D*0.32;
+  return svg(D+110,H+60,`<polygon points="${x},${y+H} ${x+D},${y+H} ${ax},${y}" fill="none" stroke="#000" stroke-width="2"/>`+Ln(ax,y,ax,y+H,'stroke-dasharray="5 4" stroke-width="1.5"')+`<path d="M${ax} ${y+H-10} h10 v10" fill="none" stroke="#000" stroke-width="1.5"/>`
+   +T(ax,y-7,'A')+T(x-6,y+H+14,'B','end')+T(x+D+6,y+H+14,'C','start')+T(ax,y+H+16,'H')+T(x+D*0.66,y+H+18,d+' '+u)+T(ax+6,y+H/2+4,hs==='?'?'?':h+' '+u,'start'))}
+// DANG_KY: n04_goc4:p=>n04_goc4(p)
+// DANG_KY: n04_thang:p=>n04_thang(p)
+// DANG_KY: n04_tg:p=>n04_tg(p)
+
+
+/* ---- n05.js ---- */
+/* n05_hop:<dài>:<rộng>:<cao>[:lp]  hình hộp chữ nhật / lập phương (nét khuất đứt), ghi kích thước */
+function n05_hop(p){const a=+p[0],b=+p[1],h=+p[2],lp=p[3]==='lp';if(!(a>0&&b>0&&h>0))return '';
+ const k=0.5*Math.SQRT1_2;const s=Math.min(300/(a+b*k),200/(h+b*k),40);const A=a*s,H=h*s,dx=b*s*k,dy=-b*s*k;
+ const W=Math.round(A+dx+130),Ht=Math.round(H-dy+70);const x0=70,y0=Ht-35;
+ const F=[[x0,y0],[x0+A,y0],[x0+A,y0-H],[x0,y0-H]],B=F.map(([x,y])=>[x+dx,y+dy]);const f=v=>v.toFixed(1);
+ const L=(P,Q,ex='')=>Ln(f(P[0]),f(P[1]),f(Q[0]),f(Q[1]),ex);const D='stroke-dasharray="6 4" stroke-width="1.5"';
+ let g=L(B[0],B[1],D)+L(B[0],B[3],D)+L(B[0],F[0],D);
+ g+=L(F[0],F[1])+L(F[1],F[2])+L(F[2],F[3])+L(F[3],F[0])+L(B[1],B[2])+L(B[2],B[3])+L(F[1],B[1])+L(F[2],B[2])+L(F[3],B[3]);
+ const u=v=>String(v).replace('.',',')+' cm';
+ if(lp){g+=T(f(x0+A/2),f(y0+22),u(a))}else{g+=T(f(x0+A/2),f(y0+22),u(a))+T(f(x0+A+dx/2+8),f(y0+dy/2+12),u(b),'start')+T(f(x0-8),f(y0-H/2+5),u(h),'end')}
+ return svg(W,Ht,g)}
+/* n05_bando:<độ dài cm>:<mẫu số tỉ lệ>  đoạn thẳng AB trên bản đồ kèm ghi tỉ lệ */
+function n05_bando(p){const d=+p[0],tl=String(p[1]||'').replace(/[^\d ]/g,'').trim();if(!(d>0)||!tl)return '';
+ const L=d*30,W=Math.max(300,L+100),x0=(W-L)/2;let g=`<rect x="8" y="8" width="${W-16}" height="114" fill="#fff" stroke="#000" stroke-width="1.5"/>`;
+ g+=Ln(x0,60,x0+L,60)+`<circle cx="${x0}" cy="60" r="3" fill="#000"/><circle cx="${x0+L}" cy="60" r="3" fill="#000"/>`+T(x0,52,'A','end')+T(x0+L,52,'B','start');
+ g+=T(x0+L/2,48,String(d).replace('.',',')+' cm')+T(W/2,104,'Tỉ lệ 1 : '+tl,'middle','font-size="14"');return svg(W,130,g)}
+// DANG_KY: n05_hop:p=>n05_hop(p)
+// DANG_KY: n05_bando:p=>n05_bando(p)
+
+
+/* ---- n06.js ---- */
+/* n06_* – hình lớp 6 (nhóm 06) */
+const n06_f=v=>(+v).toFixed(1);
+const n06_P=(P,ex='')=>`<polygon points="${P.map(p=>n06_f(p[0])+','+n06_f(p[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2" ${ex}/>`;
+const n06_dot=(x,y)=>`<circle cx="${n06_f(x)}" cy="${n06_f(y)}" r="3.2" fill="#000"/>`;
+/* gạch kí hiệu cạnh bằng nhau tại trung điểm đoạn PQ */
+const n06_tick=(P,Q)=>{const mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2,L=Math.hypot(Q[0]-P[0],Q[1]-P[1]),nx=-(Q[1]-P[1])/L*6,ny=(Q[0]-P[0])/L*6;return Ln(n06_f(mx-nx),n06_f(my-ny),n06_f(mx+nx),n06_f(my+ny),'stroke-width="1.5"')};
+const n06_vg=(p,q,r,s=10)=>{const u=[(q[0]-p[0])/Math.hypot(q[0]-p[0],q[1]-p[1])*s,(q[1]-p[1])/Math.hypot(q[0]-p[0],q[1]-p[1])*s],v=[(r[0]-p[0])/Math.hypot(r[0]-p[0],r[1]-p[1])*s,(r[1]-p[1])/Math.hypot(r[0]-p[0],r[1]-p[1])*s];return `<path d="M${n06_f(p[0]+u[0])} ${n06_f(p[1]+u[1])} L${n06_f(p[0]+u[0]+v[0])} ${n06_f(p[1]+u[1]+v[1])} L${n06_f(p[0]+v[0])} ${n06_f(p[1]+v[1])}" fill="none" stroke="#000" stroke-width="1.5"/>`};
+const n06_u=v=>String(v).replace('.',',')+' cm';
+/* n06_deu:<số cạnh 3|4|6>:<cạnh>  đa giác đều, gạch các cạnh bằng nhau, ghi độ dài một cạnh */
+function n06_deu(p){const n=+p[0],a=p[1];if(![3,4,6].includes(n)||!(+a>0))return '';const R=n===3?78:n===4?70:72,cx=130,cy=n===3?108:100;
+ const st=n===3?-90:n===4?-135:0;const P=[];for(let i=0;i<n;i++){const t=(st+360*i/n)*Math.PI/180;P.push([cx+R*Math.cos(t),cy+R*Math.sin(t)])}
+ /* chọn cạnh đáy (y lớn nhất) để ghi số đo */
+ let bi=0,by=-1;for(let i=0;i<n;i++){const q=P[(i+1)%n],m=(P[i][1]+q[1])/2;if(m>by+0.1){by=m;bi=i}}
+ let g=n06_P(P);for(let i=0;i<n;i++)g+=n06_tick(P[i],P[(i+1)%n]);
+ if(n===4)g+=n06_vg(P[0],P[1],P[3]);
+ const q=P[(bi+1)%n];g+=T(n06_f((P[bi][0]+q[0])/2),n06_f(by+22),n06_u(a));
+ return svg(260,n===3?200:200,g)}
+/* n06_hbh:<đáy>:<cao>  hình bình hành ABCD, đường cao AH nét đứt có kí hiệu vuông */
+function n06_hbh(p){const a=+p[0],h=+p[1];if(!(a>0&&h>0))return '';const s=Math.min(240/a,110/h,30),A=Math.max(a*s,150),H=Math.min(Math.max(h*s,70),A*0.7),dx=Math.max(45,H*0.55),x0=40,y0=H+30;
+ const D=[x0,y0],C=[x0+A,y0],B=[x0+A+dx,y0-H],Aa=[x0+dx,y0-H],Hh=[x0+dx,y0];
+ let g=n06_P([Aa,B,C,D])+Ln(n06_f(Aa[0]),n06_f(Aa[1]),n06_f(Hh[0]),n06_f(Hh[1]),'stroke-dasharray="5 4" stroke-width="1.5"')+n06_vg(Hh,Aa,C,9);
+ g+=T(n06_f(Aa[0]),n06_f(Aa[1]-8),'A')+T(n06_f(B[0]),n06_f(B[1]-8),'B')+T(n06_f(C[0]+4),n06_f(C[1]+18),'C')+T(n06_f(D[0]-4),n06_f(D[1]+18),'D')+T(n06_f(Hh[0]),n06_f(Hh[1]+18),'H');
+ g+=T(n06_f((Hh[0]+C[0])/2+10),n06_f(y0+34),'DC = '+n06_u(a))+T(n06_f(Aa[0]+6),n06_f(y0-H/2+5),'AH = '+n06_u(h),'start');
+ return svg(Math.round(x0+A+dx+60),Math.round(y0+48),g)}
+/* n06_thoi:<d1>:<d2>  hình thoi ABCD có hai đường chéo AC=d1 (ngang), BD=d2 (dọc), cắt nhau tại O */
+function n06_thoi(p){const m=+p[0],n=+p[1];if(!(m>0&&n>0))return '';const s=Math.min(220/m,150/n,26),X=m*s/2,Y=n*s/2,cx=40+X,cy=25+Y;
+ const A=[cx-X,cy],B=[cx,cy-Y],C=[cx+X,cy],D=[cx,cy+Y];
+ let g=n06_P([A,B,C,D])+Ln(n06_f(A[0]),cy,n06_f(C[0]),cy,'stroke-dasharray="5 4" stroke-width="1.5"')+Ln(cx,n06_f(B[1]),cx,n06_f(D[1]),'stroke-dasharray="5 4" stroke-width="1.5"')+n06_vg([cx,cy],C,B,8);
+ g+=T(n06_f(A[0]-8),cy+5,'A','end')+T(cx,n06_f(B[1]-7),'B')+T(n06_f(C[0]+8),cy+5,'C','start')+T(cx,n06_f(D[1]+18),'D')+T(cx-6,cy+16,'O','end');
+ const W=Math.round(2*X+80+150);g+=T(W-140,30,'AC = '+n06_u(m),'start')+T(W-140,52,'BD = '+n06_u(n),'start');
+ return svg(W,Math.round(2*Y+50),g)}
+/* n06_diem:<n>  n điểm phân biệt, không có ba điểm thẳng hàng (n=2: A, B) */
+function n06_diem(p){const n=+p[0];if(!(n>=2&&n<=9))return '';const L='ABCDEFGHI';let g='';
+ if(n===2){g+=n06_dot(70,70)+n06_dot(190,50)+T(70,92,'A')+T(190,72,'B');return svg(260,110,g)}
+ const cx=130,cy=90;for(let i=0;i<n;i++){const t=(-90+360*i/n+ (i%2?9:-5))*Math.PI/180,r=i%2?62:72,x=cx+r*1.3*Math.cos(t),y=cy+r*Math.sin(t);g+=n06_dot(x,y)+T(n06_f(x+(Math.cos(t)>=0?10:-10)),n06_f(y+(Math.sin(t)>0?18:-6)),L[i],Math.cos(t)>=0.2?'start':Math.cos(t)<=-0.2?'end':'middle')}
+ return svg(260,185,g)}
+/* n06_doan:<AM>:<MB>  đoạn AB, M nằm giữa, ghi AM, MB */
+function n06_doan(p){const a=+p[0],b=+p[1];if(!(a>0&&b>0))return '';const s=300/(a+b),x0=40,y=60,xm=x0+a*s,xb=x0+(a+b)*s;
+ let g=Ln(x0,y,n06_f(xb),y)+n06_dot(x0,y)+n06_dot(xm,y)+n06_dot(xb,y)+T(x0,y-12,'A')+T(n06_f(xm),y-12,'M')+T(n06_f(xb),y-12,'B');
+ g+=T(n06_f((x0+xm)/2),y+24,n06_u(a))+T(n06_f((xm+xb)/2),y+24,n06_u(b));return svg(Math.round(xb+40),100,g)}
+/* n06_dthang:<tên điểm>  đường thẳng có một điểm  |  n06_dthang:A,B,C  ba điểm theo thứ tự trên đường thẳng */
+function n06_dthang(p){const ds=String(p[0]||'').split(',').map(s=>s.trim()).filter(s=>/^[A-Z]$/.test(s)).slice(0,4);if(!ds.length)return '';
+ let g=Ln(20,60,320,60);const xs=ds.length===1?[170]:ds.map((_,i)=>70+i*200/(ds.length-1));ds.forEach((d,i)=>{g+=n06_dot(xs[i],60)+T(n06_f(xs[i]),48,d)});return svg(340,90,g)}
+/* n06_hinh:<loại>  hình để nhận dạng: vuong|hcn|hbh|thoi|lucgiac|tron|tgdeu|thangcan */
+function n06_hinh(p){const k=p[0];const F='fill="#eef4fb"';let g='';const cx=130,cy=95;
+ const reg=(n,R,st)=>{const P=[];for(let i=0;i<n;i++){const t=(st+360*i/n)*Math.PI/180;P.push([cx+R*Math.cos(t),cy+R*Math.sin(t)])}return P};
+ const pg=P=>`<polygon points="${P.map(q=>n06_f(q[0])+','+n06_f(q[1])).join(' ')}" ${F} stroke="#000" stroke-width="2"/>`;
+ if(k==='vuong')g=pg(reg(4,80,-135));else if(k==='hcn')g=pg([[45,45],[215,45],[215,145],[45,145]]);else if(k==='hbh')g=pg([[80,45],[230,45],[180,145],[30,145]]);
+ else if(k==='thoi')g=pg([[130,40],[225,95],[130,150],[35,95]]);else if(k==='lucgiac')g=pg(reg(6,78,0));else if(k==='tron')g=`<circle cx="${cx}" cy="${cy}" r="75" ${F} stroke="#000" stroke-width="2"/>`;
+ else if(k==='tgdeu')g=pg(reg(3,86,-90).map(q=>[q[0],q[1]+15]));else if(k==='thangcan')g=pg([[85,45],[175,45],[225,145],[35,145]]);else return '';
+ return svg(260,190,g)}
+// DANG_KY: n06_deu:p=>n06_deu(p)
+// DANG_KY: n06_hbh:p=>n06_hbh(p)
+// DANG_KY: n06_thoi:p=>n06_thoi(p)
+// DANG_KY: n06_diem:p=>n06_diem(p)
+// DANG_KY: n06_doan:p=>n06_doan(p)
+// DANG_KY: n06_dthang:p=>n06_dthang(p)
+// DANG_KY: n06_hinh:p=>n06_hinh(p)
+
+
+/* ---- n07.js ---- */
+/* ===== nhóm 07: hình cho bộ sinh Toán lớp 6–7 (trục đối xứng, trung điểm, tam giác, song song, góc ngoài, đồng quy) ===== */
+const n07_f=v=>(+v).toFixed(1);
+const n07_dot=(x,y)=>`<circle cx="${n07_f(x)}" cy="${n07_f(y)}" r="3" fill="#000"/>`;
+const n07_L=(P,Q,ex='')=>Ln(n07_f(P[0]),n07_f(P[1]),n07_f(Q[0]),n07_f(Q[1]),ex);
+/* cung góc tại O từ hướng u (độ, toán học: y lên) quét ccw tới v, bán kính r (tọa độ màn hình y xuống) */
+function n07_arc(O,u,v,r,ex=''){let d=((v-u)%360+360)%360;const a1=u*Math.PI/180,a2=(u+d)*Math.PI/180;
+ const x1=O[0]+r*Math.cos(a1),y1=O[1]-r*Math.sin(a1),x2=O[0]+r*Math.cos(a2),y2=O[1]-r*Math.sin(a2);
+ return `<path d="M${n07_f(x1)} ${n07_f(y1)} A${r} ${r} 0 ${d>180?1:0} 0 ${n07_f(x2)} ${n07_f(y2)}" fill="none" stroke="#000" stroke-width="1.5" ${ex}/>`}
+const n07_ang=(P,Q)=>Math.atan2(-(Q[1]-P[1]),Q[0]-P[0])*180/Math.PI;
+/* nhãn đặt trên tia phân giác của góc u→v (ccw) cách O khoảng r */
+function n07_albl(O,u,v,r,t){let d=((v-u)%360+360)%360;const m=(u+d/2)*Math.PI/180;return T(n07_f(O[0]+r*Math.cos(m)),n07_f(O[1]-r*Math.sin(m)+5),t)}
+const n07_tick=(P,Q,k=1)=>{const mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2,L=Math.hypot(Q[0]-P[0],Q[1]-P[1]),ux=(Q[0]-P[0])/L,uy=(Q[1]-P[1])/L;let s='';
+ for(let i=0;i<k;i++){const o=(i-(k-1)/2)*5,cx=mx+ux*o,cy=my+uy*o;s+=n07_L([cx-uy*6,cy+ux*6],[cx+uy*6,cy-ux*6],'stroke-width="1.5"')}return s};
+
+/* n07_hinhdx:<vuong|hcn|deu|tron|thoi|thangcan|lucgiac|hbh>  hình phẳng để xét trục đối xứng (tô nhạt, KHÔNG vẽ trục) */
+function n07_hinhdx(p){const k=p[0];const P={vuong:[[60,20],[180,20],[180,140],[60,140]],hcn:[[30,35],[210,35],[210,125],[30,125]],
+ deu:[[120,14],[189.3,134],[50.7,134]],thoi:[[120,22],[215,80],[120,138],[25,80]],thangcan:[[75,30],[165,30],[215,130],[25,130]],
+ hbh:[[70,35],[220,35],[170,125],[20,125]]};
+ const fill='fill="#e3f2fd" stroke="#000" stroke-width="2"';
+ if(k==='tron')return svg(240,160,`<circle cx="120" cy="80" r="66" ${fill}/>`);
+ if(k==='lucgiac'){const Q=[];for(let i=0;i<6;i++){const a=i*Math.PI/3;Q.push([120+70*Math.cos(a),80+70*Math.sin(a)])}P.lucgiac=Q}
+ const Q=P[k];if(!Q)return '';let s=`<polygon points="${Q.map(q=>n07_f(q[0])+','+n07_f(q[1])).join(' ')}" ${fill}/>`;
+ /* kí hiệu đặc trưng (cạnh bằng nhau, góc vuông) để hình đọc đúng loại */
+ if(k==='vuong'){s+=Q.map((q,i)=>n07_tick(q,Q[(i+1)%4])).join('')+`<path d="M60 34 h14 v-14" fill="none" stroke="#000" stroke-width="1.5"/>`}
+ if(k==='hcn')s+=`<path d="M30 49 h14 v-14" fill="none" stroke="#000" stroke-width="1.5"/>`;
+ if(k==='deu'||k==='thoi'||k==='lucgiac')s+=Q.map((q,i)=>n07_tick(q,Q[(i+1)%Q.length])).join('');
+ if(k==='thangcan')s+=n07_tick(Q[1],Q[2])+n07_tick(Q[3],Q[0]);
+ if(k==='hbh')s+=n07_tick(Q[0],Q[1])+n07_tick(Q[2],Q[3])+n07_tick(Q[1],Q[2],2)+n07_tick(Q[3],Q[0],2);
+ return svg(240,160,s)}
+
+/* n07_trungdiem:<AB|AM>:<số>  đoạn AB, M trung điểm (kí hiệu AM = MB), ghi số đo đã cho */
+function n07_trungdiem(p){const w=p[0],v=+p[1];if(!(w==='AB'||w==='AM')||!(v>0))return '';const x0=40,x1=380,xm=210,y=50;
+ let s=Ln(x0,y,x1,y)+n07_dot(x0,y)+n07_dot(xm,y)+n07_dot(x1,y)+T(x0,y-12,'A')+T(xm,y-12,'M')+T(x1,y-12,'B');
+ s+=n07_tick([x0,y],[xm,y])+n07_tick([xm,y],[x1,y]);const t=String(v).replace('.',',')+' cm';
+ if(w==='AB')s+=`<path d="M${x0} ${y+14} q0 10 10 10 L${xm-8} ${y+24} q8 0 8 10 q0 -10 8 -10 L${x1-10} ${y+24} q10 0 10 -10" fill="none" stroke="#000" stroke-width="1.5"/>`+T(xm,y+52,t);
+ else s+=`<path d="M${x0} ${y+14} q0 10 10 10 L${(x0+xm)/2-8} ${y+24} q8 0 8 10 q0 -10 8 -10 L${xm-10} ${y+24} q10 0 10 -10" fill="none" stroke="#000" stroke-width="1.5"/>`+T((x0+xm)/2,y+52,t);
+ return svg(420,115,s)}
+
+/* n07_tg2c:<a>:<b>  tam giác ABC có AB = a cm, AC = b cm (vẽ góc A = 70°), cạnh BC ghi '?' */
+function n07_tg2c(p){const a=+p[0],b=+p[1];if(!(a>0&&b>0))return '';const t=70*Math.PI/180,m=Math.max(a,b*Math.cos(t)+0,1);
+ const k=Math.min(220/Math.max(a,b),220/Math.abs(a-b*Math.cos(t)||1),180/(b*Math.sin(t)));
+ const s=Math.min(k,40);const A=[0,0],B=[a*s,0],C=[b*s*Math.cos(t),-b*s*Math.sin(t)];
+ const xs=[A[0],B[0],C[0]],ys=[A[1],B[1],C[1]],mnx=Math.min(...xs),mny=Math.min(...ys),ox=50-mnx,oy=34-mny;
+ const M=q=>[q[0]+ox,q[1]+oy],a_=M(A),b_=M(B),c_=M(C);let g=`<polygon points="${[a_,b_,c_].map(q=>n07_f(q[0])+','+n07_f(q[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+ g+=T(n07_f(a_[0]-10),n07_f(a_[1]+16),'A')+T(n07_f(b_[0]+10),n07_f(b_[1]+16),'B')+T(n07_f(c_[0]),n07_f(c_[1]-10),'C');
+ g+=T(n07_f((a_[0]+b_[0])/2),n07_f(a_[1]+20),a+' cm');
+ g+=T(n07_f((a_[0]+c_[0])/2-8),n07_f((a_[1]+c_[1])/2),b+' cm','end');
+ g+=T(n07_f((b_[0]+c_[0])/2+10),n07_f((b_[1]+c_[1])/2),'?','start','font-weight="bold"');
+ const W=Math.max(a_[0],b_[0],c_[0])+70,H=Math.max(a_[1],b_[1])+34;return svg(Math.ceil(W),Math.ceil(H),g)}
+
+/* n07_ss:<dv|slt>:<x>  a // b cắt bởi c; góc x° đã cho tại A (trên a), góc cần tìm '?' tại B (trên b)
+   dv: x là góc trên-phải tại A, ? là góc trên-phải tại B (đồng vị); slt: x là góc dưới-trái tại A, ? là góc trên-phải tại B (so le trong) */
+function n07_ss(p){const k=p[0],x=+p[1];if(!(k==='dv'||k==='slt')||!(x>0&&x<180))return '';
+ const ya=72,yb=182,W=380;const th=x*Math.PI/180,ct=Math.cos(th)/Math.sin(th);
+ /* c qua A=(ax,ya), B=(bx,yb) với hướng lên = th: bx = ax - (yb-ya)*cot */
+ const ax=190+(yb-ya)/2*ct,bx=190-(yb-ya)/2*ct;const PA=[ax,ya],PB=[bx,yb];
+ const e=55;const top=[ax+e*ct,ya-e],bot=[bx-e*ct,yb+e];
+ let g=Ln(20,ya,W-20,ya)+Ln(20,yb,W-20,yb)+n07_L(top,bot)+n07_dot(ax,ya)+n07_dot(bx,yb);
+ g+=T(W-14,ya-6,'a','start')+T(W-14,yb-6,'b','start')+T(n07_f(top[0]+(ct>=0?8:-8)),n07_f(top[1]+4),'c',ct>=0?'start':'end');
+ const big=180-x>=x;
+ g+=(k==='dv'?(big?n07_albl(PA,x,180,17,'A'):n07_albl(PA,180,180+x,17,'A')):(big?n07_albl(PA,x,180,17,'A'):n07_albl(PA,0,x,17,'A')));
+ g+=(big?n07_albl(PB,180+x,360,17,'B'):n07_albl(PB,180,180+x,17,'B'));
+ const r=22;
+ if(k==='dv'){g+=n07_arc(PA,0,x,r)+n07_albl(PA,0,x,r+20,x+'°')}
+ else{g+=n07_arc(PA,180,180+x,r)+n07_albl(PA,180,180+x,r+20,x+'°')}
+ g+=n07_arc(PB,0,x,r)+n07_albl(PB,0,x,r+18,'?');
+ return svg(W+20,262,g)}
+
+/* n07_gocngoai:<A>:<B>  tam giác ABC có góc A, góc B (đã cho), tia BC kéo dài qua C tới x, góc ngoài ACx ghi '?' */
+function n07_gocngoai(p){const a=+p[0],b=+p[1];if(!(a>0&&b>0&&a+b<180))return '';const c=180-a-b;
+ const R=Math.PI/180,sa=Math.sin(a*R),sb=Math.sin(b*R),sc0=Math.sin(c*R);let BC=Math.min(400,Math.max(200,110*sa/Math.min(sc0,sb)));if(BC*sc0/sa*sb>160)BC=160*sa/(sc0*sb);const AB=BC*sc0/sa;const B=[50,190],C=[50+BC,190];
+ const A=[B[0]+AB*Math.cos(b*R),B[1]-AB*Math.sin(b*R)];const lr=g=>Math.max(42,16/Math.sin(g*R/2));const X=[C[0]+90,190];
+ let g=`<polygon points="${[A,B,C].map(q=>n07_f(q[0])+','+n07_f(q[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`+n07_L(C,X);
+ g+=T(n07_f(A[0]),n07_f(A[1]-9),'A')+T(B[0]-10,B[1]+16,'B')+T(n07_f(C[0]),C[1]+18,'C')+T(n07_f(X[0]),X[1]+18,'x');
+ const aB=n07_ang(B,A),aAB=n07_ang(A,B),aAC=n07_ang(A,C),aCA=n07_ang(C,A);
+ g+=n07_arc(B,0,aB,24)+n07_albl(B,0,aB,lr(b)+2,b+'°');
+ g+=n07_arc(A,aAB,aAC,22)+n07_albl(A,aAB,aAC,lr(a),a+'°');
+ g+=n07_arc(C,0,aCA,20)+n07_arc(C,0,aCA,25)+n07_albl(C,0,aCA,42,'?');
+ return svg(Math.ceil(Math.max(X[0],A[0])+30),225,g)}
+
+/* nhãn điểm P đặt ở khe rộng nhất giữa các tia tới các điểm Qs */
+function n07_plbl(P,Qs,t,r=19){const a=Qs.map(q=>((n07_ang(P,q)%360)+360)%360).sort((u,v)=>u-v);let bu=0,bd=-1;
+ a.forEach((u,i)=>{const v=i+1<a.length?a[i+1]:a[0]+360;if(v-u>bd){bd=v-u;bu=u}});return n07_albl(P,bu,bu+bd,r,t)}
+/* n07_dongquy:<trungtruc|phangiac|trungtuyen>  tam giác ABC với ba đường cùng loại đồng quy tại một điểm (đặt tên trung tính K để không gợi ý đáp án) */
+function n07_dongquy(p){const k=p[0];const A=[150,25],B=[40,200],C=[290,200];const P=[A,B,C],nm=['A','B','C'];
+ let g=`<polygon points="${P.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`+T(150,16,'A')+T(30,214,'B')+T(300,214,'C');
+ const mid=(u,v)=>[(u[0]+v[0])/2,(u[1]+v[1])/2];const th='stroke-width="1.5"';
+ if(k==='trungtuyen'){const G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+  [[A,B,C,1],[B,C,A,2],[C,A,B,3]].forEach(([V,U,W2,t])=>{const M=mid(U,W2);g+=n07_L(V,M,th)+n07_tick(U,M,t)+n07_tick(M,W2,t)+n07_dot(M[0],M[1])});
+  g+=n07_dot(G[0],G[1])+n07_plbl(G,[A,B,C,mid(A,B),mid(B,C),mid(C,A)],'K');}
+ else if(k==='phangiac'){const a=Math.hypot(B[0]-C[0],B[1]-C[1]),b=Math.hypot(A[0]-C[0],A[1]-C[1]),c=Math.hypot(A[0]-B[0],A[1]-B[1]);
+  let Ds=[];const I=[(a*A[0]+b*B[0]+c*C[0])/(a+b+c),(a*A[1]+b*B[1]+c*C[1])/(a+b+c)];
+  [[A,B,C],[B,C,A],[C,A,B]].forEach(([V,U,W2],i)=>{const lu=Math.hypot(U[0]-V[0],U[1]-V[1]),lw=Math.hypot(W2[0]-V[0],W2[1]-V[1]);
+   const D=[(U[0]*lw+W2[0]*lu)/(lu+lw),(U[1]*lw+W2[1]*lu)/(lu+lw)];g+=n07_L(V,D,th);Ds.push(D);
+   const au=n07_ang(V,U),aw=n07_ang(V,W2),ad=n07_ang(V,D);const r=[26,30,30][i];
+   const s1=((ad-au)%360+360)%360<180?[au,ad]:[ad,au],s2=((aw-ad)%360+360)%360<180?[ad,aw]:[aw,ad];
+   for(let j=0;j<=i;j++){g+=n07_arc(V,s1[0],s1[1],r+j*4)+n07_arc(V,s2[0],s2[1],r+j*4)}});
+  g+=n07_dot(I[0],I[1])+n07_plbl(I,[A,B,C,...Ds],'K');}
+ else if(k==='trungtruc'){/* tâm đường tròn ngoại tiếp */const ax=A[0],ay=A[1],bx=B[0],by=B[1],cx=C[0],cy=C[1];
+  const d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by));const O=[((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d,((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d];
+  let Es=[];[[A,B,1],[B,C,2],[C,A,3]].forEach(([U,V,t])=>{const M=mid(U,V),L=Math.hypot(V[0]-U[0],V[1]-U[1]),ux=(V[0]-U[0])/L,uy=(V[1]-U[1])/L;
+   /* đường vuông góc qua M, kéo qua O thêm một chút về cả hai phía */
+   let nx=-uy,ny=ux;const tO=(O[0]-M[0])*nx+(O[1]-M[1])*ny;const t1=Math.min(-30,tO-30),t2=Math.max(30,tO+30);
+   Es.push([M[0]+nx*t1,M[1]+ny*t1],[M[0]+nx*t2,M[1]+ny*t2]);g+=n07_L([M[0]+nx*t1,M[1]+ny*t1],[M[0]+nx*t2,M[1]+ny*t2],th)+n07_tick(U,M,t)+n07_tick(M,V,t);
+   const sn=tO>=0?1:-1,q=9;g+=`<path d="M${n07_f(M[0]+ux*q)} ${n07_f(M[1]+uy*q)} L${n07_f(M[0]+ux*q+nx*q*sn)} ${n07_f(M[1]+uy*q+ny*q*sn)} L${n07_f(M[0]+nx*q*sn)} ${n07_f(M[1]+ny*q*sn)}" fill="none" stroke="#000" stroke-width="1.2"/>`});
+  g+=n07_dot(O[0],O[1])+n07_plbl(O,Es,'K');}
+ else return '';
+ return svg(330,240,g)}
+// DANG_KY: n07_hinhdx:p=>n07_hinhdx(p)
+// DANG_KY: n07_trungdiem:p=>n07_trungdiem(p)
+// DANG_KY: n07_tg2c:p=>n07_tg2c(p)
+// DANG_KY: n07_ss:p=>n07_ss(p)
+// DANG_KY: n07_gocngoai:p=>n07_gocngoai(p)
+// DANG_KY: n07_dongquy:p=>n07_dongquy(p)
+
+
+/* ---- n08.js ---- */
+/* n08_* – hình lớp 7 (nhóm 08) */
+const n08_f=v=>(+v).toFixed(1);
+const n08_dot=(x,y)=>`<circle cx="${n08_f(x)}" cy="${n08_f(y)}" r="3" fill="#000"/>`;
+const n08_rad=d=>d*Math.PI/180;
+/* điểm theo góc toán học (ngược chiều kim đồng hồ, y hướng lên) */
+const n08_pt=(cx,cy,r,a)=>[cx+r*Math.cos(n08_rad(a)),cy-r*Math.sin(n08_rad(a))];
+/* cung từ góc a1 tới a2 (a2>a1, ngược chiều kim) */
+function n08_arc(cx,cy,r,a1,a2,ex=''){const P=n08_pt(cx,cy,r,a1),Q=n08_pt(cx,cy,r,a2);return `<path d="M${n08_f(P[0])} ${n08_f(P[1])} A${r} ${r} 0 ${a2-a1>180?1:0} 0 ${n08_f(Q[0])} ${n08_f(Q[1])}" fill="none" stroke="#000" stroke-width="1.4" ${ex}/>`}
+/* nhãn góc đặt trên phân giác */
+function n08_lab(cx,cy,r,a1,a2,t){const m=(a1+a2)/2,P=n08_pt(cx,cy,r,m);return T(n08_f(P[0]),n08_f(P[1]+5),t)}
+const n08_ray=(cx,cy,L,a,ex='')=>{const P=n08_pt(cx,cy,L,a);return Ln(n08_f(cx),n08_f(cy),n08_f(P[0]),n08_f(P[1]),ex)};
+const n08_rlab=(cx,cy,L,a,t)=>{const P=n08_pt(cx,cy,L,a);return T(n08_f(P[0]),n08_f(P[1]+5),t)};
+/* bán kính nhãn đủ xa cho góc nhỏ */
+const n08_lr=(d,r)=>Math.max(r+20,26/Math.sin(n08_rad(Math.min(d,170)/2)));
+
+/* n08_xien:h1:h2:h3  điểm A, đường thẳng d, AH ⊥ d, ba đường xiên AB, AC, AD với hình chiếu HB, HC, HD */
+function n08_xien(p){const h=p.slice(0,3).map(Number);if(h.length<3||h.some(v=>!(v>0&&v<=30)))return '';const s=Math.min(15,200/Math.max(...h)),Hx=260,y=150,Ay=50;
+ const md=[...h].sort((x,y)=>x-y)[1],side=h.map(v=>v===md?-1:1),nm=['B','C','D'];let g='';
+ g+=Ln(20,y,500,y)+T(492,y-8,'d');
+ g+=Ln(Hx,Ay,Hx,y)+`<path d="M${Hx} ${y-10} L${Hx+10} ${y-10} L${Hx+10} ${y}" fill="none" stroke="#000" stroke-width="1.4"/>`;
+ g+=n08_dot(Hx,Ay)+T(Hx,Ay-9,'A')+n08_dot(Hx,y)+T(Hx-10,y+17,'H');
+ let row=0;
+ h.forEach((v,i)=>{const x=Hx+side[i]*v*s;g+=Ln(Hx,Ay,n08_f(x),y,'stroke-width="1.6"')+n08_dot(x,y)+T(n08_f(x),y+17,nm[i]);
+  const yy=y+36+(side[i]>0&&v>Math.min(...h.filter((w,j)=>side[j]>0))?28:0);g+=Ln(Hx,yy,n08_f(x),yy,'stroke-width="1"')+Ln(Hx,yy-5,Hx,yy+5,'stroke-width="1"')+Ln(n08_f(x),yy-5,n08_f(x),yy+5,'stroke-width="1"')+`<line x1="${n08_f(x)}" y1="${y+22}" x2="${n08_f(x)}" y2="${yy}" stroke="#000" stroke-width="0.8" stroke-dasharray="3 3"/>`+T(n08_f((Hx+x)/2),yy-5,v+' cm','middle','font-size="13"')});
+ return svg(520,y+36+28+20,g)}
+
+/* n08_tgg:A:B:C  tam giác ABC vẽ đúng các góc, ghi số đo góc */
+function n08_tgg(p){const a=+p[0],b=+p[1],c=+p[2];if(!(a>0&&b>0&&c>0)||Math.abs(a+b+c-180)>0.5)return '';
+ const t=Math.sin(n08_rad(c))/Math.sin(n08_rad(a));let P=[[0,0],[1,0],[t*Math.cos(n08_rad(b)),t*Math.sin(n08_rad(b))]];
+ const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mxy=Math.max(...ys),s=Math.min(300/(mxx-mnx),190/mxy);
+ const S=P.map(q=>[50+(q[0]-mnx)*s,40+(mxy-q[1])*s]),[B,C,A]=S;let g=`<polygon points="${S.map(q=>n08_f(q[0])+','+n08_f(q[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+ const ang=(O,U,V,d,nm,off)=>{const a1=Math.atan2(-(U[1]-O[1]),U[0]-O[0])*180/Math.PI,a2=Math.atan2(-(V[1]-O[1]),V[0]-O[0])*180/Math.PI;let lo=a1,hi=a2;while(hi<lo)hi+=360;if(hi-lo>180){lo=a2;hi=a1;while(hi<lo)hi+=360}
+  const r=22;let o=n08_arc(O[0],O[1],r,lo,hi)+n08_lab(O[0],O[1],n08_lr(d,r)+6,lo,hi,d+'°');const Q=n08_pt(O[0],O[1],18,(lo+hi)/2+180);o+=T(n08_f(Q[0]),n08_f(Q[1]+5),nm);return o};
+ g+=ang(A,B,C,a,'A')+ang(B,C,A,b,'B')+ang(C,A,B,c,'C');
+ return svg(Math.round(100+(mxx-mnx)*s),Math.round(80+mxy*s),g)}
+
+/* n08_gocdb:kebu|doidinh|phangiac:<độ>  */
+function n08_gocdb(p){const k=p[0],x=+p[1];if(!(x>0&&x<180))return '';const O=[200,150],L=140;let g='';
+ if(k==='kebu'){g+=Ln(O[0]-L,O[1],O[0]+L,O[1])+n08_ray(O[0],O[1],L*0.9,x)+n08_dot(O[0],O[1])+T(O[0],O[1]+20,'O')+T(O[0]+L-4,O[1]+20,'x')+T(O[0]-L+4,O[1]+20,'z')+n08_rlab(O[0]+6,O[1]-4,L*0.9+12,x,'y');
+  g+=n08_arc(O[0],O[1],28,0,x)+n08_lab(O[0],O[1],n08_lr(x,28),0,x,x+'°')+n08_arc(O[0],O[1],36,x,180)+n08_lab(O[0],O[1],n08_lr(180-x,36),x,180,'?');return svg(400,190,g)}
+ if(k==='doidinh'){const a=-x/2;g+=n08_ray(O[0],O[1],L,a)+n08_ray(O[0],O[1],L,a+180)+n08_ray(O[0],O[1],L,a+x)+n08_ray(O[0],O[1],L,a+x+180);
+  g+=n08_rlab(O[0],O[1],L+12,a,'x')+n08_rlab(O[0],O[1],L+12,a+180,'x′')+n08_rlab(O[0],O[1],L+12,a+x,'y')+n08_rlab(O[0],O[1],L+12,a+x+180,'y′')+n08_dot(O[0],O[1])+T(O[0],O[1]-14,'O');
+  g+=n08_arc(O[0],O[1],30,a,a+x)+n08_lab(O[0],O[1],n08_lr(x,30),a,a+x,x+'°')+n08_arc(O[0],O[1],30,a+180,a+x+180)+n08_lab(O[0],O[1],n08_lr(x,30),a+180,a+x+180,'?');
+  const H=Math.ceil(L*Math.sin(n08_rad(x/2+0.01)))+30;return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${2*H}" viewBox="0 ${O[1]-H} 400 ${2*H}" font-family="Arial, sans-serif" font-size="13"><rect x="0" y="${O[1]-H}" width="400" height="${2*H}" fill="#fff"/>${g}</svg>`}
+ if(k==='phangiac'){const o=[x>90?200:70,192];g+=n08_ray(o[0],o[1],170,0)+n08_ray(o[0],o[1],160,x)+n08_ray(o[0],o[1],170,x/2)+n08_dot(o[0],o[1])+T(o[0]-4,o[1]+18,'O');
+  g+=n08_rlab(o[0],o[1],182,0,'x')+n08_rlab(o[0],o[1],172,x,'y')+n08_rlab(o[0],o[1],182,x/2,'z');
+  g+=n08_arc(o[0],o[1],28,0,x/2)+n08_arc(o[0],o[1],28,x/2,x);const t1=n08_pt(o[0],o[1],24,x/4),t2=n08_pt(o[0],o[1],32,x/4),u1=n08_pt(o[0],o[1],24,3*x/4),u2=n08_pt(o[0],o[1],32,3*x/4);g+=Ln(n08_f(t1[0]),n08_f(t1[1]),n08_f(t2[0]),n08_f(t2[1]),'stroke-width="1.3"')+Ln(n08_f(u1[0]),n08_f(u1[1]),n08_f(u2[0]),n08_f(u2[1]),'stroke-width="1.3"');
+  g+=n08_arc(o[0],o[1],60,0,x);{const r=Math.min(160,Math.max(84,18/Math.sin(n08_rad(x/8)))),P=n08_pt(o[0],o[1],r,0.75*x);g+=T(n08_f(P[0]),n08_f(P[1]+5),x+'°')}return svg(x>90?400:300,222,g)}
+ return ''}
+
+/* n08_slt:<độ>  hai đường thẳng a ∥ b cắt bởi c tại A, B; một góc so le trong ghi số đo, góc kia ghi ? */
+function n08_slt(p){const d=+p[0];if(!(d>0&&d<180))return '';const y1=60,y2=170,dy=y2-y1,dx=dy/Math.tan(n08_rad(d)),xA=200-dx/2,xB=xA+dx;let g='';
+ g+=Ln(40,y1,380,y1)+Ln(40,y2,380,y2)+T(372,y1-8,'a')+T(372,y2-8,'b');
+ const e=60/dy;g+=Ln(n08_f(xA-dx*e),n08_f(y1-60),n08_f(xB+dx*e),n08_f(y2+60))+T(n08_f(xB+dx*e+16),n08_f(y2+56),'c');
+ /* kí hiệu song song */
+ g+=`<path d="M86 ${y1-5} L94 ${y1} L86 ${y1+5} M86 ${y2-5} L94 ${y2} L86 ${y2+5}" fill="none" stroke="#000" stroke-width="1.5"/>`;
+ g+=n08_dot(xA,y1)+n08_dot(xB,y2)+T(n08_f(xA+(dx>0?12:-12)),y1-8,'A')+T(n08_f(xB+(dx>0?-12:12)),y2+20,'B');
+ g+=n08_arc(xA,y1,24,-d,0)+n08_lab(xA,y1,n08_lr(d,24),-d,0,d+'°')+n08_arc(xB,y2,24,180-d,180)+n08_lab(xB,y2,n08_lr(d,24),180-d,180,'?');
+ return svg(420,y2+80,g)}
+
+/* khối đa diện chiếu xiên: V = [[x,y,z]...] (x phải, y sâu, z lên), F = mảng mặt (chỉ số đỉnh); cạnh khuất nét đứt */
+function n08_khoi(V,F,lab,box=[300,240],extra){const k=0.5,c=Math.cos(n08_rad(40)),sn=Math.sin(n08_rad(40)),pr=v=>[v[0]+k*v[1]*c,v[2]+k*v[1]*sn];
+ const P0=V.map(pr),xs=P0.map(q=>q[0]),ys=P0.map(q=>q[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys),s=Math.min((box[0]-120)/(mxx-mnx),(box[1]-70)/(mxy-mny));
+ const S=P0.map(q=>[60+(q[0]-mnx)*s,35+(mxy-q[1])*s]),cen=V.reduce((a,v)=>[a[0]+v[0]/V.length,a[1]+v[1]/V.length,a[2]+v[2]/V.length],[0,0,0]);
+ const view=[k*c,-1,k*sn],vis=F.map(f=>{const a=V[f[0]],b=V[f[1]],d=V[f[2]],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+  const fc=f.reduce((q,i)=>[q[0]+V[i][0],q[1]+V[i][1],q[2]+V[i][2]],[0,0,0]).map(t=>t/f.length);if(n[0]*(fc[0]-cen[0])+n[1]*(fc[1]-cen[1])+n[2]*(fc[2]-cen[2])<0)n=n.map(t=>-t);return n[0]*view[0]+n[1]*view[1]+n[2]*view[2]>1e-9});
+ const E={};F.forEach((f,fi)=>f.forEach((i,j)=>{const a=i,b=f[(j+1)%f.length],key=Math.min(a,b)+'-'+Math.max(a,b);(E[key]=E[key]||[]).push(vis[fi])}));
+ let g='';Object.keys(E).forEach(key=>{const [a,b]=key.split('-').map(Number),h=!E[key].some(t=>t);g+=Ln(n08_f(S[a][0]),n08_f(S[a][1]),n08_f(S[b][0]),n08_f(S[b][1]),h?'stroke-width="1.4" stroke-dasharray="6 4"':'')});
+ const sc=S.reduce((a,q)=>[a[0]+q[0]/S.length,a[1]+q[1]/S.length],[0,0]);
+ (lab||[]).forEach(([a,b,t])=>{const m=[(S[a][0]+S[b][0])/2,(S[a][1]+S[b][1])/2],L=Math.hypot(S[b][0]-S[a][0],S[b][1]-S[a][1]);let n=[-(S[b][1]-S[a][1])/L,(S[b][0]-S[a][0])/L];if(n[0]*(m[0]-sc[0])+n[1]*(m[1]-sc[1])<0)n=n.map(v=>-v);
+  const o=16,x=m[0]+n[0]*o,y=m[1]+n[1]*o+5;g+=T(n08_f(x),n08_f(y),t,Math.abs(n[0])>0.7?(n[0]>0?'start':'end'):'middle')});
+ if(extra)g+=extra(S);
+ return svg(Math.round(120+(mxx-mnx)*s),Math.round(70+(mxy-mny)*s),g)}
+/* n08_hop:a:b:c[:đv]  hình hộp chữ nhật dài a, rộng b, cao c (a=b=c: lập phương, chỉ ghi 1 cạnh nếu tham số thứ 4 = 1canh) */
+function n08_hop(p){const a=+p[0],b=+p[1],c=+p[2];if(!(a>0&&b>0&&c>0))return '';const u=' cm';
+ const V=[[0,0,0],[a,0,0],[a,b,0],[0,b,0],[0,0,c],[a,0,c],[a,b,c],[0,b,c]],F=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+ const lab=p[3]==='1canh'?[[0,1,a+u]]:[[0,1,a+u],[1,2,b+u],[0,4,c+u]];
+ const m=Math.max(a,b,c),V2=V.map(v=>v.map(t=>Math.max(t,0)));
+ return n08_khoi(V2,F,lab,[340,250])}
+/* n08_ltg:a:h:cao  lăng trụ đứng đặt nằm: đáy (mặt trước) tam giác vuông, hai cạnh góc vuông a (ngang), h (đứng); cạnh bên (chiều cao lăng trụ) = cao theo chiều sâu */
+function n08_ltg(p){const a=+p[0],h=+p[1],c=+p[2];if(!(a>0&&h>0&&c>0))return '';const u=' cm';
+ const sx=Math.max(a,h,c);
+ const z=Math.min(c,2.4*Math.max(a,h)),V=[[0,0,0],[a,0,0],[0,0,h],[0,z,0],[a,z,0],[0,z,h]],F=[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]];
+ return n08_khoi(V,F,[[0,1,a+u],[0,2,h+u],[1,4,c+u]],[340,260],S=>{const A=S[0],B=S[1],C=S[2],ub=[(B[0]-A[0]),(B[1]-A[1])],uc=[(C[0]-A[0]),(C[1]-A[1])],lb=Math.hypot(...ub),lc=Math.hypot(...uc),r=9,e1=[ub[0]/lb*r,ub[1]/lb*r],e2=[uc[0]/lc*r,uc[1]/lc*r];
+  return `<path d="M${n08_f(A[0]+e1[0])} ${n08_f(A[1]+e1[1])} L${n08_f(A[0]+e1[0]+e2[0])} ${n08_f(A[1]+e1[1]+e2[1])} L${n08_f(A[0]+e2[0])} ${n08_f(A[1]+e2[1])}" fill="none" stroke="#000" stroke-width="1.3"/>`})}
+// DANG_KY: n08_xien:p=>n08_xien(p)
+// DANG_KY: n08_tgg:p=>n08_tgg(p)
+// DANG_KY: n08_gocdb:p=>n08_gocdb(p)
+// DANG_KY: n08_slt:p=>n08_slt(p)
+// DANG_KY: n08_hop:p=>n08_hop(p)
+// DANG_KY: n08_ltg:p=>n08_ltg(p)
+
+
+/* ---- n09.js ---- */
+/* ===== nhóm 09: tam giác vẽ theo đúng số đo góc (lớp 7: tổng ba góc, tam giác cân, tam giác vuông, hai tam giác bằng nhau) ===== */
+const n09_f=v=>(+v).toFixed(1);
+const n09_L=(P,Q,ex='')=>Ln(n09_f(P[0]),n09_f(P[1]),n09_f(Q[0]),n09_f(Q[1]),ex);
+/* đọc tùy chọn dạng khoa=giatri */
+function n09_opt(arr){const o={};for(const s of arr){const i=s.indexOf('=');if(i>0)o[s.slice(0,i)]=s.slice(i+1);else if(s)o[s]='1'}return o}
+/* đỉnh 0 ở trên, 1 trái dưới, 2 phải dưới; góc tại 1 = b, tại 2 = c (độ). Trả tọa độ chuẩn hóa (đáy dài 1). */
+function n09_pts(b,c){const r=Math.PI/180,a=180-b-c;if(!(b>0&&c>0&&a>0))return null;const s=Math.sin(c*r)/Math.sin(a*r);
+ return [[s*Math.cos(b*r),-s*Math.sin(b*r)],[0,0],[1,0]]}
+/* cung góc tại đỉnh i (k cung) + nhãn; chữ đặt trên phân giác */
+function n09_goc(P,i,k,lbl,deg){const O=P[i],U=P[(i+1)%3],V=P[(i+2)%3];
+ const au=Math.atan2(U[1]-O[1],U[0]-O[0]),av=Math.atan2(V[1]-O[1],V[0]-O[0]);let d=av-au;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;
+ const lu=Math.hypot(U[0]-O[0],U[1]-O[1]),lv=Math.hypot(V[0]-O[0],V[1]-O[1]);
+ const r0=Math.max(12,Math.min(22,0.35*Math.min(lu,lv)));let s='';
+ for(let j=0;j<k;j++){const r=r0+j*4,x1=O[0]+r*Math.cos(au),y1=O[1]+r*Math.sin(au),x2=O[0]+r*Math.cos(au+d),y2=O[1]+r*Math.sin(au+d);
+  s+=`<path d="M${n09_f(x1)} ${n09_f(y1)} A${r} ${r} 0 0 ${d>0?1:0} ${n09_f(x2)} ${n09_f(y2)}" fill="none" stroke="#000" stroke-width="1.3"/>`}
+ if(lbl){const m=au+d/2,small=Math.abs(d)<0.75,R0=r0+(k-1)*4+(small?24:16)+(String(lbl).length>3?6:0),Rm=(String(lbl).length>1?13:10)/Math.sin(Math.abs(d)/2),R=Math.max(R0,Math.min(Rm,0.6*Math.min(lu,lv)));
+  s+=T(n09_f(O[0]+R*Math.cos(m)),n09_f(O[1]+R*Math.sin(m)+5),lbl,'middle','font-size="13"')}
+ return s}
+function n09_vuong(P,i){const O=P[i],U=P[(i+1)%3],V=P[(i+2)%3],e=11;
+ const u=[(U[0]-O[0])/Math.hypot(U[0]-O[0],U[1]-O[1]),(U[1]-O[1])/Math.hypot(U[0]-O[0],U[1]-O[1])],v=[(V[0]-O[0])/Math.hypot(V[0]-O[0],V[1]-O[1]),(V[1]-O[1])/Math.hypot(V[0]-O[0],V[1]-O[1])];
+ const a=[O[0]+u[0]*e,O[1]+u[1]*e],b=[a[0]+v[0]*e,a[1]+v[1]*e],c=[O[0]+v[0]*e,O[1]+v[1]*e];
+ return `<path d="M${n09_f(a[0])} ${n09_f(a[1])} L${n09_f(b[0])} ${n09_f(b[1])} L${n09_f(c[0])} ${n09_f(c[1])}" fill="none" stroke="#000" stroke-width="1.3"/>`}
+function n09_tick(P,Q,k){const mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2,L=Math.hypot(Q[0]-P[0],Q[1]-P[1]),ux=(Q[0]-P[0])/L,uy=(Q[1]-P[1])/L;let s='';
+ for(let i=0;i<k;i++){const o=(i-(k-1)/2)*5,cx=mx+ux*o,cy=my+uy*o;s+=n09_L([cx-uy*6,cy+ux*6],[cx+uy*6,cy-ux*6],'stroke-width="1.5"')}return s}
+/* vẽ 1 tam giác: P (tọa độ px), tên 3 đỉnh, o: g0..g2 nhãn góc, a0..a2 số cung, v0..v2 góc vuông, s01/s12/s20 nhãn cạnh, k01/k12/k20 số gạch */
+function n09_ve(P,ten,o){const G=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+ let s=`<polygon points="${P.map(q=>n09_f(q[0])+','+n09_f(q[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+ for(let i=0;i<3;i++){const dx=P[i][0]-G[0],dy=P[i][1]-G[1],l=Math.hypot(dx,dy)||1;s+=T(n09_f(P[i][0]+dx/l*15),n09_f(P[i][1]+dy/l*15+5),ten[i]);
+  if(o['v'+i])s+=n09_vuong(P,i);
+  const k=+(o['a'+i]||0),g=o['g'+i]||'';if(!o['v'+i]&&(k||g))s+=n09_goc(P,i,Math.max(1,k),g)}
+ for(const [i,j] of [[0,1],[1,2],[2,0]]){const key=''+i+j,lb=o['s'+key],k=+(o['k'+key]||0);if(k)s+=n09_tick(P[i],P[j],k);
+  if(lb){const mx=(P[i][0]+P[j][0])/2,my=(P[i][1]+P[j][1])/2;let nx=-(P[j][1]-P[i][1]),ny=P[j][0]-P[i][0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+   if(nx*(mx-G[0])+ny*(my-G[1])<0){nx=-nx;ny=-ny}const dd=k?20:13;const x=mx+nx*dd,y=my+ny*dd+5;
+   s+=T(n09_f(x),n09_f(y),lb,Math.abs(nx)<0.35?'middle':(nx>0?'start':'end'))}}
+ return s}
+/* đặt tam giác vào hộp W×H (px), lề trái x0 */
+function n09_dat(b,c,W,H,x0,y0){const Q=n09_pts(b,c);if(!Q)return null;const xs=Q.map(q=>q[0]),ys=Q.map(q=>q[1]);
+ const mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);const k=Math.min(W/(mxx-mnx),H/(mxy-mny||1));
+ return Q.map(q=>[x0+(q[0]-mnx)*k,y0+(q[1]-mny)*k])}
+/* n09_tg:<góc đỉnh 1>:<góc đỉnh 2>:n=ABC:[tùy chọn]  một tam giác vẽ đúng góc */
+function n09_tg(p){const b=+p[0],c=+p[1];const o=n09_opt(p.slice(2));const ten=(o.n||'ABC').split('');if(ten.length!==3)return '';
+ const P=n09_dat(b,c,230,150,50,40);if(!P)return '';return svg(330,225,n09_ve(P,ten,o))}
+/* n09_tg2:<góc 1>:<góc 2>:[tùy chọn tg thứ nhất]:[m+tùy chọn tg thứ hai]  hai tam giác bằng nhau (tên ABC và MNP) */
+function n09_tg2(p){const b=+p[0],c=+p[1];const o1={},o2={};const o=n09_opt(p.slice(2));
+ for(const k in o){if(k[0]==='m')o2[k.slice(1)]=o[k];else o1[k]=o[k]}
+ const P1=n09_dat(b,c,200,130,40,40),P2=n09_dat(b,c,200,130,330,40);if(!P1||!P2)return '';
+ return svg(580,205,n09_ve(P1,(o1.n||'ABC').split(''),o1)+n09_ve(P2,(o2.n||'MNP').split(''),o2))}
+// DANG_KY: n09_tg:p=>n09_tg(p)
+// DANG_KY: n09_tg2:p=>n09_tg2(p)
+
+
+/* ---- n10.js ---- */
+/* ===== nhóm 10: trọng tâm tam giác, hai tam giác / hai hình đồng dạng ===== */
+const n10_f=v=>(+v).toFixed(1);
+const n10_L=(P,Q,ex='')=>Ln(n10_f(P[0]),n10_f(P[1]),n10_f(Q[0]),n10_f(Q[1]),ex);
+function n10_opt(arr){const o={};for(const s of arr){const i=s.indexOf('=');if(i>0)o[s.slice(0,i)]=s.slice(i+1);else if(s)o[s]='1'}return o}
+function n10_tick(P,Q,k){const mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2,L=Math.hypot(Q[0]-P[0],Q[1]-P[1])||1,ux=(Q[0]-P[0])/L,uy=(Q[1]-P[1])/L;let s='';
+ for(let i=0;i<k;i++){const o=(i-(k-1)/2)*5,cx=mx+ux*o,cy=my+uy*o;s+=n10_L([cx-uy*6,cy+ux*6],[cx+uy*6,cy-ux*6],'stroke-width="1.5"')}return s}
+const n10_dot=P=>`<circle cx="${n10_f(P[0])}" cy="${n10_f(P[1])}" r="2.6" fill="#000"/>`;
+/* nhãn đỉnh đặt ra xa tâm G0 */
+function n10_ten(P,G0,t,d=15){const dx=P[0]-G0[0],dy=P[1]-G0[1],l=Math.hypot(dx,dy)||1;return T(n10_f(P[0]+dx/l*d),n10_f(P[1]+dy/l*d+5),t)}
+/* nhãn cạnh PQ, đẩy ra phía ngược điểm G0 (hoặc phía side=±1 theo pháp tuyến) */
+function n10_canh(P,Q,G0,lb,dd=13){const mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2;let nx=-(Q[1]-P[1]),ny=Q[0]-P[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+ if(nx*(mx-G0[0])+ny*(my-G0[1])<0){nx=-nx;ny=-ny}return T(n10_f(mx+nx*dd),n10_f(my+ny*dd+5),lb,Math.abs(nx)<0.35?'middle':(nx>0?'start':'end'))}
+/* n10_trongtam:[am=..]:[ag=..]:[gm=..]  tam giác ABC, trung tuyến AM (đậm), hai trung tuyến kia nét đứt, trọng tâm G */
+function n10_trongtam(p){const o=n10_opt(p);const A=[150,25],B=[20,230],C=[360,230];const M=[(B[0]+C[0])/2,(B[1]+C[1])/2];
+ const G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3],N=[(A[0]+C[0])/2,(A[1]+C[1])/2],Pp=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+ let s=`<polygon points="${[A,B,C].map(q=>n10_f(q[0])+','+n10_f(q[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+ s+=n10_L(A,M,'stroke-width="1.8"')+n10_L(B,N,'stroke-width="1.2" stroke-dasharray="5 4"')+n10_L(C,Pp,'stroke-width="1.2" stroke-dasharray="5 4"');
+ s+=n10_tick(B,M,1)+n10_tick(M,C,1)+n10_dot(M)+n10_dot(G);
+ const G0=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];s+=n10_ten(A,G0,'A')+n10_ten(B,G0,'B')+n10_ten(C,G0,'C')+T(M[0],M[1]+20,'M')+T(n10_f(G[0]+9),n10_f(G[1]+25),'G','start','stroke="#fff" stroke-width="3" paint-order="stroke"');
+ /* nhãn: số đo đặt sát bên trái đoạn AG / GM (viền trắng để không đè nét); AM cho cả đoạn → ghi dưới hình */
+ const H='stroke="#fff" stroke-width="4" paint-order="stroke" font-size="13"';
+ const lab=(P,Q,t)=>{const mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2;return T(n10_f(mx-7),n10_f(my+5),t,'end',H)};
+ if(o.ag)s+=lab(A,G,o.ag);if(o.gm)s+=lab(G,M,o.gm);if(o.am)s+=T(190,282,'AM = '+o.am,'middle','font-size="14"');
+ return svg(385,o.am?292:262,s)}
+/* tam giác theo góc tại đỉnh 1, 2 (độ), chuẩn hóa đáy = 1, đỉnh 0 ở trên */
+function n10_pts(b,c){const r=Math.PI/180,a=180-b-c;if(!(b>0&&c>0&&a>0))return null;const s=Math.sin(c*r)/Math.sin(a*r);return [[s*Math.cos(b*r),-s*Math.sin(b*r)],[0,0],[1,0]]}
+function n10_vuong(P,i,j,k){const O=P[i],U=P[j],V=P[k],e=10,nu=Math.hypot(U[0]-O[0],U[1]-O[1]),nv=Math.hypot(V[0]-O[0],V[1]-O[1]);
+ const u=[(U[0]-O[0])/nu,(U[1]-O[1])/nu],v=[(V[0]-O[0])/nv,(V[1]-O[1])/nv];const a=[O[0]+u[0]*e,O[1]+u[1]*e],b=[a[0]+v[0]*e,a[1]+v[1]*e],c=[O[0]+v[0]*e,O[1]+v[1]*e];
+ return `<path d="M${n10_f(a[0])} ${n10_f(a[1])} L${n10_f(b[0])} ${n10_f(b[1])} L${n10_f(c[0])} ${n10_f(c[1])}" fill="none" stroke="#000" stroke-width="1.3"/>`}
+/* n10_dd:<k>:[v]:[s=nhãn cạnh nhỏ]:[S=nhãn cạnh lớn]  hai tam giác đồng dạng ABC ∽ A′B′C′ tỉ số k (lớn/nhỏ), cạnh BC ↔ B′C′; v: vuông tại A */
+function n10_dd(p){const k=+p[0];const o=n10_opt(p.slice(1));if(!(k>=1&&k<=6))return '';
+ const Q=o.v?n10_pts(35,55):n10_pts(62,48);const base=Math.max(48,Math.min(70,220/k)),Hn=Math.max(...Q.map(q=>-q[1]));
+ const yb=30+Hn*base*k+10;const mk=(x0,sc)=>Q.map(q=>[x0+q[0]*sc,yb+q[1]*sc]);
+ const P1=mk(30,base),x2=30+base+95,P2=mk(x2,base*k);let s='';
+ const ve=(P,ten,lb,dau)=>{const G0=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];let t=`<polygon points="${P.map(q=>n10_f(q[0])+','+n10_f(q[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+  t+=n10_ten(P[0],G0,ten[0])+n10_ten(P[1],G0,ten[1])+n10_ten(P[2],G0,ten[2]);if(o.v)t+=n10_vuong(P,0,1,2);
+  /* góc B, C đánh dấu bằng nhau */
+  if(!o.v){const arc=(i,j,kk)=>{const O=P[i],U=P[j],V=P[0];const au=Math.atan2(U[1]-O[1],U[0]-O[0]),av=Math.atan2(V[1]-O[1],V[0]-O[0]);let d=av-au;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;let z='';for(let m=0;m<kk;m++){const r=13+m*4;z+=`<path d="M${n10_f(O[0]+r*Math.cos(au))} ${n10_f(O[1]+r*Math.sin(au))} A${r} ${r} 0 0 ${d>0?1:0} ${n10_f(O[0]+r*Math.cos(au+d))} ${n10_f(O[1]+r*Math.sin(au+d))}" fill="none" stroke="#000" stroke-width="1.2"/>`}return z};t+=arc(1,2,1)+arc(2,1,2)}
+  else{const arc=(i,j,kk)=>{const O=P[i],U=P[j],V=P[0];const au=Math.atan2(U[1]-O[1],U[0]-O[0]),av=Math.atan2(V[1]-O[1],V[0]-O[0]);let d=av-au;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;const r=13;return `<path d="M${n10_f(O[0]+r*Math.cos(au))} ${n10_f(O[1]+r*Math.sin(au))} A${r} ${r} 0 0 ${d>0?1:0} ${n10_f(O[0]+r*Math.cos(au+d))} ${n10_f(O[1]+r*Math.sin(au+d))}" fill="none" stroke="#000" stroke-width="1.2"/>`};t+=arc(1,2,1)}
+  if(lb)t+=T(n10_f((P[1][0]+P[2][0])/2),n10_f(P[1][1]+20),lb);return t};
+ s+=ve(P1,['A','B','C'],o.s)+ve(P2,['A′','B′','C′'],o.S);
+ const W=x2+base*k+30,H=yb+30;return svg(Math.min(640,W),H,s)}
+/* n10_hdd:<k>:[s=..]:[S=..]  hai tứ giác đồng dạng ABCD và MNPQ tỉ số k; cạnh AB ↔ MN */
+function n10_hdd(p){const k=+p[0];const o=n10_opt(p.slice(1));if(!(k>=1&&k<=6))return '';
+ const Q=[[0,0],[1,0],[0.85,-0.6],[0.2,-0.75]];const base=Math.max(45,Math.min(70,220/k));const yb=30+0.75*base*k+5;
+ const mk=(x0,sc)=>Q.map(q=>[x0+q[0]*sc,yb+q[1]*sc]);const P1=mk(30,base),x2=30+base+95,P2=mk(x2,base*k);
+ const ve=(P,ten,lb)=>{const G0=[P.reduce((a,q)=>a+q[0],0)/4,P.reduce((a,q)=>a+q[1],0)/4];let t=`<polygon points="${P.map(q=>n10_f(q[0])+','+n10_f(q[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+  for(let i=0;i<4;i++)t+=n10_ten(P[i],G0,ten[i]);if(lb)t+=T(n10_f((P[0][0]+P[1][0])/2),n10_f(P[0][1]+20),lb);return t};
+ const s=ve(P1,['A','B','C','D'],o.s)+ve(P2,['M','N','P','Q'],o.S);return svg(Math.min(640,x2+base*k+30),yb+30,s)}
+// DANG_KY: n10_trongtam:p=>n10_trongtam(p)
+// DANG_KY: n10_dd:p=>n10_dd(p)
+// DANG_KY: n10_hdd:p=>n10_hdd(p)
+
+
+/* ---- n11.js ---- */
+/* ===== nhóm 11 (lớp 8): hình phẳng tổng quát theo tọa độ điểm =====
+   n11_h:<điểm>|<lệnh>   (tham số nối lại bằng ':')
+   <điểm>: A=x,y;B=x,y;... (tọa độ toán học, y hướng lên; tên bắt đầu bằng _ thì không ghi nhãn)
+   <lệnh> cách nhau ';', trường trong lệnh cách nhau '~':
+     s~AB   đoạn thẳng liền      d~AB  đoạn nét đứt
+     l~AB~chữ[~-1][~khoảng cách px]  nhãn số đo cạnh (mặc định phía ngoài so với trọng tâm; -1 đổi phía)
+     k~AB~n  n gạch bằng nhau    p~AB~n  n mũi tên song song (hướng A→B)
+     g~BAC~n~chữ  cung góc tại A (n cung) và chữ     v~BAC  kí hiệu góc vuông tại A
+     c~chữ  dòng chú thích dưới hình;  g~...~...~t[~bán kính px]  thêm gạch trên cung
+     o~A~dx,dy   hướng đặt nhãn điểm A (thay cho tự động)   */
+const n11_f=v=>(+v).toFixed(1);
+function n11_h(p){try{
+ const raw=p.join(':'),parts=raw.split('|');const Pm={},names=[];
+ for(const t of (parts[0]||'').split(';')){const m=t.match(/^\s*(_?[A-Z0-9]{1,3}′?)=(-?[\d.]+),(-?[\d.]+)\s*$/);if(m){Pm[m[1]]=[+m[2],+m[3]];names.push(m[1])}}
+ if(names.length<2)return '';
+ const xs=names.map(n=>Pm[n][0]),ys=names.map(n=>Pm[n][1]);const mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);
+ const BW=300,BH=190,M=42;const k=Math.min(BW/((mxx-mnx)||1),BH/((mxy-mny)||1));const W=Math.round((mxx-mnx)*k+2*M+20),H=Math.round((mxy-mny)*k+2*M);
+ const P={};for(const n of names)P[n]=[M+10+(Pm[n][0]-mnx)*k,M+(mxy-Pm[n][1])*k];
+ const G=[names.reduce((s,n)=>s+P[n][0],0)/names.length,names.reduce((s,n)=>s+P[n][1],0)/names.length];
+ const tok=s=>{const r=[];let i=0;while(i<s.length){let m=s.slice(i).match(/^_?[A-Z0-9]′?/);if(!m)return null;r.push(m[0]);i+=m[0].length}return r};
+ const seg=s=>{const t=tok(s);if(!t||t.length!==2||!P[t[0]]||!P[t[1]])return null;return [P[t[0]],P[t[1]]]};
+ let body='',top='',ov={};const cap=[];const cmds=(parts[1]||'').split(';').map(c=>c.split('~'));
+ for(const c of cmds){const op=c[0];
+  if(op==='s'||op==='d'){const S=seg(c[1]||'');if(S)body+=Ln(n11_f(S[0][0]),n11_f(S[0][1]),n11_f(S[1][0]),n11_f(S[1][1]),op==='d'?'stroke-dasharray="6 4" stroke-width="1.5"':'')}
+  else if(op==='l'){const S=seg(c[1]||'');if(!S)continue;const [A,B]=S;const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;let nx=-(B[1]-A[1]),ny=B[0]-A[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+   if(nx*(mx-G[0])+ny*(my-G[1])<0){nx=-nx;ny=-ny}if(c[3]==='-1'){nx=-nx;ny=-ny}const dd=(+c[4]>0)?+c[4]:15;
+   top+=T(n11_f(mx+nx*dd),n11_f(my+ny*dd+5),c[2]||'',Math.abs(nx)<0.4?'middle':(nx>0?'start':'end'),'font-size="14"')}
+  else if(op==='k'||op==='p'){const S=seg(c[1]||'');if(!S)continue;const [A,B]=S;const n=Math.max(1,Math.min(3,+c[2]||1));const L=Math.hypot(B[0]-A[0],B[1]-A[1])||1,ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L;const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+   for(let i=0;i<n;i++){const o=(i-(n-1)/2)*(op==='k'?5:7),cx=mx+ux*o,cy=my+uy*o;
+    if(op==='k')body+=Ln(n11_f(cx-uy*6),n11_f(cy+ux*6),n11_f(cx+uy*6),n11_f(cy-ux*6),'stroke-width="1.5"');
+    else body+=`<path d="M${n11_f(cx-ux*6-uy*5)} ${n11_f(cy-uy*6+ux*5)} L${n11_f(cx)} ${n11_f(cy)} L${n11_f(cx-ux*6+uy*5)} ${n11_f(cy-uy*6-ux*5)}" fill="none" stroke="#000" stroke-width="1.5"/>`}}
+  else if(op==='g'||op==='v'){const t=tok(c[1]||'');if(!t||t.length!==3||!P[t[0]]||!P[t[1]]||!P[t[2]])continue;const O=P[t[1]],U=P[t[0]],V=P[t[2]];
+   const au=Math.atan2(U[1]-O[1],U[0]-O[0]),av=Math.atan2(V[1]-O[1],V[0]-O[0]);let d=av-au;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;
+   const lu=Math.hypot(U[0]-O[0],U[1]-O[1]),lv=Math.hypot(V[0]-O[0],V[1]-O[1]);
+   if(op==='v'){const e=11,u=[Math.cos(au),Math.sin(au)],v=[Math.cos(av),Math.sin(av)];const a=[O[0]+u[0]*e,O[1]+u[1]*e],b=[a[0]+v[0]*e,a[1]+v[1]*e],cc=[O[0]+v[0]*e,O[1]+v[1]*e];
+    body+=`<path d="M${n11_f(a[0])} ${n11_f(a[1])} L${n11_f(b[0])} ${n11_f(b[1])} L${n11_f(cc[0])} ${n11_f(cc[1])}" fill="none" stroke="#000" stroke-width="1.3"/>`;continue}
+   const n=Math.max(1,Math.min(3,+c[2]||1));const r0=(+c[5]>0)?+c[5]:Math.max(12,Math.min(22,0.3*Math.min(lu,lv)));
+   for(let j=0;j<n;j++){const r=r0+j*4;body+=`<path d="M${n11_f(O[0]+r*Math.cos(au))} ${n11_f(O[1]+r*Math.sin(au))} A${r} ${r} 0 0 ${d>0?1:0} ${n11_f(O[0]+r*Math.cos(au+d))} ${n11_f(O[1]+r*Math.sin(au+d))}" fill="none" stroke="#000" stroke-width="1.3"/>`}
+   if(c[4]==='t'){const m=au+d/2,r=r0+(n-1)*4;body+=Ln(n11_f(O[0]+(r-5)*Math.cos(m)),n11_f(O[1]+(r-5)*Math.sin(m)),n11_f(O[0]+(r+5)*Math.cos(m)),n11_f(O[1]+(r+5)*Math.sin(m)),'stroke-width="1.3"')}
+   if(c[3]){const m=au+d/2,R=r0+(n-1)*4+(Math.abs(d)<0.8?22:15)+(c[3].length>3?6:0);top+=T(n11_f(O[0]+R*Math.cos(m)),n11_f(O[1]+R*Math.sin(m)+5),c[3],'middle','font-size="13"')}}
+  else if(op==='c'){if(c[1])cap.push(c[1])}
+  else if(op==='o'){const v=(c[2]||'').split(',');if(c[1]&&v.length===2)ov[c[1]]=[+v[0],-(+v[1])]}}
+ for(const n of names){if(n[0]==='_')continue;let dx,dy;if(ov[n]){[dx,dy]=ov[n]}else{dx=P[n][0]-G[0];dy=P[n][1]-G[1]}const l=Math.hypot(dx,dy)||1;
+  top+=T(n11_f(P[n][0]+dx/l*15),n11_f(P[n][1]+dy/l*15+5),n)}
+ if(!cap.length)return svg(W,H,body+top);const W2=Math.max(W,Math.max(...cap.map(x=>x.length))*8+30),sh=(W2-W)/2;
+ return svg(W2,H+cap.length*20+4,`<g transform="translate(${n11_f(sh)},0)">${body+top}</g>`+cap.map((x,i)=>T(n11_f(W2/2),H+i*20+8,x,'middle','font-size="14"')).join(''))}catch(e){return ''}}
+// DANG_KY: n11_h:p=>n11_h(p)
+
+
+/* ---- n12.js ---- */
+/* n12_* – hình lớp 8, 9 (nhóm 12): tứ giác có ghi góc, đường tròn, đa giác đều, góc nội tiếp, tam giác vuông có góc 30° */
+const n12_f=v=>(+v).toFixed(1);
+const n12_P=P=>`<polygon points="${P.map(p=>n12_f(p[0])+','+n12_f(p[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+const n12_dot=(x,y)=>`<circle cx="${n12_f(x)}" cy="${n12_f(y)}" r="3" fill="#000"/>`;
+const n12_L=(P,Q,ex='')=>Ln(n12_f(P[0]),n12_f(P[1]),n12_f(Q[0]),n12_f(Q[1]),ex);
+/* cung góc tại V giữa tia VP và VQ (góc nhỏ hơn 180°), bán kính r; nhãn t đặt trên phân giác ở khoảng cách d */
+function n12_arc(V,P,Q,r,t,d){const a1=Math.atan2(P[1]-V[1],P[0]-V[0]),a2=Math.atan2(Q[1]-V[1],Q[0]-V[0]);let da=a2-a1;while(da<=-Math.PI)da+=2*Math.PI;while(da>Math.PI)da-=2*Math.PI;
+ const x1=V[0]+r*Math.cos(a1),y1=V[1]+r*Math.sin(a1),x2=V[0]+r*Math.cos(a2),y2=V[1]+r*Math.sin(a2);
+ let g=`<path d="M${n12_f(x1)} ${n12_f(y1)} A${r} ${r} 0 0 ${da>0?1:0} ${n12_f(x2)} ${n12_f(y2)}" fill="none" stroke="#000" stroke-width="1.3"/>`;
+ if(t!=null&&t!==''){const m=a1+da/2,dd=d||r+16;g+=T(n12_f(V[0]+dd*Math.cos(m)),n12_f(V[1]+dd*Math.sin(m)+5),t,'middle','font-size="13"')}return g}
+const n12_vg=(V,P,Q,s=11)=>{const u=[(P[0]-V[0])/Math.hypot(P[0]-V[0],P[1]-V[1])*s,(P[1]-V[1])/Math.hypot(P[0]-V[0],P[1]-V[1])*s],v=[(Q[0]-V[0])/Math.hypot(Q[0]-V[0],Q[1]-V[1])*s,(Q[1]-V[1])/Math.hypot(Q[0]-V[0],Q[1]-V[1])*s];return `<path d="M${n12_f(V[0]+u[0])} ${n12_f(V[1]+u[1])} L${n12_f(V[0]+u[0]+v[0])} ${n12_f(V[1]+u[1]+v[1])} L${n12_f(V[0]+v[0])} ${n12_f(V[1]+v[1])}" fill="none" stroke="#000" stroke-width="1.4"/>`};
+/* nhãn điểm đặt ra ngoài theo hướng từ tâm G */
+const n12_lab=(P,G,t,k=16)=>{const dx=P[0]-G[0],dy=P[1]-G[1],L=Math.hypot(dx,dy)||1;return T(n12_f(P[0]+dx/L*k),n12_f(P[1]+dy/L*k+5),t)};
+const n12_tick=(P,Q)=>{const mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2,L=Math.hypot(Q[0]-P[0],Q[1]-P[1]),nx=-(Q[1]-P[1])/L*5,ny=(Q[0]-P[0])/L*5;return Ln(n12_f(mx-nx),n12_f(my-ny),n12_f(mx+nx),n12_f(my+ny),'stroke-width="1.4"')};
+
+/* n12_tugiac:<A>:<B>:<C>[:<D>]  tứ giác lồi ABCD có đúng các góc trong A,B,C (D = 360 − tổng); ghi số đo A,B,C và '?' ở D */
+function n12_tugiac(p){const a=+p[0],b=+p[1],c=+p[2],d=360-a-b-c;if(!(a>0&&a<180&&b>0&&b<180&&c>0&&c<180&&d>0&&d<180))return '';
+ const rad=x=>x*Math.PI/180,th=[0,180-b,360-b-c,540-b-c-d].map(rad),u=th.map(t=>[Math.cos(t),Math.sin(t)]);
+ let best=null;for(let i1=0;i1<16;i1++)for(let i2=0;i2<16;i2++){const l1=0.5+i1*0.1,l2=0.3+i2*0.1;/* l3*u3+l4*u4 = -(l1*u1+l2*u2) */
+  const rx=-(l1*u[0][0]+l2*u[1][0]),ry=-(l1*u[0][1]+l2*u[1][1]),det=u[2][0]*u[3][1]-u[3][0]*u[2][1];if(Math.abs(det)<1e-6)continue;
+  const l3=(rx*u[3][1]-u[3][0]*ry)/det,l4=(u[2][0]*ry-rx*u[2][1])/det;if(!(l3>0.25&&l4>0.25))continue;
+  const L=[l1,l2,l3,l4],sc=Math.max(...L)/Math.min(...L);if(!best||sc<best.sc)best={L,sc}}
+ if(!best)return '';let P=[[0,0]];for(let i=0;i<3;i++)P.push([P[i][0]+best.L[i]*u[i][0],P[i][1]+best.L[i]*u[i][1]]);
+ P=P.map(q=>[q[0],-q[1]]);const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),s=Math.min(260/w,170/h);
+ P=P.map(q=>[40+(q[0]-Math.min(...xs))*s,35+(q[1]-Math.min(...ys))*s]);const W=Math.ceil(40+w*s+40),H=Math.ceil(35+h*s+35),G=[(P[0][0]+P[1][0]+P[2][0]+P[3][0])/4,(P[0][1]+P[1][1]+P[2][1]+P[3][1])/4];
+ const N=['A','B','C','D'],V=[a+'°',b+'°',c+'°','?'];let g=n12_P(P);
+ for(let i=0;i<4;i++){if([a,b,c,d][i]===90&&i<3){g+=n12_vg(P[i],P[(i+1)%4],P[(i+3)%4],12)+n12_arc(P[i],P[(i+1)%4],P[(i+3)%4],1,'90°',36).replace(/<path[^>]*\/>/,'');g+=n12_lab(P[i],G,N[i]);continue}const r=i===3&&d>=150||[a,b,c,d][i]>=140?18:24;g+=n12_arc(P[i],P[(i+1)%4],P[(i+3)%4],r,V[i],r+20);g+=n12_lab(P[i],G,N[i])}
+ return svg(W,H,g)}
+
+/* n12_tron:r:<nhãn>  đường tròn tâm O, bán kính OA ghi nhãn  |  n12_tron:d:<nhãn>  đường kính AB ghi nhãn
+   n12_tron:day:<nhãn đường kính>  đường tròn (O), đường kính AB ghi nhãn, thêm một dây MN (không ghi độ dài) */
+function n12_tron(p){const k=p[0],t=p.slice(1).join(':');if(!['r','d','day'].includes(k))return '';const cx=150,cy=120,R=85;let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#000" stroke-width="2"/>`+n12_dot(cx,cy)+T(cx-4,cy+20,'O');
+ if(k==='r'){const A=[cx+R,cy];g+=n12_L([cx,cy],A)+n12_dot(A[0],A[1])+T(A[0]+13,cy+5,'A');g+=T(cx+R/2,cy-8,t,'middle','font-size="13"')}
+ else{const A=[cx-R,cy],B=[cx+R,cy];g+=n12_L(A,B)+n12_dot(A[0],A[1])+n12_dot(B[0],B[1])+T(A[0]-13,cy+5,'A')+T(B[0]+13,cy+5,'B');g+=T(cx+R/2,cy-8,t,'middle','font-size="13"');
+  if(k==='day'){const a1=200*Math.PI/180,a2=300*Math.PI/180,M=[cx+R*Math.cos(a1),cy-R*Math.sin(a1)],Nn=[cx+R*Math.cos(a2),cy-R*Math.sin(a2)];g+=n12_L(M,Nn)+n12_dot(M[0],M[1])+n12_dot(Nn[0],Nn[1])+n12_lab(M,[cx,cy],'M')+n12_lab(Nn,[cx,cy],'N')}}
+ return svg(300,240,g)}
+
+/* n12_deu:<n>[:goc]  đa giác đều n cạnh (3–12), gạch cạnh bằng nhau; ':goc' đánh cung '?' ở một góc trong; ':tong' đánh cung ở mọi góc */
+function n12_deu(p){const n=+p[0];if(!(n>=3&&n<=12&&n%1===0))return '';const R=95,cx=150,cy=n===3?125:115,st=90+180/n;const P=[];
+ for(let i=0;i<n;i++){const t=(st+360*i/n)*Math.PI/180;P.push([cx+R*Math.cos(t),cy+R*Math.sin(t)])}
+ let g=n12_P(P);for(let i=0;i<n;i++)g+=n12_tick(P[i],P[(i+1)%n]);
+ const r=n>=8?14:18;if(p[1]==='goc'){g+=n12_arc(P[0],P[1],P[n-1],r,'?',r+16)}
+ else if(p[1]==='tong'){for(let i=0;i<n;i++)g+=n12_arc(P[i],P[(i+1)%n],P[(i+n-1)%n],n>=8?10:14)}
+ return svg(300,n===3?200:230,g)}
+
+/* n12_gnt:<số đo góc ở tâm 30–170>  đường tròn (O), góc ở tâm AOB ghi số đo, góc nội tiếp ACB ghi '?' */
+function n12_gnt(p){const d=+p[0];if(!(d>=20&&d<=170))return '';const cx=150,cy=130,R=95,h=d/2*Math.PI/180;
+ const O=[cx,cy],A=[cx-R*Math.sin(h),cy+R*Math.cos(h)],B=[cx+R*Math.sin(h),cy+R*Math.cos(h)],C=[cx,cy-R];/* C đối xứng: O nằm trên phân giác, xa hai cạnh CA, CB */
+ let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#000" stroke-width="2"/>`;
+ g+=n12_L(O,A)+n12_L(O,B)+n12_L(C,A)+n12_L(C,B);
+ g+=n12_arc(O,A,B,d<60?22:16,d+'°',d<60?40:34)+n12_arc(C,A,B,d<70?30:26,'?',d<70?50:46);
+ g+=[O,A,B,C].map(q=>n12_dot(q[0],q[1])).join('')+T(cx,cy-9,'O')+n12_lab(A,O,'A')+n12_lab(B,O,'B')+n12_lab(C,O,'C');
+ return svg(300,250,g)}
+
+/* n12_tgv30:<BC>  tam giác ABC vuông tại A, góc B = 30°, ghi BC, AC = ? */
+function n12_tgv30(p){const bc=String(p[0]||'');if(!bc)return '';const A=[50,190],B=[300,190],C=[50,190-250*Math.tan(Math.PI/6)];
+ let g=n12_P([A,B,C])+n12_vg(A,B,C,13)+n12_arc(B,A,C,40,'30°',58);
+ g+=T(A[0]-14,A[1]+8,'A')+T(B[0]+14,B[1]+8,'B')+T(C[0]-14,C[1],'C');
+ g+=T(n12_f((B[0]+C[0])/2+14),n12_f((B[1]+C[1])/2-8),bc,'start','font-size="13"')+T(A[0]-10,n12_f((A[1]+C[1])/2+5),'?','end','font-size="14"');
+ return svg(360,220,g)}
+// DANG_KY: n12_tugiac:p=>n12_tugiac(p)
+// DANG_KY: n12_tron:p=>n12_tron(p)
+// DANG_KY: n12_deu:p=>n12_deu(p)
+// DANG_KY: n12_gnt:p=>n12_gnt(p)
+// DANG_KY: n12_tgv30:p=>n12_tgv30(p)
+
+
+/* ---- n13.js ---- */
+/* n13_* – hình lớp 9 (nhóm 13): tam giác vuông Pythagore, tứ giác nội tiếp, đường tròn ngoại/nội tiếp tam giác */
+const n13_f=v=>(+v).toFixed(1);
+const n13_L=(P,Q,ex='')=>Ln(n13_f(P[0]),n13_f(P[1]),n13_f(Q[0]),n13_f(Q[1]),ex);
+const n13_dot=P=>`<circle cx="${n13_f(P[0])}" cy="${n13_f(P[1])}" r="2.6" fill="#000"/>`;
+const n13_lab=(P,G,t,k=15)=>{const dx=P[0]-G[0],dy=P[1]-G[1],L=Math.hypot(dx,dy)||1;return T(n13_f(P[0]+dx/L*k),n13_f(P[1]+dy/L*k+5),t)};
+function n13_arc(V,P,Q,r,t,d){const a1=Math.atan2(P[1]-V[1],P[0]-V[0]),a2=Math.atan2(Q[1]-V[1],Q[0]-V[0]);let da=a2-a1;while(da<=-Math.PI)da+=2*Math.PI;while(da>Math.PI)da-=2*Math.PI;
+ let g=`<path d="M${n13_f(V[0]+r*Math.cos(a1))} ${n13_f(V[1]+r*Math.sin(a1))} A${r} ${r} 0 0 ${da>0?1:0} ${n13_f(V[0]+r*Math.cos(a2))} ${n13_f(V[1]+r*Math.sin(a2))}" fill="none" stroke="#000" stroke-width="1.3"/>`;
+ if(t){const m=a1+da/2,dd=d||r+16;g+=T(n13_f(V[0]+dd*Math.cos(m)),n13_f(V[1]+dd*Math.sin(m)+5),t,'middle','font-size="13"')}return g}
+/* n13_tgv:<AB>:<AC>:<BC>  tam giác ABC vuông tại A, đúng tỉ lệ AB:AC; mỗi tham số là nhãn cạnh ('5 cm' hoặc '?'); số đo hai cạnh góc vuông lấy từ hai tham số số đầu tiên tính được */
+function n13_tgv(p){const ab=p[0],ac=p[1],bc=p[2],num=s=>parseFloat(String(s).replace(',','.'));
+ let x=num(ab),y=num(ac),z=num(bc);if(!(x>0))x=Math.sqrt(z*z-y*y);if(!(y>0))y=Math.sqrt(z*z-x*x);if(!(x>0&&y>0))return '';
+ /* AC nằm ngang, AB thẳng đứng */
+ const s=Math.min(230/y,150/x),W=y*s,H=x*s,x0=72,y0=22,A=[x0,y0+H],B=[x0,y0],C=[x0+W,y0+H],G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+ const k=12;let g=`<polygon points="${[A,B,C].map(P=>n13_f(P[0])+','+n13_f(P[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`+`<path d="M${A[0]+k} ${A[1]} L${A[0]+k} ${A[1]-k} L${A[0]} ${A[1]-k}" fill="none" stroke="#000" stroke-width="1.4"/>`;
+ g+=T(A[0]-8,A[1]+16,'A')+T(B[0]-8,B[1]-4,'B')+T(C[0]+12,C[1]+6,'C');
+ g+=T(A[0]-8,(A[1]+B[1])/2+5,ab,'end')+T((A[0]+C[0])/2,A[1]+20,ac);
+ const mx=(B[0]+C[0])/2,my=(B[1]+C[1])/2,L=Math.hypot(W,H);g+=T(n13_f(mx+H/L*16),n13_f(my+W/L*(-16)+4),bc,'start');
+ return svg(n13_f(W+135),n13_f(H+55),g)}
+/* n13_tgnt:<a>  tứ giác ABCD nội tiếp (O), góc A = a° (ghi), góc C ghi '?' */
+function n13_tgnt(p){const a=+p[0];if(!(a>0&&a<180))return '';const R=85,O=[130,110],rad=x=>x*Math.PI/180;
+ /* góc trên màn hình (y xuống): B ở dưới-trái, cung BCD (không chứa A) = 2a, đi ngược kim đồng hồ trên màn hình B→C→D */
+ const tB=rad(150),tD=tB-rad(2*a),tC=tB-rad(2*a)*0.45,rest=360-2*a,tA=tB+rad(rest)*0.55;
+ const P=t=>[O[0]+R*Math.cos(t),O[1]+R*Math.sin(t)],A=P(tA),B=P(tB),C=P(tC),D=P(tD);
+ let g=`<circle cx="${O[0]}" cy="${O[1]}" r="${R}" fill="none" stroke="#000" stroke-width="2"/>`+n13_dot(O)+T(O[0]+4,O[1]+16,'O','start');
+ g+=`<polygon points="${[A,B,C,D].map(Q=>n13_f(Q[0])+','+n13_f(Q[1])).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+ g+=n13_lab(A,O,'A')+n13_lab(B,O,'B')+n13_lab(C,O,'C')+n13_lab(D,O,'D');
+ const sq=(V,P,Q,k)=>{const u=[P[0]-V[0],P[1]-V[1]],w=[Q[0]-V[0],Q[1]-V[1]],lu=Math.hypot(...u),lw=Math.hypot(...w),U=[V[0]+u[0]/lu*k,V[1]+u[1]/lu*k],W=[V[0]+w[0]/lw*k,V[1]+w[1]/lw*k],M=[U[0]+w[0]/lw*k,U[1]+w[1]/lw*k];return `<path d="M${n13_f(U[0])} ${n13_f(U[1])} L${n13_f(M[0])} ${n13_f(M[1])} L${n13_f(W[0])} ${n13_f(W[1])}" fill="none" stroke="#000" stroke-width="1.4"/>`};
+ /* góc A = 90°: dùng kí hiệu góc vuông (chuẩn SGK) thay cho cung */
+ g+=(a===90?sq(A,B,D,12):n13_arc(A,B,D,20,a+'°',38))+n13_arc(C,B,D,18,'?',34);
+ return svg(260,225,g)}
+/* n13_ntt:ngoai|noi  tam giác ABC với đường tròn ngoại tiếp (tâm O) hoặc nội tiếp (tâm I) – không vẽ đường phụ */
+function n13_ntt(p){const A=[95,30],B=[30,175],C=[230,175];let g=`<polygon points="${[A,B,C].map(Q=>Q.join(',')).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+ const a=Math.hypot(B[0]-C[0],B[1]-C[1]),b=Math.hypot(A[0]-C[0],A[1]-C[1]),c=Math.hypot(A[0]-B[0],A[1]-B[1]);let W=260,H=200,dx=0,dy=0;
+ if(p[0]==='ngoai'){const d=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1])),s=Q=>Q[0]*Q[0]+Q[1]*Q[1];
+  const ux=(s(A)*(B[1]-C[1])+s(B)*(C[1]-A[1])+s(C)*(A[1]-B[1]))/d,uy=(s(A)*(C[0]-B[0])+s(B)*(A[0]-C[0])+s(C)*(B[0]-A[0]))/d,R=Math.hypot(A[0]-ux,A[1]-uy);
+  dx=R+20-ux;dy=R+20-uy;W=2*R+40;H=2*R+40;g+=`<circle cx="${n13_f(ux)}" cy="${n13_f(uy)}" r="${n13_f(R)}" fill="none" stroke="#000" stroke-width="2"/>`+n13_dot([ux,uy])+T(n13_f(ux+5),n13_f(uy-6),'O','start');
+  const G=[ux,uy];g+=n13_lab(A,G,'A')+n13_lab(B,G,'B')+n13_lab(C,G,'C');}
+ else{const per=a+b+c,ix=(a*A[0]+b*B[0]+c*C[0])/per,iy=(a*A[1]+b*B[1]+c*C[1])/per,ar=Math.abs((B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]))/2,r=2*ar/per;
+  dx=10;dy=10;H=215;g+=`<circle cx="${n13_f(ix)}" cy="${n13_f(iy)}" r="${n13_f(r)}" fill="none" stroke="#000" stroke-width="2"/>`+n13_dot([ix,iy])+T(n13_f(ix+5),n13_f(iy-6),'I','start');
+  const G=[ix,iy];g+=n13_lab(A,G,'A')+n13_lab(B,G,'B')+n13_lab(C,G,'C');}
+ return svg(n13_f(W),n13_f(H),`<g transform="translate(${n13_f(dx)},${n13_f(dy)})">${g}</g>`)}
+// DANG_KY: n13_tgv:p=>n13_tgv(p)
+// DANG_KY: n13_tgnt:p=>n13_tgnt(p)
+// DANG_KY: n13_ntt:p=>n13_ntt(p)
+
  const H={
   dem:p=>dem(p[0],+p[1]||1,p[2]!=null?+p[2]:null),dongho:p=>dongho(+p[0]||12,+p[1]||0),phanso:p=>phanso(p[0],p[1],p[2]==='thanh'),tien:p=>tien(p.join(',')),
   goc:p=>goc(p[0]),hcn:p=>hcn(p[0],p[1],p[0]+' '+(p[2]||'cm'),p[1]+' '+(p[2]||'cm')),vuong:p=>hcn(1,1,p[0]+' '+(p[1]||'cm'),''),tamgiac:p=>tamgiac(p[0],p[1],p[0]+' '+(p[2]||'cm'),p[1]+' '+(p[2]||'cm')),
@@ -1675,6 +2931,106 @@
   tachgop:p=>t12_tachgop(p),dayso:p=>t12_dayso(p),vatso:p=>t12_vatso(p),chuc:p=>t12_chuc(p),luoi:p=>t12_luoi(p),
   caycao:p=>t12_caycao(p),butchi:p=>t12_butchi(p),hangcay:p=>t12_hangcay(p),khoi3d:p=>t12_khoi3d(p),chukhoi:p=>t12_chukhoi(p),quyluat:p=>t12_quyluat(p),
   hh:p=>dh_hh(p),ham:p=>bt_ham(p),bdcot:p=>bt_bdcot(p),can:p=>bt_can(p),xs:p=>bt_xs(p),tt:p=>bt_tt(p),kg:p=>dh_kg(p),
+b00_tiaso:p=>b00_tiaso(p),
+  b00_bang100:p=>b00_bang100(p),
+  b00_tuan:p=>b00_tuan(p),
+  b00_hainhom:p=>b00_hainhom(p),
+  b01_tomtat:p=>b01_tomtat(p),
+  b03_khoi:p=>b03_khoi(p),
+  b03_vat:p=>b03_vat(p),
+  b03_hop:p=>b03_hop(p),
+  b03_nhom:p=>b03_nhom(p),
+  b04_hang:p=>b04_hang(p),
+  b04_tcd:p=>b04_tcd(p),
+  b04_may:p=>b04_may(p),
+  b06_nhom:p=>b06_nhom(p),
+  b07_chia:p=>b07_chia(p),
+  b08_sd:p=>b08_sd(p),
+  b13_nhom:p=>b13_nhom(p),
+  b13_chia:p=>b13_chia(p),
+  b13_the:p=>b13_the(p),
+  b17_nhom:p=>b17_nhom(p),
+  b17_chia:p=>b17_chia(p),
+  b23_tonghieu:p=>b23_tonghieu(p),
+  b23_psso:p=>b23_psso(p),
+  b23_lamtron:p=>b23_lamtron(p),
+  b27_daynha:p=>b27_daynha(p),
+  b27_ithon:p=>b27_ithon(p),
+  b28_ps:p=>b28_ps(p),
+  b28_xx:p=>b28_xx(p),
+  b28_hop:p=>b28_hop(p),
+  b28_cot:p=>b28_cot(p),
+  b29_cd:p=>b29_cd(p),
+  b30_cc:p=>b30_cc(p),
+  b30_qd:p=>b30_qd(p),
+  b30_tranh:p=>b30_tranh(p),
+  b30_kep:p=>b30_kep(p),
+  b31_xucxac:p=>b31_xucxac(p),
+  b31_hop:p=>b31_hop(p),
+  b32_phan:p=>b32_phan(p),
+  b32_ss2:p=>b32_ss2(p),
+  b34_cd:p=>b34_cd(p),
+  b34_the:p=>b34_the(p),
+  b35_th:p=>b35_th(p),
+  b36_bang:p=>b36_bang(p),
+  n00_doan:p=>n00_doan(p),
+  n00_bang:p=>n00_bang(p),
+  n00_gapkhuc:p=>n00_gapkhuc(p),
+  n00_tugiac:p=>n00_tugiac(p),
+  n00_diem:p=>n00_diem(p),
+  n00_vat:p=>n00_vat(p),
+  n00_tiaso:p=>n00_tiaso(p),
+  n01lapphuong:p=>n01_lapphuong(p),
+  n01dongho:p=>n01_dongho(p),
+  n01hcn:p=>n01_hcn(p),
+  n01vuong:p=>n01_vuong(p),
+  n01tg3:p=>n01_tg3(p),
+  n01tron:p=>n01_tron(p),
+  n01hinh:p=>n01_hinh(p),
+  n01xucxac:p=>n01_xucxac(p),
+  n02_dongho:p=>n02_dongho(p),
+  n02_trungdiem:p=>n02_trungdiem(p),
+  n02_hcn:p=>n02_hcn(p),
+  n03_tg:p=>n03_tg(p),
+  n03_catvg:()=>n03_catvg(),
+  n04_goc4:p=>n04_goc4(p),
+  n04_thang:p=>n04_thang(p),
+  n04_tg:p=>n04_tg(p),
+  n05_hop:p=>n05_hop(p),
+  n05_bando:p=>n05_bando(p),
+  n06_deu:p=>n06_deu(p),
+  n06_hbh:p=>n06_hbh(p),
+  n06_thoi:p=>n06_thoi(p),
+  n06_diem:p=>n06_diem(p),
+  n06_doan:p=>n06_doan(p),
+  n06_dthang:p=>n06_dthang(p),
+  n06_hinh:p=>n06_hinh(p),
+  n07_hinhdx:p=>n07_hinhdx(p),
+  n07_trungdiem:p=>n07_trungdiem(p),
+  n07_tg2c:p=>n07_tg2c(p),
+  n07_ss:p=>n07_ss(p),
+  n07_gocngoai:p=>n07_gocngoai(p),
+  n07_dongquy:p=>n07_dongquy(p),
+  n08_xien:p=>n08_xien(p),
+  n08_tgg:p=>n08_tgg(p),
+  n08_gocdb:p=>n08_gocdb(p),
+  n08_slt:p=>n08_slt(p),
+  n08_hop:p=>n08_hop(p),
+  n08_ltg:p=>n08_ltg(p),
+  n09_tg:p=>n09_tg(p),
+  n09_tg2:p=>n09_tg2(p),
+  n10_trongtam:p=>n10_trongtam(p),
+  n10_dd:p=>n10_dd(p),
+  n10_hdd:p=>n10_hdd(p),
+  n11_h:p=>n11_h(p),
+  n12_tugiac:p=>n12_tugiac(p),
+  n12_tron:p=>n12_tron(p),
+  n12_deu:p=>n12_deu(p),
+  n12_gnt:p=>n12_gnt(p),
+  n12_tgv30:p=>n12_tgv30(p),
+  n13_tgv:p=>n13_tgv(p),
+  n13_tgnt:p=>n13_tgnt(p),
+  n13_ntt:p=>n13_ntt(p),
   ILLUS:p=>(typeof ILLUS!=='undefined'&&own(ILLUS,p[0])&&typeof ILLUS[p[0]]==='string')?ILLUS[p[0]]:''
  };
  /* ==== v15.9.125: MÔ PHỎNG HÌNH HỌC ĐỘNG – kéo thả điểm tự do, mọi điểm dựng (trung điểm, chân đường cao, tâm nội/ngoại tiếp, giao điểm…) và số đo tự tính lại theo công thức ==== */
