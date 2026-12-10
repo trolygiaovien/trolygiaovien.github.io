@@ -213,7 +213,7 @@
  /* ---------- sự kiện ---------- */
  document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#t-hl [data-di]');if(c){di(c.dataset.di);return}
   const b=e.target.closest&&e.target.closest('#t-hl [data-hl]');if(!b)return;const k=b.dataset.hl,l=$('#hl-lop').value,m=$('#hl-mon').value,v=$('#hl-bai').value;
-  if(k==='pptx')return taoPptx();if(k==='the')return inThe();if(k==='nghe')return nghe();
+  if(k==='pptx')return window.TLGV_BG?TLGV_BG.tai({lop:+l,mon:m,ten:tenBai(),st:$('#hl-st')}):taoPptx();if(k==='the')return inThe();if(k==='nghe')return nghe();
   if(k==='slide'||k==='khbd'){di('ai',()=>{datSel('k-lop',l);datSel('k-mon',m);datSel('k-baisgk',v)});if(k==='slide'){const s=$('#k-slide');if(s)s.click()}else{const g=$('#k-go');if(g)g.click()}return}
   if(k==='pbt'||k==='lt'){di(k);return}});
  window.TLGV_HL={ve,di,taoPptx};
