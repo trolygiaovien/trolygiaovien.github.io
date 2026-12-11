@@ -16,12 +16,30 @@ function mo(l,m,i){if(!duoc()){alert('Sách giáo khoa PDF chỉ mở được v
  const d=ds(l,m);if(!d.length){alert('Chưa có file SGK '+m+' '+l+' trong thư viện.');return}i=Math.min(+i||0,d.length-1);
  let w=document.getElementById('sgk-xem');if(w)w.remove();w=document.createElement('div');w.id='sgk-xem';
  w.style.cssText='position:fixed;inset:0;z-index:10080;background:rgba(10,20,30,.72);display:flex;align-items:center;justify-content:center;padding:10px';
- w.innerHTML=`<div style="background:#fff;border-radius:12px;width:min(1100px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #e0e6ee;background:#f7fafc"><b style="flex:1;min-width:160px">📖 Sách giáo khoa ${E(m)} ${+l}</b>${d.length>1?d.map((x,k)=>`<button class="btn sec" data-sgk-tap="${k}">${E(x[0]||('Cuốn '+(k+1)))}</button>`).join(''):''}<button class="btn sec" data-sgk-dong style="color:#c62828">✕ Đóng</button></div><div style="font-size:12px;color:#666;padding:3px 12px">Xem trực tiếp để đối chiếu khi soạn/sửa giáo án. Sách thuộc bản quyền NXB Giáo dục Việt Nam – không phát tán.</div><iframe style="flex:1;border:0;width:100%" allow="autoplay" referrerpolicy="no-referrer"></iframe></div>`;
+ w.innerHTML=`<div style="background:#fff;border-radius:12px;width:min(1100px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #e0e6ee;background:#f7fafc"><b style="flex:1;min-width:160px">📖 Sách giáo khoa ${E(m)} ${+l}</b>${d.length>1?d.map((x,k)=>`<button class="btn sec" data-sgk-tap="${k}">${E(x[0]||('Cuốn '+(k+1)))}</button>`).join(''):''}<button class="btn sec" data-sgk-dong style="color:#c62828">✕ Đóng</button></div><div style="font-size:12px;color:#666;padding:3px 12px">Xem trực tiếp để đối chiếu khi soạn/sửa giáo án. Sách thuộc bản quyền NXB Giáo dục Việt Nam – không phát tán.</div><div style="position:relative;flex:1;min-height:0"><iframe style="position:absolute;inset:0;border:0;width:100%;height:100%" allow="autoplay" referrerpolicy="no-referrer"></iframe><div title="" style="position:absolute;top:0;right:0;width:72px;height:64px;z-index:2;background:transparent"></div></div></div>`;
  document.body.appendChild(w);const fr=w.querySelector('iframe');
  const dat=k=>{fr.src='https://drive.google.com/file/d/'+d[k][1]+'/preview';w.querySelectorAll('[data-sgk-tap]').forEach(b=>b.style.outline=(+b.dataset.sgkTap===k)?'2px solid #1565c0':'')};dat(i);
  w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-sgk-dong]'))return w.remove();const b=e.target.closest('[data-sgk-tap]');if(b)dat(+b.dataset.sgkTap)});
  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){w.remove();document.removeEventListener('keydown',k)}})}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-sgkpdf]');if(!t)return;e.preventDefault();e.stopPropagation();mo(t.dataset.l,t.dataset.m,t.dataset.i)},true);
+/* v15.9.169: trong khung SỬA/XEM giáo án (Giỏ bài) → mở SGK ở khung riêng BÊN PHẢI, bài soạn bên trái, giữ nguyên vị trí cuộn */
+function moCanh(gm,l,m,i){if(!duoc()){alert('Sách giáo khoa PDF chỉ mở được với tài khoản giáo viên đã đăng nhập.');return}
+ const d=ds(l,m);if(!d.length)return;i=Math.min(+i||0,d.length-1);const box=gm.firstElementChild,nd=box&&box.querySelector('.nd');if(!nd)return;
+ if(!document.getElementById('sgk-canh-css')){const c=document.createElement('style');c.id='sgk-canh-css';c.textContent=`#gio-modal.sgk-mo>div{width:min(1800px,100%)!important;height:min(96vh,100%)!important}
+ #gio-modal .sgk-hang{flex:1;display:flex;min-height:0}#gio-modal .sgk-hang>.nd{flex:1 1 50%;min-width:0}
+ #gio-modal .sgk-canh{flex:1 1 50%;min-width:0;display:flex;flex-direction:column;border-left:3px solid #90caf9;background:#f3f8ff}
+ #gio-modal .sgk-canh .dau{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid #d6e4f5}
+ #gio-modal .sgk-canh .dau b{flex:1;min-width:120px;color:#0d47a1;font-size:14px}#gio-modal .sgk-canh .dau button{padding:4px 9px;font-size:13px}
+ #gio-modal .sgk-canh iframe{flex:1;border:0;width:100%;background:#fff}
+ @media (max-width:760px){#gio-modal .sgk-hang{flex-direction:column}#gio-modal .sgk-canh{border-left:0;border-top:3px solid #90caf9}}`;document.head.appendChild(c)}
+ let hang=box.querySelector('.sgk-hang');
+ if(!hang){const y=nd.scrollTop;hang=document.createElement('div');hang.className='sgk-hang';nd.parentNode.insertBefore(hang,nd);hang.appendChild(nd);nd.scrollTop=y}
+ let p=hang.querySelector('.sgk-canh');
+ if(!p){p=document.createElement('div');p.className='sgk-canh';
+  p.innerHTML=`<div class="dau"><b>📖 SGK ${E(m)} ${+l}</b>${d.length>1?d.map((x,k)=>`<button class="btn sec" data-sgk-tap="${k}">${E(x[0]||('Cuốn '+(k+1)))}</button>`).join(''):''}<button class="btn sec" data-sgk-dong style="color:#c62828">✕ Đóng SGK</button></div><div style="position:relative;flex:1;min-height:0"><iframe allow="autoplay" referrerpolicy="no-referrer" style="position:absolute;inset:0;height:100%"></iframe><div title="" style="position:absolute;top:0;right:0;width:72px;height:64px;z-index:2;background:transparent"></div></div>`;
+  hang.appendChild(p);gm.classList.add('sgk-mo');
+  p.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('[data-sgk-dong]')){const y=nd.scrollTop;p.remove();gm.classList.remove('sgk-mo');nd.scrollTop=y;return}const b=e.target.closest('[data-sgk-tap]');if(b)p._dat(+b.dataset.sgkTap)})}
+ const fr=p.querySelector('iframe');p._dat=k=>{const u='https://drive.google.com/file/d/'+d[k][1]+'/preview';if(fr.src!==u)fr.src=u;p.querySelectorAll('[data-sgk-tap]').forEach(b=>b.style.outline=(+b.dataset.sgkTap===k)?'2px solid #1565c0':'');gm.querySelectorAll('.tb [data-sgkpdf]').forEach(b=>b.style.outline=(+b.dataset.i===k)?'2px solid #1565c0':'')};p._dat(i)}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-sgkpdf]');if(!t)return;e.preventDefault();e.stopPropagation();const gm=t.closest('#gio-modal');if(gm)return moCanh(gm,t.dataset.l,t.dataset.m,t.dataset.i);mo(t.dataset.l,t.dataset.m,t.dataset.i)},true);
 /* Thanh "Mở SGK" ở mục Soạn bài – nằm NGOÀI #k-out nên không vào bản in / Word / giỏ bài */
 function thanh(){const o=document.getElementById('k-out');if(!o)return;let b=document.getElementById('k-sgkbar');
  if(!duoc()){if(b)b.remove();return}
