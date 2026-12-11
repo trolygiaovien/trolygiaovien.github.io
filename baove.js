@@ -11,8 +11,8 @@
  const nguoi=()=>{try{const n=(typeof AU!=='undefined'&&AU&&AU.nd)||{};return [n.ten||'',n.sdt?String(n.sdt).replace(/^(\d{4})(\d{3})(\d+)$/,'$1.$2.$3'):''].filter(Boolean).join(' · ')||'Khách chưa đăng nhập'}catch(e){return 'Trợ lý Giáo viên'}};
  const gio=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
  const css=`.bv-wm{position:absolute;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden}
- .bv-wm .nen{position:absolute;inset:-50%;opacity:.13;transform:rotate(-24deg);background-repeat:repeat}
- .bv-wm .dong{position:absolute;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.18);color:rgba(255,255,255,.75);font:bold 15px Arial,sans-serif;white-space:nowrap;transition:left 1.2s,top 1.2s;text-shadow:0 0 2px #000}
+ .bv-wm .nen{position:absolute;inset:-50%;opacity:.08;transform:rotate(-24deg);background-repeat:repeat}
+ .bv-wm .dong{position:absolute;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.06);color:rgba(255,255,255,.38);font:bold 14px Arial,sans-serif;white-space:nowrap;transition:left 1.2s,top 1.2s;text-shadow:0 0 1px rgba(0,0,0,.35)}
  .bv-che{position:absolute;inset:0;z-index:2147483001;background:#0d1b2a;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;font:16px Arial,sans-serif;padding:20px}
  .bv-bao.bv-an .bv-che{display:flex}
  .bv-bao{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -26,8 +26,8 @@
  /* ----- dấu bản quyền động ----- */
  function gan(el){if(!el||el.querySelector(':scope>.bv-wm'))return;if(getComputedStyle(el).position==='static')el.style.position='relative';
   el.classList.add('bv-bao');const w=document.createElement('div');w.className='bv-wm';
-  const ve=()=>{const t=nguoi()+' · '+gio()+' · trolygiaovienonline.vn';const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="520" height="150"><text x="10" y="60" font-family="Arial" font-size="20" fill="#000">${t.replace(/[&<>]/g,'')}</text><text x="10" y="62" font-family="Arial" font-size="20" fill="#fff" opacity=".6" dx="1">${t.replace(/[&<>]/g,'')}</text></svg>`;
-   w.innerHTML=`<div class="nen" style="background-image:url('data:image/svg+xml;utf8,${encodeURIComponent(svg)}')"></div><div class="dong"></div>`;w.querySelector('.dong').textContent='© '+t};
+  const ve=()=>{const t='Bản quyền trolygiaovienonline.vn';const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="380" height="150"><text x="10" y="60" font-family="Arial" font-size="20" fill="#000">${t.replace(/[&<>]/g,'')}</text><text x="10" y="62" font-family="Arial" font-size="20" fill="#fff" opacity=".6" dx="1">${t.replace(/[&<>]/g,'')}</text></svg>`;
+   w.innerHTML=`<div class="nen" style="background-image:url('data:image/svg+xml;utf8,${encodeURIComponent(svg)}')"></div><div class="dong"></div>`;w.querySelector('.dong').textContent='© trolygiaovienonline.vn'};
   ve();el.appendChild(w);const ch=document.createElement('div');ch.className='bv-che';ch.innerHTML='🔒 Nội dung được bảo vệ – chỉ xem trực tiếp trên Trợ lý Giáo viên.<br>Bấm vào đây để tiếp tục.';ch.onclick=()=>el.classList.remove('bv-an');el.appendChild(ch);
   let k=0;const chay=()=>{const d=w.querySelector('.dong');if(!d||!el.isConnected){clearInterval(t1);return}if(++k%15===0)ve();const dd=w.querySelector('.dong');dd.style.left=(5+Math.random()*60)+'%';dd.style.top=(5+Math.random()*80)+'%'};const t1=setInterval(chay,4000);chay()}
  /* ----- chặn thao tác khi đang có nội dung được bảo vệ ----- */
