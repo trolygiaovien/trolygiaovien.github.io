@@ -131,7 +131,7 @@
   if(j&&j.ok)(j.ds||[]).forEach(x=>{map[x.id]=Object.assign(map[x.id]||{},x,{_may:true})});
   DS=Object.values(map).sort((a,b)=>b.luc-a.luc);st.textContent=(TAB==='ls'?'Các bài đã tạo gần đây (tự lưu, tối đa 200 bài). ':TAB==='sua'?'Bản sửa riêng của thầy/cô – không làm thay đổi bài soạn gốc của hệ thống. ':'')+`${DS.length} bài.`+(tok()?'':' (Chưa đăng nhập: bài chỉ lưu trên máy này.)');ve()}
  function ve(){const q=($('#gio-tim').value||'').toLowerCase(),lo=$('#gio-loai').value;const ds=DS.filter(x=>(!lo||x.loai===lo)&&(!q||(x.ten+' '+x.mon+' '+x.lop+' '+(x.tengv||'')).toLowerCase().includes(q)));
-  $('#gio-ds').innerHTML=ds.length?ds.map(x=>{const L=LOAI[x.loai]||LOAI.khac;const gv=laGV();return `<div class="the"><span style="font-size:24px">${L[0]}</span><div class="tt"><b>${E(x.ten)}</b><small>${L[1]} · ${gio(x.luc)}${x.kich?` · ${Math.max(1,Math.round(x.kich*0.75/1024))} KB`:''}${x.tengv?' · GV '+E(x.tengv):''}${x.goc?' · bản sửa':''}</small></div>
+  $('#gio-ds').innerHTML=ds.length?ds.map(x=>{const L=LOAI[x.loai]||LOAI.khac;const gv=laGV();return `<div class="the"><span style="font-size:24px">${L[0]}</span><div class="tt"><b>${E(x.ten)}</b><small>${L[1]} · ${gio(x.luc)}${x.kich?` · ${Math.max(1,Math.round(x.kich*0.75/1024))} KB`:''}${x.tengv?' · GV '+E(x.tengv):''}${x.nhom==='sua'?' · bản sửa':''}</small></div>
    <button class="btn" data-hd="xem" data-id="${x.id}">👁 Xem</button>${x.nhom==='ls'?`<button class="btn sec" data-hd="vaogio" data-id="${x.id}">➕ Vào giỏ</button>`:''}${gv&&x.nhom!=='truong'?`<button class="btn sec" data-hd="sua" data-id="${x.id}">✏️ Sửa (bản riêng)</button>`:''}
    ${gv&&(x.nhom==='gio'||x.nhom==='sua')?`<button class="btn sec" data-hd="day" data-id="${x.id}">🏫 Đẩy lên kho trường</button>`:''}${x.nhom==='truong'?`<button class="btn sec" data-hd="saochep" data-id="${x.id}">⬇ Chép về giỏ của tôi</button>`:''}
    <button class="btn sec" data-hd="xoa" data-id="${x.id}" style="color:#c62828">${x.nhom==='truong'?'Gỡ':'🗑'}</button></div>`}).join(''):'<p class="note">Chưa có bài nào.</p>'}
@@ -140,7 +140,7 @@
   const j=await may('/gio/xem',{id:x.id});if(!j||!j.ok)throw new Error((j&&j.nd)||'Không tải được bài.');try{await dbGhi('bai',Object.assign({k:acc()+'|'+x.id,acc:acc()},j.bai))}catch(e){}return giai(j.bai.nen)}
  async function hanhDong(hd,id){const x=DS.find(y=>y.id===id);if(!x)return;const st=$('#gio-st');
   try{
-   if(hd==='xem'){const html=await layNoiDung(x);moModal(x,html,false);return}
+   if(hd==='xem'){const html=await layNoiDung(x);moModal(x,html,false);vtGhi({moBai:{id:x.id,nhom:x.nhom}});return}
    if(hd==='sua'){const html=await layNoiDung(x);moModal(x,html,true);return}
    if(hd==='vaogio'||hd==='saochep'){const html=await layNoiDung(x);const fake={querySelector:()=>null,textContent:''};const k=[0,x.loai||'khac','','x'];const n=await nen(html);const nid='g_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     const bai={k:acc()+'|'+nid,acc:acc(),id:nid,nhom:'gio',loai:x.loai,ten:x.ten,lop:x.lop,mon:x.mon,luc:Date.now(),kich:n.length,nen:n,goc:x.id};try{await dbGhi('bai',bai)}catch(e){}
@@ -148,7 +148,7 @@
    if(hd==='day'){if(!confirm('Đẩy bài "'+x.ten+'" lên KHO CHUNG CỦA TRƯỜNG? Giáo viên trong trường sẽ xem và chép được bài này.'))return;st.textContent='⏳ Đang đẩy lên kho trường…';const html=await layNoiDung(x);const a=AUx();
     const j=await may('/gio/truong/day',{phien:phien(),id:'t_'+x.id,ten:x.ten,loai:x.loai,lop:x.lop,mon:x.mon,nen:await nen(html),tengv:(a&&a.nd&&a.nd.ten)||''});st.textContent=j&&j.ok?'✅ Đã đẩy lên kho chung của trường.':'⚠️ '+((j&&j.nd)||'Không đẩy được (cần đăng nhập).');return}
    if(hd==='xoa'){if(x.nhom==='truong'){if(!confirm('Gỡ bài này khỏi kho trường?'))return;const j=await may('/gio/truong/xoa',{id:x.id,phien:phien()});if(j&&!j.ok){st.textContent='⚠️ '+j.nd;return}DS=DS.filter(y=>y!==x);ve();return}
-    if(!laQT()&&typeof capNhanPin==='function'&&!capNhanPin('xoá bài khỏi '+(x.nhom==='ls'?'lịch sử':'giỏ')))return;try{await dbXoa('bai',acc()+'|'+x.id)}catch(e){}await may('/gio/xoa',{id:x.id});DS=DS.filter(y=>y!==x);ve();return}}
+    if(!confirm('Xoá bài "'+x.ten+'" khỏi '+(x.nhom==='ls'?'lịch sử':x.nhom==='sua'?'bản sửa':'giỏ')+'? Không khôi phục được.'))return;try{await dbXoa('bai',acc()+'|'+x.id)}catch(e){}await may('/gio/xoa',{id:x.id});DS=DS.filter(y=>y!==x);ve();return}}
   catch(e){st.textContent='⚠️ '+(e&&e.message||e)}}
  /* ---------- xem / sửa ---------- */
  function nenAnh(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=1280,k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.82))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
@@ -161,7 +161,7 @@
    ${sua?'<div class="note" style="padding:4px 12px;background:#fff8e1">✏️ Đây là BẢN RIÊNG của thầy/cô – sửa trực tiếp nội dung, chèn ảnh (có thể dán ảnh bằng Ctrl+V). Bài soạn gốc của hệ thống không bị thay đổi.</div>':''}
    <div class="nd sheet-gio"${sua?' contenteditable="true"':''}></div></div>`;
   document.body.appendChild(m);const nd=m.querySelector('.nd');nd.innerHTML=html;nd.querySelectorAll('[data-gio-kp],[data-th-goc]').forEach(z=>{if(z.hasAttribute('data-gio-kp'))z.remove()});
-  const dong=()=>{if(sua&&m._doi&&!confirm('Chưa lưu thay đổi. Đóng?'))return;m.remove()};
+  const dong=()=>{if(sua&&m._doi&&!confirm('Chưa lưu thay đổi. Đóng?'))return;m.remove();vtGhi({moBai:null})};
   nd.addEventListener('input',()=>m._doi=1);
   nd.addEventListener('paste',async e=>{if(!sua)return;const fs=[...(e.clipboardData||{}).files||[]].filter(f=>/^image\//.test(f.type));if(!fs.length)return;e.preventDefault();for(const f of fs){const s=await nenAnh(f);if(s)chenAnh(nd,s)}m._doi=1});
   m.addEventListener('change',async e=>{if(e.target.dataset.m!=='anh')return;for(const f of [...e.target.files]){const s=await nenAnh(f);if(s)chenAnh(nd,s)}e.target.value='';m._doi=1});
@@ -180,8 +180,18 @@
     const j=await may('/gio/luu',{id,nhom:'sua',loai:x.loai,ten,lop:x.lop,mon:x.mon,luc:bai.luc,nen:n,goc:bai.goc});m._doi=0;thongBao(j&&!j.ok?'⚠️ '+j.nd+' (đã giữ trên máy này)':'✅ Đã lưu bản riêng vào mục "Bản sửa của tôi".');
     if(x.nhom!=='sua'){x=Object.assign({},x,{id,nhom:'sua',ten})}if(TAB==='sua'&&$('#t-gio')&&!$('#t-gio').classList.contains('hide'))tai()}})}
 
+ /* ---------- giữ VỊ TRÍ đang xem khi tải lại: mục (kể cả mục thêm sau như Giỏ bài, Học liệu số), vị trí cuộn, bài đang mở trong giỏ ---------- */
+ const VT='tlgv_viTri';const vtDoc=()=>{try{return JSON.parse(localStorage.getItem(VT)||'{}')||{}}catch(e){return{}}};const vtGhi=o=>{try{localStorage.setItem(VT,JSON.stringify(Object.assign(vtDoc(),o)))}catch(e){}};
+ function giuViTri(){const o=vtDoc();
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nav button[data-t]');if(b&&e.isTrusted)vtGhi({tab:b.dataset.t,moBai:null})},true);
+  let t=null;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const on=document.querySelector('#nav button.on');if(on&&!_dangKhoiPhucVT)vtGhi({['y_'+on.dataset.t]:Math.round(scrollY)})},300)},{passive:true});
+  let _dangKhoiPhucVT=true;
+  const ve=()=>{const tab=o.tab;const b=tab&&document.querySelector(`#nav button[data-t="${tab}"]`);const on=document.querySelector('#nav button.on');
+   if(b&&!b.classList.contains('hide')&&(!on||on!==b))b.click();
+   const y=o['y_'+tab];setTimeout(()=>{if(y>0)scrollTo(0,y);_dangKhoiPhucVT=false;if(tab==='gio'&&o.moBai){const m=o.moBai;TAB=m.nhom==='truong'?'truong':m.nhom;tai().then(()=>{const x=DS.find(z=>z.id===m.id);if(x)hanhDong('xem',x.id)})}},900)};
+  setTimeout(ve,1900)}
  /* ---------- khởi động ---------- */
- function batDau(){dung();nutNoi();theoDoi();ganForm();setTimeout(()=>{khoiPhuc().catch(()=>{})},1600);
+ function batDau(){dung();nutNoi();theoDoi();ganForm();giuViTri();setTimeout(()=>{khoiPhuc().catch(()=>{})},1600);
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-gio-mo]');if(!a)return;e.preventDefault();const b=$('#nav button[data-t="gio"]');if(b)b.click()})}
  window.TLGV_GIO={luuBai,tai,nen,giai};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',batDau);else batDau();
