@@ -93,7 +93,9 @@
  function nutNoi(){if($('#gio-nut'))return;const b=document.createElement('button');b.id='gio-nut';b.type='button';b.className='noprint';b.textContent='🧺 Thêm vào giỏ bài';
   b.style.cssText='position:fixed;left:14px;bottom:18px;z-index:58;border:0;border-radius:999px;padding:10px 16px;background:#ef6c00;color:#fff;font-weight:bold;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;display:none';
   document.body.appendChild(b);b.onclick=async()=>{const h=khungHienTai();if(!h)return;const tt=tieuDe(h.el,h.k);const ten=prompt('Tên bài lưu vào giỏ:',tt.ten);if(ten===null)return;await luuBai('gio',h.k,h.el,ten.trim()||tt.ten);thongBao('✅ Đã thêm vào Giỏ bài của tôi.')};
-  setInterval(()=>{b.style.display=khungHienTai()?'':'none'},1200)}
+  /* đặt nút ngay bên phải thanh menu (không che menu); điện thoại (menu ẩn) thì sát mép trái */
+  const viTri=()=>{let x=14;try{const n=document.getElementById('nav');if(n){const r=n.getBoundingClientRect(),cs=getComputedStyle(n);if(r.width>0&&r.right>0&&r.left>=0&&cs.visibility!=='hidden'&&cs.display!=='none'&&r.right<innerWidth*0.6)x=Math.round(r.right+14)}}catch(e){}b.style.left=x+'px'};
+  addEventListener('resize',viTri);setInterval(()=>{viTri();b.style.display=khungHienTai()?'':'none'},800);viTri()}
  function thongBao(t){let n=$('#gio-tb');if(!n){n=document.createElement('div');n.id='gio-tb';n.style.cssText='position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#14231e;color:#fff;padding:9px 16px;border-radius:12px;z-index:10060;font-size:14px;max-width:92vw';document.body.appendChild(n)}n.textContent=t;n.style.display='';clearTimeout(n._t);n._t=setTimeout(()=>n.style.display='none',3200)}
 
  /* ---------- mục Giỏ bài ---------- */
