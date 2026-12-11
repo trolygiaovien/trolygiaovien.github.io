@@ -95,7 +95,7 @@
  function nutNoi(){if($('#gio-nut'))return;
   /* kiểu giống nút Hỗ trợ: nút tròn + nhãn nhỏ phía trên */
   const st=document.createElement('style');st.textContent=`#gio-nut{position:fixed;bottom:14px;z-index:58;width:54px;height:54px;border-radius:50%;border:none;background:#ef6c00;color:#fff;font-size:25px;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;align-items:center;justify-content:center;transition:transform .15s}#gio-nut:hover{transform:scale(1.07)}
-   #gio-nhan{position:fixed;bottom:74px;z-index:58;background:#fff;color:#c25400;border:1px solid #f3d2b3;border-radius:16px;padding:5px 11px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer;white-space:nowrap;display:none}
+   #gio-nhan{position:fixed;bottom:16px;z-index:58;background:#fff;color:#c25400;border:1.5px solid #f0b27a;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.14);cursor:pointer;white-space:nowrap;display:none}#gio-nhan:hover{background:#fff4ea}
    @media print{#gio-nut,#gio-nhan{display:none!important}}`;document.head.appendChild(st);
   const b=document.createElement('button');b.id='gio-nut';b.type='button';b.className='noprint';b.textContent='🧺';b.title='Thêm bài đang xem vào Giỏ bài của tôi';b.setAttribute('aria-label','Thêm vào giỏ bài');
   const nh=document.createElement('div');nh.id='gio-nhan';nh.className='noprint';nh.textContent='Thêm vào giỏ bài';
@@ -104,8 +104,8 @@
   b.onclick=bam;nh.onclick=bam;
   /* đặt ngay bên phải thanh menu (không che menu); điện thoại (menu ẩn) thì sát mép trái */
   const viTri=()=>{let x=14;try{const n=document.getElementById('nav');if(n){const r=n.getBoundingClientRect(),cs=getComputedStyle(n);if(r.width>0&&r.right>0&&r.left>=0&&cs.visibility!=='hidden'&&cs.display!=='none'&&r.right<innerWidth*0.6)x=Math.round(r.right+14)}}catch(e){}
-   b.style.left=x+'px';nh.style.left=Math.max(4,x-8)+'px'};
-  addEventListener('resize',viTri);setInterval(()=>{viTri();const co=!!khungHienTai();b.style.display=co?'flex':'none';nh.style.display=co?'block':'none'},800);viTri()}
+   b.style.left=x+'px';nh.style.left=x+'px'};
+  addEventListener('resize',viTri);setInterval(()=>{viTri();const co=!!khungHienTai();b.style.display='none';   /* v15.9.162: bỏ nút tròn, chỉ giữ ô chữ vuông */nh.style.display=co?'block':'none'},800);viTri()}
  function thongBao(t){let n=$('#gio-tb');if(!n){n=document.createElement('div');n.id='gio-tb';n.style.cssText='position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#14231e;color:#fff;padding:9px 16px;border-radius:12px;z-index:10060;font-size:14px;max-width:92vw';document.body.appendChild(n)}n.textContent=t;n.style.display='';clearTimeout(n._t);n._t=setTimeout(()=>n.style.display='none',3200)}
 
  /* ---------- mục Giỏ bài ---------- */
