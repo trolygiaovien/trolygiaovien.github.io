@@ -61,10 +61,19 @@
 
  function dung(){const w=$('#k-mauwrap');if(!w||$('#ktu-wrap'))return;const d=document.createElement('div');d.id='ktu-wrap';d.className='row gvonly';d.style.cssText='margin-top:8px;padding:8px 10px;border:1px solid #c8e6c9;border-radius:12px;background:#f6fcf6;align-items:flex-end;gap:8px;flex-wrap:wrap';
   d.innerHTML=`<span style="font-weight:700;color:#2e7d32;flex-basis:100%">🗓 Soạn theo tuần <small class="note" style="font-weight:normal">(ghép kế hoạch bài dạy mọi tiết của tuần cho môn đang chọn thành một văn bản; mỗi bài có giáo án điện tử riêng)</small></span>
+   <div id="ktu-luuy" style="flex-basis:100%;padding:8px 10px;border:1px dashed #f0b27a;border-radius:8px;background:#fff8f0;font-size:13.5px;line-height:1.5">⚠️ <b>Trước khi soạn cả tuần:</b> hãy nhập <b>Kế hoạch dạy học</b> (phân phối chương trình) – ghi <b>tuần</b> và <b>số tiết</b> cho từng bài của môn – để hệ thống lấy đúng các bài của tuần theo tiến độ của trường. Chưa nhập thì hệ thống chỉ tạm rải đều các bài theo số tiết cả năm.
+    <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn sec" id="ktu-kh" style="padding:6px 12px">📅 Nhập kế hoạch dạy học</button><span id="ktu-pp" class="note"></span></div></div>
    <label style="max-width:110px">Tuần<input id="ktu-tuan" inputmode="numeric" placeholder="VD: 8"></label>
    <label style="max-width:190px">Thứ Hai đầu tuần<input id="ktu-ngay" type="date"></label>
    <button type="button" class="btn" id="ktu-go" style="background:#2e7d32">🗓 Soạn cả tuần</button><span class="note" id="ktu-st" style="flex:1;min-width:200px"></span>`;
-  w.parentNode.insertBefore(d,w.nextSibling);$('#ktu-go').onclick=soan}
+  w.parentNode.insertBefore(d,w.nextSibling);$('#ktu-go').onclick=soan;
+  /* nút dẫn thẳng tới mục Kế hoạch dạy học, đặt sẵn lớp + môn đang soạn */
+  $('#ktu-kh').onclick=()=>{const l=$('#k-lop').value,m=$('#k-mon').value,nb=$('#nav button[data-t="kh"]');if(!nb)return;nb.click();
+   const set=(id,v)=>{const x=document.getElementById(id);if(x&&[...x.options].some(o=>o.value==v||o.text==v)){x.value=v;x.dispatchEvent(new Event('change'))}};set('kh-lop',l);set('kh-mon',m);try{scrollTo(0,0)}catch(e){}};
+  /* báo tình trạng PPCT của lớp + môn đang chọn */
+  const ttPP=()=>{const l=+(($('#k-lop')||{}).value||0),m=($('#k-mon')||{}).value||'',e=$('#ktu-pp');if(!e)return;let KH={};try{KH=store.get('kh_'+l+'_'+m,{ov:{}})||{}}catch(_){}const ov=KH.ov||{};const n=Object.keys(ov).filter(i=>+(ov[i]||{}).tuan>0).length;
+   e.innerHTML=n?`✅ ${E(m)} ${l}: đã nhập tuần cho <b>${n}</b> bài.`:`❗ ${E(m)} ${l}: <b>chưa nhập</b> kế hoạch dạy học.`};
+  ['k-lop','k-mon'].forEach(id=>{const x=document.getElementById(id);if(x)x.addEventListener('change',()=>setTimeout(ttPP,50))});ttPP();setInterval(ttPP,5000)}
  window.TLGV_TUAN={dsTiet,soan};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dung);else dung();
 })();
