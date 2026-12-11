@@ -58,5 +58,17 @@
   o.addEventListener('click',e=>{const b=e.target.closest('[data-bv]');if(!b)return;if(b.dataset.bv==='dong')dong();else{try{document.fullscreenElement?document.exitFullscreen():o.requestFullscreen()}catch(_){}setTimeout(()=>f.focus(),300)}});
   window.addEventListener('message',function h(e){if(e.data==='bv-dong'&&e.source===f.contentWindow){window.removeEventListener('message',h);dong()}});
   setTimeout(()=>f.focus(),400);return o}
- window.TLGV_BV={qt,gan,xemHTML};
+ /* ----- v15.9.166: mở mô phỏng ngay trong bài giảng đang trình chiếu + chỉ xem mô phỏng đúng khối của tài khoản ----- */
+ const khoiOK=lop=>{try{const kd=typeof khoiDuocGV==='function'?khoiDuocGV():null;if(!kd||!kd.length)return true;const ls=[].concat(lop).map(Number).filter(Boolean);return !ls.length||ls.some(l=>kd.includes(l))}catch(e){return true}};
+ const baoKhoi=lop=>alert('🔒 Mô phỏng này dành cho lớp '+[].concat(lop).join(', ')+'. Tài khoản của bạn chỉ xem được mô phỏng của khối đã đăng ký'+(()=>{try{const kd=khoiDuocGV();return kd&&kd.length?' (lớp '+kd.join(', ')+')':''}catch(e){return ''}})()+'.');
+ function bocMo(){if(window.TLGV_SIM&&TLGV_SIM.mo&&!TLGV_SIM.mo._bv){const g=TLGV_SIM.mo.bind(TLGV_SIM);const f=function(id,...a){const s=TLGV_SIM.DS.find(x=>x.id===id);if(s&&!window.__bvIm&&!qt()&&!khoiOK(s.lop)){baoKhoi(s.lop);return}const r=g(id,...a);noiLen();return r};f._bv=1;TLGV_SIM.mo=f}
+  if(window.TLGV_MP&&TLGV_MP.mo&&!TLGV_MP.mo._bv){const g=TLGV_MP.mo.bind(TLGV_MP);const f=function(spec,...a){const sp=String(spec||'');const x=TLGV_MP.thuVien.find(z=>z[1]===sp||String(z[1]).replace(/^@img:/,'').replace(/^hh:/,'')===sp.replace(/^@img:/,'').replace(/^hh:/,''));if(x&&x[2]&&!window.__bvIm&&!qt()&&!khoiOK(+x[2])){baoKhoi(x[2]);return}const r=g(spec,...a);noiLen();return r};f._bv=1;TLGV_MP.mo=f}}
+ const noiLen=()=>{if(document.getElementById('bv-xem')){const m=document.getElementById('mp-modal');if(m)m.style.zIndex='10070'}};   /* mô phỏng hiện trên lớp trình chiếu */
+ bocMo();document.addEventListener('DOMContentLoaded',bocMo);setTimeout(bocMo,3000);
+ window.addEventListener('message',e=>{const d=e.data;if(!d||d.t!=='tlgv-mp')return;const f=document.querySelector('#bv-xem iframe');if(!f||e.source!==f.contentWindow)return;
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(_){}
+  if(d.k==='s'&&window.TLGV_SIM)TLGV_SIM.mo(String(d.i));else if(d.k==='h'&&window.TLGV_MP){const x=TLGV_MP.thuVien[+d.i];if(x)TLGV_MP.mo(x[1],x[0],x[4])}});
+ /* danh sách trong mục Mô phỏng: làm mờ thẻ của khối khác */
+ setInterval(()=>{if(qt())return;document.querySelectorAll('#mp-ds .mpcard').forEach(c=>{if(c._kk)return;c._kk=1;let lop=null;if(c.dataset.k==='s'){const s=window.TLGV_SIM&&TLGV_SIM.DS.find(x=>x.id===c.dataset.i);lop=s&&s.lop}else{const x=window.TLGV_MP&&TLGV_MP.thuVien[+c.dataset.i];lop=x&&x[2]}if(lop&&!khoiOK(lop)){c.style.opacity='.45';c.title='Chỉ dành cho tài khoản đăng ký khối này'}})},1500);
+ window.TLGV_BV={qt,gan,xemHTML,khoiOK};
 })();

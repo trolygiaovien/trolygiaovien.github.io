@@ -39,9 +39,9 @@
 
  /* ---------- dựng bài giảng ---------- */
  /* ảnh chụp hình mô phỏng (để chèn vào slide) */
- async function anhSim(y){let svg='';try{if(y.k==='s'&&window.TLGV_SIM)TLGV_SIM.mo(y.i);else if(y.k==='h'&&window.TLGV_MP){const x=TLGV_MP.thuVien[+y.i];if(x)TLGV_MP.mo(x[1],x[0],x[4])}
+ async function anhSim(y){let svg='';window.__bvIm=1;try{if(y.k==='s'&&window.TLGV_SIM)TLGV_SIM.mo(y.i);else if(y.k==='h'&&window.TLGV_MP){const x=TLGV_MP.thuVien[+y.i];if(x)TLGV_MP.mo(x[1],x[0],x[4])}
    const md=document.getElementById('mp-modal');if(md){md.style.visibility='hidden';const g=md.querySelector('.sim-ve svg')||md.querySelector('svg');svg=g?g.outerHTML:'';md.remove()}}catch(e){}
-  return svg?await svgPng(svg,1000):null}
+  window.__bvIm=0;return svg?await svgPng(svg,1000):null}
  /* dữ liệu + kế hoạch trang dùng chung cho PowerPoint và trình chiếu trong ứng dụng */
  async function duLieu(l,m,ten){
    const g=await layGA(l,m,ten);
@@ -197,7 +197,7 @@
     else if(x.k==='yc')h=`${nenCo}<div class="khung"><h2 style="color:#E53935">🎯 Yêu cầu cần đạt</h2>${bl((x.ds.length?x.ds:['Nắm được kiến thức trọng tâm của bài và vận dụng giải bài tập.']).slice(0,6))}</div>`;
     else if(x.k==='hd'){const hd=x.h;const hs=(hd.buoc||[]).map(b=>b.hs||b.gv).filter(Boolean).slice(0,5);h=`${nenCo}<div class="khung"><h2 style="color:#7B1FA2">🔍 ${tt(hd.ten)}</h2>${bl(hs.length?hs:[hd.muc_tieu||''],'▸')}${hd.chot?`<div class="chot">📌 ${tt(hd.chot)}</div>`:''}</div>`}
     else if(x.k==='chot')h=`${nenCo}<div class="khung"><h2 style="color:#7B1FA2">📌 Ghi nhớ</h2>${bl(x.ds.slice(0,5))}</div>`;
-    else if(x.k==='mp'){const _a=x.ds.find(y=>y._h);h=`${nenCo}<div class="khung"><h2 style="color:#2E7D32">🧪 Khám phá với mô phỏng</h2>${_a?`<img class="anhmp" src="${_a._h.d}" alt="">`:''}${x.ds.map(y=>`<div class="mpi"><b>▶ ${tt(y.ten)}</b><div>${tt(y.mota)}</div></div>`).join('')}<div class="chot xanh"><b>Cách dùng:</b> mở mục Mô phỏng của ứng dụng → HS dự đoán → thay đổi dữ liệu → quan sát → rút ra kết luận.</div></div>`}
+    else if(x.k==='mp'){const _a=x.ds.find(y=>y._h);h=`${nenCo}<div class="khung"><h2 style="color:#2E7D32">🧪 Khám phá với mô phỏng</h2>${_a?`<img class="anhmp" src="${_a._h.d}" alt="">`:''}${x.ds.map(y=>`<div class="mpi"><button class="mpmo" data-mp="${y.k}:${HX(String(y.i))}">▶ ${tt(y.ten)}</button><div>${tt(y.mota)}</div></div>`).join('')}<div class="chot xanh"><b>Cách dùng:</b> bấm tên mô phỏng để mở ngay trên bài giảng → HS dự đoán → thay đổi dữ liệu → quan sát → rút ra kết luận.</div></div>`}
     else if(x.k==='quiz'){const it=x.it;const cl=['#E53935','#1E88E5','#43A047','#FB8C00'];
      h=`${x.tag==='Luyện tập'?'<div class="tg"><i></i></div><div class="het">⏰ Hết giờ!</div>':''}<div class="tag" style="background:${x.tag==='Khởi động'?'#EF6C00':'#2E7D32'}">${HX(x.tag)} · Câu ${x.n}</div><div class="qbox${it._h?'':' rong'}"><div class="qq">${tt(it.q)}</div>${it._h?`<img src="${it._h.d}" alt="">`:''}</div>
       <div class="opts">${it.mc.map((op,j)=>`<button class="op" data-ok="${op===it.right?1:0}"><i style="background:${cl[j]}">${'ABCD'[j]}</i><span>${tt(op)}</span></button>`).join('')}</div>
@@ -230,6 +230,8 @@
    .hops{display:flex;gap:4%;justify-content:center;margin-top:5%}.hopq{font:inherit;border:0;background:#fff3e0;border:3px solid #FFB74D;border-radius:22px;width:22%;padding:3% 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3em;transition:transform .2s}.hopq:hover{transform:scale(1.06) rotate(-2deg)}.hopq span{font-size:3.2em}.hopq.mo{opacity:.45;filter:grayscale(1)}.hopq.mo span:after{content:'✔';font-size:.5em;color:#2E7D32}
    .tg{position:absolute;left:0;right:0;top:0;height:1.3%;background:#ffe0b2;z-index:2}.tg i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#43A047,#FDD835,#E53935);transition:width 1s linear}.het{position:absolute;right:3%;top:2.5%;background:#C62828;color:#fff;font-weight:bold;border-radius:20px;padding:.2em .8em;display:none;z-index:2}.het.on{display:block;animation:rung .4s 3}@keyframes rung{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
    .anhmp{float:right;width:42%;max-height:70%;object-fit:contain;margin:0 0 .5em 1em;border-radius:12px;border:2px solid #A5D6A7;background:#fff}.lon2{font-size:3.4em;color:#1565C0;margin:.2em 0}.sao{font-size:2.4em;letter-spacing:.1em}
+   .mpmo{font:inherit;cursor:pointer;border:2px solid #A5D6A7;background:#E8F5E9;color:#1B5E20;border-radius:12px;padding:.25em .7em;font-weight:bold;text-align:left}.mpmo:hover{background:#C8E6C9}
+   .mpdd{position:fixed;top:10px;right:12px;z-index:9;text-align:right}.mpdd #mpnut{border:0;border-radius:20px;padding:6px 14px;background:#2E7D32;color:#fff;font-weight:bold;cursor:pointer}.mpds{display:none;flex-direction:column;gap:6px;margin-top:6px;background:#fff;padding:8px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:46vw;font-size:14px}.mpdd.mo .mpds{display:flex}
    .nav{position:fixed;bottom:10px;right:12px;display:flex;gap:6px;z-index:9}.nav button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:20px;cursor:pointer}.so{position:fixed;bottom:18px;left:14px;color:#fff;font-size:13px;opacity:.7;z-index:9}
    @media print{body{display:none!important}}`;
    const js=`(function(){var S=[].slice.call(document.querySelectorAll('.sl')),i=0,so=document.getElementById('so');
@@ -242,7 +244,7 @@
     function sau(){var s=S[i];if(s&&s.dataset.k==='hop'){show(S.indexOf(KD[KD.length-1])+1);return}if(s&&s.dataset.kd){var con=document.querySelectorAll('.hopq:not(.mo)').length;show(con?S.indexOf(HOP):S.indexOf(KD[KD.length-1])+1);return}show(i+1)}
     var AC;function am(ns,kieu){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;ns.forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type=kieu||'sine';o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+n[1]+.02);t+=n[1]*.85})}catch(e){}}
     var DUNG=[[784,.13],[988,.13],[1175,.13],[1568,.4]],SAI=[[220,.2],[165,.35]];
-    document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.closest('.sl');
+    document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='mpnut'){b.parentNode.classList.toggle('mo');return}if(b.classList.contains('mpmo')){var p=b.dataset.mp.split(':');parent.postMessage({t:'tlgv-mp',k:p[0],i:p.slice(1).join(':')},'*');var dd=document.querySelector('.mpdd');if(dd)dd.classList.remove('mo');return}var s=b.closest('.sl');
      if(b.classList.contains('hopq')){b.classList.add('mo');show(S.indexOf(KD[+b.dataset.hop]));return}
      if(b.classList.contains('op')){var ok=b.dataset.ok==='1';var id=S.indexOf(s);if(!(id in DA)){DA[id]=ok;tong++;if(ok)dung++}if(ok){s.dataset.xong=1;clearInterval(T)}b.classList.add(ok?'dung':'sai');am(ok?DUNG:SAI,ok?'sine':'square');setTimeout(function(){s.querySelector(ok?'.fb.ok':'.fb.sai').classList.add('on')},450);return}
      if(b.classList.contains('lai')){b.closest('.fb').classList.remove('on');[].forEach.call(s.querySelectorAll('.op'),function(x){x.classList.remove('sai','dung')});return}
@@ -251,7 +253,7 @@
      if(b.id==='truoc')show(i-1);if(b.id==='sau')sau()});
     document.addEventListener('keydown',function(e){var k=e.key;if((e.ctrlKey||e.metaKey)&&/^[spu]$/i.test(k)){e.preventDefault();return}if(k==='ArrowRight'||k==='PageDown'||k===' ')sau();else if(k==='ArrowLeft'||k==='PageUp')show(i-1);else if(k==='Home')show(0);else if(k==='End')show(S.length-1)});
     document.addEventListener('contextmenu',function(e){e.preventDefault()});document.addEventListener('dragstart',function(e){e.preventDefault()});show(0)})();`;
-   const doc=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div class="deck">${sl.join('')}</div><div class="so" id="so"></div><div class="nav"><button id="truoc">‹</button><button id="sau">›</button></div><script>${js}<\/script></body></html>`;
+   const doc=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div class="deck">${sl.join('')}</div><div class="so" id="so"></div>${D.mps.length?`<div class="mpdd"><button id="mpnut" title="Mô phỏng của bài">🧪 Mô phỏng</button><div class="mpds">${D.mps.map(y=>`<button class="mpmo" data-mp="${y.k}:${HX(String(y.i))}">▶ ${tt(y.ten)}</button>`).join('')}</div></div>`:''}<div class="nav"><button id="truoc">‹</button><button id="sau">›</button></div><script>${js}<\/script></body></html>`;
    TLGV_BV.xemHTML(doc,'Giáo án điện tử – '+cat(ten,60));
    st.textContent=`▶ Đang trình chiếu giáo án điện tử (${sl.length} trang) ngay trên ứng dụng. Dùng phím ← → hoặc nút ‹ › để chuyển trang; bấm đáp án để học sinh nghe âm thanh Đúng/Chưa đúng.`;return true}
   catch(e){st.textContent='⚠️ '+(e&&e.message||e);console.warn(e)}}
@@ -270,7 +272,7 @@
    set('k-lop',l);set('k-mon',m);set('k-baisgk',v);const go=$('#k-go');if(go)go.click();
    const st=$('#k-st');if(st)st.insertAdjacentHTML('afterend','<div id="k-gadt-mo" class="note" style="margin:8px 0;padding:8px 12px;border:2px solid #c43e1c;border-radius:10px;background:#fff3e0">📊 <b>Giáo án điện tử của bài này:</b> <button class="btn" type="button" onclick="document.getElementById(\'k-gadt\').click()">▶ Trình chiếu giáo án điện tử</button> </div>')},1500)}
  /* link dùng trong KHBD */
- window.TLGV_BG={tai,trinhChieu,linkBai:(l,m,v)=>URL_APP+'?gadt='+encodeURIComponent([l,m,v].join('|'))};
+ window.TLGV_BG={tai,trinhChieu,dsMP,linkBai:(l,m,v)=>URL_APP+'?gadt='+encodeURIComponent([l,m,v].join('|'))};
  const khoi=()=>{nutSoan();setTimeout(lienKet,2500)};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',khoi);else khoi();
 })();

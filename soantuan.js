@@ -51,7 +51,9 @@
      if(dau){let jj=1;x=x.replace(/Thứ …… ngày …… tháng …… năm 20……/g,()=>ngayVN(ngayTiet(dau,g.tiet[Math.min(q+jj++,g.tiet.length-1)].j,T)))}
      const daCoThu=/TUẦN\s/.test(x.replace(/<[^>]+>/g,' ').slice(0,600));
      const dauKhoi=daCoThu?'':`<div style="text-align:center;font-weight:700;line-height:1.5;margin:8px 0">TUẦN ${tuan}<br>${dau?ngayVN(ngayTiet(dau,t.j,T)):'Thứ …… ngày …… tháng …… năm 20……'}<br>${E(m)} – ${E(g.ten)}${g.n>1?` (Tiết ${t.k}/${g.n})`:''}</div>`;
-     khoi.push(dauKhoi+x.replace(/<span[^>]*data-th-goc[^>]*><\/span>/g,''))})}
+     let mps=[];try{mps=(window.TLGV_BG&&TLGV_BG.dsMP)?TLGV_BG.dsMP(l,m,g.ten):[]}catch(_){}
+     const nutBai=`<div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px;padding:8px 10px;border:1px solid #c8e6c9;border-radius:10px;background:#f6fcf6;font-size:14px"><span data-th-gadt data-l="${l}" data-m="${E(m)}" data-ten="${E(g.ten)}" style="cursor:pointer;background:#c43e1c;color:#fff;border-radius:8px;padding:5px 12px;font-weight:bold">▶ Trình chiếu bài giảng</span>${mps.map(x=>`<span class="mpcard" data-k="${x.k}" data-i="${E(String(x.i))}" style="cursor:pointer;background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20;border-radius:8px;padding:5px 10px;font-weight:bold">🧪 ${E(x.ten)}</span>`).join('')}${mps.length?'':'<span class="note">Bài này chưa có mô phỏng riêng.</span>'}</div>`;
+     khoi.push(nutBai+dauKhoi+x.replace(/<span[^>]*data-th-goc[^>]*><\/span>/g,''))})}
    const tieu=`<div class="sheet" style="max-width:1000px;text-align:center"><h2 style="margin:6px 0">KẾ HOẠCH BÀI DẠY TUẦN ${tuan}</h2><div class="sub">Môn: <b>${E(m)}</b> · Lớp: <b>${l}</b> · ${ds.length} tiết · Nguồn phân bổ bài: ${E(nguon)}</div>
     <ol style="text-align:left;display:inline-block;margin:8px auto">${nhom.map(g=>`<li>${E(g.ten)} – ${g.tiet.length} tiết${dau?` (${ngayVN(ngayTiet(dau,g.tiet[0].j,T))})`:''}</li>`).join('')}</ol></div>`;
    out.innerHTML=tieu+khoi.map(h=>`<div class="ktu-khoi" style="page-break-before:always;break-before:page">${h}</div>`).join('')+'<span data-th-goc hidden></span>';
