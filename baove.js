@@ -31,7 +31,7 @@
   ve();el.appendChild(w);const ch=document.createElement('div');ch.className='bv-che';ch.innerHTML='🔒 Nội dung được bảo vệ – chỉ xem trực tiếp trên Trợ lý Giáo viên.<br>Bấm vào đây để tiếp tục.';ch.onclick=()=>el.classList.remove('bv-an');el.appendChild(ch);
   let k=0;const chay=()=>{const d=w.querySelector('.dong');if(!d||!el.isConnected){clearInterval(t1);return}if(++k%15===0)ve();const dd=w.querySelector('.dong');dd.style.left=(5+Math.random()*60)+'%';dd.style.top=(5+Math.random()*80)+'%'};const t1=setInterval(chay,4000);chay()}
  /* ----- chặn thao tác khi đang có nội dung được bảo vệ ----- */
- const dangBao=()=>!qt()&&!!document.querySelector('.bv-bao');
+ const dangBao=()=>!qt()&&!document.querySelector('#gio-modal .nd[contenteditable="true"]')&&!!document.querySelector('.bv-bao');
  const che=on=>document.querySelectorAll('.bv-bao').forEach(e=>e.classList.toggle('bv-an',on));
  document.addEventListener('contextmenu',e=>{if(dangBao()&&e.target.closest&&e.target.closest('.bv-bao,#bv-xem'))e.preventDefault()},true);
  document.addEventListener('dragstart',e=>{if(dangBao()&&e.target.closest&&e.target.closest('.bv-bao'))e.preventDefault()},true);
