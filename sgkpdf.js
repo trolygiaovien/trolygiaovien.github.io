@@ -24,7 +24,7 @@ function mo(l,m,i){if(!duoc()){alert('Sách giáo khoa PDF chỉ mở được v
 /* v15.9.169: trong khung SỬA/XEM giáo án (Giỏ bài) → mở SGK ở khung riêng BÊN PHẢI, bài soạn bên trái, giữ nguyên vị trí cuộn */
 function moCanh(gm,l,m,i){if(!duoc()){alert('Sách giáo khoa PDF chỉ mở được với tài khoản giáo viên đã đăng nhập.');return}
  const d=ds(l,m);if(!d.length)return;i=Math.min(+i||0,d.length-1);const box=gm.firstElementChild,nd=box&&box.querySelector('.nd');if(!nd)return;
- if(!document.getElementById('sgk-canh-css')){const c=document.createElement('style');c.id='sgk-canh-css';c.textContent=`#gio-modal.sgk-mo>div{width:min(1800px,100%)!important;height:min(96vh,100%)!important}
+ if(!document.getElementById('sgk-canh-css')){const c=document.createElement('style');c.id='sgk-canh-css';c.textContent=`#gio-modal.sgk-mo{padding:0!important}#gio-modal.sgk-mo>div{width:100%!important;height:100%!important;border-radius:0!important}
  #gio-modal .sgk-hang{flex:1;display:flex;min-height:0}#gio-modal .sgk-hang>.nd{flex:1 1 50%;min-width:0}
  #gio-modal .sgk-canh{flex:1 1 50%;min-width:0;display:flex;flex-direction:column;border-left:3px solid #90caf9;background:#f3f8ff}
  #gio-modal .sgk-canh .dau{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid #d6e4f5}
