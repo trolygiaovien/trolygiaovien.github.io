@@ -40,7 +40,7 @@
 
  /* ---------- chụp nội dung bài (giữ đáp án đã khoá) ---------- */
  function chup(el){const c=el.cloneNode(true);const goc=el.querySelectorAll('.da-khoa');const ban=c.querySelectorAll('.da-khoa');ban.forEach((x,i)=>{const g=goc[i]&&goc[i]._goc;if(g)x.replaceWith(g.cloneNode(true));else x.remove()});
-  c.querySelectorAll('.bv-wm,.bv-che,#gio-nut,script').forEach(x=>x.remove());return c.innerHTML}
+  c.querySelectorAll('.bv-wm,.bv-che,#gio-nut,script,.gio-kp,[data-gio-kp]').forEach(x=>x.remove());return c.innerHTML}
  const chu=el=>(el.textContent||'').replace(/\s+/g,' ').trim();
  function tieuDe(el,k){const tab=k[2],pre=k[3];const h=el.querySelector('h1,h2,h3');let t=h?chu(h):'';const l=($('#'+pre+'-lop')||{}).value||'',m=($('#'+pre+'-mon')||{}).value||'';
   if(k[1]==='khbd'){const b=(($('#k-bai')||{}).value||'').trim();t=(el.querySelector('.ktu-khoi')?'KHBD theo tuần':'Kế hoạch bài dạy')+(b&&!el.querySelector('.ktu-khoi')?' – '+b:'')}
@@ -49,8 +49,9 @@
  const bam=s=>{let h=0;for(let i=0;i<s.length;i+=7)h=(h*31+s.charCodeAt(i))|0;return h+':'+s.length};
  const _cuoi={},_lsCuoi={};
  async function luuBai(nhom,k,el,ten2,html0){const html=html0||chup(el);const tt=tieuDe(el,k);let id=(nhom==='ls'?'ls':nhom==='sua'?'sua':'g')+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const hh=bam(html);if(nhom==='ls'){try{const cu=(await dbTatCa('bai')).find(x=>x.acc===acc()&&x.nhom==='ls'&&x.h===hh);if(cu)return cu}catch(e){}}
   if(nhom==='ls'){const c=_lsCuoi[k[0]];if(c&&c.ten===tt.ten&&Date.now()-c.luc<120000)id=c.id;_lsCuoi[k[0]]={id,ten:tt.ten,luc:Date.now()}}  /* chỉnh liền tay cùng một bài → ghi đè, không sinh nhiều bản */
-  const n=await nen(html);const bai={k:acc()+'|'+id,acc:acc(),id,nhom,loai:k[1],ten:ten2||tt.ten,lop:tt.lop,mon:tt.mon,luc:Date.now(),kich:n.length,nen:n};
+  const n=await nen(html);const bai={k:acc()+'|'+id,acc:acc(),h:hh,id,nhom,loai:k[1],ten:ten2||tt.ten,lop:tt.lop,mon:tt.mon,luc:Date.now(),kich:n.length,nen:n};
   try{await dbGhi('bai',bai)}catch(e){}
   if(nhom==='ls')try{const ds=(await dbTatCa('bai')).filter(x=>x.acc===acc()&&x.nhom==='ls').sort((a,b)=>b.luc-a.luc);for(const x of ds.slice(200))await dbXoa('bai',x.k)}catch(e){}
   may('/gio/luu',{id,nhom,loai:bai.loai,ten:bai.ten,lop:bai.lop,mon:bai.mon,luc:bai.luc,nen:n}).then(j=>{if(j&&!j.ok&&nhom!=='ls')thongBao('⚠️ '+(j.nd||'Chưa lưu được lên máy chủ – bài vẫn được giữ trên máy này.'))});
@@ -61,7 +62,7 @@
  /* ---------- theo dõi các khung chứa bài ---------- */
  let _khoiPhuc=false;
  function theoDoi(){KHUNG.forEach(k=>{const el=document.getElementById(k[0]);if(!el||el._gio)return;el._gio=1;let t=null;
-  new MutationObserver(()=>{if(_khoiPhuc)return;clearTimeout(t);t=setTimeout(async()=>{if(!coNoiDung(el,k))return;if(el.querySelector('[data-gio-kp]'))return;const html=chup(el);const h=bam(html);if(_cuoi[k[0]]===h)return;_cuoi[k[0]]=h;
+  new MutationObserver(()=>{if(_khoiPhuc)return;const bn=document.getElementById('gio-kp-'+k[0]);if(bn&&!el._kpVua)bn.remove();el._kpVua=0;clearTimeout(t);t=setTimeout(async()=>{if(!coNoiDung(el,k))return;const html=chup(el);const h=bam(html);if(_cuoi[k[0]]===h)return;_cuoi[k[0]]=h;
    luuPhien(k[0],html);if(LS_TU_DONG.has(k[0]))luuBai('ls',k,el,null,html)},1800)}).observe(el,{childList:true,subtree:k[0]==='lt-quiz'})})}
 
  /* ---------- giữ lựa chọn (lớp, môn, bài, chủ đề…) của từng mục ---------- */
@@ -83,8 +84,9 @@
   for(const tab of SEC){const sec=document.getElementById('t-'+tab);if(!sec)continue;let o=null;try{o=JSON.parse(localStorage.getItem('tlgv_'+khoaF(tab))||'null')}catch(e){}if(o)try{await traForm(sec,o)}catch(e){}}
   /* bài đang xem */
   for(const k of KHUNG){const el=document.getElementById(k[0]);if(!el||k[0]==='lt-quiz')continue;if(coNoiDung(el,k))continue;let p=null;try{p=await dbDoc('phien',acc()+'|'+k[0])}catch(e){}if(!p||!p.html||Date.now()-p.luc>7*864e5)continue;
-   _cuoi[k[0]]=bam(p.html);el.innerHTML=`<div class="noprint" data-gio-kp style="margin:0 0 8px;padding:6px 10px;border:1px dashed #90caf9;border-radius:8px;background:#f5f9ff;font-size:13px">↺ Đã giữ lại bài thầy/cô (em) đang xem lúc ${gio(p.luc)}. Bấm Tạo/Soạn để làm bài mới · <a href="#" data-gio-mo>Mở Giỏ bài</a></div>`+p.html;
-   setTimeout(()=>{const b=el.querySelector('[data-gio-kp]');if(b)b.removeAttribute('data-gio-kp')},2500)}}
+   _cuoi[k[0]]=bam(p.html);el._kpVua=1;el.innerHTML=p.html;
+   const bn=document.createElement('div');bn.id='gio-kp-'+k[0];bn.className='noprint gio-kp';bn.style.cssText='margin:0 0 8px;padding:6px 10px;border:1px dashed #90caf9;border-radius:8px;background:#f5f9ff;font-size:13px';
+   bn.innerHTML=`↺ Đã giữ lại bài đang xem lúc ${gio(p.luc)}. Bấm Tạo/Soạn để làm bài mới · <a href="#" data-gio-mo>Mở Giỏ bài</a>`;el.parentNode.insertBefore(bn,el)}}
   finally{setTimeout(()=>_khoiPhuc=false,2200)}}
 
  /* ---------- nút nổi "Thêm vào giỏ" ---------- */
@@ -118,11 +120,13 @@
   $('#gio-tim').oninput=ve;$('#gio-loai').onchange=ve;
   sec.addEventListener('click',e=>{const x=e.target.closest('[data-hd]');if(!x)return;hanhDong(x.dataset.hd,x.dataset.id)});
   try{if(store.get('tab')==='gio')setTimeout(()=>b.click(),400)}catch(e){}}
- async function tai(){document.querySelectorAll('#gio-gt [data-g]').forEach(x=>x.classList.toggle('on',x.dataset.g===TAB));const st=$('#gio-st');st.textContent='Đang tải…';DS=[];
+ async function tai(){if(!laGV()&&(TAB==='sua'||TAB==='truong'))TAB='gio';document.querySelectorAll('#gio-gt [data-g=sua],#gio-gt [data-g=truong]').forEach(x=>x.style.display=laGV()?'':'none');   /* phụ huynh/học sinh: chỉ xem lại và in */
+  document.querySelectorAll('#gio-gt [data-g]').forEach(x=>x.classList.toggle('on',x.dataset.g===TAB));const st=$('#gio-st');st.textContent='Đang tải…';DS=[];
   if(TAB==='truong'){if(!laGV()){st.textContent='Kho chung của trường dành cho giáo viên đã vào trường (mục Trường của tôi).';$('#gio-ds').innerHTML='';return}
    const j=await may('/gio/truong/ds',{phien:phien()});if(!j||!j.ok){st.textContent='⚠️ '+((j&&j.nd)||'Cần đăng nhập để xem kho trường.');$('#gio-ds').innerHTML='';return}
    DS=(j.ds||[]).map(x=>Object.assign(x,{nhom:'truong'}));st.textContent=`Kho chung trường ${j.ma}: ${DS.length} bài do giáo viên trong trường chia sẻ.`;ve();return}
-  let loc=[];try{loc=(await dbTatCa('bai')).filter(x=>x.acc===acc()&&x.nhom===TAB)}catch(e){}
+  let loc=[];try{const all=await dbTatCa('bai');if(acc()!=='khach')for(const x of all.filter(y=>y.acc==='khach')){const y=Object.assign({},x,{acc:acc(),k:acc()+'|'+x.id});await dbGhi('bai',y);await dbXoa('bai',x.k);if(y.nhom!=='ls'||true)may('/gio/luu',{id:y.id,nhom:y.nhom,loai:y.loai,ten:y.ten,lop:y.lop,mon:y.mon,luc:y.luc,nen:y.nen,goc:y.goc||''})}
+   loc=(await dbTatCa('bai')).filter(x=>x.acc===acc()&&x.nhom===TAB)}catch(e){}
   const j=await may('/gio/ds',{nhom:TAB});const map={};loc.forEach(x=>map[x.id]=Object.assign({},x,{nen:undefined,_may:false}));
   if(j&&j.ok)(j.ds||[]).forEach(x=>{map[x.id]=Object.assign(map[x.id]||{},x,{_may:true})});
   DS=Object.values(map).sort((a,b)=>b.luc-a.luc);st.textContent=(TAB==='ls'?'Các bài đã tạo gần đây (tự lưu, tối đa 200 bài). ':TAB==='sua'?'Bản sửa riêng của thầy/cô – không làm thay đổi bài soạn gốc của hệ thống. ':'')+`${DS.length} bài.`+(tok()?'':' (Chưa đăng nhập: bài chỉ lưu trên máy này.)');ve()}
@@ -152,7 +156,7 @@
  function moModal(x,html,sua){const cu=$('#gio-modal');if(cu)cu.remove();const m=document.createElement('div');m.id='gio-modal';
   const L=LOAI[x.loai]||LOAI.khac;
   m.innerHTML=`<div><div class="tb"><b>${L[0]} ${E(x.ten)}${sua?' – <span style="color:#ef6c00">đang sửa bản riêng</span>':''}</b>
-   ${sua?`<button class="btn sec" data-m="b"><b>B</b></button><button class="btn sec" data-m="i"><i>I</i></button><button class="btn sec" data-m="u"><u>U</u></button><button class="btn sec" data-m="giua">≡ Giữa</button><button class="btn sec" data-m="hoan">↶</button><label class="btn sec" style="cursor:pointer;margin:0">🖼 Chèn ảnh<input type="file" accept="image/*" multiple hidden data-m="anh"></label><button class="btn" data-m="luu">💾 Lưu bản riêng</button>`:`<button class="btn sec" data-m="word">⬇ Word</button><button class="btn sec" data-m="in">🖨 In</button>`}
+   ${sua?`<button class="btn sec" data-m="b"><b>B</b></button><button class="btn sec" data-m="i"><i>I</i></button><button class="btn sec" data-m="u"><u>U</u></button><button class="btn sec" data-m="giua">≡ Giữa</button><button class="btn sec" data-m="hoan">↶</button><label class="btn sec" style="cursor:pointer;margin:0">🖼 Chèn ảnh<input type="file" accept="image/*" multiple hidden data-m="anh"></label><button class="btn" data-m="luu">💾 Lưu bản riêng</button>`:`${laGV()?'<button class="btn sec" data-m="word">⬇ Word</button>':''}<button class="btn sec" data-m="in">🖨 In</button>`}
    <button class="btn sec" data-m="dong" style="color:#c62828">✕ Đóng</button></div>
    ${sua?'<div class="note" style="padding:4px 12px;background:#fff8e1">✏️ Đây là BẢN RIÊNG của thầy/cô – sửa trực tiếp nội dung, chèn ảnh (có thể dán ảnh bằng Ctrl+V). Bài soạn gốc của hệ thống không bị thay đổi.</div>':''}
    <div class="nd sheet-gio"${sua?' contenteditable="true"':''}></div></div>`;
@@ -166,8 +170,10 @@
    if(k==='b'||k==='i'||k==='u'){document.execCommand({b:'bold',i:'italic',u:'underline'}[k]);return}
    if(k==='giua'){document.execCommand('justifyCenter');return}if(k==='hoan'){document.execCommand('undo');return}
    if((k==='word'||k==='in')&&typeof ccSk==='function'&&!(await ccSk('xuat',x.mon,x.lop,x.ten)))return;
-   if(k==='word'){if(typeof taiWord==='function')taiWord(nd,x.ten.slice(0,60));return}
-   if(k==='in'){const w=window.open('','_blank');if(!w)return;w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>'+E(x.ten)+'</title></head><body>'+nd.innerHTML+'</body></html>');w.document.close();setTimeout(()=>w.print(),400);return}
+   const sach=()=>{const c=nd.cloneNode(true);c.querySelectorAll('.noprint,.gio-kp,[data-gio-kp],.da-khoa,.bv-wm,.bv-che,button,[data-th-goc]').forEach(z=>z.remove());
+     c.querySelectorAll('.note').forEach(z=>{if(!z.closest('.sheet,.pb,table,ol,ul,li'))z.remove()});return c};   /* in / Word: bỏ mọi ghi chú, thông báo, nút bấm */
+   if(k==='word'){if(typeof taiWord==='function')taiWord(sach(),x.ten.slice(0,60));return}
+   if(k==='in'){const w=window.open('','_blank');if(!w)return;w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>'+E(x.ten)+'</title>'+[...document.querySelectorAll('style')].map(z=>z.outerHTML).join('')+'<style>body{background:#fff;padding:0 8mm}</style></head><body>'+sach().innerHTML+'</body></html>');w.document.close();setTimeout(()=>w.print(),400);return}
    if(k==='luu'){const c=nd.cloneNode(true);c.querySelectorAll('.da-khoa').forEach((z,i)=>{const g=nd.querySelectorAll('.da-khoa')[i];if(g&&g._goc)z.replaceWith(g._goc.cloneNode(true))});const html2=c.innerHTML;const n=await nen(html2);
     const id=x.nhom==='sua'?x.id:'sua_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const ten=x.nhom==='sua'?x.ten:(x.ten.replace(/^\(Bản sửa\)\s*/,'')+'').replace(/^/,'(Bản sửa) ');
     const bai={k:acc()+'|'+id,acc:acc(),id,nhom:'sua',loai:x.loai,ten,lop:x.lop,mon:x.mon,luc:Date.now(),kich:n.length,nen:n,goc:x.goc||x.id};try{await dbGhi('bai',bai)}catch(_){}
