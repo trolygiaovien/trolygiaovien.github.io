@@ -40,11 +40,14 @@
  /* Chặn nút bắt đầu khi kho (môn,lớp) chưa đầy đủ: tải xong rồi mới bấm tiếp */
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!GATE[b.id]||b._khoOK)return;const px=GATE[b.id];const L=el(px+'-lop'),M=el(px+'-mon');if(!L||!M)return;const lop=L.value,mon=M.value;
   if(khoCo(mon,lop)||!URL_KHO)return;e.preventDefault();e.stopImmediatePropagation();nhac('Đang tải kho câu hỏi '+mon+' lớp '+lop+'…');
-  khoDamBao(mon,lop).then(ok=>{if(!ok)nhac(window.KHO_LY_DO||'Đang dùng kho mẫu.',true);if(ok)veLai(px);b._khoOK=true;try{b.click()}finally{b._khoOK=false}})},true);
+  khoDamBao(mon,lop).then(ok=>{if(!ok)nhac(window.KHO_LY_DO||'Đang dùng kho mẫu.',true);return Promise.resolve(ok?veLai(px):0).catch(()=>0)}).then(()=>{b._khoOK=true;try{b.click()}finally{b._khoOK=false}})},true);
  /* Vẽ lại danh sách chủ đề sau khi kho tải xong nhưng GIỮ NGUYÊN lựa chọn của giáo viên (bài SGK, nội dung đã tích) */
  function veLai(px){const box=el(px+'-skills');const giu=box?[...box.querySelectorAll('input:checked')].map(i=>i.value):[];const bai=el(px+'-bai')?el(px+'-bai').value:'';
+  /* v15.9.154: giữ TOÀN BỘ lựa chọn của mục (bài SGK, kiểu bài, mẫu, số câu…) – trước đây ở Soạn bài phải chọn lại bài lần 2 */
+  const L=el(px+'-lop'),sec=L&&L.closest('section'),F=window.TLGV_FORM,snap=(sec&&F)?F.chup(sec):null;
   try{el(px+'-mon').dispatchEvent(new Event('change'))}catch(_){}
-  try{if(bai&&el(px+'-bai')&&[...el(px+'-bai').options].some(o=>o.value===bai)){el(px+'-bai').value=bai;if(typeof applyBai==='function')applyBai(px)}
+  if(snap){try{return F.tra(sec,snap)}catch(_){}return}
+  try{const sb=el(px+'-bai');if(bai&&sb&&sb.options&&[...sb.options].some(o=>o.value===bai)){sb.value=bai;if(typeof applyBai==='function')applyBai(px)}
    else if(box&&giu.length){box.querySelectorAll('input').forEach(i=>{if(giu.includes(i.value))i.checked=true});box.dispatchEvent(new Event('change',{bubbles:true}))}}catch(_){}}
  /* Tải trước khi đổi Lớp/Môn ở các mục, và khi tải xong thì vẽ lại danh sách chủ đề của mục đó */
  Object.values(GATE).forEach(px=>{['-lop','-mon'].forEach(sf=>{const s=el(px+sf);if(!s)return;s.addEventListener('change',()=>{const lop=el(px+'-lop').value,mon=el(px+'-mon').value;if(khoCo(mon,lop)||!URL_KHO||!laDangNhap())return;khoDamBao(mon,lop).then(ok=>{if(ok&&el(px+'-mon').value===mon&&el(px+'-lop').value===lop)veLai(px)})})})});
