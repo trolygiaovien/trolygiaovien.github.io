@@ -165,6 +165,7 @@
   const L=LOAI[x.loai]||LOAI.khac;
   m.innerHTML=`<div><div class="tb"><b>${L[0]} ${E(x.ten)}${sua?' – <span style="color:#ef6c00">đang sửa bản riêng</span>':''}</b>
    ${sua?`<button class="btn sec" data-m="b"><b>B</b></button><button class="btn sec" data-m="i"><i>I</i></button><button class="btn sec" data-m="u"><u>U</u></button><button class="btn sec" data-m="giua">≡ Giữa</button><button class="btn sec" data-m="hoan">↶</button><label class="btn sec" style="cursor:pointer;margin:0">🖼 Chèn ảnh<input type="file" accept="image/*" multiple hidden data-m="anh"></label><button class="btn" data-m="luu">💾 Lưu bản riêng</button>`:`${laGV()?'<button class="btn sec" data-m="word">⬇ Word</button>':''}<button class="btn sec" data-m="in">🖨 In</button>`}
+   ${(window.TLGV_SGK&&TLGV_SGK.duoc()&&x.lop&&x.mon&&TLGV_SGK.ds(x.lop,x.mon).length)?TLGV_SGK.ds(x.lop,x.mon).map((y,i)=>`<button class="btn sec" data-sgkpdf data-l="${+x.lop}" data-m="${E(x.mon)}" data-i="${i}">📖 SGK${y[0]?' '+E(y[0]):''}</button>`).join(''):''}
    <button class="btn sec" data-m="dong" style="color:#c62828">✕ Đóng</button></div>
    ${sua?'<div class="note" style="padding:4px 12px;background:#fff8e1">✏️ Đây là BẢN RIÊNG của thầy/cô – sửa trực tiếp nội dung, chèn ảnh (có thể dán ảnh bằng Ctrl+V). Bài soạn gốc của hệ thống không bị thay đổi.</div>':''}
    <div class="nd sheet-gio"${sua?' contenteditable="true"':''}></div></div>`;
