@@ -26,7 +26,7 @@
   if($('#t-hl'))return;
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const nb=$('#nav button[data-t="sgk"]')||$('#nav button[data-t="ct"]');if(!nb)return;
-  const b=document.createElement('button');b.dataset.t='hl';b.textContent='📚 Học liệu số';nb.parentNode.insertBefore(b,nb);
+  const b=document.createElement('button');b.dataset.t='hl';b.textContent='📚 Học liệu số';nb.parentNode.insertBefore(b,nb);try{window.navXep&&setTimeout(()=>navXep(),0)}catch(_){}
   const sgk=$('#t-sgk');const sec=document.createElement('section');sec.id='t-hl';sec.className='hide';
   sec.innerHTML=`<div class="card"><h2>📚 Học liệu số</h2>
    <p class="note">Toàn bộ tài nguyên số của hệ thống, sắp theo <b>Lớp · Môn · Bài</b> và theo <b>4 mục đích sử dụng</b>: học đúng chuẩn kiến thức, luyện tập & kiểm tra, hỗ trợ giảng dạy & kèm con, bổ trợ & mở rộng. Chọn bài để có ngay <b>bộ học liệu của bài</b> (slide, giáo án điện tử, thẻ kiến thức, mô phỏng, luyện tập).</p>

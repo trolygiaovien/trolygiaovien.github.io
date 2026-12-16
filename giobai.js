@@ -111,7 +111,7 @@
  /* ---------- mục Giỏ bài ---------- */
  let TAB='gio',DS=[];
  function dung(){const nb=$('#nav button[data-t="pbt"]');if(!nb||$('#nav button[data-t="gio"]'))return;
-  const b=document.createElement('button');b.dataset.t='gio';b.textContent='🧺 Giỏ bài của tôi';nb.parentNode.insertBefore(b,nb);
+  const b=document.createElement('button');b.dataset.t='gio';b.textContent='🧺 Giỏ bài của tôi';nb.parentNode.insertBefore(b,nb);try{window.navXep&&setTimeout(()=>navXep(),0)}catch(_){}
   const sec=document.createElement('section');sec.id='t-gio';sec.className='hide';const ref=$('#t-pbt');(ref&&ref.parentNode?ref.parentNode:$('main')).insertBefore(sec,ref||null);
   sec.innerHTML=`<style>#t-gio .gt{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}#t-gio .gt button{border:1px solid #cfe0f5;background:#f5f9ff;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}#t-gio .gt button.on{background:#1565c0;color:#fff;border-color:#1565c0}
    #t-gio .the{border:1px solid #e1e8f0;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#t-gio .the .tt{flex:1;min-width:220px}#t-gio .the .tt small{color:#607d8b;display:block;margin-top:2px}#t-gio .the button{padding:5px 10px;font-size:13px}
