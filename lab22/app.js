@@ -78,17 +78,17 @@ const say19=new Audio();
 function reset19(){say19.pause();el('try19').hidden=!lesson.future;el('say19').hidden=!lesson.id.match(/^lab19_(09[1-9]|100)$/);el('reply19').replaceChildren()}
 function setup14(){
  reset19();init20();refresh21(true);el('modes22').hidden=!lesson.compare22;el('graph22').checked=false;el('table22').checked=false;el('data22').hidden=true;
- el('steps18').hidden=!/^lab(?:1[89]|2[012])_/.test(lesson.id);
+ el('steps18').hidden=!/^lab(?:1[89]|2[0123])_/.test(lesson.id);
  running=paused=false;first=[];snap=[];phase=0;prediction='';
  el('predict14').value='';el('result14').replaceChildren();el('obs14').replaceChildren();
  const list=candidates(),menu=el('field14');menu.replaceChildren();
  for(const [id,name] of list)menu.add(new Option(id==='closed'?'Công tắc':name.split('|')[0],id));
- menu.value=/^lab(?:1[89]|2[012])_/.test(lesson.id)?'a':preferred[lesson.id]||list.find(f=>f[0]==='yaw')?.[0]||list[0][0];
+ menu.value=/^lab(?:1[89]|2[0123])_/.test(lesson.id)?'a':preferred[lesson.id]||list.find(f=>f[0]==='yaw')?.[0]||list[0][0];
  if(menu.selectedIndex<0)menu.selectedIndex=0;
  field=list[menu.selectedIndex];statusRun();el('guide14').textContent='Dự đoán trước khi chạy. Có thể kéo thanh trượt để tự điều khiển.';
 }
 function end14(){
- if(/^lab(?:1[89]|2[012])_/.test(lesson.id)&&field[0]==='a')return field[3];
+ if(/^lab(?:1[89]|2[0123])_/.test(lesson.id)&&field[0]==='a')return field[3];
  if(field[0]==='a'&&/^lab17_06[1-9]$|^lab17_070$/.test(lesson.id))return 10;
  if(field[0]==='a'&&['spinEarth','meridian','latitudeArc','orbitSat','planetYear','minuteSweep','wheelTurns','forest16','pond16','reserve16','habitat16','flock16','waterPlant16','cleanup16','oscX16','oscV16','oscA16','oscK16','oscP16','cycleCount16'].includes(lesson.id))return 10;
  const [id,n,lo,hi]=field;
@@ -109,7 +109,7 @@ function advance14(dt){
  const i=(Number(startValue)+Math.floor(phase/3000))%choices.length;
  v=typeof lo==='boolean'?Boolean(i):i
  }else if(end14()!=null){
- v=Math.min(end14(),startValue+Math.floor(phase*Math.max(1,end14()-lo)/(/^lab(?:1[89]|2[012])_/.test(lesson.id)?Math.min(20000,Math.max(3000,(end14()-lo)*1250)):10000)));
+ v=Math.min(end14(),startValue+Math.floor(phase*Math.max(1,end14()-lo)/(/^lab(?:1[89]|2[0123])_/.test(lesson.id)?Math.min(20000,Math.max(3000,(end14()-lo)*1250)):10000)));
  if(v===end14())halt14(false)
  }else if(id==='yaw')v=Math.floor((startValue+phase*360/24000)%360);
  else{
@@ -205,7 +205,7 @@ function openLesson(l){
  controls();setup14();quiz();report('opened');
 }
 function draw(){
- ctx.clearRect(0,0,900,590);show20();refresh21();let metrics=lesson.draw(s,elapsed);show22();if(lesson.future){el('try19').disabled=s.a>=lesson.fields[0][3];say19.pause();el('reply19').replaceChildren()}if(/^lab(?:1[89]|2[012])_/.test(lesson.id)){el('prev18').disabled=s.a<=lesson.fields[0][2];el('next18').disabled=s.a>=lesson.fields[0][3]}
+ ctx.clearRect(0,0,900,590);show20();refresh21();let metrics=lesson.draw(s,elapsed);show22();if(lesson.future){el('try19').disabled=s.a>=lesson.fields[0][3];say19.pause();el('reply19').replaceChildren()}if(/^lab(?:1[89]|2[0123])_/.test(lesson.id)){el('prev18').disabled=s.a<=lesson.fields[0][2];el('next18').disabled=s.a>=lesson.fields[0][3]}
  let html=metrics.map(v=>'<span>'+v+'</span>').join('');
  if(el('metrics').innerHTML!==html){el('metrics').innerHTML=html;canvas.setAttribute('aria-label',lesson.title+'. '+metrics.join('. '))}
 }
@@ -412,7 +412,7 @@ canvas.before(box);
 const finishVoice=new Audio();
 const endBtn=button(el('result14').parentNode,'▶ Nghe kết luận',()=>{stop();finishVoice.playbackRate=+el('ratevi').value;finishVoice.currentTime=0;finishVoice.play().catch(()=>state.textContent='Kiểm tra thư mục audio.')});
 endBtn.hidden=true;endBtn.id='end15';
-window.addEventListener('lab-event',e=>{if(e.detail.type==='finished'&&lesson.hasEnd){endBtn.hidden=false;finishVoice.src='audio/'+lesson.id+'_end.wav'}});
+window.addEventListener('lab-event',e=>{if(e.detail.type==='finished'&&lesson.hasEnd){endBtn.hidden=false;finishVoice.src='audio/'+lesson.id+'_end.mp3'}});
 function stopEnd(){finishVoice.pause();endBtn.hidden=true}
 el('next').addEventListener('click',stopEnd);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)finishVoice.pause()});
@@ -440,6 +440,12 @@ for(let id of ['stopvi','readvi','end15'])el(id).addEventListener('click',()=>sa
 document.addEventListener('visibilitychange',()=>{if(document.hidden)say19.pause()});
 
 function show22(){
+let panel=el('goal23');panel.hidden=!lesson.target;
+if(lesson.target){
+ let m=lesson.target,[x,y,u]=lesson.words20[s.a-1][2];
+ panel.innerHTML='<b>Mục tiêu · '+m+' '+u+'</b>　Lượt '+s.a+' / 6<div>'+[x,y].map((v,k)=>'<span><strong>'+(k?'B':'A')+'</strong> · '+(v>=m?'Đạt từ lượt '+lesson.hits[k]:'Còn thiếu '+(m-v)+' '+u)+'<progress aria-label="Tiến độ '+(k?'B':'A')+'" value="'+Math.min(m,v)+'" max="'+m+'"></progress></span>').join('')+'</div>'
+}
+
  let table=el('data22');
  table.hidden=!(lesson.compare22&&el('table22').checked);
  if(table.hidden)return;

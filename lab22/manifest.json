@@ -6766,5 +6766,805 @@
     "subject": "TOÁN VÀ KHOA HỌC · LỚP 5",
     "goal": "A dành mười phút mỗi tuần. B dành mười lăm phút tuần lẻ và năm phút tuần chẵn.",
     "caption": "Số liệu và giá tiền giả định. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_001",
+    "name": "Hứng mưa mái hiên",
+    "title": "Hứng mưa mái hiên",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 3 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 2, 2, 2, 2, 2. B thêm 3, 3, 3, 3, 3, 3. Bên nào đạt ít nhất 6 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_002",
+    "name": "Bể tưới rau",
+    "title": "Bể tưới rau",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 4, 5, 6, 7, 8. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 10 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_003",
+    "name": "Bồn rửa sân",
+    "title": "Bồn rửa sân",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 4 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 7, 7, 0, 0, 7, 7. B thêm 4, 4, 4, 4, 4, 4. Bên nào đạt ít nhất 18 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_004",
+    "name": "Nước cho vườn ươm",
+    "title": "Nước cho vườn ươm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 6, 5, 6, 5, 6. B thêm 6, 5, 6, 5, 6, 5. Bên nào đạt ít nhất 22 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_005",
+    "name": "Bình tưới lan",
+    "title": "Bình tưới lan",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 12, 0, 12, 0, 12, 0. B thêm 6, 6, 6, 6, 6, 6. Bên nào đạt ít nhất 18 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_006",
+    "name": "Trữ nước nhà kính",
+    "title": "Trữ nước nhà kính",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 2, 2, 2. B thêm 2, 2, 2, 5, 5, 5. Bên nào đạt ít nhất 17 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_007",
+    "name": "Cấp nước hồ nhỏ",
+    "title": "Cấp nước hồ nhỏ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 3, 3, 3, 3, 3. B thêm 0, 0, 4, 4, 4, 4. Bên nào đạt ít nhất 4 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_008",
+    "name": "Bồn trên sân thượng",
+    "title": "Bồn trên sân thượng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 6, 6, 6, 6. B thêm 4, 4, 4, 12, 12, 12. Bên nào đạt ít nhất 12 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_009",
+    "name": "Thu nước ngưng",
+    "title": "Thu nước ngưng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 8, 8, 5, 5, 1, 1. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 10 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_010",
+    "name": "Bể dự phòng",
+    "title": "Bể dự phòng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 6 lít, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 7, 7, 6, 6. B thêm 7, 6, 6, 6, 7, 7. Bên nào đạt ít nhất 25 lít trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_011",
+    "name": "Xe dò đường",
+    "title": "Xe dò đường",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 6 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 5, 5, 5. B thêm 7, 7, 7, 7, 7, 7. Bên nào đạt ít nhất 16 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_012",
+    "name": "Xe qua vườn",
+    "title": "Xe qua vườn",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 7, 8, 9, 10, 11. B thêm 9, 9, 9, 9, 9, 9. Bên nào đạt ít nhất 21 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_013",
+    "name": "Xe chở sách",
+    "title": "Xe chở sách",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 2 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 3, 0, 0, 3, 3. B thêm 2, 2, 2, 2, 2, 2. Bên nào đạt ít nhất 11 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_014",
+    "name": "Xe trên cầu",
+    "title": "Xe trên cầu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 5, 3, 5, 3, 5. B thêm 5, 3, 5, 3, 5, 3. Bên nào đạt ít nhất 19 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_015",
+    "name": "Xe quét sân",
+    "title": "Xe quét sân",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 8, 0, 8, 0, 8, 0. B thêm 4, 4, 4, 4, 4, 4. Bên nào đạt ít nhất 16 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_016",
+    "name": "Xe trong nhà kho",
+    "title": "Xe trong nhà kho",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 6, 5, 5, 5. B thêm 5, 5, 5, 6, 6, 6. Bên nào đạt ít nhất 27 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_017",
+    "name": "Xe kiểm tra đường ray",
+    "title": "Xe kiểm tra đường ray",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 6, 6, 6, 6. B thêm 0, 0, 8, 8, 8, 8. Bên nào đạt ít nhất 12 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_018",
+    "name": "Xe giao thư",
+    "title": "Xe giao thư",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 5, 5, 5. B thêm 2, 2, 2, 10, 10, 10. Bên nào đạt ít nhất 10 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_019",
+    "name": "Xe trên đường dốc",
+    "title": "Xe trên đường dốc",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 3, 3, 1, 1. B thêm 3, 3, 3, 3, 3, 3. Bên nào đạt ít nhất 9 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_020",
+    "name": "Xe qua cổng trường",
+    "title": "Xe qua cổng trường",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 4 mét, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 6, 6, 4, 4. B thêm 6, 4, 4, 4, 6, 6. Bên nào đạt ít nhất 24 mét trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_021",
+    "name": "Quỹ sách cũ",
+    "title": "Quỹ sách cũ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 9 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 3, 3, 3, 3, 3. B thêm 6, 6, 6, 6, 6, 6. Bên nào đạt ít nhất 21 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_022",
+    "name": "Quỹ trồng cây",
+    "title": "Quỹ trồng cây",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 5, 6, 7, 8, 9. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 20 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_023",
+    "name": "Quỹ hội chợ",
+    "title": "Quỹ hội chợ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 5 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 7, 7, 0, 0, 7, 7. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 26 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_024",
+    "name": "Quỹ bóng đá",
+    "title": "Quỹ bóng đá",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 9, 6, 9, 6, 9. B thêm 9, 6, 9, 6, 9, 6. Bên nào đạt ít nhất 39 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_025",
+    "name": "Quỹ trang trí",
+    "title": "Quỹ trang trí",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 0, 4, 0, 4, 0. B thêm 2, 2, 2, 2, 2, 2. Bên nào đạt ít nhất 10 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_026",
+    "name": "Quỹ báo tường",
+    "title": "Quỹ báo tường",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 3, 3, 3. B thêm 3, 3, 3, 5, 5, 5. Bên nào đạt ít nhất 21 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_027",
+    "name": "Quỹ tham quan",
+    "title": "Quỹ tham quan",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 4, 4, 4, 4. B thêm 0, 0, 7, 7, 7, 7. Bên nào đạt ít nhất 8 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_028",
+    "name": "Quỹ sân khấu",
+    "title": "Quỹ sân khấu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 6, 6, 6, 6. B thêm 5, 5, 5, 12, 12, 12. Bên nào đạt ít nhất 15 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_029",
+    "name": "Quỹ hỗ trợ bạn",
+    "title": "Quỹ hỗ trợ bạn",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 8, 8, 6, 6, 1, 1. B thêm 6, 6, 6, 6, 6, 6. Bên nào đạt ít nhất 18 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_030",
+    "name": "Quỹ góc đọc",
+    "title": "Quỹ góc đọc",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 2 nghìn đồng, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 2, 5, 5, 2, 2. B thêm 5, 2, 2, 2, 5, 5. Bên nào đạt ít nhất 18 nghìn đồng trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_031",
+    "name": "Gửi đồ dùng học tập",
+    "title": "Gửi đồ dùng học tập",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 3 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 6, 6, 6, 6. B thêm 7, 7, 7, 7, 7, 7. Bên nào đạt ít nhất 27 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_032",
+    "name": "Chuyển sách vùng xa",
+    "title": "Chuyển sách vùng xa",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 3, 4, 5, 6, 7. B thêm 4, 4, 4, 4, 4, 4. Bên nào đạt ít nhất 14 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_033",
+    "name": "Kho đồ thủ công",
+    "title": "Kho đồ thủ công",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 3 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 0, 0, 6, 6. B thêm 3, 3, 3, 3, 3, 3. Bên nào đạt ít nhất 15 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_034",
+    "name": "Đóng gói bút chì",
+    "title": "Đóng gói bút chì",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 5, 4, 5, 4, 5. B thêm 5, 4, 5, 4, 5, 4. Bên nào đạt ít nhất 9 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_035",
+    "name": "Phân loại quà tặng",
+    "title": "Phân loại quà tặng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 10, 0, 10, 0, 10, 0. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 30 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_036",
+    "name": "Kho giấy màu",
+    "title": "Kho giấy màu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 9, 9, 9, 6, 6, 6. B thêm 6, 6, 6, 9, 9, 9. Bên nào đạt ít nhất 27 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_037",
+    "name": "Chuyến hàng đầu tuần",
+    "title": "Chuyến hàng đầu tuần",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 2, 2, 2, 2, 2. B thêm 0, 0, 3, 3, 3, 3. Bên nào đạt ít nhất 8 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_038",
+    "name": "Gửi bộ xếp hình",
+    "title": "Gửi bộ xếp hình",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 5, 5, 5. B thêm 3, 3, 3, 10, 10, 10. Bên nào đạt ít nhất 10 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_039",
+    "name": "Đóng hộp dụng cụ",
+    "title": "Đóng hộp dụng cụ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 7, 7, 4, 4, 1, 1. B thêm 4, 4, 4, 4, 4, 4. Bên nào đạt ít nhất 16 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_040",
+    "name": "Chuyển tranh triển lãm",
+    "title": "Chuyển tranh triển lãm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 5 kiện, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 6, 6, 5, 5. B thêm 6, 5, 5, 5, 6, 6. Bên nào đạt ít nhất 11 kiện trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_041",
+    "name": "Hàng cây ven hồ",
+    "title": "Hàng cây ven hồ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 6 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 4, 4, 4, 4. B thêm 6, 6, 6, 6, 6, 6. Bên nào đạt ít nhất 24 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_042",
+    "name": "Vườn bưởi",
+    "title": "Vườn bưởi",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 6, 7, 8, 9, 10. B thêm 8, 8, 8, 8, 8, 8. Bên nào đạt ít nhất 32 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_043",
+    "name": "Đồi thông",
+    "title": "Đồi thông",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 6 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 7, 7, 0, 0, 7, 7. B thêm 6, 6, 6, 6, 6, 6. Bên nào đạt ít nhất 20 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_044",
+    "name": "Vườn ổi",
+    "title": "Vườn ổi",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 4, 2, 4, 2, 4. B thêm 4, 2, 4, 2, 4, 2. Bên nào đạt ít nhất 8 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_045",
+    "name": "Sân trường xanh",
+    "title": "Sân trường xanh",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 0, 6, 0, 6, 0. B thêm 3, 3, 3, 3, 3, 3. Bên nào đạt ít nhất 9 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_046",
+    "name": "Vành đai chắn gió",
+    "title": "Vành đai chắn gió",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 4, 4, 4. B thêm 4, 4, 4, 5, 5, 5. Bên nào đạt ít nhất 10 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_047",
+    "name": "Vườn rau cải",
+    "title": "Vườn rau cải",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 5, 5, 5. B thêm 0, 0, 7, 7, 7, 7. Bên nào đạt ít nhất 15 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_048",
+    "name": "Luống hoa cúc",
+    "title": "Luống hoa cúc",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 9, 9, 9, 9, 9, 9. B thêm 6, 6, 6, 18, 18, 18. Bên nào đạt ít nhất 54 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_049",
+    "name": "Vườn cây bản địa",
+    "title": "Vườn cây bản địa",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 3, 2, 2, 1, 1. B thêm 2, 2, 2, 2, 2, 2. Bên nào đạt ít nhất 8 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_050",
+    "name": "Vườn dược liệu",
+    "title": "Vườn dược liệu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 3 cây, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 3, 5, 5, 3, 3. B thêm 5, 3, 3, 3, 5, 5. Bên nào đạt ít nhất 9 cây trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_051",
+    "name": "Tháp đôi lệch tầng",
+    "title": "Tháp đôi lệch tầng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 9 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 2, 2, 2, 2, 2. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 13 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_052",
+    "name": "Khán đài mini",
+    "title": "Khán đài mini",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 4, 5, 6, 7, 8. B thêm 4, 4, 4, 4, 4, 4. Bên nào đạt ít nhất 7 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_053",
+    "name": "Khối bậc sân trường",
+    "title": "Khối bậc sân trường",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 4 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 0, 0, 6, 6. B thêm 4, 4, 4, 4, 4, 4. Bên nào đạt ít nhất 22 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_054",
+    "name": "Trụ cổng hội trại",
+    "title": "Trụ cổng hội trại",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 8, 5, 8, 5, 8. B thêm 8, 5, 8, 5, 8, 5. Bên nào đạt ít nhất 21 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_055",
+    "name": "Mô hình nhà kho",
+    "title": "Mô hình nhà kho",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 12, 0, 12, 0, 12, 0. B thêm 6, 6, 6, 6, 6, 6. Bên nào đạt ít nhất 24 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_056",
+    "name": "Tòa nhà bên hồ",
+    "title": "Tòa nhà bên hồ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 4, 2, 2, 2. B thêm 2, 2, 2, 4, 4, 4. Bên nào đạt ít nhất 14 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_057",
+    "name": "Bệ trưng bày",
+    "title": "Bệ trưng bày",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 3, 3, 3, 3, 3. B thêm 0, 0, 6, 6, 6, 6. Bên nào đạt ít nhất 9 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_058",
+    "name": "Tường nhiều tầng",
+    "title": "Tường nhiều tầng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 5, 5, 5. B thêm 4, 4, 4, 10, 10, 10. Bên nào đạt ít nhất 22 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_059",
+    "name": "Cụm tháp sân chơi",
+    "title": "Cụm tháp sân chơi",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 7, 7, 5, 5, 1, 1. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 25 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_060",
+    "name": "Đài quan sát",
+    "title": "Đài quan sát",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 6 khối, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 9, 9, 6, 6. B thêm 9, 6, 6, 6, 9, 9. Bên nào đạt ít nhất 21 khối trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_061",
+    "name": "Pin mặt trời mái lớp",
+    "title": "Pin mặt trời mái lớp",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 3 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 5, 5, 5. B thêm 6, 6, 6, 6, 6, 6. Bên nào đạt ít nhất 30 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_062",
+    "name": "Tuabin gió nhỏ",
+    "title": "Tuabin gió nhỏ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 7, 8, 9, 10, 11. B thêm 8, 8, 8, 8, 8, 8. Bên nào đạt ít nhất 13 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_063",
+    "name": "Trạm sạc sân trường",
+    "title": "Trạm sạc sân trường",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 2 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 0, 0, 5, 5. B thêm 2, 2, 2, 2, 2, 2. Bên nào đạt ít nhất 12 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_064",
+    "name": "Mái che phát điện",
+    "title": "Mái che phát điện",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 4, 3, 4, 3, 4. B thêm 4, 3, 4, 3, 4, 3. Bên nào đạt ít nhất 14 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_065",
+    "name": "Tấm pin ban công",
+    "title": "Tấm pin ban công",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 8, 0, 8, 0, 8, 0. B thêm 4, 4, 4, 4, 4, 4. Bên nào đạt ít nhất 20 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_066",
+    "name": "Máy phát quay tay",
+    "title": "Máy phát quay tay",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 8, 8, 8, 5, 5, 5. B thêm 5, 5, 5, 8, 8, 8. Bên nào đạt ít nhất 23 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_067",
+    "name": "Trạm điện vườn ươm",
+    "title": "Trạm điện vườn ươm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 6, 6, 6, 6. B thêm 0, 0, 7, 7, 7, 7. Bên nào đạt ít nhất 7 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_068",
+    "name": "Pin mặt trời trên xe",
+    "title": "Pin mặt trời trên xe",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 4, 4, 4, 4. B thêm 2, 2, 2, 8, 8, 8. Bên nào đạt ít nhất 22 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_069",
+    "name": "Trạm điện ven hồ",
+    "title": "Trạm điện ven hồ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 3, 3, 1, 1. B thêm 3, 3, 3, 3, 3, 3. Bên nào đạt ít nhất 15 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_070",
+    "name": "Mô hình thủy điện",
+    "title": "Mô hình thủy điện",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 4 oát giờ, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 5, 5, 4, 4. B thêm 5, 4, 4, 4, 5, 5. Bên nào đạt ít nhất 17 oát giờ trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_071",
+    "name": "Tải ảnh lớp",
+    "title": "Tải ảnh lớp",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 6 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 3, 3, 3, 3, 3. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 12 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_072",
+    "name": "Tải truyện tranh",
+    "title": "Tải truyện tranh",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 5, 6, 7, 8, 9. B thêm 7, 7, 7, 7, 7, 7. Bên nào đạt ít nhất 9 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_073",
+    "name": "Sao lưu bài tập",
+    "title": "Sao lưu bài tập",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 5 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 0, 0, 6, 6. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 25 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_074",
+    "name": "Tải phim khoa học",
+    "title": "Tải phim khoa học",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 8, 6, 8, 6, 8. B thêm 8, 6, 8, 6, 8, 6. Bên nào đạt ít nhất 34 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_075",
+    "name": "Đồng bộ bản đồ",
+    "title": "Đồng bộ bản đồ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 0, 4, 0, 4, 0. B thêm 2, 2, 2, 2, 2, 2. Bên nào đạt ít nhất 12 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_076",
+    "name": "Gửi bản thu âm",
+    "title": "Gửi bản thu âm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 4, 3, 3, 3. B thêm 3, 3, 3, 4, 4, 4. Bên nào đạt ít nhất 13 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_077",
+    "name": "Tải thư viện số",
+    "title": "Tải thư viện số",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 4, 4, 4, 4. B thêm 0, 0, 6, 6, 6, 6. Bên nào đạt ít nhất 8 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_078",
+    "name": "Tải ảnh vệ tinh",
+    "title": "Tải ảnh vệ tinh",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 8, 8, 8, 8, 8, 8. B thêm 5, 5, 5, 16, 16, 16. Bên nào đạt ít nhất 40 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_079",
+    "name": "Gửi bài thuyết trình",
+    "title": "Gửi bài thuyết trình",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 7, 7, 6, 6, 1, 1. B thêm 6, 6, 6, 6, 6, 6. Bên nào đạt ít nhất 14 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_080",
+    "name": "Sao lưu video",
+    "title": "Sao lưu video",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 2 mê ga bai, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 2, 4, 4, 2, 2. B thêm 4, 2, 2, 2, 4, 4. Bên nào đạt ít nhất 8 mê ga bai trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_081",
+    "name": "Lát sân bóng",
+    "title": "Lát sân bóng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 9 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 6, 6, 6, 6. B thêm 9, 9, 9, 9, 9, 9. Bên nào đạt ít nhất 21 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_082",
+    "name": "Sơn tường lớp",
+    "title": "Sơn tường lớp",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 3, 4, 5, 6, 7. B thêm 3, 3, 3, 3, 3, 3. Bên nào đạt ít nhất 12 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_083",
+    "name": "Trải thảm thư viện",
+    "title": "Trải thảm thư viện",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 3 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 0, 0, 5, 5. B thêm 3, 3, 3, 3, 3, 3. Bên nào đạt ít nhất 9 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_084",
+    "name": "Lợp mái hiên",
+    "title": "Lợp mái hiên",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 7, 4, 7, 4, 7. B thêm 7, 4, 7, 4, 7, 4. Bên nào đạt ít nhất 29 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_085",
+    "name": "Phủ cỏ sân chơi",
+    "title": "Phủ cỏ sân chơi",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 10, 0, 10, 0, 10, 0. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 15 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_086",
+    "name": "Lát đường dạo",
+    "title": "Lát đường dạo",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 8, 8, 8, 6, 6, 6. B thêm 6, 6, 6, 8, 8, 8. Bên nào đạt ít nhất 30 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_087",
+    "name": "Sơn phông sân khấu",
+    "title": "Sơn phông sân khấu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 2, 2, 2, 2, 2. B thêm 0, 0, 5, 5, 5, 5. Bên nào đạt ít nhất 10 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_088",
+    "name": "Ốp gạch hành lang",
+    "title": "Ốp gạch hành lang",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 4, 4, 4, 4. B thêm 3, 3, 3, 8, 8, 8. Bên nào đạt ít nhất 8 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_089",
+    "name": "Trải bạt hội trại",
+    "title": "Trải bạt hội trại",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 6, 4, 4, 1, 1. B thêm 4, 4, 4, 4, 4, 4. Bên nào đạt ít nhất 12 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_090",
+    "name": "Quét sơn hàng rào",
+    "title": "Quét sơn hàng rào",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 5 mét vuông, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 8, 8, 5, 5. B thêm 8, 5, 5, 5, 8, 8. Bên nào đạt ít nhất 36 mét vuông trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_091",
+    "name": "Luyện đọc diễn cảm",
+    "title": "Luyện đọc diễn cảm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 3 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 4, 4, 4, 4, 4, 4. B thêm 5, 5, 5, 5, 5, 5. Bên nào đạt ít nhất 15 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_092",
+    "name": "Tập nhảy dây",
+    "title": "Tập nhảy dây",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 6, 7, 8, 9, 10. B thêm 7, 7, 7, 7, 7, 7. Bên nào đạt ít nhất 21 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_093",
+    "name": "Luyện viết chữ",
+    "title": "Luyện viết chữ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 6 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 9, 9, 0, 0, 9, 9. B thêm 6, 6, 6, 6, 6, 6. Bên nào đạt ít nhất 33 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_094",
+    "name": "Tập sáo trúc",
+    "title": "Tập sáo trúc",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 2, 3, 2, 3, 2, 3. B thêm 3, 2, 3, 2, 3, 2. Bên nào đạt ít nhất 5 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_095",
+    "name": "Luyện nghe hội thoại",
+    "title": "Luyện nghe hội thoại",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 6, 0, 6, 0, 6, 0. B thêm 3, 3, 3, 3, 3, 3. Bên nào đạt ít nhất 12 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_096",
+    "name": "Tập múa nhóm",
+    "title": "Tập múa nhóm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 7, 7, 7, 4, 4, 4. B thêm 4, 4, 4, 7, 7, 7. Bên nào đạt ít nhất 26 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_097",
+    "name": "Đọc sách tự chọn",
+    "title": "Đọc sách tự chọn",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 5, 5, 5, 5. B thêm 0, 0, 6, 6, 6, 6. Bên nào đạt ít nhất 15 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_098",
+    "name": "Tập vẽ nhanh",
+    "title": "Tập vẽ nhanh",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 8, 8, 8, 8, 8, 8. B thêm 6, 6, 6, 16, 16, 16. Bên nào đạt ít nhất 18 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_099",
+    "name": "Ôn từ mới",
+    "title": "Ôn từ mới",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 0 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 5, 5, 2, 2, 1, 1. B thêm 2, 2, 2, 2, 2, 2. Bên nào đạt ít nhất 8 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab23_100",
+    "name": "Tập bóng rổ",
+    "title": "Tập bóng rổ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "A có sẵn 3 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 3, 4, 4, 3, 3. B thêm 4, 3, 3, 3, 4, 4. Bên nào đạt ít nhất 7 phút trước?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
   }
 ]
