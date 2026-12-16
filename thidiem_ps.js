@@ -62,7 +62,8 @@ function danhGia(kq){const r=id=>kq[id]||null,ok=id=>r(id)&&r(id).dau==='dung',s
 function css(){if($('#pstn-css'))return;const c=document.createElement('style');c.id='pstn-css';c.textContent=`#pstn{position:fixed;inset:0;z-index:10060;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:8px}
 #pstn>div{background:#fff;border-radius:14px;width:min(980px,100%);max-height:100%;overflow:auto;padding:12px 16px}#pstn h2{margin:4px 0}
 .pstn-ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-weight:700}.pstn-ps span:first-child{border-bottom:1.6px solid currentColor;padding:0 2px}
-#pstn .nv{border:1px solid #d6e4f5;border-radius:10px;padding:8px 12px;margin:8px 0}#pstn .nv.ok{border-color:#81c784;background:#f1f8f1}#pstn .nv.sai{border-color:#e57373;background:#fff5f5}
+#pstn .nv{border:2px solid #c7d9ef;border-radius:14px;padding:12px 16px;margin:22px 0;background:#fff;box-shadow:0 4px 0 #dbe7f5,0 8px 18px rgba(20,60,110,.08);position:relative}
+#pstn .nv+.nv:before{content:'';position:absolute;left:12%;right:12%;top:-13px;border-top:2px dashed #cfd8e3}#pstn .nv.ok{border-color:#81c784;background:#f6fbf6;box-shadow:0 4px 0 #c8e6c9,0 8px 18px rgba(20,90,40,.08)}#pstn .nv.sai{border-color:#e57373;background:#fffafa;box-shadow:0 4px 0 #ffcdd2,0 8px 18px rgba(120,20,20,.08)}
 #pstn .lc{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}#pstn .lc button{min-width:56px}#pstn .gy{color:#8a5a00;font-size:13px;margin:3px 0}#pstn .kq{font-size:13.5px}`;document.head.appendChild(c)}
 function mo(){css();let w=$('#pstn');if(w)w.remove();w=document.createElement('div');w.id='pstn';w.innerHTML='<div></div>';document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target===w)w.remove()});ve()}
 function ve(){const w=$('#pstn>div');if(!w)return;const d=doc(),kq=d.kq;const dg=danhGia(kq);
@@ -89,12 +90,14 @@ function ve(){const w=$('#pstn>div');if(!w)return;const d=doc(),kq=d.kq;const dg
    if(n.tu&&tu&&tu.value.trim()&&tu.value.trim()!==n.tu.dung)kk.kq[n.id].tuSai=1;ghi(kk);ve()}};}
 function veMot(box,n){box.querySelector('.note')&&box.querySelector('.note').remove();box.insertAdjacentHTML('beforeend',`<div class="lc">${n.lc.map(x=>`<button type="button" class="btn sec" data-chon="${E(x)}">${E(x)}</button>`).join('')}</div>${n.lydo?`<div><label class="note">Lí do: <select data-lydo><option value="">— chọn lí do —</option>${LYDO.map(x=>`<option>${E(x)}</option>`).join('')}</select></label></div>`:''}`)}
 /* ---------- lối vào: tab Mô phỏng & Luyện tập khi đang ở Toán lớp 4 ---------- */
-function the(){return `<div class="pstn-vao noprint" style="margin:6px 0;padding:8px 12px;border:1.5px dashed #42a5f5;border-radius:10px;background:#f3f8ff"><b>🧪 Bài học thí điểm:</b> So sánh hai phân số cùng tử số (Toán 4 – Bài 58) – 8 nhiệm vụ, dải giấy tương tác, gợi ý tăng dần, đề xuất cho học sinh / giáo viên / phụ huynh. <button type="button" class="btn" data-pstn style="padding:4px 12px">Mở bài</button></div>`}
+function the(){return `<div class="pstn-vao noprint" style="margin:6px 0;padding:8px 12px;border:1.5px dashed #42a5f5;border-radius:10px;background:#f3f8ff"><b>🧪 Bài học thí điểm:</b> So sánh hai phân số cùng tử số (Toán 4 – Bài 58) – 8 nhiệm vụ, dải giấy tương tác, gợi ý tăng dần, đề xuất cho học sinh / giáo viên / phụ huynh. <button type="button" class="btn" data-pstn style="padding:4px 12px">Mở bài</button> <button type="button" class="btn sec" data-pstn-an style="padding:4px 10px" title="Ẩn lời giới thiệu này (vẫn mở được ở mục Mô phỏng)">✕ Ẩn</button></div>`}
+const anVao=()=>{try{return localStorage.getItem('tlgv_pstn_an')==='1'}catch(e){return false}};
 function gan(){const v=(id)=>($('#'+id)||{}).value;
  const m=$('#mp-ds');if(m&&String(v('mp-lop'))==='4'&&v('mp-mon')==='Toán'&&!m.querySelector('.pstn-vao'))m.insertAdjacentHTML('afterbegin',the());
+ if(anVao()){const x=$('#lt-pstn');if(x)x.remove();return}
  const lt=$('#lt-st');if(lt&&String(v('lt-lop'))==='4'&&v('lt-mon')==='Toán'&&!$('#lt-pstn')){const d=document.createElement('div');d.id='lt-pstn';d.innerHTML=the();lt.parentNode.insertBefore(d,lt)}
  const ltx=$('#lt-pstn');if(ltx&&!(String(v('lt-lop'))==='4'&&v('lt-mon')==='Toán'))ltx.remove()}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-pstn]')){e.preventDefault();mo()}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-pstn-an]')){e.preventDefault();try{localStorage.setItem('tlgv_pstn_an','1')}catch(_){}const l=$('#lt-pstn');if(l)l.remove();return}if(e.target.closest&&e.target.closest('[data-pstn]')){e.preventDefault();mo()}});
 setInterval(gan,1500);
 window.TLGV_PSTN={mo,danhGia,NV};
 })();
