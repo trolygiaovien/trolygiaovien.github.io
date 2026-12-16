@@ -848,7 +848,13 @@ const NEN=x=>x.split('<text ').join('<text stroke="#fff" stroke-width="3.5" stro
 /* =================== Bài 4: nhân đa thức – mô hình diện tích =================== */
 S.them({id:'t8_nhan_dt',mon:'Toán',lop:[8],bai:'Bài 4',ten:'Nhân hai đa thức bằng mô hình diện tích',
  mota:'Kéo thanh trượt a, b, c, d. Hình chữ nhật cạnh (a + b) và (c + d) được chia thành 4 hình chữ nhật nhỏ. Diện tích cả hình bằng tổng 4 phần: (a + b)(c + d) = ac + ad + bc + bd – nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi cộng các tích.',kt:[620,380],
- tham:{a:{min:1,max:6,buoc:0.5,mac:4,ten:'a'},b:{min:1,max:6,buoc:0.5,mac:2,ten:'b'},c:{min:1,max:6,buoc:0.5,mac:3,ten:'c'},d:{min:1,max:6,buoc:0.5,mac:1.5,ten:'d'}},
+ tham:{a:{min:1,max:6,buoc:0.5,mac:4,ten:'a'},b:{min:1,max:6,buoc:0.5,mac:2,ten:'b'},c:{min:1,max:6,buoc:0.5,mac:3,ten:'c'},d:{min:1,max:6,buoc:0.5,mac:2.5,ten:'d'}},
+ /* v15.9.212: mặc định 4 miền có diện tích KHÁC NHAU (12; 10; 6; 5) để không ghép nhầm ad với bc. Câu nối hình ↔ đại số trước khi luyện tổng hợp. */
+ gv:{muctieu:'Chỉ đúng 4 miền ac, ad, bc, bd trên hình; giải thích vì sao (a + b)(c + d) có hai "tích chéo" ad và bc; dự đoán diện tích tăng bao nhiêu khi đổi một cạnh.',
+  hoi:['Giữ b = 2, c = 3, d = 2,5. Chỉ tăng a từ 4 lên 5 thì những miền nào thay đổi? Tổng diện tích tăng bao nhiêu?','Miền nào có một cạnh là a? Miền nào có một cạnh là d?','Vì sao khi nhân (a + b)(c + d) ta được đúng 4 tích?'],cungco:['Nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi cộng các tích.']},
+ cau:[{q:'Giữ b = 2, c = 3, d = 2,5. Tăng a từ 4 lên 5. Những miền nào thay đổi diện tích?',mc:['Hai miền có cạnh a: ac và ad','Chỉ miền ac','Hai miền bc và bd','Cả bốn miền'],g:'Chỉ các miền có một cạnh bằng a mới đổi: ac và ad. Miền bc, bd giữ nguyên vì b, c, d không đổi.'},
+  {q:'Cũng thay đổi đó (a: 4 → 5; b = 2, c = 3, d = 2,5), tổng diện tích tăng bao nhiêu?',mc:['5,5','3','2,5','1'],g:'Thêm một dải rộng 1 (phần a tăng) và cao c + d = 3 + 2,5 = 5,5 nên diện tích tăng 1 × 5,5 = 5,5. Kiểm tra: (4 + 2)(3 + 2,5) = 33; (5 + 2)(3 + 2,5) = 38,5; 38,5 − 33 = 5,5.'},
+  {q:'Giữ a = 5, b = 2, c = 3. Tăng d từ 2,5 lên 3. Diện tích tăng bao nhiêu?',mc:['3,5','2,5','0,5','7'],g:'Chỉ các miền có cạnh d (ad và bd) thay đổi: dải cao 0,5 và rộng a + b = 7 nên tăng 7 × 0,5 = 3,5.'}],
  ve:(v,st,t,K)=>{const sc=Math.min(400/(v.a+v.b),260/(v.c+v.d)),X=150,Y=40,wa=v.a*sc,wb=v.b*sc,hc=v.c*sc,hd=v.d*sc;let s='';
   const o=[[X,Y,wa,hc,'#bbdefb','a·c',v.a*v.c],[X+wa,Y,wb,hc,'#c8e6c9','b·c',v.b*v.c],[X,Y+hc,wa,hd,'#fff9c4','a·d',v.a*v.d],[X+wa,Y+hc,wb,hd,'#ffccbc','b·d',v.b*v.d]];
   o.forEach(r=>{s+=K.hcn(r[0],r[1],r[2],r[3],{f:r[4],m:'#37474f',w:1.5});const cx=r[0]+r[2]/2,cy=r[1]+r[3]/2;if(r[2]>=64&&r[3]>=40)s+=K.chu(cx,cy-3,r[5],{c:15,dam:1})+K.chu(cx,cy+15,'= '+so(r[6]),{c:13});else if(r[2]>=26&&r[3]>=17)s+=K.chu(cx,cy+5,r[5].replace('·',''),{c:12,dam:1})});
