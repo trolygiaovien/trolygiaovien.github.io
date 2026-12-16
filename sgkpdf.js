@@ -89,13 +89,36 @@ function quet(root,l,m){if(!root||!l||!m||!ds(l,m).length)return;let n=0;
  for(const el of els){if(n>=30)break;if(el.querySelector('.sgk-chip'))continue;const t=el.textContent;if(!t||t.length<8)continue;const mm=t.match(RE);if(!mm)continue;
   const pg=(t.match(/(?:\btrang|\btr\.)\s*(\d{1,3})\b/i)||[])[1];const c=chip(l,m,pg);if(!c)break;el.appendChild(document.createTextNode(' '));el.appendChild(c);n++}}
 const gt=s=>{const e=$(s);return e?e.value:''};
-function quetHet(){if(!$('#sgk-css'))css();for(const [o,a,b] of VUNG){const r=$(o);if(r&&r.innerHTML.length>50)quet(r,gt(a),gt(b))}
+let quetHet=function(){if(!$('#sgk-css'))css();for(const [o,a,b] of VUNG){const r=$(o);if(r&&r.innerHTML.length>50)quet(r,gt(a),gt(b))}
  const gm=$('#gio-modal');if(gm&&gm.dataset.l)quet(gm.querySelector('.nd'),gm.dataset.l,gm.dataset.m);ltBar()}
 /* thanh mở SGK khi học sinh luyện tập (không hiện khi làm bài kiểm tra có tính giờ) */
 function ltBar(){const w=$('#lt-wrap'),q=$('#lt-quiz');if(!w||!q)return;let b=$('#lt-sgk');const l=gt('#lt-lop'),m=gt('#lt-mon');
  if(w.classList.contains('hide')||dangKT()||!ds(l,m).length){if(b)b.remove();return}
  if(!b){b=document.createElement('div');b.id='lt-sgk';b.className='noprint';b.style.cssText='margin:4px 0 8px;font-size:13.5px;color:#0d47a1';q.parentNode.insertBefore(b,q)}
  b.innerHTML='Được mở sách giáo khoa để tham khảo khi luyện tập: '+nut(l,m,'','display:inline-block;margin:2px 4px;padding:3px 10px;border:1px solid #90caf9;border-radius:8px;background:#f3f8ff;color:#0d47a1;cursor:pointer')}
+
+/* ---------- v15.9.211: mở ĐÚNG TRANG bài học (mục lục SGK đã đối chiếu) ---------- */
+let TR=null,trNap=null;
+function napTR(){if(TR)return Promise.resolve(TR);if(trNap)return trNap;trNap=fetch('sgktrang.json?v=1').then(r=>r.json()).then(j=>TR=j).catch(()=>TR={});return trNap}
+const bo=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+const loi=t=>bo(String(t).replace(/^(Bài|Unit|Chủ đề|Tiết|Lesson)\s*\d+\s*[.:]?\s*/i,''));
+function timTrang(l,m,cd,q){const L=(TR||{})[(+l)+'|'+m];if(!L||!L.length)return null;const C=bo(cd),Q=bo(q);let best=null,bs=0;
+ for(const e of L){const t=loi(e[0]),tf=bo(e[0]),ch=bo(e[4]||'');let s=0;
+  if(t.length>=6&&Q&&(' '+Q+' ').includes(' '+t+' '))s=5;
+  if(C){if(C===tf||C===t)s=Math.max(s,6);else if(t.length>=6&&(' '+C+' ').includes(' '+t+' '))s=Math.max(s,4);else if(C.length>=6&&(' '+tf+' ').includes(' '+C+' '))s=Math.max(s,3);
+   else if(ch&&C.length>=6&&(ch===C||(' '+ch+' ').includes(' '+C+' ')))s=Math.max(s,2)}
+  if(e[3])s-=.5;if(s>bs){bs=s;best=e}}
+ return bs>=2?{i:best[1],pt:best[2],uoc:!!best[3],ten:best[0]}:null}
+function chipTrang(l,m,r){const d=ds(l,m);if(!d.length||!r)return '';const tap=d.length>1?' '+E(d[Math.min(r.i,d.length-1)][0]):'';
+ return `<span class="sgk-chip" data-sgkpdf data-l="${+l}" data-m="${E(m)}" data-i="${r.i}" data-pt="${r.pt}" title="Mở SGK đúng trang bài ${E(r.ten)}">📖 SGK${tap} · ${r.uoc?'khoảng ':''}tr. ${r.pt}</span>`}
+async function ganTrang(){const q=$('#lt-quiz');if(!q)return;const l=gt('#lt-lop'),m=gt('#lt-mon');if(!l||!m||!ds(l,m).length||dangKT())return;
+ await napTR();const b=$('#lt-sgk'),cdv=gt('#lt-cd');if(b&&cdv&&cdv!=='__all'&&!b.querySelector('[data-pt]')){const r=timTrang(l,m,cdv,'');if(r)b.insertAdjacentHTML('beforeend',' · <b>Bài đang ôn:</b> '+chipTrang(l,m,r))}
+ const els=[...q.querySelectorAll('.sgk-tr:not([data-xong])')];if(!els.length)return;
+ els.forEach(el=>{el.dataset.xong=1;const box=el.parentNode;const r=timTrang(l,m,el.dataset.cd,box?box.textContent:'');if(!r)return;
+  box.querySelectorAll('.sgk-chip:not([data-pt])').forEach(c=>c.remove());el.innerHTML=chipTrang(l,m,r)});
+}
+const _qh=quetHet;quetHet=function(){_qh();ganTrang().catch(()=>{})};
+window.TLGV_SGK_TRANG={timTrang,napTR};
 let hen=0;const henQuet=()=>{clearTimeout(hen);hen=setTimeout(()=>{try{quetHet()}catch(e){}},350)};
 function gan(){for(const [o] of VUNG){const r=$(o);if(r&&!r._sgkObs){r._sgkObs=1;new MutationObserver(henQuet).observe(r,{childList:true})}}
  if(!document.body._sgkObs){document.body._sgkObs=1;new MutationObserver(ms=>{for(const mu of ms)for(const x of mu.addedNodes)if(x.id==='gio-modal'||x.id==='lt-wrap'){henQuet();return}}).observe(document.body,{childList:true})}
