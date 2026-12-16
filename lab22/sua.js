@@ -4,3 +4,6 @@
 if(o.fields)for(var i in o.fields){if(l.fields&&l.fields[i])l.fields[i][1]=o.fields[i]}
 if(o.units)for(var j in o.units){if(l.fields&&l.fields[j])l.fields[j][3]=o.units[j]}
 (o.quiz||[]).forEach(function(q){var z=l.quiz&&l.quiz[q.i];if(!z)return;if(q.de)z[0]=q.de;if(q.opts)z[1]=q.opts;if(typeof q.key==="number")z[2]=q.key;if(q.giai)z[3]=q.giai});});})();
+
+/* nhãn môn–lớp do ứng dụng truyền vào (?nhan=...) – khớp đúng lớp đang chọn */
+(function(){try{var u=new URLSearchParams(location.search),n=u.get('nhan'),id=u.get('lesson');if(!n||!id)return;lessons.forEach(function(l){if(l.id===id)l.subject=n.slice(0,80)})}catch(e){}})();
