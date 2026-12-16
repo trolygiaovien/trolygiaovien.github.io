@@ -36,6 +36,7 @@
 #bgtt .bg-lt{max-width:760px;margin:0 auto}#bgtt .bg-c{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px;margin:8px 0}#bgtt .bg-c .q{font-weight:700;margin-bottom:6px}
 #bgtt .bg-c .o{display:grid;grid-template-columns:1fr 1fr;gap:6px}#bgtt .bg-c .o button{text-align:left;border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:7px 10px;cursor:pointer;font-size:14px}#bgtt .bg-c .o button.ok{background:#dcfce7;border-color:#16a34a}#bgtt .bg-c .o button.sai{background:#fee2e2;border-color:#dc2626}
 #bgtt .bg-het{text-align:center;padding:20px}#bgtt .bg-het .lon{font-size:54px}#bgtt .bg-het h2{color:#134e4a;margin:6px 0}
+@media (max-width:700px){#bgtt .bg-chan{flex-wrap:wrap}#bgtt .bg-chan .bg-dh{width:100%;justify-content:space-between;margin-left:0}#bgtt .bg-chan .bg-dh button{flex:1}#bgtt .bg-dau{flex-wrap:wrap}#bgtt .bg-dau .bg-nut{margin-left:0}#bgtt .bg-san{padding:8px}}
 @media (max-width:700px){#bgtt .bg-vung{flex-direction:column;align-items:stretch}#bgtt .bg-ban{flex-direction:row;flex-basis:auto}#bgtt .bg-av{font-size:42px}#bgtt .bg-loi:after{display:none}#bgtt .bg-c .o{grid-template-columns:1fr}}`;
  document.head.appendChild(st);
  /* ---------- tiện ích vẽ ---------- */
