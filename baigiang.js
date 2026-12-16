@@ -77,8 +77,8 @@
  async function tai(o){const st=o.st||{textContent:''};const {lop:l,mon:m,ten}=o;
   try{if(!ten){st.textContent='Hãy chọn bài trước.';return}
    if(!laQT())return trinhChieu(o);   /* chỉ quản trị được tải .pptx; người dùng khác xem trực tiếp trong ứng dụng */
-   if(typeof ccSk==='function'&&!(await ccSk('xuat',m,l,'Giáo án điện tử '+ten)))return;
-   st.textContent='⏳ Đang dựng giáo án điện tử…';
+   if(typeof ccSk==='function'&&!(await ccSk('xuat',m,l,'Bài giảng điện tử '+ten)))return;
+   st.textContent='⏳ Đang dựng bài giảng điện tử…';
    const [P,D]=await Promise.all([napPptx(),duLieu(l,m,ten)]);const {g,kd,lt,tl2,S,mps,plan,KET,tiep}=D;
    /* --- dựng --- */
    const p=new P();p.layout='LAYOUT_WIDE';p.title=ten;p.author=S.gv||'Trợ lý Giáo viên';p.company='trolygiaovienonline.vn';
@@ -175,7 +175,7 @@
     z.file(f,x)}
    const out=await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
    const a=document.createElement('a');a.href=URL.createObjectURL(out);a.download=(cat(ten,60).replace(/[\\/:*?"<>|]/g,'')||'giao-an-dien-tu')+'.pptx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
-   const nq=kd.length+lt.length;st.textContent=`✅ Đã tải giáo án điện tử (${plan.filter(x=>!x.hide).length} trang trình chiếu${nq?`, ${nq} câu trắc nghiệm bấm chọn có âm thanh Đúng/Chưa đúng`:''}${g?', nội dung theo giáo án soạn sẵn':''}). Mở bằng PowerPoint và trình chiếu (F5); lời giảng nằm ở phần Ghi chú.`;
+   const nq=kd.length+lt.length;st.textContent=`✅ Đã tải bài giảng điện tử (${plan.filter(x=>!x.hide).length} trang trình chiếu${nq?`, ${nq} câu trắc nghiệm bấm chọn có âm thanh Đúng/Chưa đúng`:''}${g?', nội dung theo giáo án soạn sẵn':''}). Mở bằng PowerPoint và trình chiếu (F5); lời giảng nằm ở phần Ghi chú.`;
    return true}
   catch(e){st.textContent='⚠️ '+(e&&e.message||e);console.warn(e)}}
 
@@ -254,11 +254,11 @@
     document.addEventListener('keydown',function(e){var k=e.key;if((e.ctrlKey||e.metaKey)&&/^[spu]$/i.test(k)){e.preventDefault();return}if(k==='ArrowRight'||k==='PageDown'||k===' ')sau();else if(k==='ArrowLeft'||k==='PageUp')show(i-1);else if(k==='Home')show(0);else if(k==='End')show(S.length-1)});
     document.addEventListener('contextmenu',function(e){e.preventDefault()});document.addEventListener('dragstart',function(e){e.preventDefault()});show(0)})();`;
    const doc=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div class="deck">${sl.join('')}</div><div class="so" id="so"></div>${D.mps.length?`<div class="mpdd"><button id="mpnut" title="Mô phỏng của bài">🧪 Mô phỏng</button><div class="mpds">${D.mps.map(y=>`<button class="mpmo" data-mp="${y.k}:${HX(String(y.i))}">▶ ${tt(y.ten)}</button>`).join('')}</div></div>`:''}<div class="nav"><button id="truoc">‹</button><button id="sau">›</button></div><script>${js}<\/script></body></html>`;
-   TLGV_BV.xemHTML(doc,'Giáo án điện tử – '+cat(ten,60));
-   st.textContent=`▶ Đang trình chiếu giáo án điện tử (${sl.length} trang) ngay trên ứng dụng. Dùng phím ← → hoặc nút ‹ › để chuyển trang; bấm đáp án để học sinh nghe âm thanh Đúng/Chưa đúng.`;return true}
+   TLGV_BV.xemHTML(doc,'Bài giảng điện tử – '+cat(ten,60));
+   st.textContent=`▶ Đang trình chiếu bài giảng điện tử (${sl.length} trang) ngay trên ứng dụng. Dùng phím ← → hoặc nút ‹ › để chuyển trang; bấm đáp án để học sinh nghe âm thanh Đúng/Chưa đúng.`;return true}
   catch(e){st.textContent='⚠️ '+(e&&e.message||e);console.warn(e)}}
  /* ---------- nút trong Soạn bài ---------- */
- function nutSoan(){const k=$('#k-slide');if(!k||$('#k-gadt'))return;const b=document.createElement('button');b.className='btn';b.id='k-gadt';b.style.background='#c43e1c';b.textContent='📊 Giáo án điện tử';k.parentNode.insertBefore(b,k.nextSibling);
+ function nutSoan(){const k=$('#k-slide');if(!k||$('#k-gadt'))return;const b=document.createElement('button');b.className='btn';b.id='k-gadt';b.style.background='#c43e1c';b.textContent='📊 Bài giảng điện tử (tương tác)';b.title='Bài giảng điện tử tương tác dạy trên lớp: khởi động trò chơi, yêu cầu cần đạt, hoạt động khám phá theo kế hoạch bài dạy, mô phỏng, câu hỏi bấm chọn có âm thanh Đúng/Sai, tổng kết sao.';k.parentNode.insertBefore(b,k.nextSibling);
   const thamSo=()=>({lop:+$('#k-lop').value,mon:$('#k-mon').value,ten:(($('#k-bai')||{}).value||'').trim(),st:$('#k-st')});
   b.onclick=()=>trinhChieu(thamSo());
   const d=document.createElement('button');d.className='btn sec';d.id='k-gadt-dl';d.textContent='⬇ .pptx (quản trị)';d.style.display='none';b.parentNode.insertBefore(d,b.nextSibling);d.onclick=()=>tai(thamSo());
@@ -270,7 +270,7 @@
   const [l,m,v]=ga.split('|');const can=(+l>=6)?'thcs':'th';try{if(localStorage.getItem('tlgv_cap')!==can){localStorage.setItem('tlgv_cap',can);store.set('lop',String(l));location.reload();return}}catch(e){}
   setTimeout(()=>{xoa();const nb=$('#nav button[data-t="ai"]');if(!nb)return;nb.click();const set=(id,val)=>{const s=document.getElementById(id);if(s&&[...s.options].some(o=>o.value==val||o.text==val)){s.value=val;s.dispatchEvent(new Event('change'))}};
    set('k-lop',l);set('k-mon',m);set('k-baisgk',v);const go=$('#k-go');if(go)go.click();
-   const st=$('#k-st');if(st)st.insertAdjacentHTML('afterend','<div id="k-gadt-mo" class="note" style="margin:8px 0;padding:8px 12px;border:2px solid #c43e1c;border-radius:10px;background:#fff3e0">📊 <b>Giáo án điện tử của bài này:</b> <button class="btn" type="button" onclick="document.getElementById(\'k-gadt\').click()">▶ Trình chiếu giáo án điện tử</button> </div>')},1500)}
+   const st=$('#k-st');if(st)st.insertAdjacentHTML('afterend','<div id="k-gadt-mo" class="note" style="margin:8px 0;padding:8px 12px;border:2px solid #c43e1c;border-radius:10px;background:#fff3e0">📊 <b>Bài giảng điện tử của bài này:</b> <button class="btn" type="button" onclick="document.getElementById(\'k-gadt\').click()">▶ Trình chiếu giáo án điện tử</button> </div>')},1500)}
  /* link dùng trong KHBD */
  window.TLGV_BG={tai,trinhChieu,dsMP,linkBai:(l,m,v)=>URL_APP+'?gadt='+encodeURIComponent([l,m,v].join('|'))};
  const khoi=()=>{nutSoan();setTimeout(lienKet,2500)};
