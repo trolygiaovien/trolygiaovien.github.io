@@ -33,13 +33,17 @@
  async function layGA(l,m,ten){if(laPH()||typeof gaLay!=='function')return null;let ds=null;try{ds=await gaLay(m,l)}catch(e){}if(!Array.isArray(ds)||!ds.length)return null;
   const n=soBai(ten),t=String(ten).toLowerCase().trim();return ds.find(g=>String(g.bai||'').toLowerCase().trim()===t)||(n!=null?ds.find(g=>soBai(g.bai)===n):null)||null}
  function dsMP(l,m,ten){const r=[],n=soBai(ten);if(n==null)return r;
+  /* v15.9.269: mô phỏng mở rộng & BÀI HỌC 3D của đúng bài SGK (đồng bộ với mục Mô phỏng) – bài học 3D xếp đầu */
+  const g3=[],g2=[];try{(window._LAB||[]).forEach(x=>{if((!window.labOk||labOk(x))&&x.bai&&soBai(x.bai)===n&&(x.g||[]).some(([mm,ll])=>mm===m&&+ll===+l)){const la3=String(x.id).indexOf('bh_')===0;(la3?g3:g2).push({k:'g',i:x.id,ten:(la3?'🧊 Bài học 3D: ':'🔬 ')+x.ten,mota:x.muc||x.de||'',anh:x.anh||''})}})}catch(e){}
+  g3.forEach(y=>r.push(y));
   if(m==='Toán'&&window.TLGV_MP)TLGV_MP.thuVien.forEach((x,i)=>{if(String(x[2])===String(l)&&soBai(x[3])===n)r.push({k:'h',i,ten:x[0],mota:x[4]||''})});
-  if(window.TLGV_SIM)TLGV_SIM.DS.forEach(x=>{if(x.mon===m&&String(x.lop)===String(l)&&soBai(x.bai)===n)r.push({k:'s',i:x.id,ten:x.ten,mota:x.mota||''})});return r}
+  if(window.TLGV_SIM)TLGV_SIM.DS.forEach(x=>{if(x.mon===m&&String(x.lop)===String(l)&&soBai(x.bai)===n)r.push({k:'s',i:x.id,ten:x.ten,mota:x.mota||''})});g2.slice(0,2).forEach(y=>r.push(y));return r}
  const URL_APP='https://trolygiaovienonline.vn/';
 
  /* ---------- dựng bài giảng ---------- */
  /* ảnh chụp hình mô phỏng (để chèn vào slide) */
- async function anhSim(y){let svg='';window.__bvIm=1;try{if(y.k==='s'&&window.TLGV_SIM)TLGV_SIM.mo(y.i);else if(y.k==='h'&&window.TLGV_MP){const x=TLGV_MP.thuVien[+y.i];if(x)TLGV_MP.mo(x[1],x[0],x[4])}
+ async function anhSim(y){if(y.k==='g'){if(!y.anh)return null;try{const b=await fetch(y.anh).then(r=>r.blob());const d=await new Promise(o=>{const f=new FileReader();f.onload=()=>o(f.result);f.readAsDataURL(b)});const im=new Image();im.src=d;await im.decode();return {d,r:im.height/im.width}}catch(e){return null}}
+  let svg='';window.__bvIm=1;try{if(y.k==='s'&&window.TLGV_SIM)TLGV_SIM.mo(y.i);else if(y.k==='h'&&window.TLGV_MP){const x=TLGV_MP.thuVien[+y.i];if(x)TLGV_MP.mo(x[1],x[0],x[4])}
    const md=document.getElementById('mp-modal');if(md){md.style.visibility='hidden';const g=md.querySelector('.sim-ve svg')||md.querySelector('svg');svg=g?g.outerHTML:'';md.remove()}}catch(e){}
   window.__bvIm=0;return svg?await svgPng(svg,1000):null}
  /* dữ liệu + kế hoạch trang dùng chung cho PowerPoint và trình chiếu trong ứng dụng */
@@ -50,7 +54,7 @@
    const mc=cau.filter(x=>Array.isArray(x.mc)&&x.mc.length>=2&&x.mc.length<=4&&x.mc.includes(x.right)),tl=cau.filter(x=>!(Array.isArray(x.mc)&&x.mc.length>=2));
    const kd=mc.slice(0,3),lt=mc.slice(3,9),tl2=tl.slice(0,3);
    for(const it of kd.concat(lt,tl2)){const src=it.img||(typeof minhHoa==='function'?minhHoa(it.q,m,true):'');it._h=src?await svgPng(src,900):null}
-   const S=(typeof store!=='undefined'&&store.get('cfg',{}))||{};const mps=dsMP(l,m,ten);for(const y of mps.slice(0,3)){try{y._h=await anhSim(y)}catch(e){}}
+   const S=(typeof store!=='undefined'&&store.get('cfg',{}))||{};if(!window._LAB&&window.labNap){try{await labNap()}catch(e){}}const mps=dsMP(l,m,ten);for(const y of mps.slice(0,3)){try{y._h=await anhSim(y)}catch(e){}}
    const yc=g?(g.yccd||[]):nd.slice(0,5).map(x=>sach(String(x.ten||'').replace(/^Nâng cao – /,'')));
    const kp=[];if(g)(g.tiet||[]).forEach(t=>(t.hoat_dong||[]).forEach(h=>{if(/khám phá|hình thành|kiến thức mới/i.test(h.ten||''))kp.push(h)}));
    const chot=g?[].concat(...(g.tiet||[]).map(t=>(t.hoat_dong||[]).map(h=>h.chot).filter(Boolean))):nd.map(x=>x.s&&x.s.yc).filter(Boolean).slice(0,4);

@@ -48,11 +48,11 @@
  const tenBai=()=>{const o=$('#hl-bai').selectedOptions[0];return o&&o.value?o.text:''};
 
  /* ---------- mô phỏng theo lớp/môn/bài ---------- */
- function dsMP(l,m,ten){const r=[],n=soBai(ten);
+ function dsMP(l,m,ten){const r=[],n=soBai(ten);try{if(window.tlgvMP3D)tlgvMP3D(l,m,'').forEach(x=>r.push(x))}catch(e){}
   if(m==='Toán'&&window.TLGV_MP)TLGV_MP.thuVien.forEach((x,i)=>{if(String(x[2])===String(l))r.push({k:'h',i,ten:x[0],bai:x[3]||'',mota:x[4]||''})});
   if(window.TLGV_SIM)TLGV_SIM.DS.forEach(x=>{if(x.mon===m&&String(x.lop)===String(l))r.push({k:'s',i:x.id,ten:x.ten,bai:x.bai||'',mota:x.mota||''})});
   return ten?r.filter(x=>n!=null?soBai(x.bai)===n:String(x.bai).trim()===ten.trim()):r}
- const mpCard=x=>`<button type="button" class="mpcard hl-c" data-k="${x.k}" data-i="${E(String(x.i))}"><span class="hl-tag" style="background:${LOAI.pm[2]}">${x.k==='s'?'🎛 Mô phỏng tương tác':'✋ Hình kéo thả'}</span><b>${E(x.ten)}</b><small>${E(x.mota)}</small></button>`;
+ const mpCard=x=>`<button type="button" class="mpcard hl-c" data-k="${x.k}" data-i="${E(String(x.i))}"><span class="hl-tag" style="background:${x.k==='g'?'#1d5556':LOAI.pm[2]}">${x.k==='g'?'🧊 Bài học 3D':x.k==='s'?'🎛 Mô phỏng tương tác':'✋ Hình kéo thả'}</span><b>${E(x.ten)}</b><small>${E(x.mota)}</small></button>`;
 
  /* ---------- giáo án soạn sẵn (chỉ giáo viên) ---------- */
  async function layGA(l,m,ten){if(laPH()||typeof gaLay!=='function')return null;let ds=null;try{ds=await gaLay(m,l)}catch(e){}

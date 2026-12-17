@@ -67,7 +67,7 @@
  bocMo();document.addEventListener('DOMContentLoaded',bocMo);setTimeout(bocMo,3000);
  window.addEventListener('message',e=>{const d=e.data;if(!d||d.t!=='tlgv-mp')return;const f=document.querySelector('#bv-xem iframe');if(!f||e.source!==f.contentWindow)return;
   try{if(document.fullscreenElement)document.exitFullscreen()}catch(_){}
-  if(d.k==='s'&&window.TLGV_SIM)TLGV_SIM.mo(String(d.i));else if(d.k==='h'&&window.TLGV_MP){const x=TLGV_MP.thuVien[+d.i];if(x)TLGV_MP.mo(x[1],x[0],x[4])}});
+  if(d.k==='g'&&window.labMo){labMo(String(d.i));setTimeout(()=>{const m=document.getElementById('labm');if(m)m.style.zIndex='10080'},50)}else if(d.k==='s'&&window.TLGV_SIM)TLGV_SIM.mo(String(d.i));else if(d.k==='h'&&window.TLGV_MP){const x=TLGV_MP.thuVien[+d.i];if(x)TLGV_MP.mo(x[1],x[0],x[4])}});
  /* danh sách trong mục Mô phỏng: làm mờ thẻ của khối khác */
  setInterval(()=>{if(qt())return;document.querySelectorAll('#mp-ds .mpcard').forEach(c=>{if(c._kk)return;c._kk=1;let lop=null;if(c.dataset.k==='s'){const s=window.TLGV_SIM&&TLGV_SIM.DS.find(x=>x.id===c.dataset.i);lop=s&&s.lop}else{const x=window.TLGV_MP&&TLGV_MP.thuVien[+c.dataset.i];lop=x&&x[2]}if(lop&&!khoiOK(lop)){c.style.opacity='.45';c.title='Chỉ dành cho tài khoản đăng ký khối này'}})},1500);
  window.TLGV_BV={qt,gan,xemHTML,khoiOK};

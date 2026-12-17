@@ -181,6 +181,7 @@
 
  const soBai=t=>{const m=String(t||'').match(/Bài\s*(\d+)/i);return m?+m[1]:null};
  function dsMP(l,m,ten){const r=[],n=soBai(ten);if(n==null)return r;
+  try{if(window.tlgvMP3D)tlgvMP3D(l,m,ten).forEach(x=>r.push(x))}catch(e){}
   if(m==='Toán'&&window.TLGV_MP)TLGV_MP.thuVien.forEach((x,i)=>{if(String(x[2])===String(l)&&soBai(x[3])===n)r.push({k:'h',i,ten:x[0],mota:x[4]||''})});
   if(window.TLGV_SIM)TLGV_SIM.DS.forEach(x=>{if(x.mon===m&&String(x.lop)===String(l)&&soBai(x.bai)===n)r.push({k:'s',i:x.id,ten:x.ten,mota:x.mota||''})});return r}
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-th-sgk]');if(!t)return;const l=($('#k-lop')||{}).value,m=monK();
