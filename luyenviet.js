@@ -6,7 +6,7 @@
    - Nội dung: nét cơ bản, bảng chữ cái, chữ hoa, chữ số, theo bài Tiếng Việt 1 (âm, vần), hoặc tự nhập từ/câu. */
 (function(){
  const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const FONT={tay:{ten:'Chữ viết tay (nối nét)',css:'Dancing Script',w:'500'},in:{ten:'Chữ in thường (dễ đọc)',css:'Mali',w:'500'}};
+ const FONT={hp:{ten:'Chữ mẫu tiểu học (HP001 4 hàng)',css:'HP001 TLGV',w:'400'},tay:{ten:'Chữ viết tay khác (Dancing Script)',css:'Dancing Script',w:'500'},in:{ten:'Chữ in thường (dễ đọc)',css:'Mali',w:'500'}};
  const GF='https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Mali:wght@500&display=swap&subset=vietnamese';
  const U=2, W=184, PAGE_H=297, MX=13, MT=12;   /* ô li 2 mm; vùng kẻ 184 mm = 23 ô vuông 8 mm */
  const CHU='a ă â b c d đ e ê g h i k l m n o ô ơ p q r s t u ư v x y'.split(' ');
@@ -20,7 +20,9 @@
   ['Nét cong kín','M0.8,-2 A0.75,1 0 1,0 0.81,-2 Z',1.9],['Nét khuyết trên','M0.2,-1.8 Q1.05,-3 1.05,-4.2 Q1.05,-5 0.55,-5 Q0.05,-5 0.05,-4.2 V0',1.6],
   ['Nét khuyết dưới','M0.6,-2 V1.9 Q0.6,3 0.1,3 Q-0.35,3 -0.35,2.3 Q-0.35,1.3 0.9,0.5',1.6]];
  let fontOk=false;
- function napFont(){if(document.getElementById('lv-gf'))return;const l=document.createElement('link');l.id='lv-gf';l.rel='stylesheet';l.href=GF;document.head.appendChild(l)}
+ const HPURL=()=>new URL('hp001.woff2?v=1',location.href).href;
+ const FF=()=>`@font-face{font-family:'HP001 TLGV';src:url('${HPURL()}') format('woff2');font-display:block}`;
+ function napFont(){if(!document.getElementById('lv-hp')){const st=document.createElement('style');st.id='lv-hp';st.textContent=FF();document.head.appendChild(st)}if(document.getElementById('lv-gf'))return;const l=document.createElement('link');l.id='lv-gf';l.rel='stylesheet';l.href=GF;document.head.appendChild(l)}
  async function choFont(f){try{await document.fonts.load(FONT[f].w+' 40px "'+FONT[f].css+'"','aăâđêôơư');await document.fonts.ready}catch(e){}}
  /* đo chiều cao chữ x (để chữ thường cao đúng 2 ô li) */
  const _cv=document.createElement('canvas').getContext('2d');
@@ -49,13 +51,13 @@
   for(let x=0;x<=W;x+=8)s+=`<line x1="${MX+x}" y1="${top}" x2="${MX+x}" y2="${top+gh}" stroke="#c9dcf0" stroke-width="0.15"/>`;
   s+=`<line x1="${MX+8}" y1="${top}" x2="${MX+8}" y2="${top+gh}" stroke="#e8a0a0" stroke-width="0.25"/>`;   /* lề */
   rows.slice(0,soDong).forEach((r,i)=>{const base=o.co==='nho'?top+(i+1)*cao*U:top+i*cao*U+4*U;   /* chân chữ nằm trên dòng kẻ đậm */
-   if(!r)return;const xh=(o.co==='nho'?1:2)*U;const mau=r.kieu==='mau',ink=mau?'#111827':'#b9c0cc';
+   if(!r)return;const xh=(o.co==='nho'?1:2)*U;const mau=r.kieu==='mau',ink=mau?'#111827':'#a9b1bf';
    if(r.net){const sc=xh/2,w=(r.net[2]+1.2)*sc;let x=MX+8+3;const dash=mau?'':' stroke-dasharray="0.9 0.7"';
     while(x+w<MX+W){s+=`<path d="${r.net[1]}" transform="translate(${x.toFixed(2)},${base}) scale(${sc})" fill="none" stroke="${ink}" stroke-width="${(mau?0.55:0.45)/sc}" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;x+=w}
     if(mau)s+=`<text x="${MX+W}" y="${base-xh*2.6}" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="2.4" fill="#6b7280">${E(r.net[0])}</text>`;return}
    const fs=xh*o.hs,t=r.t,w=rong(o.f,t,fs),gap=Math.max(4,xh*1.6);let x=MX+8+3;const dai=w>W-20;
    if(dai){s+=`<text x="${x}" y="${base}" font-family="'${FONT[o.f].css}',cursive" font-weight="${FONT[o.f].w}" font-size="${fs.toFixed(2)}" fill="${ink}" textLength="${Math.min(w,W-14).toFixed(1)}" lengthAdjust="spacingAndGlyphs">${E(t)}</text>`;return}
-   while(x+w*1.06+1<MX+W){s+=`<text x="${x.toFixed(2)}" y="${base}" font-family="'${FONT[o.f].css}',cursive" font-weight="${FONT[o.f].w}" font-size="${fs.toFixed(2)}" fill="${ink}">${E(t)}</text>`;x+=w+gap}});
+   while(x+w*1.06+1<MX+W){s+=`<text x="${x.toFixed(2)}" y="${base}" font-family="'${FONT[o.f].css}',cursive" font-weight="${FONT[o.f].w}" font-size="${fs.toFixed(2)}" fill="${ink}"${o.f==='hp'?` stroke="${ink}" stroke-width="${mau?0.16:0.1}" stroke-linejoin="round"`:''}>${E(t)}</text>`;x+=w+gap}});
   s+=`<text x="105" y="${PAGE_H-7}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="2.4" fill="#9ca3af">trolygiaovienonline.vn · Trang ${soTrang}/${tong}</text></svg>`;return s}
  function dung(){const o={f:$('#lv-font').value,co:$('#lv-co').value,ten:$('#lv-ten').value.trim(),lop:$('#lv-lop').value.trim(),nTo:+$('#lv-to').value,nTr:+$('#lv-tr').value};
   o.hs=heSo(o.f);const nd=noiDung();if(!nd.length)return {o,trang:[]};
@@ -72,7 +74,7 @@
   out.innerHTML=r.trang.map(s=>`<div class="lv-pg">${s}</div>`).join('');$('#lv-st').textContent=`${r.trang.length} trang A4 – bấm “In / Lưu PDF” để in.`}
  async function inAn(){napFont();const f=$('#lv-font').value;await choFont(f);const r=dung();if(!r.trang.length){ve();return}
   const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);
-  const d=fr.contentDocument;d.open();d.write(`<!doctype html><html><head><meta charset="utf-8"><title>Luyện viết chữ</title><link rel="stylesheet" href="${GF}"><style>@page{size:A4;margin:0}html,body{margin:0;padding:0}svg{display:block;width:210mm;height:297mm;page-break-after:always;break-after:page}svg:last-child{page-break-after:auto;break-after:auto}</style></head><body>${r.trang.join('')}</body></html>`);d.close();
+  const d=fr.contentDocument;d.open();d.write(`<!doctype html><html><head><meta charset="utf-8"><title>Luyện viết chữ</title><link rel="stylesheet" href="${GF}"><style>${FF()}@page{size:A4;margin:0}html,body{margin:0;padding:0}svg{display:block;width:210mm;height:297mm;page-break-after:always;break-after:page}svg:last-child{page-break-after:auto;break-after:auto}</style></head><body>${r.trang.join('')}</body></html>`);d.close();
   const xong=()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){}setTimeout(()=>fr.remove(),60000)};
   try{await fr.contentDocument.fonts.load(FONT[f].w+' 40px "'+FONT[f].css+'"','aăâđ');await fr.contentDocument.fonts.ready}catch(e){}setTimeout(xong,300)}
  function dungTab(){if($('#t-lv'))return;const nb=$('#nav button[data-t="de"]')||$('#nav button[data-t="pbt"]');if(!nb)return;
@@ -83,7 +85,7 @@
   const sec=document.createElement('section');sec.id='t-lv';sec.className='hide';
   const bl=baiLop1();
   sec.innerHTML=`<div class="card"><h2>✍️ Luyện viết chữ – vở ô li (in cho con luyện viết)</h2>
-  <p class="note">Tạo phiếu luyện viết có <b>dòng kẻ ô li như vở 4 ô li</b> (khổ A4): mỗi nội dung có <b>1 dòng chữ mẫu</b>, các <b>dòng chữ mờ để tô</b> và <b>dòng trống để tự viết</b>. Cỡ chữ theo mẫu chữ viết trong trường tiểu học (cỡ vừa: chữ thường cao 2 ô li, chữ cao 5 ô li). Phông chữ là chữ mẫu tham khảo – thầy cô, bố mẹ hướng dẫn con viết đúng nét theo mẫu chữ chuẩn.</p>
+  <p class="note">Tạo phiếu luyện viết có <b>dòng kẻ ô li như vở 4 ô li</b> (khổ A4): mỗi nội dung có <b>1 dòng chữ mẫu</b>, các <b>dòng chữ mờ để tô</b> và <b>dòng trống để tự viết</b>. Cỡ chữ theo mẫu chữ viết trong trường tiểu học (cỡ vừa: chữ thường cao 2 ô li, chữ cao 5 ô li). Kiểu chữ mặc định là <b>chữ mẫu tiểu học HP001 (4 hàng)</b> – chữ viết thường đứng, nét đều; thầy cô, bố mẹ hướng dẫn con viết đúng điểm đặt bút, chiều cao và nét nối.</p>
   <div class="lv-sel">
    <label>Nội dung<select id="lv-loai"><option value="net">Các nét cơ bản (lớp 1)</option><option value="chu">Bảng chữ cái thường</option><option value="bai">Âm, vần theo bài – Tiếng Việt 1</option><option value="hoa">Chữ hoa (lớp 1–3)</option><option value="so">Chữ số 0–9</option><option value="tu">Từ, câu tự nhập</option></select></label>
    <label id="lv-baiw" style="display:none">Bài (Tiếng Việt 1)<select id="lv-bai">${bl.map((b,i)=>`<option value="${i}">${E(b[0])}</option>`).join('')}</select></label>
