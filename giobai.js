@@ -127,7 +127,7 @@
   sec.querySelector('#gio-gt').onclick=e=>{const x=e.target.closest('[data-g]');if(!x)return;TAB=x.dataset.g;tai()};
   $('#gio-tim').oninput=ve;$('#gio-loai').onchange=ve;
   sec.addEventListener('click',e=>{const x=e.target.closest('[data-hd]');if(!x)return;hanhDong(x.dataset.hd,x.dataset.id)});
-  try{if(store.get('tab')==='gio')setTimeout(()=>b.click(),400)}catch(e){}}
+  try{if(/[?#&]t=gio(&|$)/.test(location.search+'&'+location.hash))setTimeout(()=>b.click(),400)}catch(e){}}
  async function tai(){if(!laGV()&&(TAB==='sua'||TAB==='truong'))TAB='gio';document.querySelectorAll('#gio-gt [data-g=sua],#gio-gt [data-g=truong]').forEach(x=>x.style.display=laGV()?'':'none');   /* phụ huynh/học sinh: chỉ xem lại và in */
   document.querySelectorAll('#gio-gt [data-g]').forEach(x=>x.classList.toggle('on',x.dataset.g===TAB));const st=$('#gio-st');st.textContent='Đang tải…';DS=[];
   if(TAB==='truong'){if(!laGV()){st.textContent='Kho chung của trường dành cho giáo viên đã vào trường (mục Trường của tôi).';$('#gio-ds').innerHTML='';return}
@@ -198,11 +198,13 @@
  function giuViTri(){const o=vtDoc();
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nav button[data-t]');if(b&&e.isTrusted)vtGhi({tab:b.dataset.t,moBai:null})},true);
   let t=null;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const on=document.querySelector('#nav button.on');if(on&&!_dangKhoiPhucVT)vtGhi({['y_'+on.dataset.t]:Math.round(scrollY)})},300)},{passive:true});
-  let _dangKhoiPhucVT=true;
-  const ve=()=>{const tab=o.tab;const b=tab&&document.querySelector(`#nav button[data-t="${tab}"]`);const on=document.querySelector('#nav button.on');
-   if(b&&!b.classList.contains('hide')&&(!on||on!==b))b.click();
-   const y=o['y_'+tab];setTimeout(()=>{if(y>0)scrollTo(0,y);_dangKhoiPhucVT=false;if(tab==='gio'&&o.moBai){const m=o.moBai;TAB=m.nhom==='truong'?'truong':m.nhom;tai().then(()=>{const x=DS.find(z=>z.id===m.id);if(x)hanhDong('xem',x.id)})}},900)};
-  setTimeout(ve,1900)}
+  let _dangKhoiPhucVT=false;const daVe=new Set();
+  /* v15.9.265: mở web luôn ở Tổng quan — KHÔNG tự nhảy về mục cũ; khi người dùng vào một mục lần đầu trong phiên thì mới khôi phục vị trí cuộn / bài đang mở của mục đó */
+  const ve=tab=>{if(!tab||daVe.has(tab)||tab==='home')return;daVe.add(tab);const o2=vtDoc();const y=o2['y_'+tab];_dangKhoiPhucVT=true;
+   setTimeout(()=>{const on=document.querySelector('#nav button.on');if(on&&on.dataset.t===tab&&y>0)scrollTo(0,y);_dangKhoiPhucVT=false;
+    if(tab==='gio'&&o2.moBai){const m=o2.moBai;TAB=m.nhom==='truong'?'truong':m.nhom;tai().then(()=>{const x=DS.find(z=>z.id===m.id);if(x)hanhDong('xem',x.id)})}},700)};
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nav button[data-t]');if(b&&!document.body.classList.contains('dang-mo'))setTimeout(()=>{if(b.classList.contains('on'))ve(b.dataset.t)},0)});
+  }
  /* ---------- khởi động ---------- */
  function batDau(){dung();nutNoi();theoDoi();ganForm();giuViTri();setTimeout(()=>{khoiPhuc().catch(()=>{})},1600);
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-gio-mo]');if(!a)return;e.preventDefault();const b=$('#nav button[data-t="gio"]');if(b)b.click()})}

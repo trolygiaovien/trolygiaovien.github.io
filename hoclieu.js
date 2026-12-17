@@ -39,7 +39,7 @@
   const L=$('#hl-lop');L.innerHTML=[1,2,3,4,5,6,7,8,9].map(l=>`<option value="${l}">Lớp ${l}</option>`).join('');
   try{L.value=typeof lopLuu==='function'?lopLuu():'1'}catch(e){}   /* chọn lớp 6–9 / 1–5 khác cấp: ứng dụng tự chuyển cấp và tải lại, trang này được mở lại */
   L.onchange=()=>{monLai();ve()};$('#hl-mon').onchange=()=>{baiLai();ve()};$('#hl-bai').onchange=ve;monLai();
-  try{if(store.get('tab')==='hl')setTimeout(()=>b.click(),300)}catch(e){}
+  try{if(/[?#&]t=hl(&|$)/.test(location.search+'&'+location.hash))setTimeout(()=>b.click(),300)}catch(e){}
  }
  function monLai(){const l=+$('#hl-lop').value,s=$('#hl-mon'),cu=s.value;let ms=[];try{ms=monTheoLop(l)}catch(e){ms=['Toán','Tiếng Việt']}
   s.innerHTML=ms.map(m=>`<option>${E(m)}</option>`).join('');s.value=ms.includes(cu)?cu:(ms.includes('Toán')?'Toán':ms[0]);baiLai()}

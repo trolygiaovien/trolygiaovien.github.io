@@ -128,7 +128,7 @@
   $('#lv-loai').onchange=()=>{doi();ve()};['#lv-bai','#lv-font','#lv-co','#lv-to','#lv-tr','#lv-ke','#lv-sotrang'].forEach(s=>$(s).onchange=ve);
   $('#lv-ve').onclick=ve;$('#lv-in').onclick=inAn;
   try{window.navXep&&setTimeout(()=>navXep(),0)}catch(_){}
-  try{if(store.get('tab')==='lv')setTimeout(()=>b.click(),300)}catch(e){}}
+  try{if(/[?#&]t=lv(&|$)/.test(location.search+'&'+location.hash))setTimeout(()=>b.click(),300)}catch(e){}}
  window.tlgvLuyenViet={ve,dung,NET};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(dungTab,0));else setTimeout(dungTab,0);
 })();
