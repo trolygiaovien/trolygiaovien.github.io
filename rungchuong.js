@@ -62,5 +62,6 @@
   try{const m=localStorage.getItem('rcvMode');if(m){const b=card.querySelector(`.rcv-mode [data-m="${m}"]`);b&&b.click()}}catch(_){}
   const go=$('#g-go');if(go)go.textContent='🔔 BẮT ĐẦU RUNG CHUÔNG VÀNG';
   const nb=document.querySelector('#nav button[data-t="tc"]');if(nb){nb.textContent='🔔 Rung Chuông Vàng';try{window.navXep&&navXep()}catch(e){}}return true}
- (function thu(n){const a=boc(),b=dungGD();if((!a||!b)&&n<60)setTimeout(()=>thu(n+1),500)})(0);
+ (function thu(n){let a=false,b=false;try{a=boc();b=dungGD()}catch(e){}if(!a||!b)setTimeout(()=>thu(n+1),n<60?500:2000)})(0);
+ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-t="tc"],[data-go="tc"]');if(b)setTimeout(()=>{try{boc();dungGD()}catch(_){}},120)},true);
 })();
