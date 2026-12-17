@@ -41,11 +41,11 @@
   return ($('#lv-tu').value||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,40).map(t=>({t}))}
  /* vẽ 1 trang SVG (đơn vị mm) */
  /* v15.9.233: các DẠNG KẺ – P: số ô li giữa 2 dòng kẻ đậm; doc: khoảng cách đường dọc (mm) */
- const KE={'4li':{ten:'Vở 4 ô li (phổ biến, lớp 1–3)',P:4,doc:8},'5li':{ten:'Vở 5 ô li (vở tập viết lớp 1)',P:5,doc:10},
+ const KE={'5li':{ten:'Vở 5 ô li (vở tập viết – mặc định)',P:5,doc:10},'4li':{ten:'Vở 4 ô li (lớp 1–3)',P:4,doc:8},
   'oly':{ten:'Giấy ô li vuông 2 mm',P:4,doc:2,docDam:8},'ngang':{ten:'Kẻ ngang 1 dòng (vở lớp 4–5)',P:4,doc:0,chiDam:1},
   'chan':{ten:'Chỉ dòng chân chữ (không ô li)',P:4,doc:0,chiChan:1}};
- const caoDong=o=>{const k=KE[o.ke]||KE['4li'];return o.co==='nho'||k.P<=2?k.P:2*k.P};
- function trang(rows,o,soTrang,tong){const k=KE[o.ke]||KE['4li'],cao=caoDong(o);   /* số ô li mỗi dòng viết */
+ const caoDong=o=>{const k=KE[o.ke]||KE['5li'];return o.co==='nho'||k.P<=2?k.P:2*k.P};
+ function trang(rows,o,soTrang,tong){const k=KE[o.ke]||KE['5li'],cao=caoDong(o);   /* số ô li mỗi dòng viết */
   const H=PAGE_H-MT-12-22,soDong=Math.floor(H/(cao*U));const top=MT+22,gh=soDong*cao*U;
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm" class="lv-trang">`;
   s+=`<text x="${MX}" y="${MT+5}" font-family="Inter,Arial,sans-serif" font-size="4.6" font-weight="700" fill="#1f2937">LUYỆN VIẾT CHỮ${o.tieuDe?' – '+E(o.tieuDe):''}</text>`;
