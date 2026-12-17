@@ -143,7 +143,7 @@
    g.setLineDash([6,5]);g.strokeStyle=C.gold;g.lineWidth=2;g.beginPath();g.moveTo(X(-.5),Y(1/k));g.lineTo(X(k-.5),Y(1/k));g.stroke();g.setLineDash([]);chu(g,'Xác suất lí thuyết = 1/'+k+' ≈ '+f(1/k,3),X(k-.5),Y(1/k)-12,C.gold,13,'right');chu(g,'Thử càng nhiều lần, tần suất càng gần xác suất lí thuyết.',W/2,H-22,'#94a3b8',13)},
    kq:s=>'Tần suất: '+kq.map((c,i)=>(loai==='xu'?['Sấp','Ngửa'][i]:'mặt '+(i+1))+' '+f(c/s.n*100,1)+'%').join(', ')+'. Xác suất lí thuyết mỗi kết quả là 1/'+kq.length+'.',
    ganSide(el,a){el.innerHTML='<div class="mv-tools" style="margin-top:6px"><button data-x="xx">🎲 Xúc xắc</button><button data-x="xu">🪙 Đồng xu</button><button data-x="lai">🔁 Thử lại</button></div>';el.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='lai')nCu=-1;else{loai=b.dataset.x;nCu=-1}a.ve()}}}});
- const hamF=(ex,dfl)=>{try{const b=MV.lib.bieuThuc(ex||dfl);return new Function('x','with(Math){return '+b.e+'}')}catch(e){return new Function('x','return x*x')}};
+ const hamF=(ex,dfl)=>{try{const b3=MV.lib.bt3&&MV.lib.bt3(ex||dfl);if(b3&&!b3.ps.length)return x=>b3.f(x)}catch(e){}try{const b=MV.lib.bieuThuc(ex||dfl);return new Function('x','with(Math){return '+b.e+'}')}catch(e){return new Function('x','return x*x')}};
  const layHam=q=>{const m=String(q||'').match(/(?:y|f\(x\))\s*=\s*([^,;.]+?)(?=\s*(?:,|;|\.|\btừ\b|\btrên\b|\bvà\b|\bvới\b|\btại\b|$))/i);return m?m[1].trim():null};
  mo('tichphan','Toán',[12,12],'Tích phân – diện tích hình thang cong','tích phân|diện tích hình phẳng giới hạn','Tính diện tích hình phẳng giới hạn bởi y = x^2, trục hoành, x = 0 và x = 2.',sp=>{const ex=layHam(sp.q)||'x^2',F=hamF(ex,'x^2');const a0=lay(sp.q||'',/x\s*=\s*(-?\d+(?:[.,]\d+)?)/)??0,b0=(()=>{const m=String(sp.q||'').match(/x\s*=\s*-?\d+(?:[.,]\d+)?[^x]*x\s*=\s*(-?\d+(?:[.,]\d+)?)/);return m?parseFloat(m[1].replace(',','.')):2})();
   const tp=(a,b)=>{let s=0,n=2000,h=(b-a)/n;for(let i=0;i<n;i++)s+=(F(a+h*i)+4*F(a+h*(i+.5))+F(a+h*(i+1)))*h/6;return s},tpAbs=(a,b)=>{let s=0,n=2000,h=(b-a)/n;for(let i=0;i<n;i++)s+=Math.abs(F(a+h*(i+.5)))*h;return s};
@@ -375,6 +375,44 @@
      ng.forEach(z=>{if(Math.abs(z)>r)return;const vao=bien(z);g.strokeStyle=C.gold;g.lineWidth=3;g.beginPath();g.arc(X(z),ly,7,0,7);if(vao){g.fillStyle=C.gold;g.fill()}else{g.fillStyle='#0b2233';g.fill();g.stroke()}chu(g,ps(z),X(z),ly-26,C.gold,14)});
      chu(g,'Tập nghiệm: '+moTa(),W/2,H-50,C.gold,18);chu(g,'(Phần gạch đỏ bị loại; chấm đặc: lấy dấu “=”, chấm rỗng: không lấy)',W/2,H-24,'#94a3b8',12)}else chu(g,'Bấm “Hiện kết quả” để xem tập nghiệm trên trục số',W/2,H-30,'#94a3b8',13)},
    kq:()=>'Tập nghiệm của '+tb[0]+' '+op+' '+tb[2]+': '+moTa()+'.'}});
+ /* ---------- KHẢO SÁT HÀM SỐ TỪNG BƯỚC: tập xác định → đạo hàm, cực trị → giao trục → đồ thị ---------- */
+ const phanSo=v=>{if(!isFinite(v))return v>0?'+∞':'−∞';for(let q2=1;q2<=60;q2++){const p2=Math.round(v*q2);if(Math.abs(p2/q2-v)<2e-6)return q2===1?String(p2).replace('-','−'):(p2<0?'−':'')+Math.abs(p2)+'/'+q2}return f(v,4)};
+ mo('khaosat','Toán',[9,12],'Khảo sát hàm số từng bước (tập xác định, cực trị, giao trục, đồ thị)','(?:y|f\\(x\\))\\s*=.*(?:sqrt|√|căn|\\bln\\b|\\blog|\\|)|tập xác định|khảo sát|cực trị|đồng biến|nghịch biến|tiệm cận','Khảo sát hàm số y = 5x^2 - sqrt(3x - 1)',sp=>{const ex=layHam(sp.q)||'5x^2 - sqrt(3x - 1)',F=hamF(ex,'x^2');let bu=0;const NB=4,o={};
+  function phanTich(L){const N=6000,xs=[],ys=[];for(let i=0;i<=N;i++){const x=-L+2*L*i/N;let y;try{y=F(x)}catch(e){y=NaN}xs.push(x);ys.push(isFinite(y)?y:NaN)}
+   const bien=(a,b)=>{let fa=isFinite(F(a));for(let k=0;k<60;k++){const m=(a+b)/2;if(isFinite(F(m))===fa)a=m;else b=m}return (a+b)/2};
+   const seg=[];let st=null;for(let i=0;i<=N;i++){const ok=!isNaN(ys[i]);if(ok&&st===null)st=i;if((!ok||i===N)&&st!==null){const en=ok?i:i-1;let a=st===0?-Infinity:bien(xs[st-1],xs[st]),b=en===N?Infinity:bien(xs[en],xs[en+1]);seg.push([a,b]);st=null}}
+   const lam=v=>{if(!isFinite(v))return v;const r=phanSo(v);const m=r.match(/^(−?)(\d+)(?:\/(\d+))?$/);return m?(m[1]?-1:1)*(+m[2])/(m[3]?+m[3]:1):v};
+   const cuc=[],kh=[],ng=[];let big=0;ys.forEach(y=>{if(!isNaN(y))big=Math.max(big,Math.abs(y))});
+   for(let i=1;i<N;i++){const y0=ys[i-1],y1=ys[i],y2=ys[i+1];if(isNaN(y0)||isNaN(y1)||isNaN(y2))continue;
+    if(Math.sign(y0)!==Math.sign(y1)&&Math.abs(y0)>1e3&&Math.abs(y1)>1e3)kh.push((xs[i-1]+xs[i])/2);
+    else if(y0===0||y0*y1<0){let a=xs[i-1],b=xs[i];for(let k=0;k<50;k++){const m=(a+b)/2;if(F(a)*F(m)<=0)b=m;else a=m}const r=lam((a+b)/2);if(!ng.some(z=>Math.abs(z-r)<1e-6))ng.push(r)}
+    const d0=y1-y0,d1=y2-y1;if(d0*d1<0&&Math.abs(y1)<1e3){let a=xs[i-1],b=xs[i+1];for(let k=0;k<60;k++){const m1=a+(b-a)/3,m2=b-(b-a)/3;if((F(m1)<F(m2))===(d0>0))a=m1;else b=m2}const x=lam((a+b)/2);cuc.push([x,F(x),d0>0?'CĐ':'CT'])}}
+   seg.forEach(s=>{s[0]=lam(s[0]);s[1]=lam(s[1])});return {seg,cuc,ng,kh}}
+  const moTaD=(seg,kh)=>{if(!seg.length)return '∅';const t=seg.map(([a,b])=>{const ma=!isFinite(a)?'(':isFinite(F(a))?'[':'(',mb=!isFinite(b)?')':isFinite(F(b))?']':')';return a===-Infinity&&b===Infinity?'ℝ':ma+phanSo(a)+'; '+phanSo(b)+mb}).join(' ∪ ');return t+(kh.length?' \\ {'+kh.map(phanSo).join('; ')+'}':'')};
+  return {ctrl:[{id:'L',ten:'Khung nhìn trục x (±)',min:1,max:50,step:1,val:3}],ve(g,W,H,s){nen(g,W,H);const A=phanTich(Math.max(30,s.L*3)),r=s.L;tieuDe(g,'📈 Khảo sát y = '+ex+'  ·  Bước '+(bu+1)+'/'+NB,W);
+    let ys=[];for(let i=0;i<=300;i++){const y=F(-r+2*r*i/300);if(isFinite(y)&&Math.abs(y)<1e4)ys.push(y)}A.cuc.forEach(c=>{if(Math.abs(c[0])<=r)ys.push(c[1])});const y0=ys.length?Math.min(0,...ys):-5,y1=ys.length?Math.max(1,...ys):5,pad=(y1-y0)*.12||1;
+    const gw=W*.62,{X,Y}=oDo(g,50,50,gw,H-100,-r,r,y0-pad,y1+pad,{tx:'x',ty:'y'});
+    A.seg.forEach(([a,b])=>{const xa=X(Math.max(a,-r)),xb=X(Math.min(b,r));if(xb>xa){g.fillStyle='rgba(94,234,212,.12)';g.fillRect(xa,50,xb-xa,H-100);g.strokeStyle=C.mint;g.lineWidth=5;g.beginPath();g.moveTo(xa,Y(0));g.lineTo(xb,Y(0));g.stroke()}[a,b].forEach(z=>{if(isFinite(z)&&Math.abs(z)<=r){tron(g,X(z),Y(0),6,isFinite(F(z))?C.mint:'#0b2233',C.mint,2)}})});
+    if(bu>=1)A.cuc.forEach(([x,y,k])=>{if(Math.abs(x)>r)return;g.setLineDash([4,4]);g.strokeStyle='rgba(251,191,36,.6)';g.lineWidth=1.2;g.beginPath();g.moveTo(X(x),Y(0));g.lineTo(X(x),Y(y));g.stroke();g.setLineDash([]);tron(g,X(x),Y(y),6,C.gold);chu(g,k+' ('+phanSo(x)+'; '+f(y,3)+')',X(x)+8,Y(y)-14,C.gold,13,'left')});
+    if(bu>=2){A.ng.forEach(x=>{if(Math.abs(x)<=r){tron(g,X(x),Y(0),6,C.pink);chu(g,phanSo(x),X(x),Y(0)+18,'#f9a8d4',13)}});try{const y=F(0);if(isFinite(y)){tron(g,X(0),Y(y),6,'#60a5fa');chu(g,'(0; '+f(y,3)+')',X(0)+10,Y(y)+14,'#93c5fd',13,'left')}}catch(e){}A.kh.forEach(x=>{g.setLineDash([6,5]);g.strokeStyle='#f87171';g.beginPath();g.moveTo(X(x),50);g.lineTo(X(x),H-50);g.stroke();g.setLineDash([])})}
+    if(bu>=3){g.strokeStyle='#e2e8f0';g.lineWidth=2.6;g.beginPath();let on=false,py=null;for(let i=0;i<=800;i++){const x=-r+2*r*i/800,y=F(x);if(!isFinite(y)||Math.abs(y)>1e4||py!==null&&Math.abs(y-py)>(y1-y0)*3){on=false;py=null;continue}on?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y));on=true;py=y}g.stroke()}
+    const tx=gw+80,L=[];L.push(['Bước 1 – Tập xác định','D = '+moTaD(A.seg,A.kh)]);if(bu>=1)L.push(['Bước 2 – Cực trị (theo dấu của y′)',A.cuc.length?A.cuc.map(c=>(c[2]==='CĐ'?'Cực đại':'Cực tiểu')+' tại x = '+phanSo(c[0])+', y = '+f(c[1],4)).join('; '):'Hàm số không có cực trị']);
+    if(bu>=2){let y0v=null;try{y0v=F(0)}catch(e){}L.push(['Bước 3 – Giao với các trục','Với Ox: '+(A.ng.length?A.ng.map(x=>'x = '+phanSo(x)).join('; '):'không cắt')+'. Với Oy: '+(isFinite(y0v)?'(0; '+f(y0v,4)+')':'không cắt (0 ∉ D)')]);if(A.kh.length)L.push(['Điểm gián đoạn','x = '+A.kh.map(phanSo).join('; ')])}
+    if(bu>=3)L.push(['Bước 4 – Vẽ đồ thị','Nối các điểm đặc biệt theo chiều biến thiên']);let yy=70;L.forEach(([h,b])=>{chu(g,h,tx,yy,C.gold,14,'left');yy+=20;String(b).match(/.{1,46}(\s|$)/g).forEach(line=>{chu(g,line.trim(),tx,yy,'#e2e8f0',13,'left');yy+=18});yy+=8});
+    chu(g,'Dùng nút ◀ ▶ bên phải để đi từng bước',tx,H-24,'#94a3b8',12,'left')},
+   kq:s=>{const A=phanTich(60);return 'y = '+ex+'. Tập xác định D = '+moTaD(A.seg,A.kh)+'. '+(A.cuc.length?A.cuc.map(c=>(c[2]==='CĐ'?'Cực đại':'Cực tiểu')+' tại x = '+phanSo(c[0])+' (y ≈ '+f(c[1],4)+')').join('; '):'Không có cực trị')+'. Giao Ox: '+(A.ng.length?A.ng.map(phanSo).join('; '):'không có')+'.'},
+   ganSide(el,a){el.innerHTML='<div class="mv-tools" style="margin-top:6px"><button data-b="-">◀ Bước trước</button><button data-b="+">Bước sau ▶</button><button data-b="all">⏭ Xem tất cả</button></div>';el.onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;bu=b.dataset.b==='-'?Math.max(0,bu-1):b.dataset.b==='+'?Math.min(NB-1,bu+1):NB-1;a.ve()}}}});
+ /* ---------- HÌNH CHÓP CÓ CẠNH BÊN VUÔNG GÓC VỚI ĐÁY (S.ABCD, S.ABC) ---------- */
+ function nhanChop(q){const m=q.match(/hình chóp\s*([A-Z])\s*\.\s*([A-Z]{3,4})\b/i);if(!m)return null;const S=m[1].toUpperCase(),Dn=m[2].toUpperCase().split('');
+  const v=q.match(new RegExp(S+'([A-Z])\\s*(?:⊥|vuông góc)\\s*(?:với\\s*)?(?:\\(|mặt phẳng\\s*\\(?|mp\\s*\\(?|mặt\\s*)?(?:đáy|'+Dn.join('')+')','i'))||q.match(new RegExp(S+'([A-Z])\\s*(?:⊥|vuông góc)','i'));if(!v)return null;const F=v[1].toUpperCase(),vg=Dn.indexOf(F);if(vg<0)return null;
+  const so=re=>{const r=q.match(re);return r?parseFloat(r[1].replace(',','.')):null},N='(\\d+(?:[.,]\\d+)?)';
+  const canh=so(new RegExp('cạnh\\s*(?:đáy\\s*)?(?:bằng\\s*|là\\s*|a\\s*=\\s*)?'+N,'i'))||so(new RegExp('\\b'+Dn[0]+Dn[1]+'\\s*=\\s*'+N));const ad=Dn.length===4?so(new RegExp('\\b(?:'+Dn[0]+Dn[3]+'|'+Dn[1]+Dn[2]+')\\s*=\\s*'+N)):null;
+  const h=so(new RegExp('\\b'+S+F+'\\s*=\\s*'+N))||so(new RegExp(S+F+'[^0-9]{0,25}'+N))||(canh?canh:4);const a=canh||4;let day,loai;
+  if(Dn.length===4){const b=ad||(/chữ nhật/i.test(q)?a*1.5:a);loai=/chữ nhật/i.test(q)||ad&&ad!==a?'hình chữ nhật':'hình vuông';day=[[0,0],[a,0],[a,b],[0,b]]}
+  else{if(/vuông tại\s*([A-Z])/i.test(q)){const vt=q.match(/vuông tại\s*([A-Z])/i)[1].toUpperCase(),k=Dn.indexOf(vt)<0?0:Dn.indexOf(vt),bc=so(new RegExp('\\b(?:'+Dn[(k+1)%3]+Dn[k]+'|'+Dn[k]+Dn[(k+2)%3]+')\\s*=\\s*'+N+'[^0-9]+(?:'+Dn[k]+Dn[(k+2)%3]+'|'+Dn[(k+2)%3]+Dn[k]+')\\s*=\\s*'+N));
+    const len=(X,Y)=>so(new RegExp('\\b(?:'+X+Y+'|'+Y+X+')\\s*=\\s*'+N)),u=Dn[(k+1)%3],w=Dn[(k+2)%3],l1=len(Dn[k],u)||a,l2=len(Dn[k],w)||l1;const P=[];P[k]=[0,0];P[(k+1)%3]=[l1,0];P[(k+2)%3]=[0,l2];day=P;loai='tam giác vuông tại '+vt}else{day=[[0,0],[a,0],[a/2,a*Math.sqrt(3)/2]];loai=/đều/i.test(q)?'tam giác đều':'tam giác'}}
+  /* dời đỉnh chân đường cao về gốc toạ độ cho dễ đọc */
+  return {k:'hinh',loai:'chopd',day,dinh:day[vg].slice(),h,vg,tenD:Dn,tenS:S,tenDay:loai+' '+Dn.join(''),tenKhoi:'Hình chóp '+S+'.'+Dn.join('')+' có '+S+F+' ⊥ đáy, đáy là '+loai,dv:(q.match(/\d\s*(cm|dm|m|mm)\b/)||[])[1]||'',ten:'🧊 Hình chóp '+S+'.'+Dn.join('')}}
  /* ================= NHẬN DIỆN TỪ ĐỀ ================= */
  MO.cap_so.kw=/cấp số (?:cộng|nhân)/i;MO.menden.kw=/[Ll]ai (?:một|hai|1|2) cặp tính trạng|[Mm]en-?đen|[Kk]iểu gen|\b[Aa][Aa](?:[Bb][Bb])?\s*[x×]\s*[Aa][Aa](?:[Bb][Bb])?\b/;
  const SO='(-?\\d{1,3}(?:[ .]\\d{3})+(?:,\\d+)?|-?\\d+(?:[.,]\\d+)?)';
@@ -387,6 +425,7 @@
   ks.forEach(k=>{if(gt[k]!=null||k===c.kq)return;const u=c.v[k][1];if(!u)return;const ue=DVB[u]||u.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&');bat(new RegExp(NUM+'\\s*'+ue+'(?![A-Za-z0-9/²³])','g'),k)});
   return gt}
  MV.nhan2=function(q,lop){const out=[],tok=q.match(/#(sim|ct):([\w]+)/);if(tok){if(tok[1]==='sim'&&MO[tok[2]])return [{k:'sim',id:tok[2],ten:'🎛 '+MO[tok[2]].ten,q}];const c=CT.find(x=>x.id===tok[2]);if(c)return [{k:'sim',id:'ctk',ct:c.id,ten:'🧮 '+c.ten,q}]}
+  {const ch=nhanChop(q);if(ch)out.push(ch)}
   Object.values(MO).forEach(m=>{if(m.kw&&m.kw.test(q)&&out.length<2)out.push({k:'sim',id:m.id,ten:'🎛 '+m.ten,q})});
   let best=null,bl=0,bgt=null;CT.forEach(c=>{const m=q.match(c.kw);if(!m)return;const gt=layGT(c,q),sc=m[0].length+12*Object.keys(gt).length;if(sc>bl){bl=sc;best=c;bgt=gt}});
   if(best){const gt=bgt,ks=Object.keys(gt),can=Math.min(2,Object.keys(best.v).length-1);if(ks.length>=can){let an=best.kq;const thieu=Object.keys(best.v).filter(k=>k!==best.kq&&gt[k]==null);if(gt[best.kq]!=null&&thieu.length===1)an=thieu[0];out.push({k:'sim',id:'ctk',ct:best.id,ten:'🧮 Thay số: '+best.ten,gt,an,q})}}
