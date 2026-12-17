@@ -148,7 +148,8 @@
  function duong(g,f,v,T,c,w=3){g.strokeStyle=c;g.lineWidth=w;g.beginPath();let on=false;const n=600;for(let i=0;i<=n;i++){const x=v.x0+(v.x1-v.x0)*i/n,y=f(x);if(!isFinite(y)||Math.abs(y)>1e6){on=false;continue}const px=T.X(x),py=T.Y(y);if(py<-2000||py>4000){on=false;continue}on?g.lineTo(px,py):g.moveTo(px,py);on=true}g.stroke()}
  function diem(g,T,x,y,c,ten){g.fillStyle=c;g.beginPath();g.arc(T.X(x),T.Y(y),6,0,7);g.fill();if(ten)chu(g,ten,T.X(x)+10,T.Y(y)-14,c,15,'left')}
  /* ---- dựng mô hình theo loại: trả về {ctrl:[...], ve(g,W,H,s), kq(s)} ---- */
- function dung(sp){
+ function nhanTatCa(q,lop){let a=[];try{const f=window.tlgvMayVe&&window.tlgvMayVe.nhan2;if(f)a=f(String(q||''),lop)||[]}catch(e){}return a.concat(ND.nhanDien(q,lop))}
+ function dung(sp){if(sp&&sp.k==='sim'){const S=window.tlgvMayVe&&window.tlgvMayVe.SIM,f=S&&S[sp.id];try{return f?f(sp):null}catch(e){return null}}
   if(sp.k==='ham'){const b=ND.bieuThuc(sp.ex);let e=b.e;const lin=e.match(/^(-?\d*\.?\d*)\*?x([+\-]\d+\.?\d*)?$/),qd=e.match(/^(-?\d*\.?\d*)\*?Math\.pow\(x,2\)([+\-]\d*\.?\d*\*?x)?([+\-]\d+\.?\d*)?$/);
    let ctrl=[],F;
    if(lin){const a0=lin[1]===''?1:lin[1]==='-'?-1:+lin[1],b0=+(lin[2]||0);ctrl=[{id:'a',ten:'Hệ số a',min:-10,max:10,step:.5,val:a0},{id:'b',ten:'Hệ số b',min:-20,max:20,step:1,val:b0}];F=s=>x=>s.a*x+s.b}
@@ -870,7 +871,7 @@
   d.addEventListener('mousedown',e=>{const b=e.target.closest('[data-ins]');if(!b)return;e.preventDefault();chen(inp,b.dataset.ins)});
   if(xt){const cap=()=>{xt.innerHTML=depCT(inp.value)};inp.addEventListener('input',cap);cap()}return d}
  window.tlgvMayVe.banPhim=banPhim;window.tlgvMayVe.depCT=depCT;
- function mo(text,opt){opt=opt||{};napCSS();const lop=opt.lop||((window.ltMeta&&ltMeta()||{}).lop)||'';const ds=(text?ND.nhanDien(text,lop):[]).map(sp=>({sp,m:dung(sp)})).filter(x=>x.m);
+ function mo(text,opt){opt=opt||{};napCSS();const lop=opt.lop||((window.ltMeta&&ltMeta()||{}).lop)||'';const ds=(text?nhanTatCa(text,lop):[]).map(sp=>({sp,m:dung(sp)})).filter(x=>x.m);
   /* v15.9.238: hình phẳng → thêm tab Dựng hình (kéo đỉnh, vẽ thêm, công thức cập nhật ngay); luôn có bảng dựng hình trống */
   ds.slice().forEach(x=>{if(x.sp.k==='hinh'&&!K3.includes(x.sp.loai))ds.push({sp:{k:'dh'},m:taoBang(x.sp,{dv:x.sp.dv})})});
   const tuDo=!ds.length;if(!ds.some(x=>x.m.bang))ds.push({sp:{k:'dh'},m:taoBang(null,{tuDo:true,dv:'cm'})});
@@ -947,14 +948,14 @@
   const esc=e=>{if(e.key!=='Escape')return;if(cho||ucsL.length||tool!=='chuot'){cho=null;ucsL=[];const bx=o.querySelector('[data-t=chuot]');if(bx&&tool!=='chuot')bx.click();else ve();return}if(!document.fullscreenElement)dong()};document.addEventListener('keydown',esc);
   function dong(giu){try{if(!giu&&document.fullscreenElement)document.exitFullscreen()}catch(e){}if(thao)thao();ro.disconnect();document.removeEventListener('keydown',esc);o.remove();if(bv&&!giu)bv.style.visibility=''}
   chon(0);setTimeout(kichThuoc,30)}
- window.tlgvMayVe.mo=mo;
+ window.tlgvMayVe.mo=mo;Object.assign(window.tlgvMayVe,{lib:{nen,chu,C,fmt,E,veHop,bieuThuc:ND.bieuThuc,so:ND.so},TV,veTV:()=>{const w=document.getElementById('mv-tvs');if(!w)return;let l=0;try{l=+(typeof lopLuu==='function'?lopLuu():0)}catch(e){}w.innerHTML=thuVienHTML(l);ganThuVien(w,t2=>{document.getElementById('mv-in').value=t2;t2?(document.getElementById('mv-go')||{click(){}}).click():mo('',{tuDo:true})})}});
  /* ================= GẮN NÚT ================= */
  const nut=(t)=>`<button type="button" class="mv-nut noprint" data-mv="${E(t)}" title="Mở bảng mô phỏng trực quan cho câu này">📐 Mô phỏng trực quan</button>`;
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mv]');if(!b)return;e.preventDefault();mo(b.dataset.mv)});
  /* Luyện tập: tự luyện không tính giờ → hiện ngay; bài giao/tính giờ → chỉ sau khi chấm */
  function ganLT(){const qz=window.ltQZ&&ltQZ();if(!qz)return;const m=(window.ltMeta&&ltMeta())||{};napCSS();
   document.querySelectorAll('#lt-quiz .lt-q[data-i]').forEach(box=>{if(box.querySelector('.mv-nut'))return;const it=qz[+box.dataset.i];if(!it)return;
-   const daCham=!!box.dataset.ok;if((m.giao||m.tmr)&&!daCham)return;const q=String(it.q||'');if(!ND.nhanDien(q,m.lop).some(sp=>dung(sp)))return;
+   const daCham=!!box.dataset.ok;if((m.giao||m.tmr)&&!daCham)return;const q=String(it.q||'');if(!nhanTatCa(q,m.lop).some(sp=>dung(sp)))return;
    const head=box.firstElementChild;(head||box).insertAdjacentHTML('beforeend',' '+nut(q))})}
  let hen=0;new MutationObserver(()=>{clearTimeout(hen);hen=setTimeout(ganLT,150)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-ok']});
  /* Slide / bài giảng / học ở nhà (khung trình chiếu chạy riêng): nhúng nhận diện + nút gửi yêu cầu ra ngoài */
@@ -976,7 +977,7 @@
   const ref=document.getElementById('t-mp');(ref&&ref.parentNode?ref.parentNode:document.querySelector('main')).insertBefore(sec,ref?ref.nextSibling:null);
   b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));try{document.getElementById('nav').classList.remove('mo');document.getElementById('nav-mat').classList.remove('mo');const tn=document.getElementById('nav-ten');if(tn)tn.textContent=b.textContent.trim()}catch(e){}
    document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-mv'));try{store.set('tab','mv')}catch(e){}try{scrollTo(0,0)}catch(e){}};
-  const go=()=>{const t=document.getElementById('mv-in').value.trim();if(!t){document.getElementById('mv-st').textContent='Hãy gõ một câu hỏi.';return}const n=ND.nhanDien(t).filter(sp=>dung(sp)).length;document.getElementById('mv-st').textContent=n?'':'Chưa nhận diện được dữ kiện – đã mở bảng dựng hình để thầy cô tự vẽ.';mo(t)};
+  const go=()=>{const t=document.getElementById('mv-in').value.trim();if(!t){document.getElementById('mv-st').textContent='Hãy gõ một câu hỏi.';return}const n=nhanTatCa(t).filter(sp=>dung(sp)).length;document.getElementById('mv-st').textContent=n?'':'Chưa nhận diện được dữ kiện – đã mở bảng dựng hình để thầy cô tự vẽ.';mo(t)};
   document.getElementById('mv-go').onclick=go;{const w=document.getElementById('mv-tvs');let l=0;try{l=+(typeof lopLuu==='function'?lopLuu():0)}catch(e){}w.innerHTML=thuVienHTML(l);ganThuVien(w,t=>{document.getElementById('mv-in').value=t;t?go():mo('',{tuDo:true})})}{const ta=document.getElementById('mv-in'),xt=document.createElement('div');xt.className='mv-xt';ta.insertAdjacentElement('afterend',xt);xt.insertAdjacentElement('beforebegin',banPhim(ta,xt));ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||!e.shiftKey)){e.preventDefault();go()}})}document.getElementById('mv-trong').onclick=()=>mo('',{tuDo:true});document.getElementById('mv-vd').addEventListener('click',e=>{const x=e.target.closest('[data-vd]');if(!x)return;document.getElementById('mv-in').value=x.dataset.vd;go()});
   try{window.navXep&&setTimeout(()=>navXep(),0)}catch(_){}try{if(store.get('tab')==='mv')setTimeout(()=>b.click(),300)}catch(e){}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(dungTab,0));else setTimeout(dungTab,0);
