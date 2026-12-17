@@ -40,17 +40,23 @@
   if(loai==='bai'){const b=baiLop1()[+$('#lv-bai').value||0];return b?b[1].map(c=>({t:c})):[]}
   return ($('#lv-tu').value||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,40).map(t=>({t}))}
  /* vẽ 1 trang SVG (đơn vị mm) */
- function trang(rows,o,soTrang,tong){const cao=o.co==='nho'?4:8;   /* số ô li mỗi dòng viết */
+ /* v15.9.233: các DẠNG KẺ – P: số ô li giữa 2 dòng kẻ đậm; doc: khoảng cách đường dọc (mm) */
+ const KE={'4li':{ten:'Vở 4 ô li (phổ biến, lớp 1–3)',P:4,doc:8},'5li':{ten:'Vở 5 ô li (vở tập viết lớp 1)',P:5,doc:10},
+  'oly':{ten:'Giấy ô li vuông 2 mm',P:4,doc:2,docDam:8},'ngang':{ten:'Kẻ ngang 1 dòng (vở lớp 4–5)',P:4,doc:0,chiDam:1},
+  'chan':{ten:'Chỉ dòng chân chữ (không ô li)',P:4,doc:0,chiChan:1}};
+ const caoDong=o=>{const k=KE[o.ke]||KE['4li'];return o.co==='nho'||k.P<=2?k.P:2*k.P};
+ function trang(rows,o,soTrang,tong){const k=KE[o.ke]||KE['4li'],cao=caoDong(o);   /* số ô li mỗi dòng viết */
   const H=PAGE_H-MT-12-22,soDong=Math.floor(H/(cao*U));const top=MT+22,gh=soDong*cao*U;
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm" class="lv-trang">`;
   s+=`<text x="${MX}" y="${MT+5}" font-family="Inter,Arial,sans-serif" font-size="4.6" font-weight="700" fill="#1f2937">LUYỆN VIẾT CHỮ${o.tieuDe?' – '+E(o.tieuDe):''}</text>`;
   s+=`<text x="${MX}" y="${MT+11}" font-family="Inter,Arial,sans-serif" font-size="3.4" fill="#374151">Họ và tên: ${o.ten?E(o.ten):'…………………………………'}     Lớp: ${o.lop?E(o.lop):'………'}     Ngày: ……/……/………</text>`;
   s+=`<text x="${MX}" y="${MT+16.5}" font-family="Inter,Arial,sans-serif" font-size="2.6" fill="#6b7280">${o.co==='nho'?'Cỡ chữ nhỏ: chữ thường cao 1 ô li; chữ cao (b, h, k, l, g, y) 2,5 ô li.':'Cỡ chữ vừa: chữ thường cao 2 ô li; chữ cao (b, h, k, l, g, y) 5 ô li.'} Tô theo chữ mờ, rồi tự viết vào dòng trống. Ngồi thẳng, cầm bút đúng tư thế.</text>`;
   /* lưới */
-  const nL=gh/U;for(let i=0;i<=nL;i++){const y=top+i*U,dam=i%4===0;s+=`<line x1="${MX}" y1="${y}" x2="${MX+W}" y2="${y}" stroke="${dam?'#7aa7d9':'#c9dcf0'}" stroke-width="${dam?0.28:0.15}"/>`}
-  for(let x=0;x<=W;x+=8)s+=`<line x1="${MX+x}" y1="${top}" x2="${MX+x}" y2="${top+gh}" stroke="#c9dcf0" stroke-width="0.15"/>`;
+  const nL=gh/U;if(!k.chiChan)for(let i=0;i<=nL;i++){const y=top+i*U,dam=i%k.P===0;if(k.chiDam&&!dam)continue;s+=`<line x1="${MX}" y1="${y}" x2="${MX+W}" y2="${y}" stroke="${dam?'#7aa7d9':'#c9dcf0'}" stroke-width="${dam?0.28:0.15}"/>`}
+  if(k.doc)for(let x=0;x<=W+0.01;x+=k.doc)s+=`<line x1="${MX+x}" y1="${top}" x2="${MX+x}" y2="${top+gh}" stroke="${k.docDam&&Math.round(x)%k.docDam===0?'#a9c6e8':'#c9dcf0'}" stroke-width="${k.docDam&&Math.round(x)%k.docDam===0?0.2:0.12}"/>`;
+  if(k.chiChan)for(let i=0;i<soDong;i++){const y=o.co==='nho'?top+(i+1)*cao*U:top+i*cao*U+k.P*U;s+=`<line x1="${MX}" y1="${y}" x2="${MX+W}" y2="${y}" stroke="#7aa7d9" stroke-width="0.3"/><line x1="${MX}" y1="${y-2*U*(o.co==='nho'?0.5:1)}" x2="${MX+W}" y2="${y-2*U*(o.co==='nho'?0.5:1)}" stroke="#c9dcf0" stroke-width="0.15" stroke-dasharray="1 1"/>`}
   s+=`<line x1="${MX+8}" y1="${top}" x2="${MX+8}" y2="${top+gh}" stroke="#e8a0a0" stroke-width="0.25"/>`;   /* lề */
-  rows.slice(0,soDong).forEach((r,i)=>{const base=o.co==='nho'?top+(i+1)*cao*U:top+i*cao*U+4*U;   /* chân chữ nằm trên dòng kẻ đậm */
+  rows.slice(0,soDong).forEach((r,i)=>{const base=(o.co==='nho'||k.P<=2)?top+(i+1)*cao*U:top+i*cao*U+k.P*U;   /* chân chữ nằm trên dòng kẻ đậm */
    if(!r)return;const xh=(o.co==='nho'?1:2)*U;const mau=r.kieu==='mau',ink=mau?'#111827':'#a9b1bf';
    if(r.net){const sc=xh/2,w=(r.net[2]+1.2)*sc;let x=MX+8+3;const dash=mau?'':' stroke-dasharray="0.9 0.7"';
     while(x+w<MX+W){s+=`<path d="${r.net[1]}" transform="translate(${x.toFixed(2)},${base}) scale(${sc})" fill="none" stroke="${ink}" stroke-width="${(mau?0.55:0.45)/sc}" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;x+=w}
@@ -59,12 +65,13 @@
    if(dai){s+=`<text x="${x}" y="${base}" font-family="'${FONT[o.f].css}',cursive" font-weight="${FONT[o.f].w}" font-size="${fs.toFixed(2)}" fill="${ink}" textLength="${Math.min(w,W-14).toFixed(1)}" lengthAdjust="spacingAndGlyphs">${E(t)}</text>`;return}
    while(x+w*1.06+1<MX+W){s+=`<text x="${x.toFixed(2)}" y="${base}" font-family="'${FONT[o.f].css}',cursive" font-weight="${FONT[o.f].w}" font-size="${fs.toFixed(2)}" fill="${ink}"${o.f==='hp'?` stroke="${ink}" stroke-width="${mau?0.16:0.1}" stroke-linejoin="round"`:''}>${E(t)}</text>`;x+=w+gap}});
   s+=`<text x="105" y="${PAGE_H-7}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="2.4" fill="#9ca3af">trolygiaovienonline.vn · Trang ${soTrang}/${tong}</text></svg>`;return s}
- function dung(){const o={f:$('#lv-font').value,co:$('#lv-co').value,ten:$('#lv-ten').value.trim(),lop:$('#lv-lop').value.trim(),nTo:+$('#lv-to').value,nTr:+$('#lv-tr').value};
-  o.hs=heSo(o.f);const nd=noiDung();if(!nd.length)return {o,trang:[]};
-  const loai=$('#lv-loai').value;o.tieuDe=({net:'Các nét cơ bản',chu:'Bảng chữ cái',hoa:'Chữ hoa',so:'Chữ số',bai:(baiLop1()[+$('#lv-bai').value||0]||[''])[0],tu:'Từ và câu'})[loai];
+ function dung(){const o={f:$('#lv-font').value,co:$('#lv-co').value,ten:$('#lv-ten').value.trim(),lop:$('#lv-lop').value.trim(),nTo:+$('#lv-to').value,nTr:+$('#lv-tr').value,ke:$('#lv-ke').value};
+  o.hs=heSo(o.f);const loai=$('#lv-loai').value;
+  if(loai==='trong'){const n=Math.max(1,Math.min(10,+$('#lv-sotrang').value||1)),sd=Math.floor((PAGE_H-MT-12-22)/(caoDong(o)*U));o.tieuDe='Trang luyện viết';return {o,trang:Array.from({length:n},(_,i)=>trang(Array(sd).fill(null),o,i+1,n))}}
+  const nd=noiDung();if(!nd.length)return {o,trang:[]};o.tieuDe=({net:'Các nét cơ bản',chu:'Bảng chữ cái',hoa:'Chữ hoa',so:'Chữ số',bai:(baiLop1()[+$('#lv-bai').value||0]||[''])[0],tu:'Từ và câu'})[loai];
   o.lap=!(loai==='tu'&&nd.some(x=>(x.t||'').length>12));
   const rows=[];nd.forEach(x=>{rows.push(Object.assign({kieu:'mau'},x));for(let i=0;i<o.nTo;i++)rows.push(Object.assign({kieu:'to'},x));for(let i=0;i<o.nTr;i++)rows.push(null)});
-  const cao=o.co==='nho'?4:8,soDong=Math.floor((PAGE_H-MT-12-22)/(cao*U));
+  const cao=caoDong(o),soDong=Math.floor((PAGE_H-MT-12-22)/(cao*U));
   /* không cắt 1 nội dung sang 2 trang khi còn đủ chỗ */
   const khoi=1+o.nTo+o.nTr,pages=[];let cur=[];for(let i=0;i<rows.length;i+=khoi){const b=rows.slice(i,i+khoi);if(cur.length+b.length>soDong&&cur.length){pages.push(cur);cur=[]}cur=cur.concat(b)}if(cur.length)pages.push(cur);
   /* trang cuối còn trống: thêm dòng trống để luyện thêm */
@@ -87,7 +94,9 @@
   sec.innerHTML=`<div class="card"><h2>✍️ Luyện viết chữ – vở ô li (in cho con luyện viết)</h2>
   <p class="note">Tạo phiếu luyện viết có <b>dòng kẻ ô li như vở 4 ô li</b> (khổ A4): mỗi nội dung có <b>1 dòng chữ mẫu</b>, các <b>dòng chữ mờ để tô</b> và <b>dòng trống để tự viết</b>. Cỡ chữ theo mẫu chữ viết trong trường tiểu học (cỡ vừa: chữ thường cao 2 ô li, chữ cao 5 ô li). Kiểu chữ mặc định là <b>chữ mẫu tiểu học HP001 (4 hàng)</b> – chữ viết thường đứng, nét đều; thầy cô, bố mẹ hướng dẫn con viết đúng điểm đặt bút, chiều cao và nét nối.</p>
   <div class="lv-sel">
-   <label>Nội dung<select id="lv-loai"><option value="net">Các nét cơ bản (lớp 1)</option><option value="chu">Bảng chữ cái thường</option><option value="bai">Âm, vần theo bài – Tiếng Việt 1</option><option value="hoa">Chữ hoa (lớp 1–3)</option><option value="so">Chữ số 0–9</option><option value="tu">Từ, câu tự nhập</option></select></label>
+   <label>Nội dung<select id="lv-loai"><option value="net">Các nét cơ bản (lớp 1)</option><option value="chu">Bảng chữ cái thường</option><option value="bai">Âm, vần theo bài – Tiếng Việt 1</option><option value="hoa">Chữ hoa (lớp 1–3)</option><option value="so">Chữ số 0–9</option><option value="tu">Từ, câu tự nhập</option><option value="trong">Trang kẻ trống (không chữ mẫu)</option></select></label>
+   <label>Dạng kẻ<select id="lv-ke">${Object.keys(KE).map(k=>`<option value="${k}">${KE[k].ten}</option>`).join('')}</select></label>
+   <label id="lv-stw" style="display:none">Số trang<select id="lv-sotrang"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label>
    <label id="lv-baiw" style="display:none">Bài (Tiếng Việt 1)<select id="lv-bai">${bl.map((b,i)=>`<option value="${i}">${E(b[0])}</option>`).join('')}</select></label>
    <label>Kiểu chữ<select id="lv-font">${Object.keys(FONT).map(k=>`<option value="${k}">${FONT[k].ten}</option>`).join('')}</select></label>
    <label>Cỡ chữ<select id="lv-co"><option value="vua">Cỡ vừa (lớp 1–2)</option><option value="nho">Cỡ nhỏ (lớp 2–5)</option></select></label>
@@ -103,9 +112,9 @@
   b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
    try{$('#nav').classList.remove('mo');$('#nav-mat').classList.remove('mo');const tn=$('#nav-ten');if(tn)tn.textContent=b.textContent.trim()}catch(e){}
    document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-lv'));try{store.set('tab','lv')}catch(e){}try{scrollTo(0,0)}catch(e){}if(!$('#lv-out').innerHTML)ve()};
-  const doi=()=>{const l=$('#lv-loai').value;$('#lv-baiw').style.display=l==='bai'?'':'none';$('#lv-tuw').style.display=l==='tu'?'block':'none';
+  const doi=()=>{const l=$('#lv-loai').value;$('#lv-baiw').style.display=l==='bai'?'':'none';$('#lv-stw').style.display=l==='trong'?'':'none';$('#lv-tuw').style.display=l==='tu'?'block':'none';
    if(l==='net'||l==='bai'||l==='chu')$('#lv-co').value='vua';};
-  $('#lv-loai').onchange=()=>{doi();ve()};['#lv-bai','#lv-font','#lv-co','#lv-to','#lv-tr'].forEach(s=>$(s).onchange=ve);
+  $('#lv-loai').onchange=()=>{doi();ve()};['#lv-bai','#lv-font','#lv-co','#lv-to','#lv-tr','#lv-ke','#lv-sotrang'].forEach(s=>$(s).onchange=ve);
   $('#lv-ve').onclick=ve;$('#lv-in').onclick=inAn;
   try{window.navXep&&setTimeout(()=>navXep(),0)}catch(_){}
   try{if(store.get('tab')==='lv')setTimeout(()=>b.click(),300)}catch(e){}}
