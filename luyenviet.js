@@ -80,8 +80,19 @@
   const r=dung();const out=$('#lv-out');if(!r.trang.length){out.innerHTML='<p class="note">Chưa có nội dung. Hãy chọn loại bài hoặc nhập từ/câu (mỗi dòng một nội dung).</p>';return}
   out.innerHTML=r.trang.map(s=>`<div class="lv-pg">${s}</div>`).join('');$('#lv-st').textContent=`${r.trang.length} trang A4 – bấm “In / Lưu PDF” để in.`}
  async function inAn(){napFont();const f=$('#lv-font').value;await choFont(f);const r=dung();if(!r.trang.length){ve();return}
+  /* v15.9.262: chống cào – cùng cơ chế với phiếu/đề: khoá tài khoản bị khoá, chặn tải dồn dập, hạn mức xuất/in của máy chủ, hạn mức trong ngày trên máy */
+  const mien=typeof ahMien==='function'&&ahMien();
+  if(!mien){if(typeof ahLocked==='function'&&ahLocked())return;if(typeof chanTaiHangLoat==='function'&&!chanTaiHangLoat())return;
+   const lop=($('#lv-lop')||{}).value||'',bai=(($('#lv-bai')||{}).value||($('#lv-loai')||{}).value||'tu-do'),k='lv|'+lop+'|'+bai,hom=new Date().toLocaleDateString('en-CA');
+   let o={};try{o=JSON.parse(localStorage.getItem('tlgv_lvlim')||'{}')}catch(e){}if(o._d!==hom)o={_d:hom};const tong=Object.keys(o).filter(x=>x!=='_d').reduce((s,x)=>s+o[x],0),MAXB=2,MAXN=10;
+   if((o[k]||0)>=MAXB){alert('Mỗi bài luyện viết được in/lưu PDF tối đa '+MAXB+' lần mỗi ngày. Hãy thử lại vào ngày mai.');return}
+   if(tong>=MAXN){alert('Hôm nay đã in/lưu đủ '+MAXN+' phiếu luyện viết. Hãy thử lại vào ngày mai.');return}
+   if(typeof chuanXuat==='function'&&!(await chuanXuat('Luyện viết chữ lớp '+lop,'luyenviet')))return;
+   o[k]=(o[k]||0)+1;try{localStorage.setItem('tlgv_lvlim',JSON.stringify(o))}catch(e){}}
+  const ai=(()=>{try{const n=(typeof AU!=='undefined'&&AU&&AU.nd)||{};const sdt=n.sdt?String(n.sdt).replace(/^(\d{3})\d+(\d{3})$/,'$1****$2'):'';return [n.ten||'',sdt].filter(Boolean).join(' · ')}catch(e){return ''}})(),d0=new Date(),ngay=d0.getDate()+'/'+(d0.getMonth()+1)+'/'+d0.getFullYear();
+  const dau=String('trolygiaovienonline.vn'+(ai?' · '+ai:'')+' · '+ngay).replace(/[&<>]/g,'');
   const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);
-  const d=fr.contentDocument;d.open();d.write(`<!doctype html><html><head><meta charset="utf-8"><title>Luyện viết chữ</title><link rel="stylesheet" href="${GF}"><style>${FF()}@page{size:A4;margin:0}html,body{margin:0;padding:0}svg{display:block;width:210mm;height:297mm;page-break-after:always;break-after:page}svg:last-child{page-break-after:auto;break-after:auto}</style></head><body>${r.trang.join('')}</body></html>`);d.close();
+  const d=fr.contentDocument;d.open();d.write(`<!doctype html><html><head><meta charset="utf-8"><title>Luyện viết chữ</title><link rel="stylesheet" href="${GF}"><style>${FF()}@page{size:A4;margin:0}html,body{margin:0;padding:0}.pg{position:relative;width:210mm;height:297mm;page-break-after:always;break-after:page;overflow:hidden}.pg:last-child{page-break-after:auto;break-after:auto}svg{display:block;width:210mm;height:297mm}.wm{position:absolute;left:0;right:0;bottom:3mm;text-align:center;font:8pt Arial,sans-serif;color:#9aa5b1}</style></head><body>${r.trang.map(s=>'<div class="pg">'+s+'<div class="wm">'+dau+'</div></div>').join('')}</body></html>`);d.close();
   const xong=()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){}setTimeout(()=>fr.remove(),60000)};
   try{await fr.contentDocument.fonts.load(FONT[f].w+' 40px "'+FONT[f].css+'"','aăâđ');await fr.contentDocument.fonts.ready}catch(e){}setTimeout(xong,300)}
  function dungTab(){if($('#t-lv'))return;const nb=$('#nav button[data-t="de"]')||$('#nav button[data-t="pbt"]');if(!nb)return;

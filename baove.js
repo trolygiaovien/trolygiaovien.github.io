@@ -41,10 +41,10 @@
   if(e.metaKey&&e.shiftKey&&['3','4','5'].includes(k)){che(true)}},true);
  document.addEventListener('keyup',e=>{if(!dangBao())return;if(e.key==='PrintScreen'){che(true);try{navigator.clipboard&&navigator.clipboard.writeText('Nội dung được bảo vệ – trolygiaovienonline.vn')}catch(_){}}},true);
  document.addEventListener('visibilitychange',()=>{if(dangBao()&&document.hidden)che(true)});
- window.addEventListener('blur',()=>{if(!dangBao())return;setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==='IFRAME'&&a.closest('#bv-xem'))return;if(!document.hasFocus())che(true)},150)});
+ window.addEventListener('blur',()=>{if(!dangBao())return;setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==='IFRAME'&&a.closest('#bv-xem,.bv-bao'))return;if(!document.hasFocus())che(true)},150)});
  window.addEventListener('beforeprint',()=>{if(dangBao())che(true)});
  /* mô phỏng: tự gắn bảo vệ khi cửa sổ mô phỏng mở */
- new MutationObserver(ms=>{if(qt())return;for(const mu of ms)for(const n of mu.addedNodes)if(n.id==='mp-modal'){gan(n.firstElementChild||n)}}).observe(document.body||document.documentElement,{childList:true});
+ new MutationObserver(ms=>{if(qt())return;for(const mu of ms)for(const n of mu.addedNodes)if(n.id==='mp-modal'||n.id==='labm'||n.id==='mv-modal'){gan(n.firstElementChild||n)}}).observe(document.body||document.documentElement,{childList:true});
 
  /* ----- trình chiếu trong ứng dụng ----- */
  function xemHTML(doc,tieuDe){const cu=$('#bv-xem');if(cu)cu.remove();
