@@ -76,7 +76,7 @@
    ['tl','Công thức – kiến thức cần nhớ','Bảng tra nhanh công thức, quy tắc, ghi nhớ.','cth'],
    ['tl','Kế hoạch dạy học cả năm','Phân phối chương trình, tiến độ theo tuần.','kh']]],
   ['📝 2. Luyện tập & kiểm tra','Ngân hàng câu hỏi, phiếu, đề — xuất Word/PDF hoặc làm trực tuyến, chấm tự động.',[
-   ['nh','Phiếu bài tập','Tạo phiếu theo bài/chủ đề, 4 mức độ, có đáp án; in hoặc giao trực tuyến.','pbt'],
+   ['nh','Phiếu bài tập','Tạo phiếu theo bài/chủ đề, câu hỏi theo mức độ quy định (tiểu học: Mức 1–3 theo TT 27/2020; THCS: Nhận biết – Thông hiểu – Vận dụng), có đáp án; in hoặc giao trực tuyến.','pbt'],
    ['nh','Đề kiểm tra','Đề theo ma trận, đặc tả; xuất Word/PDF; nhiều mã đề.','de'],
    ['nh','Luyện tập trực tuyến','Học sinh làm bài trên máy, chấm ngay, xem lời giải.','lt'],
    ['nh','Kho đề tham khảo','Đề giữa kì, cuối kì các năm để ôn luyện.','kd'],
