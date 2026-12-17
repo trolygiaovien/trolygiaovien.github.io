@@ -169,7 +169,7 @@ function controls(){
   const input=document.createElement(Array.isArray(lo)?'select':'input');input.id='in-'+id;input.setAttribute('aria-label',name);
   if(Array.isArray(lo))lo.forEach((v,i)=>input.add(new Option(v,i)));
   else{input.type='range';input.min=lo;input.max=hi}
-  input.oninput=()=>{s[id]=+input.value;sync()};label.append(input);root.append(label);
+  input.oninput=e=>{if(e&&e.isTrusted&&running)halt14(true);s[id]=+input.value;sync()};label.append(input);root.append(label);
  }
  sync();
 }
