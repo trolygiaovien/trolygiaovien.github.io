@@ -526,7 +526,7 @@
  /* ================= BẢNG MÔ PHỎNG ================= */
  let css=false;
  function napCSS(){if(css)return;css=true;const s=document.createElement('style');s.textContent=`
-#mv-modal{position:fixed;inset:0;z-index:100000;background:rgba(4,16,26,.72);display:flex;align-items:center;justify-content:center;padding:10px}
+#mv-modal{position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;z-index:100000;background:rgba(4,16,26,.72);display:flex;align-items:center;justify-content:center;padding:10px}
 #mv-modal .mv-box{background:#f8fafc;border-radius:16px;width:min(1180px,100%);height:min(780px,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 #mv-modal .mv-top{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#0f766e;color:#fff;flex-wrap:wrap}
 #mv-modal .mv-top b{flex:1;font-size:16px;min-width:180px}#mv-modal button{font:600 14px Inter,system-ui,sans-serif;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;padding:6px 10px;cursor:pointer}
@@ -540,7 +540,7 @@
 #mv-modal .mv-kq{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.5}
 #mv-modal .mv-tab{display:flex;gap:6px;flex-wrap:wrap}#mv-modal .mv-tab button.on{background:#0f766e;color:#fff}
 #mv-modal .mv-hd{padding:5px 0;border-bottom:1px dashed #fcd34d;font-size:13.5px}#mv-modal .mv-hd:last-child{border-bottom:0}#mv-modal .mv-dh button{font-size:12.5px;padding:5px 8px}
-#mv-modal:fullscreen,#mv-modal.full{padding:0;background:#04101a}#mv-modal:fullscreen .mv-box,#mv-modal.full .mv-box{width:100vw;height:100vh;max-width:none;border-radius:0}
+#mv-modal:fullscreen,#mv-modal.full{padding:0;background:#04101a}#mv-modal:fullscreen .mv-box,#mv-modal.full .mv-box{width:100%;height:100%;max-width:none;max-height:none;border-radius:0}
 #mv-modal .mv-de{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#mv-modal .mv-de input{flex:1;min-width:200px;font:500 15px Inter,system-ui,sans-serif;border:1px solid #a7f3d0;border-radius:9px;padding:6px 10px;background:#fff}
 .mv-bp{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.mv-bp button{min-width:34px;font:600 14px Inter,system-ui,sans-serif;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 8px;cursor:pointer}.mv-bp button:hover{background:#ecfdf5;border-color:#0f766e}
 .mv-xt{font:500 18px "Cambria Math","Times New Roman",serif;color:#0f172a;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:9px;padding:6px 10px;min-height:30px;line-height:1.9}
@@ -548,7 +548,7 @@
 .mv-tvf{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.mv-tvf select,.mv-tvf input{width:auto;flex:1;min-width:120px}.mv-tvn{margin:6px 0 10px}.mv-tvn b{font-size:13.5px;color:#0f766e;display:block;margin-bottom:4px}.mv-tvn small{opacity:.7;font-weight:500}
 #mv-modal .mv-tvw{padding:8px 14px;background:#f0fdf4;border-bottom:1px solid #d1fae5;max-height:40%;overflow:auto}
 #mv-modal .mau{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8}
-@media (max-width:900px),(orientation:portrait) and (max-width:1100px){#mv-modal{padding:0}#mv-modal .mv-box{width:100vw;height:100vh;height:100dvh;max-width:none;border-radius:0}#mv-modal .mv-main{flex-direction:column}#mv-modal .mv-cv{min-height:52vh;flex:1 1 52vh}#mv-modal .mv-side{width:auto;max-height:42vh;flex:0 0 auto;border-left:0;border-top:1px solid #e2e8f0}#mv-modal .mv-top b{min-width:0;flex:1 1 0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mv-modal .mv-top button,#mv-modal .mv-de button{padding:5px 8px;font-size:13px}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1100px){#mv-modal{padding:0}#mv-modal .mv-box{width:100%;height:100%;max-width:none;max-height:none;border-radius:0}#mv-modal .mv-main{flex-direction:column}#mv-modal .mv-cv{min-height:52vh;flex:1 1 52vh}#mv-modal .mv-side{width:auto;max-height:42vh;flex:0 0 auto;border-left:0;border-top:1px solid #e2e8f0}#mv-modal .mv-top b{min-width:0;flex:1 1 0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mv-modal .mv-top button,#mv-modal .mv-de button{padding:5px 8px;font-size:13px}}
 .mv-nut{margin:4px 6px 4px 0;font:600 13px Inter,system-ui,sans-serif;border-radius:999px;border:1px solid #0f766e;background:#ecfdf5;color:#0f766e;padding:4px 11px;cursor:pointer}.mv-nut:hover{background:#0f766e;color:#fff}
 @media print{.mv-nut{display:none!important}}`;document.head.appendChild(s)}
  /* ================= THƯ VIỆN MẪU THEO MÔN – LỚP – CHỦ ĐỀ (v15.9.241) ================= */
@@ -597,7 +597,7 @@
     <div><b style="font-size:13.5px">✏️ Bảng viết</b><div class="mv-tools" style="margin-top:6px"><button data-t="chuot" class="on">🖐 Xem</button><button data-t="but">✏️ Bút</button><button data-t="da">🖍 Dạ quang</button><button data-t="tay">🧽 Tẩy</button><button data-t="xoa">🗑 Xoá nét</button></div>
      <div class="mv-tools" style="margin-top:6px">${['#fbbf24','#f472b6','#5eead4','#ffffff','#f87171','#60a5fa'].map((c,i)=>`<button class="mau" data-c="${c}" style="background:${c}" title="Màu bút"></button>`).join('')}</div></div>
     <div class="mv-kq" hidden></div><small style="color:#64748b">Kéo thanh trượt (hoặc bấm − / +) để đổi số liệu và quan sát. Học sinh nên tự làm trước, sau đó mới bấm “Hiện kết quả”.</small></div></div></div>`;
-  document.body.appendChild(o);const inp=o.querySelector('.mv-in');inp.value=String(text||'');const bpw=o.querySelector('.mv-bpw');bpw.appendChild(banPhim(inp,bpw.querySelector('.mv-xt')));inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lai()}});
+  document.body.appendChild(o);try{const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;if(Math.abs(z-1)>.01)o.style.zoom=String(1/z)}catch(_){}const inp=o.querySelector('.mv-in');inp.value=String(text||'');const bpw=o.querySelector('.mv-bpw');bpw.appendChild(banPhim(inp,bpw.querySelector('.mv-xt')));inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lai()}});
   if(opt.full)o.classList.add('full');function lai(){const full=o.classList.contains('full');dong(true);mo(inp.value.trim(),Object.assign({},opt,{full,tuDo:!inp.value.trim()}))}
   const c1=o.querySelector('.c1'),c2=o.querySelector('.c2'),g=c1.getContext('2d'),g2=c2.getContext('2d'),kqB=o.querySelector('.mv-kq');let cur=0,st={},hienKQ=tuDo||!!opt.tuDo,tool='chuot',mau='#fbbf24',thao=null;
   const tab=o.querySelector('.mv-tab');tab.innerHTML=ds.length>1?ds.map((x,i)=>`<button data-i="${i}" class="${i?'':'on'}">${TEN[x.sp.k]||x.sp.k}</button>`).join(''):`<b style="font-size:14px;color:#0f766e">${TEN[ds[0].sp.k]||''}</b>`;
