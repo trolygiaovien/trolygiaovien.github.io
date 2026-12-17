@@ -191,12 +191,27 @@ function chay(B){
   const tr=q.dung.map((t,i)=>({t,i})).sort((a,b)=>((a.i*7+3)%q.dung.length)-((b.i*7+3)%q.dung.length));
   const kho=E('div');tr.forEach(x=>{const b=E('button','bh-chip',esc(x.t));b.onclick=()=>{if(b.disabled)return;if(q.dung[k]===x.t||(q.tuongDuong&&q.tuongDuong(k,x.t))){b.classList.add('ok');b.disabled=true;kq.appendChild(b);k++;ctx.tieng(520+k*60,.1);q.moi&&q.moi(k);if(k===q.dung.length){q.nv&&ctx.xong(q.nv)}}else{b.classList.add('sai');ctx.saiT();setTimeout(()=>b.classList.remove('sai'),400)}};kho.appendChild(b)});
   w.innerHTML='<div class="bh-sec">'+(q.hd||'Bấm lần lượt theo đúng thứ tự.')+'</div>';w.appendChild(kq);w.appendChild(kho);el.appendChild(w);return w};
+ /* ô "Ghi nhớ" của bước */
+ ctx.ghiNho=html=>{const d=E('div','bh-hop bh-gn','<span class="bh-tag" style="background:#fff1d6;color:#8a5a00">📌 Ghi nhớ</span><div>'+html+'</div>');pb.appendChild(d);return d};
+ /* chọn tốc độ (nhịp tim, dòng chảy…) */
+ ctx.tocDo=(el,q)=>{const w=E('div',null,'<div class="bh-sec" style="margin-bottom:4px">'+(q.ten||'Tốc độ')+'</div>');q.ds.forEach(([t,v])=>{const b=E('button','bh-chip'+(v===q.dau?' chon':''),esc(t));b.onclick=()=>{w.querySelectorAll('.bh-chip').forEach(x=>x.classList.toggle('chon',x===b));q.doi(v)};w.appendChild(b)});el.appendChild(w);return w};
+ /* luyện tập nhiều câu, từng câu một, có mức độ (Biết – Hiểu – Vận dụng theo TT 27/2020) */
+ ctx.luyenTap=(el,q)=>{const D=q.ds;let i=0,dung=0,lam=0;const w=E('div');el.appendChild(w);
+  const MD={1:['Biết','#e3efed','#1d5556'],2:['Hiểu','#e7ecff','#3346a8'],3:['Vận dụng','#fff1d6','#8a5a00']};
+  const ve1=()=>{if(i>=D.length){w.innerHTML='<div class="bh-tb ok">🎉 Em làm đúng ngay lần đầu <b>'+dung+'/'+D.length+'</b> câu.'+(dung<D.length?' Em xem lại các câu đã sai nhé.':' Xuất sắc!')+'</div>';const b=E('button','bh-ch','↺ Làm lại phần luyện tập');b.style.textAlign='center';b.onclick=()=>{i=0;dung=0;ve1()};w.appendChild(b);q.nv&&ctx.xong(q.nv);return}
+   const c=D[i],m=MD[c.md||1];let lan=0;w.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="bh-tag" style="background:'+m[1]+';color:'+m[2]+'">'+m[0]+'</span><span class="bh-sec">Câu '+(i+1)+'/'+D.length+'</span></div><div style="height:5px;background:#e3efed;border-radius:9px;margin-bottom:8px"><div style="height:5px;border-radius:9px;background:#5aa83f;width:'+Math.round(i/D.length*100)+'%"></div></div><div style="font-weight:700;margin-bottom:4px">'+c.hoi+'</div>';
+   const tb=E('div','bh-tb');tb.style.display='none';
+   c.chon.forEach((t,k)=>{const b=E('button','bh-ch',String.fromCharCode(65+k)+'. '+t);b.onclick=()=>{if(b.disabled)return;lan++;if(k===c.dung){if(lan===1)dung++;b.classList.add('dung');w.querySelectorAll('.bh-ch').forEach(x=>x.disabled=true);ctx.dung();tb.className='bh-tb ok';tb.innerHTML='✔ '+(c.giai||'Đúng rồi!');tb.style.display='';
+     const n=E('button','bh-ch',i<D.length-1?'Câu tiếp theo ▶':'Xem kết quả');n.style.cssText='text-align:center;background:#1d5556;color:#fff;border-color:#1d5556';n.onclick=()=>{i++;ve1()};w.appendChild(n)}
+    else{b.classList.add('sai');b.disabled=true;ctx.saiT();tb.className='bh-tb sai';tb.innerHTML='✘ '+(c.goiY||'Chưa đúng, em đọc lại câu hỏi và thử lại.');tb.style.display=''}};w.appendChild(b)});w.appendChild(tb)};
+  ve1();return w};
  function moBuoc(i){if(i<0||i>=S.length)return;stopNoi();if(bi>=0&&S[bi].ra)S[bi].ra(ctx);bi=i;const s=S[i];nv={};ctx._lopCb=null;
   S.forEach((x,k)=>x._b.classList.toggle('on',k===i));s._b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
   $('#bh-pt').textContent='Bước '+(i+1)+' · '+(s.loai||s.ten);$('#bh-pd').textContent=(i+1)+'/'+S.length;
   pb.innerHTML='<h2>'+esc(s.tieude)+'</h2>'+(s.nd?'<p>'+s.nd+'</p>':'');pb.scrollTop=0;
   if(s.nv&&s.nv.length){const h=ctx.hop('<span class="bh-tag">Nhiệm vụ</span>'+(s.nvHd?'<div style="margin-bottom:4px">'+s.nvHd+'</div>':''));s.nv.forEach(x=>{const d=E('div','bh-nv','<span class="o"></span><span>'+x.ten+'</span>');h.appendChild(d);nv[x.id]={el:d,ok:false}})}
-  ctx.nhan([]);s.vao&&s.vao(ctx,pb);if(s.cam)dk.dat(s.cam.p,s.cam.t);
+  ctx.nhan([]);s.vao&&s.vao(ctx,pb);if(s.gn)ctx.ghiNho(s.gn);if(s.cam)dk.dat(s.cam.p,s.cam.t);
+  if(!s.nv||!s.nv.length){xongBuoc.add(i);s._b.classList.add('xong')}
   $('#bh-tr').style.visibility=i?'':'hidden';$('#bh-sa').style.visibility=i<S.length-1?'':'hidden';ve()}
  ctx.moBuoc=moBuoc;ctx.buocHienTai=()=>bi;
  $('#bh-tr').onclick=()=>moBuoc(bi-1);$('#bh-sa').onclick=()=>moBuoc(bi+1);
