@@ -1,4 +1,4 @@
-/* v15.9.271 – KHUNG BÀI HỌC 3D "CƠ QUAN CƠ THỂ" (dùng chung cho các bài TN&XH, Khoa học về cơ thể người).
+/* v15.9.273 – KHUNG BÀI HỌC 3D "CƠ QUAN CƠ THỂ" (dùng chung cho các bài TN&XH, Khoa học về cơ thể người).
    Mỗi bài chỉ khai báo: các bộ phận (mô hình BodyParts3D – CC BY 4.0), nhãn, chức năng, đường đi (khí, thức ăn, nước tiểu…)
    và các bước theo đúng trình tự SGK. Khung tự dựng cảnh 3D, nhãn, lớp bật/tắt, nhiệm vụ, ghép thẻ, đường đi, luyện tập. */
 (function(){
@@ -27,7 +27,7 @@ function dungBai(cfg,G){
    const tam=p.tam||(()=>{const x=layPhan(ps[0]);return x?x.tam:[0,1,0]})();const goc=p.goc||(()=>{const x=layPhan(ps[0]);return x?x.tam:tam})();g.position.set(...goc);
    ps.forEach(ma=>{const x=layPhan(ma);if(!x)return;const m=new T.Mesh(x.geo,new T.MeshPhysicalMaterial({color:p.mau||0xcc6666,roughness:p.nham!=null?p.nham:.45,clearcoat:.45,clearcoatRoughness:.3,emissive:0x000000,transparent:!!p.mo1,opacity:p.mo1||1,depthWrite:!p.mo1}));m.position.set(-goc[0],-goc[1],-goc[2]);g.add(m)});
    if(p.tao){const o=p.tao(T,C);o.position.set(-goc[0],-goc[1],-goc[2]);g.add(o)}
-   body.add(g);C.P[p.id]=g;const o=new T.Object3D();o.position.set(...tam);body.add(o);C.mk[p.id]=o;
+   const bao=new T.Group();body.add(bao);bao.add(g);g.userData.bao=bao;C.P[p.id]=g;const o=new T.Object3D();o.position.set(...tam);bao.add(o);C.mk[p.id]=o;
    ctx.bam(g,()=>C.bamPhan&&C.bamPhan(p.id),p.ten)});
   (cfg.diem||[]).forEach(d=>{const o=new T.Object3D();o.position.set(...d.vt);body.add(o);C.mk[d.id]=o});
   const nen=new T.Mesh(new T.CircleGeometry(.55,64),new T.MeshBasicMaterial({color:0x0e3233,transparent:true,opacity:.6}));nen.rotation.x=-Math.PI/2;nen.position.y=.002;sc.add(nen);C.nen=nen;
@@ -42,14 +42,20 @@ function dungBai(cfg,G){
   C.dangKy=(id,meshes,mk)=>{const ms=[].concat(meshes);const cu=C.P[id];if(cu&&cu.isObject3D&&!cu.children.length)body.remove(cu);
    C.P[id]={traverse:f=>ms.forEach(m=>m.traverse(f)),get visible(){return ms[0].visible},set visible(v){ms.forEach(m=>m.visible=v)},isFake:true};
    if(mk)C.mk[id]=mk;ms.forEach(m=>ctx.bam(m,()=>C.bamPhan&&C.bamPhan(id),(cfg.phan.find(p=>p.id===id)||{}).ten))};
-  cfg.dung&&cfg.dung(ctx,C,T)}
+  cfg.dung&&cfg.dung(ctx,C,T);
+  /* TÁCH CỤM: kéo các bộ phận ra xa tâm để nhìn rõ từng phần */
+  const that=cfg.phan.filter(p=>{const g=C.P[p.id];return g&&!g.isFake&&g.userData.bao&&[].concat(p.mo||[]).length});
+  if(that.length>=3&&cfg.tachCum!==false){const tam=new T.Vector3();that.forEach(p=>tam.add(C.mk[p.id].position));tam.divideScalar(that.length);
+   C.tach={k:0,dich:0,ds:that.map(p=>{const v=C.mk[p.id].position.clone().sub(tam);if(v.length()<1e-3)v.set(0,0,1);return {bao:C.P[p.id].userData.bao,v:v.multiplyScalar(cfg.tachHeSo||1.6)}})};
+   setTimeout(()=>ctx.themNut&&ctx.themNut('🧩 Tách cụm',b=>{C.tach.dich=C.tach.dich?0:1;b.classList.toggle('on',!!C.tach.dich);ctx.ve()},'Tách rời các bộ phận để quan sát'),0)}}
  /* đường đi qua các điểm */
  function taoDuong(ds){const pts=ds.map(d=>Array.isArray(d.vt)?new T.Vector3(...d.vt):C.mk[d.id].position.clone());return new T.CatmullRomCurve3(pts,false,'catmullrom',.3)}
  function capNhat(ctx,dt){let dong=false;const t=ctx.thoiGian;
-  if(C.di){const d=C.di;const u=Math.min(1,(t-d.t0)/d.tg);const p=d.cu.getPointAt(u);C.hat.position.copy(p);C.hat.visible=true;
+  if(C.tach&&Math.abs(C.tach.k-C.tach.dich)>.002){const z=C.tach;z.k+=(z.dich-z.k)*Math.min(1,dt*3);z.ds.forEach(x=>x.bao.position.copy(x.v).multiplyScalar(z.k));dong=true}
+  if(C.di){const d=C.di;const u=d.tay!=null?d.tay:Math.min(1,(t-d.t0)/d.tg);if(C.tlEl&&d.tay==null)C.tlEl.value=Math.round(u*1000);const p=d.cu.getPointAt(u);C.hat.position.copy(p);C.hat.visible=true;
    const n=C.vet.count,m=new T.Matrix4();for(let i=0;i<n;i++){const uu=Math.max(0,u-i*.012);m.makeTranslation(d.cu.getPointAt(uu));C.vet.setMatrixAt(i,m)}C.vet.instanceMatrix.needsUpdate=true;C.vet.visible=true;
    let k=0;for(let i=0;i<d.moc.length;i++)if(u>=d.moc[i])k=i;if(k!==d.k){d.k=k;d.cb&&d.cb(k)}
-   if(u>=1){C.di=null;setTimeout(()=>{C.hat.visible=false;C.vet.visible=false;ctx.ve()},1200);d.xong&&d.xong()}dong=true}
+   if(u>=1&&d.tay==null){C.di=null;setTimeout(()=>{C.hat.visible=false;C.vet.visible=false;ctx.ve()},1200);d.xong&&d.xong()}dong=true}
   if(cfg.capNhat&&cfg.capNhat(ctx,dt,C,T))dong=true;return dong}
  C.chay=(ds,tg,cb,xong)=>{const cu=taoDuong(ds);const L=[0];let s=0;for(let i=1;i<ds.length;i++){s+=cu.points[i].distanceTo(cu.points[i-1]);L.push(s)}const moc=L.map(x=>x/s);
   C.di={cu,t0:C.ctx.thoiGian,tg:tg||10,moc,k:-1,cb,xong}};
@@ -57,7 +63,7 @@ function dungBai(cfg,G){
  const B={};
  const phanTen=id=>(cfg.phan.find(p=>p.id===id)||{}).ten||id;
  const nhanPhan=(ids,opt)=>ids.map(id=>Object.assign({id,ten:phanTen(id),vt:C.mk[id],lech:(cfg.lech&&cfg.lech[id])||[-130,0]},opt||{}));
- const vaoChung=(ctx,s)=>{C.lop(s.lop);C.sang(s.sang||null);C.di=null;C.hat.visible=C.vet.visible=false;C.bamPhan=null;ctx._lopCb=null};
+ const vaoChung=(ctx,s)=>{C.tlEl=null;C.lop(s.lop);C.sang(s.sang||null);C.di=null;C.hat.visible=C.vet.visible=false;C.bamPhan=null;ctx._lopCb=null};
  B.khoidong=s=>({ten:s.ten||'Khởi động',loai:'Khởi động',tieude:s.tieude,nd:s.nd,cam:s.cam||cfg.camToan,gn:s.gn,
   nv:[{id:'lam',ten:s.viec||'Cùng thực hiện hoạt động khởi động'}].concat(s.cau?[{id:'tl',ten:'Trả lời câu hỏi'}]:[]),
   vao(ctx){vaoChung(ctx,s);const h=ctx.hop('<span class="bh-tag">Cùng thực hiện</span>'+(s.hd||''));const b=document.createElement('button');b.className='bh-ch';b.style.textAlign='center';b.textContent=s.nut||'✋ Em đã làm xong';b.onclick=()=>{b.disabled=true;ctx.xong('lam');s.khiLam&&s.khiLam(ctx,C)};h.appendChild(b);
@@ -78,6 +84,8 @@ function dungBai(cfg,G){
   nv:[{id:'xem',ten:s.viecXem||'Xem đường đi trên mô hình'}].concat(s.sapxep?[{id:'xep',ten:'Sắp xếp đúng thứ tự'}]:[]).concat(s.cau?[{id:'cq',ten:'Trả lời câu hỏi'}]:[]),
   vao(ctx){vaoChung(ctx,s);const h=ctx.hop('<span class="bh-tag">'+(s.tag||'Đường đi')+'</span><div class="cap" style="font-weight:700;color:#7a3d00;min-height:22px">&nbsp;</div>');
    const b=document.createElement('button');b.className='bh-ch';b.style.textAlign='center';b.textContent='▶ '+(s.nut||'Bắt đầu');h.appendChild(b);
+   const tl=document.createElement('div');tl.className='bh-tl';tl.innerHTML='<span class="bh-sec" style="margin:0">⏱ Kéo để xem từng chặng</span><input type="range" min="0" max="1000" value="0">';h.appendChild(tl);const rg=tl.querySelector('input');C.tlEl=rg;
+   rg.oninput=()=>{if(!C.di)C.chay(s.duong,s.tg||12,k=>{const d=s.duong[k];h.querySelector('.cap').innerHTML=d.cap||'';if(d.id&&C.P[d.id])C.sang([d.id])},()=>{});C.di.tay=rg.value/1000;ctx.ve();if(rg.value>=990)ctx.xong('xem')};
    b.onclick=()=>{s.truoc&&s.truoc(ctx,C);C.chay(s.duong,s.tg||12,k=>{const d=s.duong[k];h.querySelector('.cap').innerHTML=d.cap||'';if(d.id&&C.P[d.id])C.sang([d.id])},()=>{ctx.xong('xem');b.textContent='↺ Xem lại';s.sau&&s.sau(ctx,C)})};
    ctx.nhan(nhanPhan(s.nhan||s.duong.filter(d=>d.id&&C.P[d.id]).map(d=>d.id).filter((v,i,a)=>a.indexOf(v)===i),{toi:true}));
    if(s.sapxep)ctx.sapXep(ctx.hop('<span class="bh-tag">Sắp xếp</span>'),{hd:s.sapxep.hd||'Bấm lần lượt theo đúng thứ tự:',dung:s.sapxep.dung,nv:'xep'});

@@ -62,6 +62,19 @@ table.bh-bang{width:100%;border-collapse:collapse;font-size:14px;background:#fff
 #bh-ok{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--v);color:var(--m);font-weight:800;padding:8px 16px;border-radius:999px;z-index:7;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%;text-align:center}
 #bh-ok.hien{opacity:1}
 .bh-sec{font-size:12px;color:#4d6766;margin-top:6px}
+
+#bh-gn{position:absolute;right:56px;top:56px;display:flex;flex-direction:column;gap:5px;z-index:5}
+#bh-gn button{border:1px solid rgba(255,255,255,.25);border-radius:9px;background:rgba(10,35,45,.66);color:#fff;font:600 11.5px inherit;font-family:inherit;padding:6px 7px;cursor:pointer;min-width:44px}
+#bh-gn button:hover{background:#2a8a80}
+#bh-pd2{position:absolute;left:4%;right:4%;bottom:54px;z-index:6;background:rgba(5,24,36,.86);color:#fff;border-radius:10px;padding:8px 14px;text-align:center;font:600 15px/1.45 inherit;font-family:inherit;pointer-events:none}
+#bh-pd2:empty{display:none}
+#bh-3d.anNhan #bh-nhan{display:none}
+#bh-phieu{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+#bh-phieu>div{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:16px;color:#163b3c}
+#bh-phieu textarea{width:100%;box-sizing:border-box;min-height:110px;border:1px solid #c9dcd8;border-radius:10px;padding:9px;font:inherit}
+#bh-phieu .ghi{font-size:13px;color:#3d5a59;background:#f1f7f6;border-radius:10px;padding:8px;margin:8px 0;white-space:pre-wrap}
+.bh-tl{display:flex;align-items:center;gap:8px;margin-top:6px}.bh-tl input{flex:1;accent-color:#1d7f74}
+@media (max-width:760px){#bh-gn{top:auto;bottom:50px;right:8px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:70%}#bh-gn button{font-size:10.5px;padding:4px 6px;min-width:0}#bh-pd2{font-size:13px;bottom:48px}}
 @media (max-width:760px){
  #bh{grid-template-columns:1fr;grid-template-rows:minmax(280px,56vh) 1fr auto;padding:6px;gap:6px;overflow:auto}
  #bh-b{grid-column:1}
@@ -70,7 +83,8 @@ table.bh-bang{width:100%;border-collapse:collapse;font-size:14px;background:#fff
 }`;
 function giaoDien(){
  const st=E('style',null,css);document.head.appendChild(st);
- const g=E('div');g.id='bh';g.innerHTML=`<div id="bh-3d"><div id="bh-cu"><button class="bh-nut" id="bh-lai" title="Làm lại bước này">↺ Làm lại</button><button class="bh-nut" id="bh-tc" title="Đưa góc nhìn về ban đầu">⤢ Toàn cảnh</button><button class="bh-nut" id="bh-xoay">↻ Tự xoay</button><button class="bh-nut tr" id="bh-tm">🔈 Thuyết minh</button></div>
+ const g=E('div');g.id='bh';g.innerHTML=`<div id="bh-3d"><div id="bh-cu"><button class="bh-nut" id="bh-lai" title="Làm lại bước này">↺ Làm lại</button><button class="bh-nut" id="bh-tc" title="Đưa góc nhìn về ban đầu">⤢ Toàn cảnh</button><button class="bh-nut" id="bh-xoay">↻ Tự xoay</button><button class="bh-nut" id="bh-tg">▶ Tự giảng</button><button class="bh-nut tr" id="bh-tm">🔈 Thuyết minh</button></div>
+ <div id="bh-gn"><button data-g="cheo" title="Nhìn chéo">Chéo</button><button data-g="truoc" title="Nhìn từ phía trước">Trước</button><button data-g="ben" title="Nhìn từ bên cạnh">Bên</button><button data-g="sau" title="Nhìn từ phía sau">Sau</button><button data-g="tren" title="Nhìn từ trên xuống">Trên</button><button data-g="gan" title="Phóng to">＋</button><button data-g="xa" title="Thu nhỏ">−</button><button data-g="nhan" title="Ẩn/hiện nhãn">🏷</button><button data-g="phieu" title="Phiếu quan sát">📝</button><button data-g="full" title="Toàn màn hình">⛶</button></div><div id="bh-pd2"></div>
  <div id="bh-nhan"><svg></svg></div><div id="bh-lop"></div><button class="bh-mt" id="bh-tr" aria-label="Bước trước">◀</button><button class="bh-mt" id="bh-sa" aria-label="Bước sau">▶</button><div id="bh-ok"></div></div>
  <div id="bh-p"><div id="bh-ph"><span id="bh-pt"></span><span id="bh-pd"></span></div><div id="bh-pb"></div></div><div id="bh-b"></div>`;
  document.body.appendChild(g);
@@ -172,7 +186,7 @@ function chay(B){
  B.dung(ctx);
  /* ---- bước ---- */
  const S=B.buoc;let bi=-1;const xongBuoc=new Set();let nv={};
- const bar=$('#bh-b');S.forEach((s,i)=>{const b=E('button','bh-s','<i>'+(i+1)+'</i>'+esc(s.ten));b.onclick=()=>moBuoc(i);bar.appendChild(b);s._b=b});
+ const bar=$('#bh-b');S.forEach((s,i)=>{const b=E('button','bh-s','<i>'+(i+1)+'</i>'+esc(s.ten));b.onclick=()=>{ctx.dungTuGiang&&ctx.dungTuGiang();moBuoc(i)};bar.appendChild(b);s._b=b});
  const pb=$('#bh-pb');
  ctx.xong=id=>{if(!nv[id]||nv[id].ok)return;nv[id].ok=true;const el=nv[id].el;if(el){el.classList.add('ok');el.querySelector('.o').textContent='✓'}ctx.dung();ctx.nhanXong(id);ve();
   if(Object.values(nv).every(x=>x.ok)){xongBuoc.add(bi);S[bi]._b.classList.add('xong');const s=S[bi];if(s.xong){const tb=E('div','bh-tb ok',s.xong);pb.appendChild(tb);tb.scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -216,7 +230,7 @@ function chay(B){
   if(!s.nv||!s.nv.length){xongBuoc.add(i);s._b.classList.add('xong')}
   $('#bh-tr').style.visibility=i?'':'hidden';$('#bh-sa').style.visibility=i<S.length-1?'':'hidden';ve()}
  ctx.moBuoc=moBuoc;ctx.buocHienTai=()=>bi;
- $('#bh-tr').onclick=()=>moBuoc(bi-1);$('#bh-sa').onclick=()=>moBuoc(bi+1);
+ $('#bh-tr').onclick=()=>{ctx.dungTuGiang&&ctx.dungTuGiang();moBuoc(bi-1)};$('#bh-sa').onclick=()=>{ctx.dungTuGiang&&ctx.dungTuGiang();moBuoc(bi+1)};
  $('#bh-lai').onclick=()=>{B.datLai&&B.datLai(ctx);xongBuoc.delete(bi);S[bi]._b.classList.remove('xong');moBuoc(bi)};
  $('#bh-tc').onclick=()=>{const s=S[bi];if(s&&s.cam)dk.dat(s.cam.p,s.cam.t)};
  $('#bh-xoay').onclick=e=>{dk.tu=!dk.tu;e.currentTarget.classList.toggle('on',dk.tu)};
@@ -226,6 +240,45 @@ function chay(B){
  tmB.onclick=()=>{if(noi){stopNoi();return}try{const s=S[bi];const tx=(s.tieude+'. '+(s.nd||'')+' '+(s.doc||'')).replace(/<[^>]+>/g,'');const u=new SpeechSynthesisUtterance(tx);u.lang='vi-VN';u.rate=.95;
   const v=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang));if(v)u.voice=v;else ctx.bao('Máy chưa có giọng đọc tiếng Việt – lời đọc có thể không chuẩn.');
   u.onend=stopNoi;speechSynthesis.speak(u);noi=true;tmB.textContent='⏸ Dừng đọc'}catch(e){ctx.bao('Trình duyệt không hỗ trợ đọc.')}};
+ /* ---- góc nhìn nhanh, nhãn, toàn màn hình, phiếu quan sát ---- */
+ $('#bh-gn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;dk._d=null;
+  const goc={cheo:[.75,1.15],truoc:[0,1.45],ben:[Math.PI/2,1.45],sau:[Math.PI,1.45],tren:[0,.12]};
+  if(goc[g]){dk.dat([dk.tg.x+dk.r*Math.sin(goc[g][1])*Math.sin(goc[g][0]),dk.tg.y+dk.r*Math.cos(goc[g][1]),dk.tg.z+dk.r*Math.sin(goc[g][1])*Math.cos(goc[g][0])],dk.tg.toArray())}
+  else if(g==='gan'){dk.r/=1.2;dk.ap()}else if(g==='xa'){dk.r*=1.2;dk.ap()}
+  else if(g==='nhan'){khung.classList.toggle('anNhan');b.classList.toggle('on')}
+  else if(g==='full'){const el=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()}catch(x){}}
+  else if(g==='phieu')moPhieu();ve()};
+ const khoaP='bh_phieu_'+(B.ten||'').slice(0,60);
+ const docP=()=>{try{return JSON.parse(localStorage.getItem(khoaP)||'{"ghi":[],"nx":""}')}catch(x){return {ghi:[],nx:''}}};
+ const luuP=d=>{try{localStorage.setItem(khoaP,JSON.stringify(d))}catch(x){}};
+ function moPhieu(){const d=docP();const o=E('div');o.id='bh-phieu';o.innerHTML='<div><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">📝 Phiếu quan sát</b><button class="bh-nut" data-x>✕</button></div><div class="bh-sec">'+esc(B.ten||'')+'</div><div class="ghi"></div><label style="font-weight:700;font-size:13px">Em quan sát được gì? Em rút ra điều gì?</label><textarea placeholder="Ghi lại điều em thấy trên mô hình…"></textarea><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="bh-nut" data-g>＋ Ghi lại bước đang học</button><button class="bh-nut" data-t>⬇ Tải phiếu</button><button class="bh-nut" data-c>Xoá ghi chép</button></div></div>';
+  document.body.appendChild(o);const ghi=o.querySelector('.ghi'),ta=o.querySelector('textarea');ta.value=d.nx||'';
+  const veG=()=>{ghi.textContent=d.ghi.length?d.ghi.map((x,i)=>(i+1)+'. '+x).join('\n'):'Chưa có ghi chép. Bấm “Ghi lại bước đang học”.'};veG();
+  ta.oninput=()=>{d.nx=ta.value;luuP(d)};
+  o.onclick=e=>{const t=e.target;if(t===o||t.hasAttribute('data-x')){o.remove();return}
+   if(t.hasAttribute('data-g')){const s=S[bi];const nvx=Object.values(nv).filter(x=>x.ok).length,tong=Object.keys(nv).length;d.ghi.push('Bước '+(bi+1)+' · '+(s.tieude||s.ten)+(tong?' · hoàn thành '+nvx+'/'+tong+' nhiệm vụ':''));luuP(d);veG()}
+   if(t.hasAttribute('data-c')){d.ghi=[];d.nx='';ta.value='';luuP(d);veG()}
+   if(t.hasAttribute('data-t')){const txt='\ufeffPHIẾU QUAN SÁT\n'+(B.mon||'')+'\n'+(B.ten||'')+'\nNgày: '+new Date().toLocaleDateString('vi-VN')+'\n\nCác bước đã quan sát:\n'+d.ghi.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\nNhận xét của em:\n'+(ta.value||'')+'\n';
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='Phieu-quan-sat.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}}}
+ /* ---- tự giảng: đọc lần lượt từng bước, có phụ đề, tự chuyển bước ---- */
+ const pd=$('#bh-pd2');let tg=null;const tgB=$('#bh-tg');
+ const vanBan=s=>((s.tieude||'')+'. '+(s.nd||'')+' '+(s.doc||'')).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+ function dungTG(){if(!tg)return;tg.huy=true;clearTimeout(tg.h);clearInterval(tg.i);try{speechSynthesis.cancel()}catch(x){}tg=null;pd.textContent='';tgB.textContent='▶ Tự giảng';tgB.classList.remove('on')}
+ function giangBuoc(){if(!tg)return;const s=S[bi];const cau=vanBan(s).split(/(?<=[.!?…:])\s+/).filter(Boolean);let k=0;const my=tg;
+  const xong=()=>{if(my.huy)return;if(bi<S.length-1){moBuoc(bi+1);my.h=setTimeout(giangBuoc,900)}else dungTG()};
+  const giong=(()=>{try{return speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))}catch(x){return null}})();
+  const noiCau=()=>{if(my.huy)return;if(k>=cau.length){my.h=setTimeout(xong,1200);return}const c=cau[k++];pd.textContent=c;
+   if(giong){try{const u=new SpeechSynthesisUtterance(c);u.lang='vi-VN';u.voice=giong;u.rate=.95;u.onend=()=>{my.h=setTimeout(noiCau,250)};u.onerror=()=>{my.h=setTimeout(noiCau,Math.max(2200,c.length*70))};speechSynthesis.speak(u)}catch(x){my.h=setTimeout(noiCau,Math.max(2200,c.length*70))}}
+   else my.h=setTimeout(noiCau,Math.max(2200,c.length*70))};
+  /* nếu bước có nút chạy minh hoạ (▶…), tự bấm để mô hình chuyển động khi giảng */
+  const nut=[...document.querySelectorAll('#bh-pb button')].find(b=>/^▶/.test(b.textContent.trim())&&!b.disabled);if(nut)setTimeout(()=>{if(!my.huy)nut.click()},600);
+  noiCau()}
+ tgB.onclick=()=>{if(tg){dungTG();return}stopNoi();tg={};tgB.textContent='■ Dừng giảng';tgB.classList.add('on');giangBuoc()};
+ ctx.dungTuGiang=dungTG;
+ /* phím cách: chạy minh hoạ của bước */
+ addEventListener('keydown',e=>{if(e.code!=='Space'||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;const nut=[...document.querySelectorAll('#bh-pb button')].find(b=>/^[▶↺]/.test(b.textContent.trim())&&!b.disabled);if(nut){e.preventDefault();nut.click()}});
+ /* nút thêm vào thanh công cụ (dùng cho bài: tách cụm…) */
+ ctx.themNut=(ten,fn,tt)=>{const b=E('button','bh-nut',esc(ten));if(tt)b.title=tt;b.onclick=()=>fn(b);$('#bh-cu').insertBefore(b,tgB);return b};
  /* chặn nút chuột phải trên khung 3D */
  R.domElement.addEventListener('contextmenu',e=>e.preventDefault());
  /* kích thước */
