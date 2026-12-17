@@ -1,4 +1,4 @@
-/* v15.9.270 – KHUNG BÀI HỌC 3D "CƠ QUAN CƠ THỂ" (dùng chung cho các bài TN&XH, Khoa học về cơ thể người).
+/* v15.9.271 – KHUNG BÀI HỌC 3D "CƠ QUAN CƠ THỂ" (dùng chung cho các bài TN&XH, Khoa học về cơ thể người).
    Mỗi bài chỉ khai báo: các bộ phận (mô hình BodyParts3D – CC BY 4.0), nhãn, chức năng, đường đi (khí, thức ăn, nước tiểu…)
    và các bước theo đúng trình tự SGK. Khung tự dựng cảnh 3D, nhãn, lớp bật/tắt, nhiệm vụ, ghép thẻ, đường đi, luyện tập. */
 (function(){
@@ -13,7 +13,7 @@ const H=s=>String(s==null?'':s);
 BH.coQuan=function(cfg){BH._cfg=cfg;
  BH.cho('⏳ Đang tải mô hình cơ thể 3D…<br><small>(lần đầu có thể mất vài giây)</small>');
  const M=window.BH_GP;window.BH_GP=null;
- if(!M||!window.DecompressionStream){BH.cho('Không tải được mô hình. Hãy dùng trình duyệt Chrome, Edge hoặc Safari mới.');return}
+ if(!M||(Object.keys(M).length&&!window.DecompressionStream)){BH.cho('Không tải được mô hình. Hãy dùng trình duyệt Chrome, Edge hoặc Safari mới.');return}
  giai(M).then(G=>BH.bai(dungBai(cfg,G))).catch(e=>{console.error(e);BH.cho('Không mở được mô hình ('+e.message+').')})};
 
 function dungBai(cfg,G){
@@ -37,7 +37,11 @@ function dungBai(cfg,G){
   ctx.dk.min=.1;ctx.dk.max=6;
   C.lopDS=[{id:'da',ten:'Cơ thể',mau:'#cfe3df',obj:[C.da]}].concat((cfg.lop||[]).map(l=>({id:l.id,ten:l.ten,mau:l.mau,obj:l.ids.map(i=>C.P[i])})));
   C.lop=ids=>ctx.lop(C.lopDS.filter(x=>x.obj.every(Boolean)).map(x=>Object.assign({},x,{on:(ids||C.lopDS.map(z=>z.id)).includes(x.id)})));
-  C.sang=(ids)=>{Object.entries(C.P).forEach(([id,g])=>{const on=ids&&ids.includes(id);g.traverse(m=>{if(m.isMesh){m.material.emissive.setHex(on?0x553311:0);m.material.emissiveIntensity=on?.9:0}})});ctx.ve()};
+  C.sang=(ids)=>{Object.entries(C.P).forEach(([id,g])=>{const on=ids&&ids.includes(id);g.traverse(m=>{if(m.isMesh&&m.material.emissive){m.material.emissive.setHex(on?0x553311:0);m.material.emissiveIntensity=on?.9:0}})});ctx.ve()};
+  /* đăng kí bộ phận tự dựng (nhân vật hoạt hình, mô hình tự vẽ): nhiều mesh + điểm gắn nhãn */
+  C.dangKy=(id,meshes,mk)=>{const ms=[].concat(meshes);const cu=C.P[id];if(cu&&cu.isObject3D&&!cu.children.length)body.remove(cu);
+   C.P[id]={traverse:f=>ms.forEach(m=>m.traverse(f)),get visible(){return ms[0].visible},set visible(v){ms.forEach(m=>m.visible=v)},isFake:true};
+   if(mk)C.mk[id]=mk;ms.forEach(m=>ctx.bam(m,()=>C.bamPhan&&C.bamPhan(id),(cfg.phan.find(p=>p.id===id)||{}).ten))};
   cfg.dung&&cfg.dung(ctx,C,T)}
  /* đường đi qua các điểm */
  function taoDuong(ds){const pts=ds.map(d=>Array.isArray(d.vt)?new T.Vector3(...d.vt):C.mk[d.id].position.clone());return new T.CatmullRomCurve3(pts,false,'catmullrom',.3)}
@@ -96,7 +100,30 @@ function dungBai(cfg,G){
   nv:[{id:'lt',ten:'Hoàn thành '+s.ds.length+' câu hỏi'}],vao(ctx){vaoChung(ctx,s);ctx.dk.tu=true;document.getElementById('bh-xoay').classList.add('on');ctx.luyenTap(ctx.hop(),{nv:'lt',ds:s.ds})},
   ra(ctx){ctx.dk.tu=false;document.getElementById('bh-xoay').classList.remove('on')},xong:'🎉 Em đã hoàn thành phần luyện tập!'});
  B.tongket=s=>({ten:'Tổng kết',loai:'Tổng kết',tieude:s.tieude||'Em đã học được gì?',nd:s.nd,cam:s.cam||cfg.camToan,
-  vao(ctx){vaoChung(ctx,s);ctx.ghiNho(s.gn);if(s.biet)ctx.hop('<span class="bh-tag">Em có biết</span>'+s.biet);ctx.hop('<div class="bh-sec">Mô hình giải phẫu: BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (đã giảm chi tiết, tô màu để minh hoạ).'+(cfg.ghiChuMoHinh?' '+cfg.ghiChuMoHinh:'')+'</div>')}});
+  vao(ctx){vaoChung(ctx,s);ctx.ghiNho(s.gn);if(s.biet)ctx.hop('<span class="bh-tag">Em có biết</span>'+s.biet);ctx.hop('<div class="bh-sec">'+(cfg.nguonMoHinh!=null?cfg.nguonMoHinh:'Mô hình giải phẫu: BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (đã giảm chi tiết, tô màu để minh hoạ).')+(cfg.ghiChuMoHinh?' '+cfg.ghiChuMoHinh:'')+'</div>')}});
+ /* NÊN / KHÔNG NÊN: bấm một việc làm → chọn Nên làm / Không nên → mô hình cho thấy tác dụng hoặc tác hại */
+ B.thoiquen=s=>({ten:s.ten||'Nên hay không nên?',loai:s.loai||'Thực hành',tieude:s.tieude,nd:s.nd,cam:s.cam||cfg.camToan,gn:s.gn,
+  nv:[{id:'pl',ten:'Chọn đúng cho cả '+s.ds.length+' việc làm'}].concat(s.cau?[{id:'cq',ten:'Trả lời câu hỏi'}]:[]),
+  vao(ctx){vaoChung(ctx,s);s.dau&&s.dau(ctx,C);let con=s.ds.length,chon=-1;const da={};
+   const h=ctx.hop('<span class="bh-tag">'+(s.tag||'Nên hay không nên?')+'</span><div class="bh-sec">'+(s.hd||'Bấm vào một việc làm, rồi chọn <b>👍 Nên làm</b> hoặc <b>✋ Không nên</b>. Quan sát điều xảy ra trên mô hình.')+'</div><div class="the" style="margin:6px 0"></div><div class="hoi"></div><div class="kq"></div><div class="bh-sec">Đã chọn đúng: <b class="dem">0/'+s.ds.length+'</b></div>');
+   const the=h.querySelector('.the'),hoi=h.querySelector('.hoi'),kq=h.querySelector('.kq');
+   s.ds.forEach((x,i)=>{const b=document.createElement('button');b.className='bh-chip';b.innerHTML=x.t;b.onclick=()=>{if(da[i]){chon=-1;hoi.innerHTML='';hien(i);return}the.querySelectorAll('.chon').forEach(z=>z.classList.remove('chon'));b.classList.add('chon');chon=i;
+     hoi.innerHTML='<div style="font-weight:700;margin:4px 0">'+x.t+'</div>';kq.innerHTML='';(s.nut?[[s.nut[0],true],[s.nut[1],false]]:[['👍 Nên làm',true],['✋ Không nên',false]]).forEach(([t,v])=>{const c=document.createElement('button');c.className='bh-ch';c.style.cssText='display:inline-block;width:auto;margin-right:6px;text-align:center';c.textContent=t;c.onclick=()=>tra(i,v,b);hoi.appendChild(c)})};x._b=b;the.appendChild(b)});
+   const hien=i=>{const x=s.ds[i];s.dau&&s.dau(ctx,C);kq.innerHTML='<div class="bh-tb '+(x.tot?'ok':'sai')+'" style="display:block">'+(x.tot?'👍 <b>'+(s.nut?s.nut[0].replace(/^\S+\s/,''):'Nên làm')+'.</b> ':'✋ <b>'+(s.nut?s.nut[1].replace(/^\S+\s/,''):'Không nên')+'.</b> ')+(x.vi||'')+'</div>';C.lop(x.lop||s.lop);if(x.cam)ctx.dk.dat(x.cam.p,x.cam.t);(x.hieu||s.hieu)&&(x.hieu||s.hieu)(C,ctx,x);if(x.sang)C.sang(x.sang);ctx.ve()};
+   const tra=(i,v,b)=>{const x=s.ds[i];if(v!==!!x.tot){ctx.saiT();ctx.bao(x.goiY||'Chưa đúng. Em nghĩ xem việc này có lợi hay có hại nhé.');return}
+    hoi.innerHTML='';if(!da[i]){da[i]=1;con--;ctx.dung();b.classList.remove('chon');b.classList.add('ok');b.innerHTML=(x.tot?'👍 ':'✋ ')+x.t;h.querySelector('.dem').textContent=(s.ds.length-con)+'/'+s.ds.length;if(!con)ctx.xong('pl')}hien(i)};
+   if(s.cau)ctx.tracNghiem(ctx.hop(),Object.assign({nv:'cq'},s.cau));if(s.biet)ctx.hop('<span class="bh-tag">Em có biết</span>'+s.biet);s.vao&&s.vao(ctx,C)},
+  ra(ctx){s.dau&&s.dau(ctx,C);s.ra&&s.ra(ctx,C)},xong:s.xong||'👏 Em đã phân biệt đúng việc nên làm và không nên làm!'});
+ /* PHIẾU TỰ ĐÁNH GIÁ / ĐIỀU TRA: mỗi thói quen chọn Có / Không → nhận xét, lời khuyên */
+ B.tudanhgia=s=>({ten:s.ten||'Phiếu tự đánh giá',loai:s.loai||'Thực hành',tieude:s.tieude,nd:s.nd,cam:s.cam||cfg.camToan,gn:s.gn,
+  nv:[{id:'phieu',ten:'Hoàn thành phiếu ('+s.ds.length+' dòng)'}].concat(s.cau?[{id:'cq',ten:'Trả lời câu hỏi'}]:[]),
+  vao(ctx){vaoChung(ctx,s);const tl={};const h=ctx.hop('<span class="bh-tag">'+(s.tag||'Phiếu')+'</span><div class="bh-sec">'+(s.hd||'Đánh dấu thói quen của em: <b>Có</b> hoặc <b>Không</b>. Hãy trả lời thật với bản thân nhé.')+'</div><table style="width:100%;border-collapse:collapse;margin:6px 0;font-size:14px"></table><div class="kq"></div>');
+   const tb=h.querySelector('table');tb.innerHTML='<tr style="background:#e3efed"><th style="text-align:left;padding:5px">'+(s.cot||'Thói quen')+'</th><th style="width:58px">Có</th><th style="width:58px">Không</th></tr>';
+   s.ds.forEach((x,i)=>{const r=document.createElement('tr');r.style.borderTop='1px solid #d6e5e2';r.innerHTML='<td style="padding:6px 5px">'+x.t+'</td>';[true,false].forEach(v=>{const td=document.createElement('td');td.style.textAlign='center';const b=document.createElement('button');b.className='bh-chip';b.style.margin='0';b.textContent=v?'Có':'Không';b.onclick=()=>{tl[i]=v;r.querySelectorAll('.bh-chip').forEach(z=>z.classList.toggle('chon',z===b));ket()};td.appendChild(b);r.appendChild(td)});tb.appendChild(r)});
+   const ket=()=>{const n=Object.keys(tl).length;if(n<s.ds.length){h.querySelector('.kq').innerHTML='<div class="bh-sec">Đã trả lời '+n+'/'+s.ds.length+'</div>';return}
+    let tot=0;const kh=[];s.ds.forEach((x,i)=>{const ok=tl[i]===(x.co!==false);if(ok)tot++;else kh.push(x.khuyen)});
+    h.querySelector('.kq').innerHTML='<div class="bh-tb '+(kh.length?'':'ok')+'" style="display:block;background:'+(kh.length?'#fff6e0':'')+'">Em có <b>'+tot+'/'+s.ds.length+'</b> thói quen tốt.'+(kh.length?'<br>💡 Lời khuyên: '+kh.filter(Boolean).join(' '):' Tuyệt vời, em hãy giữ những thói quen này nhé!')+'</div>';s.khiXong&&s.khiXong(tot,ctx,C);ctx.xong('phieu')};
+   if(s.cau)ctx.tracNghiem(ctx.hop(),Object.assign({nv:'cq'},s.cau));if(s.biet)ctx.hop('<span class="bh-tag">Em có biết</span>'+s.biet);s.vao&&s.vao(ctx,C)},xong:s.xong});
  B.tuy=s=>{const b=s.buoc;const v=b.vao;b.vao=function(ctx,pb){vaoChung(ctx,s);v&&v.call(this,ctx,pb)};return b};   /* bước tự viết */
  return {mon:cfg.mon,ten:cfg.ten,bloom:cfg.bloom||{s:.5,r:.35,t:.9},moiTruong:.7,dung,capNhat,buoc:cfg.buoc.map(s=>B[s.loaiBuoc](s))};
 }

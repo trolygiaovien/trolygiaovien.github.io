@@ -106,7 +106,7 @@ function chay(B){
  giaoDien();
  const khung=$('#bh-3d');
  let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){throw new Error('máy không hỗ trợ WebGL')}
- R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+ R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
  if(B.bong){R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap}
  khung.insertBefore(R.domElement,khung.firstChild);
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.01,200);
@@ -125,8 +125,10 @@ function chay(B){
  try{const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(new T.RoomEnvironment(R),.035).texture;scene.environmentIntensity=B.moiTruong!=null?B.moiTruong:.55}catch(e){}
  /* hiệu ứng toả sáng (đèn sáng, tim/mạch phát sáng nhẹ) – tắt trên máy yếu */
  let comp=null,bloom=null;const yeu=/Android [4-8]|iPhone OS 1[0-3]_/.test(navigator.userAgent)||(navigator.hardwareConcurrency||4)<4;
- if(B.bloom&&!yeu&&T.EffectComposer){try{comp=new T.EffectComposer(R);comp.addPass(new T.RenderPass(scene,cam));bloom=new T.UnrealBloomPass(new T.Vector2(256,256),B.bloom.s||.6,B.bloom.r||.4,B.bloom.t||.85);comp.addPass(bloom);comp.addPass(new T.OutputPass())}catch(e){comp=null}}
+ if(B.bloom&&!yeu&&T.EffectComposer){try{comp=new T.EffectComposer(R);comp.addPass(new T.RenderPass(scene,cam));bloom=new T.UnrealBloomPass(new T.Vector2(256,256),Math.min(.42,B.bloom.s||.4),Math.min(.3,B.bloom.r||.3),Math.max(1.25,B.bloom.t||1.25));comp.addPass(bloom);comp.addPass(new T.OutputPass())}catch(e){comp=null}}
  ctx.bloom=bloom;
+ /* khi dùng hiệu ứng toả sáng, nền canvas không còn trong suốt → vẽ nền gradient giống khung để không bị đen, loá */
+ if(comp){try{const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');const gr=g.createRadialGradient(128,100,10,128,110,200);gr.addColorStop(0,'#2b6b6c');gr.addColorStop(1,'#174546');g.fillStyle=gr;g.fillRect(0,0,256,256);const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;scene.background=tx}catch(e){}}
  /* ---- vật bấm được ---- */
  const bams=[];const ray=new T.Raycaster(),mv=new T.Vector2();let treo=null;
  ctx.bam=(obj,fn,ten)=>{obj.traverse(m=>{if(m.isMesh)m.userData._bam={obj,fn,ten}});bams.push(obj)};
