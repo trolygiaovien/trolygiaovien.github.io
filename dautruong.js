@@ -33,7 +33,7 @@
  /* ---- đấu trường tuần: bộ 20 câu cố định theo tuần ---- */
  const bam=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
  function choiTuan(){const {lop,mon}=lopMon(),w=tuanSo();chonPill('ph','10');
-  chayVoiPool((goc,a)=>{const r=goc(lop,mon,'nam',400);r.pool=r.pool.map(q=>[bam(w+'|'+lop+'|'+mon+'|'+q.q),q]).sort((x,y)=>x[0]-y[0]).slice(0,20).map(x=>x[1]);r.note='Đấu trường tuần '+w;return r},{loai:'tuan',lop,mon,w})}
+  chayVoiPool((goc,a)=>{const r=goc(lop,mon,'nam',400);r.pool=locCau(r.pool.map(q=>[bam(w+'|'+lop+'|'+mon+'|'+q.q),q]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])).slice(0,20);r.note='Đấu trường tuần '+w;return r},{loai:'tuan',lop,mon,w})}
  /* ---- ghi nhận sau mỗi trận ---- */
  function ghiNhan(kq){const d=DL(),nv=nvHom(d),moi=[],cu=new Set(HH.filter(h=>h[4](d)).map(h=>h[0]));
   const tl=kq.lam?kq.dung/kq.lam:0,xp=kq.dung*10+(kq.hang===1?50:kq.hang===2?25:kq.hang===3?15:0)+(tl>=.9&&kq.lam>=10?30:0),kc=1+(kq.hang===1?2:0);
@@ -52,8 +52,25 @@
    const r=gk.apply(this,arguments);
    try{if(kq){const G2=window.dtxG()||G,ds=[{toi:1,dung:kq.dung,tsum:kq.tsum}].concat((G2.bots||[]).map(b=>({dung:b.dung,tsum:b.tsum}))).sort((a,b)=>b.dung-a.dung||(a.tsum||0)-(b.tsum||0));kq.hang=ds.findIndex(x=>x.toi)+1;const h=ghiNhan(kq);const q=$('#gm-q');if(q)q.insertAdjacentHTML('afterbegin',h);veSanh()}}catch(e){console.warn(e)}CHE=null;return r};window.dtKet._dtx=1;
   const gt=window.dtTraLoi;if(gt&&!gt._dtx){window.dtTraLoi=function(){const r=gt.apply(this,arguments);try{const G=window.dtxG();if(G&&G.me)G.me.chuoiMax=Math.max(G.me.chuoiMax||0,G.me.chuoi||0)}catch(e){}return r};window.dtTraLoi._dtx=1}
-  const gs=window.dtStart;if(gs&&!gs._dtx){window.dtStart=function(){const r=gs.apply(this,arguments);return r};window.dtStart._dtx=1}
+  const gs=window.dtStart;if(gs&&!gs._dtx){window.dtStart=function(){const gp=window.gTaoPool;window.gTaoPool=function(){const r=gp.apply(this,arguments);try{if(r&&r.pool)r.pool=locCau(r.pool)}catch(e){}return r};try{return gs.apply(this,arguments)}finally{window.gTaoPool=gp}};window.dtStart._dtx=1}
   return true}
+
+ /* ================= CHUẨN HOÁ & LOẠI CÂU TRÙNG / QUÁ GIỐNG ================= */
+ const boDau=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ const sach=s=>String(s==null?'':s).replace(/\s+/g,' ').trim();
+ const mau=q=>boDau(q).replace(/\d+(?:[.,]\d+)?/g,'#').replace(/[^a-z#+\-×x:=<>?/ ]/g,' ').replace(/\s+/g,' ').trim();
+ const tu=q=>new Set(boDau(q).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>1));
+ const giong=(A,B)=>{if(!A.size||!B.size)return 0;let c=0;A.forEach(w=>{if(B.has(w))c++});return c/(A.size+B.size-c)};
+ function hopLe(it){if(!it||!sach(it.q)||!Array.isArray(it.mc))return false;const mc=it.mc.map(sach);if(mc.length<2||new Set(mc.map(boDau)).size!==mc.length)return false;if(!mc.includes(sach(it.right)))return false;return true}
+ function locCau(pool){const out=[],dem={},bt=[];pool.forEach(it0=>{if(!hopLe(it0))return;const it=Object.assign({},it0,{q:sach(it0.q),mc:it0.mc.map(sach),right:sach(it0.right)});
+   const m=mau(it.q),k=m+'|'+boDau(it.right);if(dem[k])return;/* cùng dạng và cùng đáp án → trùng */
+   const T=tu(it.q),gan=bt.some(o=>giong(T,o.T)>=.85&&(o.m===m||boDau(o.r)===boDau(it.right)));if(gan)return;/* lời đề gần như y hệt */
+   const nm=Object.keys(dem).filter(x=>x.startsWith(m+'|')).length;if(nm>=3)return;/* mỗi dạng tối đa 3 câu (khác số) */
+   dem[k]=1;bt.push({T,m,r:it.right});out.push(it)});
+  /* xếp xen kẽ: hai câu cùng dạng không đứng gần nhau */
+  const nhom={};out.forEach(it=>{const m=mau(it.q);(nhom[m]=nhom[m]||[]).push(it)});const keys=Object.keys(nhom),kq=[];let gan2=[];
+  while(kq.length<out.length){keys.sort((a,b)=>nhom[b].length-nhom[a].length);const k=keys.find(x=>nhom[x].length&&!gan2.includes(x))||keys.find(x=>nhom[x].length);kq.push(nhom[k].shift());gan2.push(k);if(gan2.length>3)gan2.shift()}return kq}
+ window.dtxLocCau=locCau;
  /* ================= GIAO DIỆN SẢNH ================= */
  const CSS=`#dtx{margin-bottom:12px}#dtx .dtx-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 4px 14px rgba(76,29,149,.12);margin-bottom:12px}
  #dtx .dtx-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f472b6);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 0 3px #fff,0 0 0 5px #a78bfa}
@@ -61,10 +78,10 @@
  #dtx .dtx-chip{display:inline-flex;align-items:center;gap:5px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:999px;padding:5px 12px;font-weight:800;color:#4c1d95}
  #dtx .dtx-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
  #dtx .dtx-m{position:relative;cursor:pointer;border:0;border-radius:18px;padding:16px 14px 14px;text-align:left;color:#fff;min-height:118px;box-shadow:0 8px 20px rgba(0,0,0,.16);transition:transform .12s,box-shadow .12s;overflow:hidden}
- #dtx .dtx-m:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.2)}#dtx .dtx-m.on{outline:4px solid #fde047;outline-offset:2px}
+ #dtx .dtx-m:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.2)}#dtx .dtx-m.on{outline:3px solid #f3d98b;outline-offset:2px}
  #dtx .dtx-m .ic{font-size:34px;line-height:1}#dtx .dtx-m b{display:block;font-size:17px;margin-top:6px}#dtx .dtx-m small{display:block;opacity:.9;font-size:12.5px;margin-top:3px;line-height:1.35}
  #dtx .dtx-m .bd{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.95);color:#be185d;border-radius:999px;font-size:11px;font-weight:900;padding:2px 8px}
- #dtx .m1{background:linear-gradient(135deg,#7c3aed,#db2777)}#dtx .m2{background:linear-gradient(135deg,#0ea5e9,#22c55e)}#dtx .m3{background:linear-gradient(135deg,#1e3a8a,#6d28d9)}#dtx .m4{background:linear-gradient(135deg,#f59e0b,#ef4444)}#dtx .m5{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+ #dtx .m1{background:linear-gradient(135deg,#7f86c4,#a58bc0)}#dtx .m2{background:linear-gradient(135deg,#5fa3b8,#77b59c)}#dtx .m3{background:linear-gradient(135deg,#5d7aa8,#7f7bb5)}#dtx .m4{background:linear-gradient(135deg,#d9a46f,#cf8e7e)}#dtx .m5{background:linear-gradient(135deg,#5c9a93,#7db3a8)}
  #dtx .dtx-pn{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}#dtx .dtx-pn h3{margin:0 0 6px;color:#4c1d95}
  #dtx .dtx-map{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px 0;background:linear-gradient(180deg,#e0f2fe,#ecfccb);border-radius:16px}
  #dtx .dtx-st{display:flex;align-items:center;gap:12px;padding:6px 18px}#dtx .dtx-st:nth-child(even){flex-direction:row-reverse;text-align:right}
@@ -73,11 +90,23 @@
  #dtx .dtx-nd.hien{animation:dtxNhay 1.2s ease-in-out infinite}@keyframes dtxNhay{50%{transform:translateY(-6px) scale(1.05)}}#dtx .dtx-nd small{font-size:11px;letter-spacing:1px}
  #dtx .dtx-st .tt{flex:1;min-width:0}#dtx .dtx-st .tt b{color:#0c4a6e}#dtx .dtx-st .tt div{font-size:12.5px;color:#475569}
  #dtx .dtx-wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}#dtx .dtx-w{border-radius:12px;padding:8px;text-align:center;background:#f1f5f9;font-size:12.5px}#dtx .dtx-w.nay{background:linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff}#dtx .dtx-w.co{background:#dcfce7}
- #dtx .dtx-go{border:0;border-radius:14px;padding:12px 22px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f97316,#db2777);cursor:pointer;box-shadow:0 5px 0 #9d174d}
+ #dtx .dtx-go{border:0;border-radius:14px;padding:12px 22px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(135deg,#e2a06b,#cf8579);cursor:pointer;box-shadow:0 4px 0 #a8645a}
  #dtx .dtx-nv{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #e2e8f0}#dtx .dtx-nv .pg{flex:1}#dtx .dtx-nv .pg .bar{height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden;margin-top:4px}#dtx .dtx-nv .pg .bar span{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#84cc16)}
  #dtx .dtx-hh{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}#dtx .dtx-h{border-radius:14px;padding:10px;text-align:center;background:#fefce8;border:1px solid #fde68a}#dtx .dtx-h.chua{filter:grayscale(1);opacity:.45;background:#f8fafc;border-color:#e2e8f0}#dtx .dtx-h i{font-style:normal;font-size:30px;display:block}#dtx .dtx-h b{font-size:13px;display:block}#dtx .dtx-h small{font-size:11px;color:#64748b}
  #dtx .dtx-tb{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}#dtx .dtx-tb td,#dtx .dtx-tb th{padding:6px 8px;border-bottom:1px solid #f1f5f9;text-align:left}
  #game .dtx-thuong{background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(236,72,153,.22));border:2px solid #fbbf24;border-radius:16px;padding:10px 14px;margin:0 auto 12px;max-width:620px;font-size:.5em;text-align:center;color:#fff}#game .dtx-th1{font-weight:900;font-size:1.25em;color:#fde047}#game .dtx-len{font-weight:900;color:#a7f3d0}#game .dtx-hhm{margin-top:4px;color:#fbcfe8;font-weight:800}#game .dtx-sao{font-size:1.6em;letter-spacing:4px}
+ /* giao diện thi đấu dịu mắt */
+ #t-dt .dt-hero{background:linear-gradient(135deg,#4f7f95,#6c9aa6 60%,#8fb6b0)!important}
+ #t-dt .dt-go{background:linear-gradient(135deg,#e2a06b,#cf8579)!important;box-shadow:0 5px 0 #a8645a,0 8px 18px rgba(168,100,90,.25)!important}
+ #t-dt .dt-pill.on{background:#5c8fa0!important;border-color:#5c8fa0!important;color:#fff!important}
+ #game.ar{background:linear-gradient(165deg,#24465a 0%,#2d5d6b 55%,#3a7176 100%)!important}
+ #game.ar .go div{box-shadow:0 3px 0 rgba(0,0,0,.18)!important}
+ #game.ar .go div:nth-child(1){background:#c0667a!important}#game.ar .go div:nth-child(2){background:#5f87b8!important}#game.ar .go div:nth-child(3){background:#c4a15a!important}#game.ar .go div:nth-child(4){background:#6c9c74!important}
+ #game.ar .go div.ok{background:#4f9a68!important;outline:3px solid rgba(255,255,255,.85)!important}#game.ar .go div.wrong{background:#8c5a5a!important}
+ #game.ar .gbxh,#game.ar .gb{background:rgba(255,255,255,.07)!important}#game.ar .gb.toi{background:#ead9a0!important;color:#1f2937!important}
+ #game.ar .gt.gan{color:#f2c27b!important;animation:none!important}
+ #game.ar .dt-dem{color:#f3d98b!important}
+ #game.ar .gkq.dung{background:rgba(79,154,104,.35)!important}#game.ar .gkq.sai{background:rgba(140,90,90,.35)!important}
  @media (max-width:640px){#dtx .dtx-st{padding:6px 8px}#dtx .dtx-nd{flex-basis:60px;height:60px;font-size:24px}}`;
  let PN='td';
  function veSanh(){const el=$('#dtx');if(!el)return;const d=DL(),c=capDo(d.xp),a=xpCap(c),b=xpCap(c+1),nv=nvHom(d),st=chuoiNgay(d);const {lop,mon}=lopMon(),C=dsChang(lop,mon),htm=d.ht[lop+'|'+mon]||{},xong=C.filter(x=>htm[x.ci]).length,w=tuanSo(),tw=d.tuan[w+'|'+lop+'|'+mon];
