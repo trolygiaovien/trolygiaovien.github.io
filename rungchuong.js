@@ -18,7 +18,7 @@
  #rcv-thang .nut{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:4px 0}#rcv-thang .nut button{border:0;border-radius:10px;padding:5px 9px;font-weight:800;cursor:pointer;background:#e2e8f0;color:#1f2937}#rcv-thang .nut .ct{background:#f3d98b}
  #game .rcv-loai{margin-top:8px;font-size:.75em;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}#game .rcv-loai input{width:70px;font-size:1em;text-align:center;border-radius:10px;border:0;padding:4px}
  #game .rcv-win{text-align:center}#game .rcv-win .big{font-size:clamp(90px,18vw,200px);animation:rcvLac 1.2s ease-in-out infinite;transform-origin:50% 10%;display:inline-block}#game .rcv-win h2{color:#f3d98b;font-size:clamp(28px,5vw,56px);margin:8px 0}
- @media (max-width:900px){#game.rcv{padding-right:16px}#rcv-thang{position:static;width:auto;flex-direction:row;flex-wrap:wrap;max-height:none;order:-1}#rcv-thang .tg{padding:2px 7px;font-size:12px}#rcv-thang .bell{font-size:22px;margin:0}}`;
+ @media (max-width:900px){#game.rcv{padding-right:16px}#rcv-thang{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;max-height:none;order:-1;flex-shrink:0;overflow:visible;gap:6px;padding:6px 10px}#rcv-thang .tg:not(.nay){display:none}#rcv-thang .tt{margin:0;display:flex;gap:6px;align-items:center}#rcv-thang .tt br{display:none}#rcv-thang .tt b{font-size:16px}#rcv-thang .nut{margin:0}#rcv-thang .tg{padding:2px 7px;font-size:12px}#rcv-thang .bell{font-size:22px;margin:0}}`;
  /* ---- âm thanh chuông ---- */
  function chuong(){try{[1319,1568,2093,1568,2093,2637].forEach((f,i)=>setTimeout(()=>{try{gTone(f,.45,'sine',.22)}catch(e){}},i*180))}catch(e){}}
  /* ---- nội dung: lọc trùng, xếp từ dễ đến khó ---- */
