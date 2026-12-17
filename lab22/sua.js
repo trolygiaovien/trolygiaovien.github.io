@@ -7,3 +7,6 @@ if(o.units)for(var j in o.units){if(l.fields&&l.fields[j])l.fields[j][3]=o.units
 
 /* nhãn môn–lớp do ứng dụng truyền vào (?nhan=...) – khớp đúng lớp đang chọn */
 (function(){try{var u=new URLSearchParams(location.search),n=u.get('nhan'),id=u.get('lesson');if(!n||!id)return;lessons.forEach(function(l){if(l.id===id)l.subject=n.slice(0,80)})}catch(e){}})();
+
+/* đối chiếu dữ liệu từng bước 17/12 – sửa lời giải */
+(function(){var O={"lab21_032": {"quiz": [{"i": 0, "key": 0, "giai": "Bước 4, chu vi là 20 đơn vị. Hình chữ L gồm nhánh đứng 5 ô và nhánh ngang 5 ô, chung một ô góc. Đường bao của hình bằng chu vi hình vuông 5 × 5 ô: 4 × 5 = 20 đơn vị."}]}, "lab21_035": {"quiz": [{"i": 0, "key": 0, "giai": "Bước 4, chu vi là 22 đơn vị. Bốn hàng dài 1, 3, 5, 7 ô. Các cạnh ngang lộ ra: phía trên 1 + 2 + 2 + 2 = 7, đáy 7, cộng 14. Mỗi hàng có 2 cạnh đứng ở hai đầu: 4 × 2 = 8. Tổng 14 + 8 = 22 đơn vị."}]}};lessons.forEach(function(l){var o=O[l.id];if(!o)return;(o.quiz||[]).forEach(function(q){var z=l.quiz&&l.quiz[q.i];if(!z)return;if(typeof q.key==='number')z[2]=q.key;if(q.giai)z[3]=q.giai})})})();
