@@ -100,7 +100,8 @@ function DieuKhien(cam,dom,ve){
  return o;
 }
 /* ---------- khung bài ---------- */
-window.BH={bai(B){try{chay(B)}catch(e){console.error(e);document.body.innerHTML='<div style="color:#fff;padding:24px;font:16px Arial">Không mở được bài học 3D trên thiết bị này ('+esc(e.message)+'). Hãy thử trình duyệt Chrome/Edge mới.</div>'}}};
+window.BH={cho(t){let d=document.getElementById('bh-cho');if(!d){d=document.createElement('div');d.id='bh-cho';d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:600 17px Segoe UI,Arial;background:#1d5556;z-index:99;text-align:center;padding:20px';document.body.appendChild(d)}d.innerHTML=t},
+ bai(B){try{const c=document.getElementById('bh-cho');if(c)c.remove();chay(B)}catch(e){console.error(e);document.body.innerHTML='<div style="color:#fff;padding:24px;font:16px Arial">Không mở được bài học 3D trên thiết bị này ('+esc(e.message)+'). Hãy thử trình duyệt Chrome/Edge mới.</div>'}}};
 function chay(B){
  giaoDien();
  const khung=$('#bh-3d');
@@ -120,9 +121,12 @@ function chay(B){
  const dl=new T.DirectionalLight(0xffffff,1.6);dl.position.set(3,6,4);scene.add(dl);ctx.den=dl;
  if(B.bong){dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);const c=dl.shadow.camera;c.left=-4;c.right=4;c.top=4;c.bottom=-4;c.near=.5;c.far=20;dl.shadow.bias=-.0004;dl.shadow.radius=4}
  const d2=new T.DirectionalLight(0xbfe8ff,.5);d2.position.set(-4,3,-3);scene.add(d2);
- /* môi trường phản chiếu nhẹ cho kim loại */
- try{const pm=new T.PMREMGenerator(R);const es=new T.Scene();es.background=new T.Color(0x9fb8b6);const l1=new T.Mesh(new T.SphereGeometry(1,16,8),new T.MeshBasicMaterial({color:0xffffff}));l1.position.set(3,5,2);l1.scale.setScalar(2);es.add(l1);
-  const l2=new T.Mesh(new T.BoxGeometry(30,.5,30),new T.MeshBasicMaterial({color:0x4a5958}));l2.position.y=-4;es.add(l2);scene.environment=pm.fromScene(es,.04).texture}catch(e){}
+ /* môi trường phản chiếu kiểu phòng thật (kim loại, thuỷ tinh bóng như thật) */
+ try{const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(new T.RoomEnvironment(R),.035).texture;scene.environmentIntensity=B.moiTruong!=null?B.moiTruong:.55}catch(e){}
+ /* hiệu ứng toả sáng (đèn sáng, tim/mạch phát sáng nhẹ) – tắt trên máy yếu */
+ let comp=null,bloom=null;const yeu=/Android [4-8]|iPhone OS 1[0-3]_/.test(navigator.userAgent)||(navigator.hardwareConcurrency||4)<4;
+ if(B.bloom&&!yeu&&T.EffectComposer){try{comp=new T.EffectComposer(R);comp.addPass(new T.RenderPass(scene,cam));bloom=new T.UnrealBloomPass(new T.Vector2(256,256),B.bloom.s||.6,B.bloom.r||.4,B.bloom.t||.85);comp.addPass(bloom);comp.addPass(new T.OutputPass())}catch(e){comp=null}}
+ ctx.bloom=bloom;
  /* ---- vật bấm được ---- */
  const bams=[];const ray=new T.Raycaster(),mv=new T.Vector2();let treo=null;
  ctx.bam=(obj,fn,ten)=>{obj.traverse(m=>{if(m.isMesh)m.userData._bam={obj,fn,ten}});bams.push(obj)};
@@ -208,13 +212,13 @@ function chay(B){
  /* chặn nút chuột phải trên khung 3D */
  R.domElement.addEventListener('contextmenu',e=>e.preventDefault());
  /* kích thước */
- const coDan=()=>{const w=khung.clientWidth,h=khung.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;const asp=w/h;cam.fov=asp>=1.45?40:Math.min(78,2*Math.atan(Math.tan(40*Math.PI/360)*1.45/asp)*180/Math.PI);cam.updateProjectionMatrix();ve()};
+ const coDan=()=>{const w=khung.clientWidth,h=khung.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(comp){comp.setPixelRatio(R.getPixelRatio());comp.setSize(w,h)}cam.aspect=w/h;const asp=w/h;cam.fov=asp>=1.45?40:Math.min(78,2*Math.atan(Math.tan(40*Math.PI/360)*1.45/asp)*180/Math.PI);cam.updateProjectionMatrix();ve()};
  new ResizeObserver(coDan).observe(khung);coDan();
  /* vòng vẽ */
  let t0=performance.now();
  function vong(now){requestAnimationFrame(vong);if(document.hidden)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;ctx.thoiGian+=dt;
   let dong=dk.buoc(now);if(B.capNhat&&B.capNhat(ctx,dt,now))dong=true;const s=S[bi];if(s&&s.capNhat&&s.capNhat(ctx,dt))dong=true;
-  if(dong||canVe){canVe=false;R.render(scene,cam);veNhan()}}
+  if(dong||canVe){canVe=false;if(comp)comp.render();else R.render(scene,cam);veNhan()}}
  requestAnimationFrame(vong);
  moBuoc(0);
 }
