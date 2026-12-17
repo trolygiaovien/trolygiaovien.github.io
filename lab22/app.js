@@ -78,17 +78,17 @@ const say19=new Audio();
 function reset19(){say19.pause();el('try19').hidden=!lesson.future;el('say19').hidden=!lesson.id.match(/^lab19_(09[1-9]|100)$/);el('reply19').replaceChildren()}
 function setup14(){
  reset19();init20();refresh21(true);el('modes22').hidden=!lesson.compare22;el('graph22').checked=false;el('table22').checked=false;el('data22').hidden=true;
- el('steps18').hidden=!/^lab(?:1[89]|2[0123])_/.test(lesson.id);
+ el('steps18').hidden=!/^lab(?:1[89]|2[01234])_/.test(lesson.id);
  running=paused=false;first=[];snap=[];phase=0;prediction='';
  el('predict14').value='';el('result14').replaceChildren();el('obs14').replaceChildren();
  const list=candidates(),menu=el('field14');menu.replaceChildren();
  for(const [id,name] of list)menu.add(new Option(id==='closed'?'Công tắc':name.split('|')[0],id));
- menu.value=/^lab(?:1[89]|2[0123])_/.test(lesson.id)?'a':preferred[lesson.id]||list.find(f=>f[0]==='yaw')?.[0]||list[0][0];
+ menu.value=/^lab(?:1[89]|2[01234])_/.test(lesson.id)?'a':preferred[lesson.id]||list.find(f=>f[0]==='yaw')?.[0]||list[0][0];
  if(menu.selectedIndex<0)menu.selectedIndex=0;
  field=list[menu.selectedIndex];statusRun();el('guide14').textContent='Dự đoán trước khi chạy. Có thể kéo thanh trượt để tự điều khiển.';
 }
 function end14(){
- if(/^lab(?:1[89]|2[0123])_/.test(lesson.id)&&field[0]==='a')return field[3];
+ if(/^lab(?:1[89]|2[01234])_/.test(lesson.id)&&field[0]==='a')return field[3];
  if(field[0]==='a'&&/^lab17_06[1-9]$|^lab17_070$/.test(lesson.id))return 10;
  if(field[0]==='a'&&['spinEarth','meridian','latitudeArc','orbitSat','planetYear','minuteSweep','wheelTurns','forest16','pond16','reserve16','habitat16','flock16','waterPlant16','cleanup16','oscX16','oscV16','oscA16','oscK16','oscP16','cycleCount16'].includes(lesson.id))return 10;
  const [id,n,lo,hi]=field;
@@ -109,7 +109,7 @@ function advance14(dt){
  const i=(Number(startValue)+Math.floor(phase/3000))%choices.length;
  v=typeof lo==='boolean'?Boolean(i):i
  }else if(end14()!=null){
- v=Math.min(end14(),startValue+Math.floor(phase*Math.max(1,end14()-lo)/(/^lab(?:1[89]|2[0123])_/.test(lesson.id)?Math.min(20000,Math.max(3000,(end14()-lo)*1250)):10000)));
+ v=Math.min(end14(),startValue+Math.floor(phase*Math.max(1,end14()-lo)/(/^lab(?:1[89]|2[01234])_/.test(lesson.id)?Math.min(20000,Math.max(3000,(end14()-lo)*1250)):10000)));
  if(v===end14())halt14(false)
  }else if(id==='yaw')v=Math.floor((startValue+phase*360/24000)%360);
  else{
@@ -134,7 +134,7 @@ function results14(){
 }
 function export14(){
  let a=document.createElement('a');a.download=lesson.id+'-phieu-hoc.txt';
- let txt=[lesson.name,lesson.goal,...(lesson.compare22?['Số liệu đã quan sát',...lesson.words20.slice(0,s.a).map(x=>x[1]+' Chênh lệch '+x[3]+' '+x[2][2]+'.')]:[]),...(lesson.paint21?['Chọn hình lần đầu · '+[2,3,4,5,6].map(n=>'Bước '+n+' '+(score21[n-2]==null?'chưa làm':score21[n-2]?'đúng':'cần ôn')).join(' / ')]:[]),'Dự đoán — '+el('predict14').value,...snap.map((x,i)=>(i?'B · ':'A · ')+x),'Ghi chú — '+el('memovi').value,...(lesson.words20?['Luyện nghe lần đầu · '+lesson.words20.map((f,i)=>'Bước '+(i+1)+' '+(log20[i]==null?'chưa làm':log20[i]?'đúng':'cần ôn')).join(' / ')]:[]),results14()].join('\n\n');
+ let txt=[lesson.name,lesson.goal,...(lesson.split24?['Tự chia · '+el('out24').textContent,el('reply24').textContent]:[]),...(lesson.compare22?['Số liệu đã quan sát',...lesson.words20.slice(0,s.a).map(x=>x[1]+' Chênh lệch '+x[3]+' '+x[2][2]+'.')]:[]),...(lesson.paint21?['Chọn hình lần đầu · '+[2,3,4,5,6].map(n=>'Bước '+n+' '+(score21[n-2]==null?'chưa làm':score21[n-2]?'đúng':'cần ôn')).join(' / ')]:[]),'Dự đoán — '+el('predict14').value,...snap.map((x,i)=>(i?'B · ':'A · ')+x),'Ghi chú — '+el('memovi').value,...(lesson.words20?['Luyện nghe lần đầu · '+lesson.words20.map((f,i)=>'Bước '+(i+1)+' '+(log20[i]==null?'chưa làm':log20[i]?'đúng':'cần ôn')).join(' / ')]:[]),results14()].join('\n\n');
  a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 el('run14').onclick=launch14;
@@ -205,7 +205,7 @@ function openLesson(l){
  controls();setup14();quiz();report('opened');
 }
 function draw(){
- ctx.clearRect(0,0,900,590);show20();refresh21();let metrics=lesson.draw(s,elapsed);show22();if(lesson.future){el('try19').disabled=s.a>=lesson.fields[0][3];say19.pause();el('reply19').replaceChildren()}if(/^lab(?:1[89]|2[0123])_/.test(lesson.id)){el('prev18').disabled=s.a<=lesson.fields[0][2];el('next18').disabled=s.a>=lesson.fields[0][3]}
+ ctx.clearRect(0,0,900,590);show20();refresh21();let metrics=lesson.draw(s,elapsed);show22();if(lesson.future){el('try19').disabled=s.a>=lesson.fields[0][3];say19.pause();el('reply19').replaceChildren()}if(/^lab(?:1[89]|2[01234])_/.test(lesson.id)){el('prev18').disabled=s.a<=lesson.fields[0][2];el('next18').disabled=s.a>=lesson.fields[0][3]}
  let html=metrics.map(v=>'<span>'+v+'</span>').join('');
  if(el('metrics').innerHTML!==html){el('metrics').innerHTML=html;canvas.setAttribute('aria-label',lesson.title+'. '+metrics.join('. '))}
 }
@@ -439,7 +439,7 @@ el('say19').onclick=()=>{halt14(false);el('stopvi').click();say19.src='audio/'+l
 for(let id of ['stopvi','readvi','end15'])el(id).addEventListener('click',()=>say19.pause());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)say19.pause()});
 
-function show22(){
+function show22(){setup24();
 let panel=el('goal23');panel.hidden=!lesson.target;
 if(lesson.target){
  let m=lesson.target,[x,y,u]=lesson.words20[s.a-1][2];
@@ -454,3 +454,15 @@ if(lesson.target){
  table.innerHTML='<caption>Đơn vị · '+u+'</caption><thead><tr><th>Bước</th><th>A</th><th>B</th><th>So sánh</th><th>Chênh lệch</th></tr></thead><tbody>'+lesson.words20.slice(0,s.a).map(([e,v,[a,b]],i)=>'<tr><td>'+(i+1)+'</td><td>'+a+'</td><td>'+b+'</td><td>'+(a===b?'A = B':a>b?'A &gt; B':'A &lt; B')+'</td><td>'+Math.abs(a-b)+'</td></tr>').join('')+'</tbody>'
 }
 el('graph22').onchange=draw;el('table22').onchange=show22;
+
+function setup24(){
+ const box=el('lab24');box.hidden=!lesson.split24;if(box.dataset.id===lesson.id)return;box.dataset.id=lesson.id;box.open=false;if(box.hidden)return;
+ const slider=el('move24'),[a,b,u]=lesson.words20[0][2],[c,d]=lesson.words20[1][2],A=2*a-c,B=2*b-d,sign=A>B?1:-1,from=sign>0?'A':'B',to=sign>0?'B':'A',total=A+B;
+ el('task24').textContent='A có '+A+', B có '+B+' '+u+'. Chuyển từ '+from+' sang '+to+' để chênh lệch nhỏ nhất. Tìm lượng chuyển ít nhất nếu có hai cách.';
+ slider.max=Math.max(A,B);slider.value=0;
+ const calc=check=>{let n=+slider.value,x=A-n*sign,y=B+n*sign,gap=Math.abs(x-y),best=Math.floor(Math.abs(A-B)/2);
+ el('bar24').firstElementChild.style.width=(100*x/total)+'%';
+ el('out24').textContent='Chuyển '+n+' '+u+' · A = '+x+' · B = '+y+' · Tổng = '+total+' · Chênh lệch = '+gap;
+ el('reply24').textContent=!check?'':n===best?'Đúng! '+(total%2?'Tổng lẻ nên hai phần nguyên gần nhất hơn kém nhau 1.':'Hai phần bằng nhau, mỗi phần là '+x+' '+u+'.'):gap===total%2?'Đã gần đều nhất. Thử chuyển ít hơn một đơn vị.':n<best?'Chuyển thêm. Mỗi đơn vị chuyển làm bên cho giảm 1 và bên nhận tăng 1.':'Đã chuyển quá nhiều. Thử giảm lượng chuyển.'};
+ slider.oninput=()=>calc(false);el('try24').onclick=()=>calc(true);el('zero24').onclick=()=>{slider.value=0;calc(false)};calc(false);
+}

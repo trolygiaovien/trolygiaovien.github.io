@@ -7566,5 +7566,805 @@
     "subject": "TOÁN ỨNG DỤNG · LỚP 5",
     "goal": "A có sẵn 3 phút, B bắt đầu từ 0. Mỗi lượt cộng thêm theo thứ tự. A thêm 3, 3, 4, 4, 3, 3. B thêm 4, 3, 3, 3, 4, 4. Bên nào đạt ít nhất 7 phút trước?",
     "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đạt mốc khi tổng bằng hoặc vượt mục tiêu. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_001",
+    "name": "Nước cho hai luống đậu",
+    "title": "Nước cho hai luống đậu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 9 lít, A có 5 lít. Mỗi lượt chuyển 1 lít từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_002",
+    "name": "Nước rửa cọ vẽ",
+    "title": "Nước rửa cọ vẽ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 17 lít, B có 4 lít. Mỗi lượt chuyển 2 lít từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_003",
+    "name": "Nước tưới hai giàn mướp",
+    "title": "Nước tưới hai giàn mướp",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 29 lít, B có 5 lít. Mỗi lượt chuyển 3 lít từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_004",
+    "name": "Nước cho hai bể cá",
+    "title": "Nước cho hai bể cá",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 47 lít, A có 6 lít. Mỗi lượt chuyển 4 lít từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_005",
+    "name": "Nước dùng ở trại hè",
+    "title": "Nước dùng ở trại hè",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 13 lít, B có 9 lít. Mỗi lượt chuyển 1 lít từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_006",
+    "name": "Nước rửa dụng cụ",
+    "title": "Nước rửa dụng cụ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 21 lít, B có 8 lít. Mỗi lượt chuyển 2 lít từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_007",
+    "name": "Nước tưới vườn sen đá",
+    "title": "Nước tưới vườn sen đá",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 33 lít, A có 9 lít. Mỗi lượt chuyển 3 lít từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_008",
+    "name": "Nước cho hai vườn treo",
+    "title": "Nước cho hai vườn treo",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 51 lít, B có 10 lít. Mỗi lượt chuyển 4 lít từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_009",
+    "name": "Nước tưới chậu quất",
+    "title": "Nước tưới chậu quất",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 17 lít, B có 13 lít. Mỗi lượt chuyển 1 lít từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_010",
+    "name": "Nước dự trữ ngày hội",
+    "title": "Nước dự trữ ngày hội",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 25 lít, A có 12 lít. Mỗi lượt chuyển 2 lít từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_011",
+    "name": "Dây treo cờ",
+    "title": "Dây treo cờ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 20 mét, B có 4 mét. Mỗi lượt chuyển 2 mét từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_012",
+    "name": "Ruy băng gói quà",
+    "title": "Ruy băng gói quà",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 36 mét, B có 5 mét. Mỗi lượt chuyển 3 mét từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_013",
+    "name": "Dây viền sân",
+    "title": "Dây viền sân",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 30 mét, A có 14 mét. Mỗi lượt chuyển 4 mét từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_014",
+    "name": "Dây đan lưới",
+    "title": "Dây đan lưới",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 14 mét, B có 7 mét. Mỗi lượt chuyển 1 mét từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_015",
+    "name": "Vải may rèm",
+    "title": "Vải may rèm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 24 mét, B có 8 mét. Mỗi lượt chuyển 2 mét từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_016",
+    "name": "Dây buộc lều",
+    "title": "Dây buộc lều",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 40 mét, A có 9 mét. Mỗi lượt chuyển 3 mét từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_017",
+    "name": "Dây trang trí sân khấu",
+    "title": "Dây trang trí sân khấu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 34 mét, B có 18 mét. Mỗi lượt chuyển 4 mét từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_018",
+    "name": "Dây dẫn đường",
+    "title": "Dây dẫn đường",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 18 mét, B có 11 mét. Mỗi lượt chuyển 1 mét từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_019",
+    "name": "Vải may túi",
+    "title": "Vải may túi",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 28 mét, A có 12 mét. Mỗi lượt chuyển 2 mét từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_020",
+    "name": "Dây thừng thể thao",
+    "title": "Dây thừng thể thao",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 44 mét, B có 13 mét. Mỗi lượt chuyển 3 mét từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_021",
+    "name": "Ngân sách làm báo",
+    "title": "Ngân sách làm báo",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 24 nghìn đồng, B có 11 nghìn đồng. Mỗi lượt chuyển 3 nghìn đồng từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_022",
+    "name": "Tiền mua hạt giống",
+    "title": "Tiền mua hạt giống",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 30 nghìn đồng, A có 6 nghìn đồng. Mỗi lượt chuyển 4 nghìn đồng từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_023",
+    "name": "Chi phí in tranh",
+    "title": "Chi phí in tranh",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 16 nghìn đồng, B có 7 nghìn đồng. Mỗi lượt chuyển 1 nghìn đồng từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_024",
+    "name": "Quỹ làm đồ chơi",
+    "title": "Quỹ làm đồ chơi",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 28 nghìn đồng, B có 8 nghìn đồng. Mỗi lượt chuyển 2 nghìn đồng từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_025",
+    "name": "Ngân sách mua màu",
+    "title": "Ngân sách mua màu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 28 nghìn đồng, A có 15 nghìn đồng. Mỗi lượt chuyển 3 nghìn đồng từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_026",
+    "name": "Chi phí làm diều",
+    "title": "Chi phí làm diều",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 34 nghìn đồng, B có 10 nghìn đồng. Mỗi lượt chuyển 4 nghìn đồng từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_027",
+    "name": "Quỹ làm mô hình",
+    "title": "Quỹ làm mô hình",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 20 nghìn đồng, B có 11 nghìn đồng. Mỗi lượt chuyển 1 nghìn đồng từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_028",
+    "name": "Tiền mua đồ thủ công",
+    "title": "Tiền mua đồ thủ công",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 32 nghìn đồng, A có 12 nghìn đồng. Mỗi lượt chuyển 2 nghìn đồng từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_029",
+    "name": "Quỹ tổ chức đọc sách",
+    "title": "Quỹ tổ chức đọc sách",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 32 nghìn đồng, B có 19 nghìn đồng. Mỗi lượt chuyển 3 nghìn đồng từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_030",
+    "name": "Ngân sách trang trí cổng",
+    "title": "Ngân sách trang trí cổng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 38 nghìn đồng, B có 14 nghìn đồng. Mỗi lượt chuyển 4 nghìn đồng từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_031",
+    "name": "Hai xe chở giấy",
+    "title": "Hai xe chở giấy",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 39 kiện, A có 6 kiện. Mỗi lượt chuyển 4 kiện từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_032",
+    "name": "Hai kho đèn lồng",
+    "title": "Hai kho đèn lồng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 17 kiện, B có 7 kiện. Mỗi lượt chuyển 1 kiện từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_033",
+    "name": "Hai quầy đồ chơi",
+    "title": "Hai quầy đồ chơi",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 21 kiện, B có 12 kiện. Mỗi lượt chuyển 2 kiện từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_034",
+    "name": "Hai xe chở vở",
+    "title": "Hai xe chở vở",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 27 kiện, A có 9 kiện. Mỗi lượt chuyển 3 kiện từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_035",
+    "name": "Hai kho áo đồng phục",
+    "title": "Hai kho áo đồng phục",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 43 kiện, B có 10 kiện. Mỗi lượt chuyển 4 kiện từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_036",
+    "name": "Hai chuyến quà xuân",
+    "title": "Hai chuyến quà xuân",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 21 kiện, B có 11 kiện. Mỗi lượt chuyển 1 kiện từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_037",
+    "name": "Hai điểm nhận sách",
+    "title": "Hai điểm nhận sách",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 25 kiện, A có 16 kiện. Mỗi lượt chuyển 2 kiện từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_038",
+    "name": "Hai kho bóng thể thao",
+    "title": "Hai kho bóng thể thao",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 31 kiện, B có 13 kiện. Mỗi lượt chuyển 3 kiện từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_039",
+    "name": "Hai xe chở bút",
+    "title": "Hai xe chở bút",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 47 kiện, B có 14 kiện. Mỗi lượt chuyển 4 kiện từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_040",
+    "name": "Hai kệ dụng cụ",
+    "title": "Hai kệ dụng cụ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 25 kiện, A có 15 kiện. Mỗi lượt chuyển 1 kiện từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_041",
+    "name": "Chia cây me",
+    "title": "Chia cây me",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 13 cây, B có 9 cây. Mỗi lượt chuyển 1 cây từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_042",
+    "name": "Chia cây bằng lăng",
+    "title": "Chia cây bằng lăng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 21 cây, B có 8 cây. Mỗi lượt chuyển 2 cây từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_043",
+    "name": "Chia cây bàng",
+    "title": "Chia cây bàng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 33 cây, A có 9 cây. Mỗi lượt chuyển 3 cây từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_044",
+    "name": "Chia cây phượng",
+    "title": "Chia cây phượng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 51 cây, B có 10 cây. Mỗi lượt chuyển 4 cây từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_045",
+    "name": "Chia cây xà cừ",
+    "title": "Chia cây xà cừ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 17 cây, B có 13 cây. Mỗi lượt chuyển 1 cây từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_046",
+    "name": "Chia cây cau",
+    "title": "Chia cây cau",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 25 cây, A có 12 cây. Mỗi lượt chuyển 2 cây từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_047",
+    "name": "Chia cây khế",
+    "title": "Chia cây khế",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 37 cây, B có 13 cây. Mỗi lượt chuyển 3 cây từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_048",
+    "name": "Chia cây nhãn",
+    "title": "Chia cây nhãn",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 55 cây, B có 14 cây. Mỗi lượt chuyển 4 cây từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_049",
+    "name": "Chia cây mận",
+    "title": "Chia cây mận",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 21 cây, A có 17 cây. Mỗi lượt chuyển 1 cây từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_050",
+    "name": "Chia cây ổi",
+    "title": "Chia cây ổi",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 29 cây, B có 16 cây. Mỗi lượt chuyển 2 cây từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_051",
+    "name": "Cặp trụ thư viện",
+    "title": "Cặp trụ thư viện",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 24 khối, B có 8 khối. Mỗi lượt chuyển 2 khối từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_052",
+    "name": "Cặp bệ đèn",
+    "title": "Cặp bệ đèn",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 40 khối, A có 9 khối. Mỗi lượt chuyển 3 khối từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_053",
+    "name": "Cặp tháp ven sông",
+    "title": "Cặp tháp ven sông",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 34 khối, B có 18 khối. Mỗi lượt chuyển 4 khối từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_054",
+    "name": "Cặp tháp chuông",
+    "title": "Cặp tháp chuông",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 18 khối, B có 11 khối. Mỗi lượt chuyển 1 khối từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_055",
+    "name": "Cặp khán đài",
+    "title": "Cặp khán đài",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 28 khối, A có 12 khối. Mỗi lượt chuyển 2 khối từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_056",
+    "name": "Cặp nhà triển lãm",
+    "title": "Cặp nhà triển lãm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 44 khối, B có 13 khối. Mỗi lượt chuyển 3 khối từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_057",
+    "name": "Cặp bệ tượng",
+    "title": "Cặp bệ tượng",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 38 khối, B có 22 khối. Mỗi lượt chuyển 4 khối từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_058",
+    "name": "Cặp trụ cầu",
+    "title": "Cặp trụ cầu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 22 khối, A có 15 khối. Mỗi lượt chuyển 1 khối từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_059",
+    "name": "Cặp bậc lên sân",
+    "title": "Cặp bậc lên sân",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 32 khối, B có 16 khối. Mỗi lượt chuyển 2 khối từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_060",
+    "name": "Cặp tòa nhà mô hình",
+    "title": "Cặp tòa nhà mô hình",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 48 khối, B có 17 khối. Mỗi lượt chuyển 3 khối từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_061",
+    "name": "Điện cho đèn đọc sách",
+    "title": "Điện cho đèn đọc sách",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 28 oát giờ, A có 15 oát giờ. Mỗi lượt chuyển 3 oát giờ từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_062",
+    "name": "Điện cho quạt mini",
+    "title": "Điện cho quạt mini",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 34 oát giờ, B có 10 oát giờ. Mỗi lượt chuyển 4 oát giờ từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_063",
+    "name": "Điện cho máy ghi âm",
+    "title": "Điện cho máy ghi âm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 20 oát giờ, B có 11 oát giờ. Mỗi lượt chuyển 1 oát giờ từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_064",
+    "name": "Điện cho đèn trại",
+    "title": "Điện cho đèn trại",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 32 oát giờ, A có 12 oát giờ. Mỗi lượt chuyển 2 oát giờ từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_065",
+    "name": "Điện cho loa lớp",
+    "title": "Điện cho loa lớp",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 32 oát giờ, B có 19 oát giờ. Mỗi lượt chuyển 3 oát giờ từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_066",
+    "name": "Điện cho trạm đo",
+    "title": "Điện cho trạm đo",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 38 oát giờ, B có 14 oát giờ. Mỗi lượt chuyển 4 oát giờ từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_067",
+    "name": "Điện cho bộ hẹn giờ",
+    "title": "Điện cho bộ hẹn giờ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 24 oát giờ, A có 15 oát giờ. Mỗi lượt chuyển 1 oát giờ từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_068",
+    "name": "Điện cho đèn biển báo",
+    "title": "Điện cho đèn biển báo",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 36 oát giờ, B có 16 oát giờ. Mỗi lượt chuyển 2 oát giờ từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_069",
+    "name": "Điện cho xe đồ chơi",
+    "title": "Điện cho xe đồ chơi",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 36 oát giờ, B có 23 oát giờ. Mỗi lượt chuyển 3 oát giờ từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_070",
+    "name": "Điện cho máy bơm nhỏ",
+    "title": "Điện cho máy bơm nhỏ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 42 oát giờ, A có 18 oát giờ. Mỗi lượt chuyển 4 oát giờ từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_071",
+    "name": "Bộ nhớ cho ảnh hoa",
+    "title": "Bộ nhớ cho ảnh hoa",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 43 mê ga bai, B có 10 mê ga bai. Mỗi lượt chuyển 4 mê ga bai từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_072",
+    "name": "Bộ nhớ cho bản nhạc",
+    "title": "Bộ nhớ cho bản nhạc",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 21 mê ga bai, B có 11 mê ga bai. Mỗi lượt chuyển 1 mê ga bai từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_073",
+    "name": "Bộ nhớ cho sơ đồ",
+    "title": "Bộ nhớ cho sơ đồ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 25 mê ga bai, A có 16 mê ga bai. Mỗi lượt chuyển 2 mê ga bai từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_074",
+    "name": "Bộ nhớ cho tranh vẽ",
+    "title": "Bộ nhớ cho tranh vẽ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 31 mê ga bai, B có 13 mê ga bai. Mỗi lượt chuyển 3 mê ga bai từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_075",
+    "name": "Bộ nhớ cho truyện",
+    "title": "Bộ nhớ cho truyện",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 47 mê ga bai, B có 14 mê ga bai. Mỗi lượt chuyển 4 mê ga bai từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_076",
+    "name": "Bộ nhớ cho từ điển",
+    "title": "Bộ nhớ cho từ điển",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 25 mê ga bai, A có 15 mê ga bai. Mỗi lượt chuyển 1 mê ga bai từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_077",
+    "name": "Bộ nhớ cho bản tin",
+    "title": "Bộ nhớ cho bản tin",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 29 mê ga bai, B có 20 mê ga bai. Mỗi lượt chuyển 2 mê ga bai từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_078",
+    "name": "Bộ nhớ cho nhật ký",
+    "title": "Bộ nhớ cho nhật ký",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 35 mê ga bai, B có 17 mê ga bai. Mỗi lượt chuyển 3 mê ga bai từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_079",
+    "name": "Bộ nhớ cho ảnh sao",
+    "title": "Bộ nhớ cho ảnh sao",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 51 mê ga bai, A có 18 mê ga bai. Mỗi lượt chuyển 4 mê ga bai từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_080",
+    "name": "Bộ nhớ cho tài liệu",
+    "title": "Bộ nhớ cho tài liệu",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 29 mê ga bai, B có 19 mê ga bai. Mỗi lượt chuyển 1 mê ga bai từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_081",
+    "name": "Hai luống cà chua",
+    "title": "Hai luống cà chua",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 17 mét vuông, B có 13 mét vuông. Mỗi lượt chuyển 1 mét vuông từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_082",
+    "name": "Hai khu đọc ngoài trời",
+    "title": "Hai khu đọc ngoài trời",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 25 mét vuông, A có 12 mét vuông. Mỗi lượt chuyển 2 mét vuông từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_083",
+    "name": "Hai gian triển lãm",
+    "title": "Hai gian triển lãm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 37 mét vuông, B có 13 mét vuông. Mỗi lượt chuyển 3 mét vuông từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_084",
+    "name": "Hai khu trồng cỏ",
+    "title": "Hai khu trồng cỏ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 55 mét vuông, B có 14 mét vuông. Mỗi lượt chuyển 4 mét vuông từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_085",
+    "name": "Hai góc thủ công",
+    "title": "Hai góc thủ công",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 21 mét vuông, A có 17 mét vuông. Mỗi lượt chuyển 1 mét vuông từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_086",
+    "name": "Hai sân tập nhỏ",
+    "title": "Hai sân tập nhỏ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 29 mét vuông, B có 16 mét vuông. Mỗi lượt chuyển 2 mét vuông từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_087",
+    "name": "Hai khu vườn bếp",
+    "title": "Hai khu vườn bếp",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 41 mét vuông, B có 17 mét vuông. Mỗi lượt chuyển 3 mét vuông từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_088",
+    "name": "Hai dải hoa ven đường",
+    "title": "Hai dải hoa ven đường",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 59 mét vuông, A có 18 mét vuông. Mỗi lượt chuyển 4 mét vuông từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_089",
+    "name": "Hai khu trưng bày",
+    "title": "Hai khu trưng bày",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 25 mét vuông, B có 21 mét vuông. Mỗi lượt chuyển 1 mét vuông từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_090",
+    "name": "Hai góc sinh hoạt",
+    "title": "Hai góc sinh hoạt",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 33 mét vuông, B có 20 mét vuông. Mỗi lượt chuyển 2 mét vuông từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_091",
+    "name": "Thời lượng kể chuyện",
+    "title": "Thời lượng kể chuyện",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 28 phút, A có 12 phút. Mỗi lượt chuyển 2 phút từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_092",
+    "name": "Thời lượng thuyết trình",
+    "title": "Thời lượng thuyết trình",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 44 phút, B có 13 phút. Mỗi lượt chuyển 3 phút từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_093",
+    "name": "Thời lượng tập hát",
+    "title": "Thời lượng tập hát",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 38 phút, B có 22 phút. Mỗi lượt chuyển 4 phút từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_094",
+    "name": "Thời lượng đọc thơ",
+    "title": "Thời lượng đọc thơ",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 22 phút, A có 15 phút. Mỗi lượt chuyển 1 phút từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_095",
+    "name": "Thời lượng sinh hoạt đội",
+    "title": "Thời lượng sinh hoạt đội",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 32 phút, B có 16 phút. Mỗi lượt chuyển 2 phút từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_096",
+    "name": "Thời lượng thi đố vui",
+    "title": "Thời lượng thi đố vui",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 48 phút, B có 17 phút. Mỗi lượt chuyển 3 phút từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_097",
+    "name": "Thời lượng tập kịch",
+    "title": "Thời lượng tập kịch",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 42 phút, A có 26 phút. Mỗi lượt chuyển 4 phút từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_098",
+    "name": "Thời lượng phát thanh",
+    "title": "Thời lượng phát thanh",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 26 phút, B có 19 phút. Mỗi lượt chuyển 1 phút từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_099",
+    "name": "Thời lượng làm việc nhóm",
+    "title": "Thời lượng làm việc nhóm",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu A có 36 phút, B có 20 phút. Mỗi lượt chuyển 2 phút từ A sang B. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
+  },
+  {
+    "id": "lab24_100",
+    "name": "Thời lượng trình diễn",
+    "title": "Thời lượng trình diễn",
+    "subject": "TOÁN ỨNG DỤNG · LỚP 5",
+    "goal": "Ban đầu B có 52 phút, A có 21 phút. Mỗi lượt chuyển 3 phút từ B sang A. Sau lượt nào hai bên lần đầu chênh lệch ít nhất trong sáu lượt?",
+    "caption": "Số liệu giả định. Chỉ xét cuối mỗi lượt. Đường hồng là một nửa tổng. Chỉ chuyển số nguyên đơn vị. Dùng đồ thị để so sánh các mốc đã mở. Đường nối chỉ dẫn mắt giữa các mốc."
   }
 ]
