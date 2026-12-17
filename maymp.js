@@ -10,12 +10,16 @@
  const CORE=`(function(){
  function so(t){t=String(t).replace(/\\s/g,'');if(/^\\d{1,3}(\\.\\d{3})+$/.test(t))t=t.replace(/\\./g,'');t=t.replace(',','.');var v=parseFloat(t);return isFinite(v)?v:null}
  function chuan(e){return String(e).replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,':').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\\s+/g,' ').trim()}
- function bieuThuc(e){e=chuan(e).replace(/(\\d),(\\d)/g,'$1.$2').replace(/:/g,'/').replace(/\\s/g,'');
+ function bieuThuc(e){e=chuan(e).replace(/π/g,'(3.14159)').replace(/(\\d),(\\d)/g,'$1.$2').replace(/:/g,'/').replace(/\\s/g,'');
   e=e.replace(/(\\d)(x|\\()/g,'$1*$2').replace(/(x|\\))(\\d|x|\\()/g,'$1*$2');
   for(var k=0;k<3&&/\\^/.test(e);k++)e=e.replace(/(\\d+\\.?\\d*|x|\\([^()]*\\))\\^(\\d+)/g,'Math.pow($1,$2)');
   if(/\\^/.test(e)||!/^[0-9x+\\-*/().,]+$/.test(e.replace(/Math\\.pow/g,''))||!/x/.test(e))return null;try{var f=new Function('x','return '+e);var t=f(1.234);if(typeof t!=='number')return null;return {e:e,f:f}}catch(_){return null}}
  function bt2(e){e=chuan(e).replace(/(\\d),(\\d)/g,'$1.$2').replace(/:/g,'/').replace(/\\s/g,'');
   e=e.replace(/(\\d)([xy(])/g,'$1*$2').replace(/([xy)])(\\d|[xy(])/g,'$1*$2');if(!/^[0-9xy+\\-*/().]+$/.test(e)||!/[xy]/.test(e))return null;try{var f=new Function('x','y','return '+e);if(typeof f(1.1,2.3)!=='number')return null;return {e:e,f:f}}catch(_){return null}}
+  var NT='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Fe Cu Zn Ag Ba Mn Cr Pb Hg Au Br I Sn Ni Co Pt Ti Sr Cs Rb Li'.split(' ');
+  function phanTu(f){var s=String(f).replace(/^\\d+/,''),at={},stack=[{}],re=/([A-Z][a-z]?)(\\d*)|(\\()|(\\))(\\d*)/g,m2,pos=0;
+   while((m2=re.exec(s))){if(m2.index!==pos)return null;pos=re.lastIndex;if(m2[1]){if(NT.indexOf(m2[1])<0)return null;var t=stack[stack.length-1];t[m2[1]]=(t[m2[1]]||0)+(+m2[2]||1)}else if(m2[3])stack.push({});else{var top=stack.pop(),k=+m2[5]||1,t2=stack[stack.length-1];if(!t2)return null;for(var e in top)t2[e]=(t2[e]||0)+top[e]*k}}
+   if(pos!==s.length||stack.length!==1)return null;at=stack[0];return Object.keys(at).length?at:null}
  function nhanDien(q,lop){q=String(q||'');var Q=chuan(q).replace(/tìm\\s*x\\s*[,:.]?\\s*(?:biết\\s*:?)?/gi,' '),out=[],lc=q.toLowerCase();lop=+lop||0;
   /* toạ độ điểm A(2; 3) */
   var pts=[],m,re=/([A-Z])\\s*\\(\\s*(-?\\d+(?:[.,]\\d+)?)\\s*[;,]\\s*(-?\\d+(?:[.,]\\d+)?)\\s*\\)/g;while((m=re.exec(Q))&&pts.length<8)pts.push([m[1],so(m[2]),so(m[3])]);
@@ -24,7 +28,7 @@
   if(eqs.length>=2){out.push({k:'hpt',eqs:eqs.slice(0,2)});return out}
   /* chuyển động */
   var vs=[],re3=/(\\d+(?:[.,]\\d+)?)\\s*(km\\/giờ|km\\/h|m\\/phút|m\\/giây|m\\/s|km\\/phút)/g;while((m=re3.exec(Q))&&vs.length<3)vs.push([so(m[1]),m[2]]);
-  if(vs.length||/vận tốc/.test(lc)){var sd=Q.match(/(?:quãng đường|đoạn đường|dài|cách nhau|cách|AB)[^0-9]{0,40}?(\\d+(?:[.,]\\d+)?)\\s*(km|m)\\b/),tg=Q.match(/(\\d+)\\s*giờ\\s*(\\d+)\\s*phút/),tg1=Q.match(/(?:^|[^\\/\\w])(\\d+(?:[.,]\\d+)?)\\s*(giờ|phút)(?!\\s*\\d)/);
+  if(vs.length||/vận tốc/.test(lc)){var sd=Q.match(/(?:quãng đường|đoạn đường|dài|cách nhau|cách|AB)[^0-9]{0,40}?(\\d+(?:[.,]\\d+)?)\\s*(km|m)\\b/)||Q.match(/(\\d+(?:[.,]\\d+)?)\\s*(km|m)\\b(?!\\s*\\/)/),tg=Q.match(/(\\d+)\\s*giờ\\s*(\\d+)\\s*phút/),tg1=Q.match(/(?:^|[^\\/\\w])(\\d+(?:[.,]\\d+)?)\\s*(giờ|phút)(?!\\s*\\d)/);
    var T=tg?(+tg[1]+tg[2]/60):tg1?(tg1[2]==='phút'?so(tg1[1])/60:so(tg1[1])):null;var kieu=/ngược chiều|gặp nhau/.test(lc)&&vs.length>=2?'gap':/cùng chiều|đuổi kịp|đuổi theo|đuổi/.test(lc)&&vs.length>=2?'duoi':'mot';
    if(vs.length&&(sd||T)||(!vs.length&&sd&&T))out.push({k:'cd',v:vs.map(function(x){return x[0]}),dvv:vs.length?vs[0][1]:'km/giờ',s:sd?so(sd[1]):null,dvs:sd?sd[2]:'km',t:T,kieu:kieu})}
   /* tổng – hiệu – tỉ */
@@ -61,16 +65,45 @@
   else if(/hình vuông/.test(lc)&&canh)H={loai:'vuong',a:canh};
   else if(/(hình chữ nhật|mảnh vườn|thửa ruộng|sân|mảnh đất|tấm|khu đất|nền nhà|bức tường)/.test(lc)&&dai&&rong)H={loai:'cn',a:dai,b:rong};
   if(H){H.k='hinh';H.dv=dv;H.hoi=/thể tích/.test(lc)?'tt':/diện tích xung quanh/.test(lc)?'xq':/diện tích toàn phần/.test(lc)?'tp':/chu vi/.test(lc)?'cv':/diện tích/.test(lc)?'dt':'';out.push(H)}
+  /* hoá học: phương trình phản ứng (cân bằng) */
+  var pu=q.match(/([A-Z][A-Za-z0-9()]*(?:\\s*\\+\\s*\\d*\\s*[A-Z][A-Za-z0-9()]*)*)\\s*(→|->|=>|⟶|=)\\s*([A-Z][A-Za-z0-9()]*(?:\\s*\\+\\s*\\d*\\s*[A-Z][A-Za-z0-9()]*)*)/);
+  if(pu&&(pu[2]!=='='||/\\+/.test(pu[1]+pu[3]))){var tr=pu[1].split('+').map(function(x){return x.trim()}),ph=pu[3].split('+').map(function(x){return x.trim()});
+   if(tr.concat(ph).every(function(x){return phanTu(x)})&&/\\d|\\(/.test(pu[0])){out.push({k:'hh',tr:tr.map(function(x){return x.replace(/^\\d+/,'')}),ph:ph.map(function(x){return x.replace(/^\\d+/,'')})});return out}}
+  /* thống kê: dãy số liệu */
+  if(/số liệu|điểm (?:số|kiểm tra|thi)|nhiệt độ|chiều cao|cân nặng|trung bình|biểu đồ|thống kê|dãy (?:số|giá trị)|lượng mưa|doanh thu|sản lượng|số học sinh|tần số|trung vị|mốt/i.test(lc)){
+   var ls=Q.match(/-?\\d+(?:,\\d+)?(?:\\s*(?:;|,\\s|\\s-\\s|\\s)\\s*-?\\d+(?:,\\d+)?){3,}/);if(ls){var arr=ls[0].split(/\\s*;\\s*|,\\s+|\\s+-\\s+|\\s+/).map(so).filter(function(v){return v!=null});if(arr.length>=4&&arr.length<=40){out.push({k:'tk',ds:arr});return out}}}
+  /* công thức vật lí / KHTN / tổng quát */
+  var LIB=[[/khối lượng riêng/,'Khối lượng riêng','D','m/V',[['m','kg','Khối lượng m (kg)'],['V','m³|m3|m\\\\^3','Thể tích V (m³)']],'kg/m³'],
+   [/áp suất chất lỏng|độ sâu/,'Áp suất chất lỏng','p','d*h',[['d','N/m³|N/m3|N/m\\\\^3','Trọng lượng riêng d (N/m³)'],['h','m','Độ sâu h (m)']],'Pa'],
+   [/áp suất/,'Áp suất','p','F/S',[['F','N','Áp lực F (N)'],['S','m²|m2|m\\\\^2','Diện tích bị ép S (m²)']],'Pa'],
+   [/lực đẩy (?:ác|ac)/,'Lực đẩy Ác-si-mét','FA','d*V',[['d','N/m³|N/m3|N/m\\\\^3','Trọng lượng riêng chất lỏng d (N/m³)'],['V','m³|m3|m\\\\^3','Thể tích phần chìm V (m³)']],'N'],
+   [/công suất điện|công suất của (?:bóng|dụng cụ|thiết bị)/,'Công suất điện','P','U*I',[['U','V(?![a-zà-ỹ])','Hiệu điện thế U (V)'],['I','A(?![a-zà-ỹ])','Cường độ dòng điện I (A)']],'W'],
+   [/công suất/,'Công suất','P','A/t',[['A','J','Công A (J)'],['t','s|giây','Thời gian t (s)']],'W'],
+   [/công cơ học|thực hiện (?:một )?công|công của lực/,'Công cơ học','A','F*s',[['F','N','Lực F (N)'],['s','m','Quãng đường s (m)']],'J'],
+   [/nhiệt lượng/,'Nhiệt lượng','Q','m*c*t',[['m','kg','Khối lượng m (kg)'],['c','J/kg','Nhiệt dung riêng c (J/kg.K)'],['t','°C|độ','Độ tăng nhiệt độ Δt (°C)']],'J'],
+   [/định luật ôm|điện trở|cường độ dòng điện/,'Định luật Ôm','I','U/R',[['U','V(?![a-zà-ỹ])','Hiệu điện thế U (V)'],['R','Ω|ôm','Điện trở R (Ω)']],'A'],
+   [/trọng lượng/,'Trọng lượng','P','10*m',[['m','kg','Khối lượng m (kg)']],'N'],
+   [/số mol|khối lượng mol/,'Số mol','n','m/M',[['m','g(?![a-zà-ỹ/])','Khối lượng m (g)'],['M','g/mol','Khối lượng mol M (g/mol)']],'mol'],
+   [/nồng độ phần trăm/,'Nồng độ phần trăm','C','mct/mdd*100',[['mct','g(?![a-zà-ỹ/])','Khối lượng chất tan (g)'],['mdd','g(?![a-zà-ỹ/])','Khối lượng dung dịch (g)']],'%'],
+   [/điện năng/,'Điện năng tiêu thụ','A','P*t',[['P','W','Công suất P (W)'],['t','h|giờ','Thời gian t (h)']],'Wh']];
+  if(!out.some(function(o){return o.k==='cd'||o.k==='ham'||o.k==='hpt'})){for(var li=0;li<LIB.length;li++){var L=LIB[li];if(!L[0].test(lc))continue;var used=[],vals={};
+    L[4].forEach(function(v){var rx=new RegExp('(\\\\d+(?:[.,]\\\\d+)?)\\\\s*(?:'+v[1]+')','g'),mm,got=null;while((mm=rx.exec(Q))){if(used.indexOf(mm.index)<0){used.push(mm.index);got=so(mm[1]);break}}if(got!=null)vals[v[0]]=got});var dt=Q.match(/từ\\s*(-?\\d+(?:[.,]\\d+)?)\\s*°?\\s*C?\\s*(?:lên|đến|tới|xuống)\\s*(-?\\d+(?:[.,]\\d+)?)\\s*°?\\s*C/);if(dt&&L[2]==='Q')vals.t=Math.abs(so(dt[2])-so(dt[1]));
+    out.push({k:'ct',ten:L[1],kq:L[2],ex:L[3],bien:L[4].map(function(v){return [v[0],v[2],vals[v[0]]]}),dv:L[5]});break}}
+  /* công thức tổng quát dạng  S = a × b  (gõ trực tiếp) */
+  if(!out.length){var gm=Q.match(/(?:^|[\\s:;,(])([A-Za-zΔ][A-Za-z0-9_]{0,3})\\s*=\\s*([A-Za-z0-9_+\\-*/:^().,\\s√]+?)(?=$|[;?]|\\s(?:và|với|khi|biết)\\s)/);
+   if(gm&&!/^[xy]$/.test(gm[1])&&/[+\\-*/^√()]/.test(gm[2])){var rhs=gm[2].trim().replace(/[.,]$/,''),vars=(rhs.match(/[A-Za-z][A-Za-z0-9_]*/g)||[]).filter(function(v,i,a){return a.indexOf(v)===i&&!/^(sqrt|Math|pow|pi|PI)$/.test(v)});
+    if(vars.length&&vars.length<=5){var vv={};vars.forEach(function(v){var mm=Q.match(new RegExp('(?:^|[^A-Za-z0-9_])'+v+'\\\\s*=\\\\s*(-?\\\\d+(?:[.,]\\\\d+)?)'));if(mm)vv[v]=so(mm[1])});
+     out.push({k:'ct',ten:'Khám phá công thức',kq:gm[1],ex:rhs,bien:vars.map(function(v){return [v,v,vv[v]]}),dv:''})}}}
   /* phép tính số (khi chưa có mô hình nào) */
   if(!out.length){m=Q.match(/(?:^|[^\\d.,])(\\d{1,3}(?:[. ]\\d{3})+|\\d+(?:,\\d+)?)\\s*([+\\-*:])\\s*(\\d{1,3}(?:[. ]\\d{3})+|\\d+(?:,\\d+)?)(?![\\d,])/);
    if(m&&!/tỉ lệ[^0-9]{0,4}$/i.test(Q.slice(0,m.index+m[0].indexOf(m[1])))){var a=so(m[1]),c=so(m[3]),o=m[2];if(a!=null&&c!=null&&Number.isInteger(a)&&Number.isInteger(c)&&a<=100000&&c<=100000&&!(o===':'&&c===0))out.push({k:'tinh',a:a,o:o,b:c})}}
   return out}
- return {nhanDien:nhanDien,bieuThuc:bieuThuc,bt2:bt2,so:so}})()`;
+ return {nhanDien:nhanDien,bieuThuc:bieuThuc,bt2:bt2,so:so,phanTu:phanTu}})()`;
  const ND=new Function('return '+CORE)();
  window.tlgvMayVe={nhanDien:ND.nhanDien};
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const fmt=v=>{if(v==null||!isFinite(v))return '–';const r=Math.round(v*1000)/1000;return String(r).replace('.',',')};
- const TEN={dh:'✏️ Dựng hình',hpt:'📊 Hệ phương trình',cd:'🚗 Chuyển động',th:'📏 Sơ đồ đoạn thẳng',ham:'📈 Đồ thị hàm số',diem:'📍 Điểm trên mặt phẳng toạ độ',pt:'⚖️ Phương trình / tìm x',ps:'🍰 Mô hình phân số',pct:'💯 Mô hình phần trăm',hinh:'📐 Hình vẽ',tinh:'🔢 Mô hình phép tính'};
+ const TEN={ct:'🧮 Công thức',tk:'📊 Biểu đồ số liệu',hh:'⚗️ Phương trình hoá học',dh:'✏️ Dựng hình',hpt:'📊 Hệ phương trình',cd:'🚗 Chuyển động',th:'📏 Sơ đồ đoạn thẳng',ham:'📈 Đồ thị hàm số',diem:'📍 Điểm trên mặt phẳng toạ độ',pt:'⚖️ Phương trình / tìm x',ps:'🍰 Mô hình phân số',pct:'💯 Mô hình phần trăm',hinh:'📐 Hình vẽ',tinh:'🔢 Mô hình phép tính'};
  /* ================= VẼ ================= */
  const C={bg:'#0b2233',grid:'rgba(255,255,255,.08)',axis:'rgba(255,255,255,.55)',ink:'#e8f1f8',mint:'#5eead4',gold:'#fbbf24',pink:'#f472b6',sky:'#60a5fa',red:'#f87171',mute:'#94a3b8'};
  function nen(g,W,H){g.fillStyle=C.bg;g.fillRect(0,0,W,H)}
@@ -185,6 +218,39 @@
      else if(L==='thoi')t=`Diện tích = ${fmt(a)} × ${fmt(b)} : 2 = ${fmt(a*b/2)}${d2}.`;
      else if(L==='tron')t=`Chu vi = ${fmt(sp.r*2)} × 3,14 = ${fmt(sp.r*2*3.14)}${d}. Diện tích = ${fmt(sp.r)} × ${fmt(sp.r)} × 3,14 = ${fmt(sp.r*sp.r*3.14)}${d2}.`;
      return t}}}
+  if(sp.k==='ct'){const vars=sp.bien.map(b=>b[0]),fn=(()=>{try{let e=sp.ex.replace(/[×·]/g,'*').replace(/:/g,'/').replace(/,(\d)/g,'.$1').replace(/√\s*\(/g,'Math.sqrt(').replace(/\^/g,'**');return new Function(...vars,'return '+e)}catch(e){return null}})();if(!fn)return null;
+   const nice=v=>{if(!v||v<=0)return 10;const p=Math.pow(10,Math.floor(Math.log10(v*2)));return Math.ceil(v*2/p)*p};
+   const ctrl=sp.bien.map(([v,ten,val])=>{const v0=val!=null?val:5,mx=nice(v0);return {id:'v_'+v,ten:ten,min:0,max:mx,step:mx/200,val:v0}});
+   if(vars.length>1)ctrl.push({id:'truc',ten:'Đại lượng trên trục ngang (1 → '+vars.length+')',min:1,max:vars.length,step:1,val:1});
+   const tinh=(s,over)=>{const a=vars.map(v=>over&&over[v]!=null?over[v]:s['v_'+v]);try{return fn(...a)}catch(e){return NaN}};
+   const hien=e=>e.replace(/\*\*/g,'^').replace(/\*/g,' × ').replace(/\//g,' : ').replace(/Math\.sqrt/g,'√').replace(/\s+/g,' ').trim();
+   return {ctrl,ve(g,W,H,s){nen(g,W,H);const kq=tinh(s),thay=vars.reduce((e,v)=>e.replace(new RegExp('\\b'+v+'\\b','g'),fmt(s['v_'+v])),sp.ex);
+     chu(g,sp.ten,20,26,C.mute,16,'left');chu(g,sp.kq+' = '+hien(sp.ex),20,60,C.mint,28,'left');chu(g,'= '+hien(thay)+' = '+(s.__kq?fmt(kq)+' '+sp.dv:'?'),20,98,C.gold,22,'left');
+     const k=(s.truc||1)-1,v=vars[k],mx=ctrl[k].max,x0=70,x1=W-30,y0=H-50,y1=140;const ys=[];for(let i=0;i<=80;i++){ys.push(tinh(s,{[v]:mx*i/80}))}const fin=ys.filter(isFinite),ymx=Math.max(...fin,1e-9),ymn=Math.min(0,...fin);
+     g.strokeStyle=C.axis;g.lineWidth=1.5;g.beginPath();g.moveTo(x0,y1);g.lineTo(x0,y0);g.lineTo(x1,y0);g.stroke();chu(g,v,x1,y0+20,C.ink,15);chu(g,sp.kq,x0-20,y1,C.ink,15);
+     const PX=i=>x0+(x1-x0)*i/80,PY=y=>y0-(y-ymn)/(ymx-ymn||1)*(y0-y1);g.strokeStyle=C.mint;g.lineWidth=3;g.beginPath();let on=false;ys.forEach((y,i)=>{if(!isFinite(y)||Math.abs(y)>ymx*50){on=false;return}on?g.lineTo(PX(i),PY(y)):g.moveTo(PX(i),PY(y));on=true});g.stroke();
+     const cx=x0+(x1-x0)*s['v_'+v]/mx;if(isFinite(kq)){diem(g,{X:()=>cx,Y:()=>PY(kq)},0,0,C.gold,'');g.setLineDash([4,4]);g.strokeStyle=C.gold;g.beginPath();g.moveTo(cx,y0);g.lineTo(cx,PY(kq));g.stroke();g.setLineDash([])}
+     chu(g,fmt(ymx),x0-8,y1,C.mute,12,'right');chu(g,fmt(mx),x1,y0+36,C.mute,12,'right');chu(g,'Đồ thị: '+sp.kq+' thay đổi theo '+v+' (các đại lượng khác giữ nguyên)',W/2,H-14,C.mute,14)},
+    kq(s){const kq=tinh(s);return `${sp.ten}: ${sp.kq} = ${hien(sp.ex)} = ${hien(vars.reduce((e,v)=>e.replace(new RegExp('\\b'+v+'\\b','g'),fmt(s['v_'+v])),sp.ex))} = ${fmt(kq)} ${sp.dv}. Kéo từng thanh để thấy ${sp.kq} tăng/giảm thế nào khi đổi một đại lượng.`}}}
+  if(sp.k==='tk'){const d=sp.ds,n=d.length,tb=d.reduce((a,b)=>a+b,0)/n,sx=[...d].sort((a,b)=>a-b),tv=n%2?sx[(n-1)/2]:(sx[n/2-1]+sx[n/2])/2,ts={};d.forEach(v=>ts[v]=(ts[v]||0)+1);const mt=Math.max(...Object.values(ts)),mot=Object.keys(ts).filter(k=>ts[k]===mt).map(Number);
+   return {ctrl:[{id:'kieu',ten:'Kiểu biểu đồ (0 cột · 1 đường · 2 sắp xếp)',min:0,max:2,step:1,val:0},{id:'tb',ten:'Hiện đường trung bình (0/1)',min:0,max:1,step:1,val:0}],
+    ve(g,W,H,s){nen(g,W,H);const arr=s.kieu===2?sx:d,mx=Math.max(...arr,0),mn=Math.min(0,...arr),x0=60,x1=W-30,y0=H-50,y1=50,bw=(x1-x0)/n,PY=v=>y0-(v-mn)/(mx-mn||1)*(y0-y1);
+     g.strokeStyle=C.axis;g.lineWidth=1.5;g.beginPath();g.moveTo(x0,y1);g.lineTo(x0,y0);g.lineTo(x1,y0);g.stroke();
+     arr.forEach((v,i)=>{const cx=x0+bw*(i+.5);if(s.kieu===1){if(i){g.strokeStyle=C.mint;g.lineWidth=3;g.beginPath();g.moveTo(x0+bw*(i-.5),PY(arr[i-1]));g.lineTo(cx,PY(v));g.stroke()}diem(g,{X:()=>cx,Y:()=>PY(v)},0,0,C.mint,'')}else{g.fillStyle=s.kieu===2&&(i===(n-1)/2||(!(n%2)&&(i===n/2||i===n/2-1)))?C.gold:C.sky;g.fillRect(cx-bw*.35,PY(v),bw*.7,y0-PY(v))}
+      chu(g,fmt(v),cx,PY(v)-14,C.ink,14);chu(g,s.kieu===2?'':String(i+1),cx,y0+16,C.mute,12)});
+     if(s.tb){g.setLineDash([8,6]);g.strokeStyle=C.pink;g.lineWidth=2;g.beginPath();g.moveTo(x0,PY(tb));g.lineTo(x1,PY(tb));g.stroke();g.setLineDash([]);chu(g,'TB = '+fmt(Math.round(tb*100)/100),x1-4,PY(tb)-12,C.pink,15,'right')}
+     chu(g,s.kieu===2?'Dãy đã sắp xếp tăng dần (cột vàng: vị trí trung vị)':'Dãy số liệu ('+n+' giá trị)',W/2,22,C.ink,17)},
+    kq(){return `Số giá trị: ${n}. Tổng = ${fmt(d.reduce((a,b)=>a+b,0))}. Trung bình cộng = ${fmt(d.reduce((a,b)=>a+b,0))} : ${n} = ${fmt(Math.round(tb*100)/100)}. Trung vị = ${fmt(tv)}. Mốt (xuất hiện nhiều nhất, ${mt} lần): ${mot.map(fmt).join('; ')}. Lớn nhất ${fmt(sx[n-1])}, nhỏ nhất ${fmt(sx[0])}, khoảng biến thiên ${fmt(sx[n-1]-sx[0])}.`}}}
+  if(sp.k==='hh'){const ND2=ND,ss=sp.tr.concat(sp.ph),pt=ss.map(f=>ND2.phanTu(f)),els=[...new Set(pt.flatMap(o=>Object.keys(o)))],nt=sp.tr.length;
+   /* cân bằng: tìm hệ số nguyên nhỏ nhất (thử lần lượt) */
+   let he=null;const N=ss.length,M=8;const thu=(i,c)=>{if(he)return;if(i===N){if(els.every(e=>{let t=0;for(let j=0;j<N;j++)t+=(j<nt?1:-1)*c[j]*(pt[j][e]||0);return t===0}))he=c.slice();return}for(let k=1;k<=M&&!he;k++){c[i]=k;thu(i+1,c)}};if(N<=5)thu(0,[]);
+   const MAU={H:'#e2e8f0',O:'#f87171',C:'#64748b',N:'#60a5fa',Cl:'#4ade80',Na:'#c084fc',Fe:'#fb923c',Al:'#94a3b8',S:'#facc15',Cu:'#f97316',Zn:'#a3a3a3',Mg:'#a78bfa',Ca:'#fde68a',K:'#d8b4fe',P:'#fdba74'};
+   return {ctrl:[{id:'cb',ten:'Cân bằng (0 = chưa · 1 = đã cân bằng)',min:0,max:1,step:1,val:0}],
+    ve(g,W,H,s){nen(g,W,H);const c=s.cb&&he?he:ss.map(()=>1);const sub=f=>f.replace(/(\D)(\d+)/g,(m,a,d)=>a+[...d].map(x=>'₀₁₂₃₄₅₆₇₈₉'[x]).join('')),txt=ss.map((f,j)=>(c[j]>1?c[j]:'')+sub(f)).reduce((a,f,j)=>a+(j===0?'':j===nt?'  →  ':' + ')+f,'');chu(g,txt,W/2,40,C.ink,30);
+     /* vẽ phân tử */let x=30;const y=H*.42;ss.forEach((f,j)=>{if(j===nt){chu(g,'→',x+10,y,C.gold,34);x+=50}for(let r=0;r<c[j];r++){const o=pt[j];let ax=x;Object.keys(o).forEach(e=>{for(let k=0;k<o[e];k++){g.fillStyle=MAU[e]||'#22d3ee';g.beginPath();g.arc(ax+13,y+r*36-(c[j]-1)*18,13,0,7);g.fill();chu(g,e,ax+13,y+r*36-(c[j]-1)*18,'#0b2233',e.length>1?11:13);ax+=24}});x=Math.max(x,ax)}x+=36;if(j!==nt-1&&j<ss.length-1)chu(g,'+',x-18,y,C.ink,22)});
+     /* bảng đếm nguyên tử */const tY=H*.68;chu(g,'Nguyên tố',80,tY,C.mute,15);chu(g,'Vế trái',W/2-60,tY,C.mute,15);chu(g,'Vế phải',W/2+80,tY,C.mute,15);
+     els.forEach((e,i)=>{let l=0,r=0;ss.forEach((f,j)=>{const n=c[j]*(pt[j][e]||0);j<nt?l+=n:r+=n});const yy=tY+28+i*24,ok=l===r;chu(g,e,80,yy,MAU[e]||C.ink,16);chu(g,String(l),W/2-60,yy,ok?C.mint:C.red,16);chu(g,String(r),W/2+80,yy,ok?C.mint:C.red,16);chu(g,ok?'✓':'✗',W/2+180,yy,ok?C.mint:C.red,16)})},
+    kq(){return he?'Phương trình đã cân bằng: '+ss.map((f,j)=>(he[j]>1?he[j]:'')+f).reduce((a,f,j)=>a+(j===0?'':j===nt?' → ':' + ')+f,'')+'. Số nguyên tử mỗi nguyên tố ở hai vế bằng nhau (định luật bảo toàn khối lượng).':'Chưa tìm được hệ số nhỏ (≤ 8) – kiểm tra lại công thức các chất.'}}}
   if(sp.k==='hpt'){const L=sp.eqs.map(([l,r])=>{const f=ND.bt2(/[xy]/.test(l)?l:'0*x+'+l).f,g=ND.bt2(/[xy]/.test(r)?r:'0*x+'+r).f,h=(x,y)=>f(x,y)-g(x,y);const c0=h(0,0);return {a:h(1,0)-c0,b:h(0,1)-c0,c:-c0,ten:l.replace(/\*/g,'×')+' = '+r.replace(/\*/g,'×')}});
    const [p,q]=L,D=p.a*q.b-p.b*q.a,nx=D?(p.c*q.b-p.b*q.c)/D:null,ny=D?(p.a*q.c-p.c*q.a)/D:null;
    return {ctrl:[{id:'zm',ten:'Thu phóng',min:2,max:40,step:1,val:Math.max(6,Math.ceil(Math.max(Math.abs(nx||0),Math.abs(ny||0))+3))}],
@@ -350,27 +416,45 @@
 #mv-modal .mv-kq{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.5}
 #mv-modal .mv-tab{display:flex;gap:6px;flex-wrap:wrap}#mv-modal .mv-tab button.on{background:#0f766e;color:#fff}
 #mv-modal .mv-hd{padding:5px 0;border-bottom:1px dashed #fcd34d;font-size:13.5px}#mv-modal .mv-hd:last-child{border-bottom:0}#mv-modal .mv-dh button{font-size:12.5px;padding:5px 8px}
+#mv-modal:fullscreen,#mv-modal.full{padding:0;background:#04101a}#mv-modal:fullscreen .mv-box,#mv-modal.full .mv-box{width:100vw;height:100vh;max-width:none;border-radius:0}
+#mv-modal .mv-de{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#mv-modal .mv-de input{flex:1;min-width:200px;font:500 15px Inter,system-ui,sans-serif;border:1px solid #a7f3d0;border-radius:9px;padding:6px 10px;background:#fff}
+.mv-bp{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.mv-bp button{min-width:34px;font:600 14px Inter,system-ui,sans-serif;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 8px;cursor:pointer}.mv-bp button:hover{background:#ecfdf5;border-color:#0f766e}
+.mv-xt{font:500 18px "Cambria Math","Times New Roman",serif;color:#0f172a;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:9px;padding:6px 10px;min-height:30px;line-height:1.9}
+.mv-xt .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;margin:0 2px}.mv-xt .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.mv-xt .cb{border-top:1.5px solid currentColor;padding:0 2px}
 #mv-modal .mau{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8}
 @media (max-width:760px){#mv-modal .mv-main{flex-direction:column}#mv-modal .mv-side{width:auto;max-height:42%;border-left:0;border-top:1px solid #e2e8f0}}
 .mv-nut{margin:4px 6px 4px 0;font:600 13px Inter,system-ui,sans-serif;border-radius:999px;border:1px solid #0f766e;background:#ecfdf5;color:#0f766e;padding:4px 11px;cursor:pointer}.mv-nut:hover{background:#0f766e;color:#fff}
 @media print{.mv-nut{display:none!important}}`;document.head.appendChild(s)}
+ /* bàn phím công thức + xem trước */
+ const PHIM=[['x²','^2'],['xⁿ','^'],['√','√()'],['a/b','/'],['×','×'],[':',':'],['( )','()'],['=','='],['π','π'],['≤','≤'],['≥','≥'],['≠','≠'],['°','°'],['Δ','Δ'],['→','→'],['%','%'],['m²','m²'],['m³','m³'],['x','x'],['y','y'],[';','; ']];
+ function chen(inp,t){const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a,v=inp.value;let c=a+t.length;if(t.endsWith('()')){c=a+t.length-1}inp.value=v.slice(0,a)+t+v.slice(b);inp.focus();try{inp.setSelectionRange(c,c)}catch(e){}inp.dispatchEvent(new Event('input',{bubbles:true}))}
+ function depCT(t){let h=E(t).replace(/\*/g,'×').replace(/->/g,'→').replace(/&lt;=/g,'≤').replace(/&gt;=/g,'≥');
+  h=h.replace(/√\(([^()]*)\)/g,'√<span class="cb">$1</span>');
+  h=h.replace(/(\(?[A-Za-z0-9,.]+\)?)\s*\/\s*(\(?[A-Za-z0-9,.]+\)?)/g,(m,a,b)=>/^\d{1,2}$/.test(a)&&/^\d{4}$/.test(b)?m:`<span class="fr"><span>${a.replace(/^\((.*)\)$/,'$1')}</span><span>${b.replace(/^\((.*)\)$/,'$1')}</span></span>`);
+  h=h.replace(/\^\(([^()]*)\)/g,'<sup>$1</sup>').replace(/\^(-?[0-9a-zA-Z]+)/g,'<sup>$1</sup>');
+  if(/→|⟶/.test(h))h=h.replace(/([A-Z][a-z]?|\))(\d+)/g,'$1<sub>$2</sub>');return h||'<span style="color:#94a3b8">Xem trước công thức…</span>'}
+ function banPhim(inp,xt){const d=document.createElement('div');d.className='mv-bp';d.innerHTML=PHIM.map(([n,t])=>`<button type="button" data-ins="${E(t)}" title="Chèn ${E(n)}">${E(n)}</button>`).join('');
+  d.addEventListener('mousedown',e=>{const b=e.target.closest('[data-ins]');if(!b)return;e.preventDefault();chen(inp,b.dataset.ins)});
+  if(xt){const cap=()=>{xt.innerHTML=depCT(inp.value)};inp.addEventListener('input',cap);cap()}return d}
+ window.tlgvMayVe.banPhim=banPhim;window.tlgvMayVe.depCT=depCT;
  function mo(text,opt){opt=opt||{};napCSS();const lop=opt.lop||((window.ltMeta&&ltMeta()||{}).lop)||'';const ds=(text?ND.nhanDien(text,lop):[]).map(sp=>({sp,m:dung(sp)})).filter(x=>x.m);
   /* v15.9.238: hình phẳng → thêm tab Dựng hình (kéo đỉnh, vẽ thêm, công thức cập nhật ngay); luôn có bảng dựng hình trống */
   ds.slice().forEach(x=>{if(x.sp.k==='hinh'&&!['hop','lp'].includes(x.sp.loai))ds.push({sp:{k:'dh'},m:taoBang(x.sp,{dv:x.sp.dv})})});
   const tuDo=!ds.length;if(!ds.some(x=>x.m.bang))ds.push({sp:{k:'dh'},m:taoBang(null,{tuDo:true,dv:'cm'})});
-  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+  if(!opt.full)try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   const cu=document.getElementById('mv-modal');if(cu)cu.remove();const bv=document.getElementById('bv-xem');if(bv)bv.style.visibility='hidden';
-  const o=document.createElement('div');o.id='mv-modal';o.innerHTML=`<div class="mv-box"><div class="mv-top"><b>📐 Bảng mô phỏng trực quan</b><button data-a="kq">👁 Hiện kết quả</button><button data-a="fs">⛶ Toàn màn hình</button><button data-a="dong">✕ Đóng</button></div>
-   <div class="mv-de"></div><div class="mv-main"><div class="mv-cv"><canvas class="c1"></canvas><canvas class="c2"></canvas></div>
+  const o=document.createElement('div');o.id='mv-modal';o.innerHTML=`<div class="mv-box"><div class="mv-top"><b>📐 Bảng mô phỏng trực quan</b><button data-a="kq">👁 Hiện kết quả</button><button data-a="fs">${opt.full?'⤡ Thu nhỏ':'⛶ Toàn màn hình'}</button><button data-a="dong">✕ Đóng</button></div>
+   <div class="mv-de"><input class="mv-in" placeholder="Gõ / sửa đề, công thức… (Enter để vẽ lại)"><button type="button" data-a="bp">⌨ Công thức</button><button type="button" data-a="lai">↻ Vẽ lại</button></div><div class="mv-bpw" hidden style="padding:0 14px 8px;background:#ecfdf5"><div class="mv-xt"></div></div><div class="mv-main"><div class="mv-cv"><canvas class="c1"></canvas><canvas class="c2"></canvas></div>
    <div class="mv-side"><div class="mv-tab"></div><div class="mv-ctrl"></div><div class="mv-ext"></div>
     <div><b style="font-size:13.5px">✏️ Bảng viết</b><div class="mv-tools" style="margin-top:6px"><button data-t="chuot" class="on">🖐 Xem</button><button data-t="but">✏️ Bút</button><button data-t="da">🖍 Dạ quang</button><button data-t="tay">🧽 Tẩy</button><button data-t="xoa">🗑 Xoá nét</button></div>
      <div class="mv-tools" style="margin-top:6px">${['#fbbf24','#f472b6','#5eead4','#ffffff','#f87171','#60a5fa'].map((c,i)=>`<button class="mau" data-c="${c}" style="background:${c}" title="Màu bút"></button>`).join('')}</div></div>
     <div class="mv-kq" hidden></div><small style="color:#64748b">Kéo thanh trượt (hoặc bấm − / +) để đổi số liệu và quan sát. Học sinh nên tự làm trước, sau đó mới bấm “Hiện kết quả”.</small></div></div></div>`;
-  document.body.appendChild(o);o.querySelector('.mv-de').textContent=String(text).slice(0,400);
+  document.body.appendChild(o);const inp=o.querySelector('.mv-in');inp.value=String(text||'');const bpw=o.querySelector('.mv-bpw');bpw.appendChild(banPhim(inp,bpw.querySelector('.mv-xt')));inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lai()}});
+  if(opt.full)o.classList.add('full');function lai(){const full=o.classList.contains('full');dong(true);mo(inp.value.trim(),Object.assign({},opt,{full,tuDo:!inp.value.trim()}))}
   const c1=o.querySelector('.c1'),c2=o.querySelector('.c2'),g=c1.getContext('2d'),g2=c2.getContext('2d'),kqB=o.querySelector('.mv-kq');let cur=0,st={},hienKQ=tuDo||!!opt.tuDo,tool='chuot',mau='#fbbf24',thao=null;
-  const tab=o.querySelector('.mv-tab');if(tuDo)o.querySelector('.mv-de').hidden=!text;tab.innerHTML=ds.length>1?ds.map((x,i)=>`<button data-i="${i}" class="${i?'':'on'}">${TEN[x.sp.k]||x.sp.k}</button>`).join(''):`<b style="font-size:14px;color:#0f766e">${TEN[ds[0].sp.k]||''}</b>`;
+  const tab=o.querySelector('.mv-tab');tab.innerHTML=ds.length>1?ds.map((x,i)=>`<button data-i="${i}" class="${i?'':'on'}">${TEN[x.sp.k]||x.sp.k}</button>`).join(''):`<b style="font-size:14px;color:#0f766e">${TEN[ds[0].sp.k]||''}</b>`;
   function kichThuoc(){const r=c1.parentNode.getBoundingClientRect(),dp=Math.min(2,window.devicePixelRatio||1);[c1,c2].forEach(c=>{const old=c===c2?g2.getImageData(0,0,c2.width||1,c2.height||1):null;c.width=Math.max(10,r.width*dp);c.height=Math.max(10,r.height*dp);if(old)try{g2.putImageData(old,0,0)}catch(e){}});g.setTransform(dp,0,0,dp,0,0);g2.setTransform(1,0,0,1,0,0);ve()}
-  function ve(){const r=c1.parentNode.getBoundingClientRect();try{ds[cur].m.ve(g,r.width,r.height,st)}catch(e){nen(g,r.width,r.height);chu(g,'Không vẽ được với số liệu này',r.width/2,r.height/2,C.red,18)}let kt='';try{kt=hienKQ?ds[cur].m.kq(st):''}catch(e){}kqB.hidden=!kt;if(kt)kqB.textContent='✅ '+kt}
+  function ve(){const r=c1.parentNode.getBoundingClientRect();st.__kq=hienKQ;try{ds[cur].m.ve(g,r.width,r.height,st)}catch(e){nen(g,r.width,r.height);chu(g,'Không vẽ được với số liệu này',r.width/2,r.height/2,C.red,18)}let kt='';try{kt=hienKQ?ds[cur].m.kq(st):''}catch(e){}kqB.hidden=!kt;if(kt)kqB.textContent='✅ '+kt}
   function chon(i){if(thao){thao();thao=null}cur=i;st={};const m=ds[i].m;tab.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
    const box=o.querySelector('.mv-ctrl');box.innerHTML=m.ctrl.map(c=>{st[c.id]=c.val;return `<label>${E(c.ten)} <span class="v" data-v="${c.id}">${fmt(c.val)}</span><input type="range" data-id="${c.id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.val}" style="width:100%"></label>`}).join('');
    box.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{st[inp.dataset.id]=+inp.value;box.querySelector(`[data-v="${inp.dataset.id}"]`).textContent=fmt(+inp.value);ve()}));g2.clearRect(0,0,c2.width,c2.height);
@@ -386,11 +470,12 @@
   ['pointerup','pointercancel'].forEach(ev=>c2.addEventListener(ev,()=>{ve2=false}));
   o.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){if(t.dataset.t==='xoa'){g2.clearRect(0,0,c2.width,c2.height);return}tool=t.dataset.t;o.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b===t));c2.style.pointerEvents=tool==='chuot'?'none':'auto';c2.style.cursor=tool==='chuot'?'default':'crosshair';return}
    const c=e.target.closest('[data-c]');if(c){mau=c.dataset.c;if(tool==='chuot'||tool==='tay'){tool='but';o.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==='but'));c2.style.pointerEvents='auto';c2.style.cursor='crosshair'}return}
-   const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='dong')dong();else if(a.dataset.a==='kq'){hienKQ=!hienKQ;a.classList.toggle('on',hienKQ);a.textContent=hienKQ?'🙈 Ẩn kết quả':'👁 Hiện kết quả';ve()}else{try{document.fullscreenElement?document.exitFullscreen():o.requestFullscreen()}catch(_){}}});
+   const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='dong')dong();else if(a.dataset.a==='kq'){hienKQ=!hienKQ;a.classList.toggle('on',hienKQ);a.textContent=hienKQ?'🙈 Ẩn kết quả':'👁 Hiện kết quả';ve()}else if(a.dataset.a==='bp'){bpw.hidden=!bpw.hidden;a.classList.toggle('on',!bpw.hidden)}else if(a.dataset.a==='lai')lai();else{const on=!o.classList.contains('full');o.classList.toggle('full',on);a.textContent=on?'⤡ Thu nhỏ':'⛶ Toàn màn hình';try{const de=document.documentElement;if(on&&de.requestFullscreen&&!document.fullscreenElement)de.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(_){}setTimeout(kichThuoc,120)}});
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&o.isConnected&&o.classList.contains('full')){o.classList.remove('full');const b=o.querySelector('[data-a=fs]');if(b)b.textContent='⛶ Toàn màn hình';setTimeout(kichThuoc,120)}});
   c2.style.pointerEvents='none';
   const ro=new ResizeObserver(()=>kichThuoc());ro.observe(c1.parentNode);
-  const esc=e=>{if(e.key==='Escape')dong()};document.addEventListener('keydown',esc);
-  function dong(){try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(thao)thao();ro.disconnect();document.removeEventListener('keydown',esc);o.remove();if(bv)bv.style.visibility=''}
+  const esc=e=>{if(e.key==='Escape'&&!document.fullscreenElement)dong()};document.addEventListener('keydown',esc);
+  function dong(giu){try{if(!giu&&document.fullscreenElement)document.exitFullscreen()}catch(e){}if(thao)thao();ro.disconnect();document.removeEventListener('keydown',esc);o.remove();if(bv&&!giu)bv.style.visibility=''}
   chon(0);setTimeout(kichThuoc,30)}
  window.tlgvMayVe.mo=mo;
  /* ================= GẮN NÚT ================= */
@@ -413,16 +498,16 @@
  function dungTab(){if(document.getElementById('t-mv'))return;const nb=document.querySelector('#nav button[data-t="mp"]');if(!nb)return;napCSS();
   const b=document.createElement('button');b.dataset.t='mv';b.textContent='📐 Máy vẽ mô phỏng';nb.parentNode.insertBefore(b,nb.nextSibling);
   const sec=document.createElement('section');sec.id='t-mv';sec.className='hide';
-  const VD=['Giải hệ phương trình: x + y = 5 và 2x - y = 1','Hai xe khởi hành cùng lúc từ A và B ngược chiều nhau, quãng đường AB dài 180 km. Xe thứ nhất đi với vận tốc 40 km/giờ, xe thứ hai 50 km/giờ. Sau mấy giờ hai xe gặp nhau?','Một ô tô đi với vận tốc 45 km/giờ trên quãng đường dài 135 km. Hỏi ô tô đi hết bao lâu?','Tổng của hai số là 64, hiệu của hai số là 18. Tìm hai số.','Tổng hai số là 96. Số bé bằng 3/5 số lớn. Tìm hai số.','Mẹ hơn con 28 tuổi. Tuổi mẹ gấp 5 lần tuổi con. Tính tuổi mỗi người.','Tam giác ABC có đáy 8 cm, chiều cao 5 cm. Tính diện tích.','y = 2x + 1','y = -x² + 4 và điểm A(1; 3)','Tìm x: x + 35 = 82','3x - 5 = 2x + 4','So sánh 2/3 và 3/4','1/2 + 1/3 = ?','Một mảnh vườn hình chữ nhật có chiều dài 12 m, chiều rộng 8 m. Tính chu vi và diện tích.','Hình thang có đáy lớn 10 cm, đáy bé 6 cm, chiều cao 4 cm.','Hình tròn có bán kính 5 cm.','Hình hộp chữ nhật có chiều dài 6 cm, chiều rộng 4 cm, chiều cao 3 cm. Tính thể tích.','25% của 80 là bao nhiêu?','47 + 38 = ?','6 × 4 = ?','17 : 5 = ?','Vẽ các điểm A(2; 3), B(-1; 2), C(-2; -1).'];
-  sec.innerHTML=`<div class="card"><h2>📐 Máy vẽ mô phỏng trực quan</h2><p class="note">Gõ hoặc dán một câu hỏi/đề bài – máy tự nhận diện <b>hàm số, hệ phương trình, phương trình (tìm x), chuyển động, tổng – hiệu – tỉ, phân số, phần trăm, phép tính, toạ độ điểm, hình học phẳng và hình khối</b> rồi vẽ mô phỏng có thanh trượt đổi số liệu, bút viết/tô như bảng thông minh. Với hình học có <b>bảng dựng hình</b>: vẽ điểm, đoạn thẳng, đa giác, đường tròn, đường cao, trung điểm – mọi điểm <b>tự bắt vào lưới/điểm có sẵn</b>, kéo đỉnh để đổi hình; máy <b>tự nhận dạng hình</b> (tam giác vuông/cân/đều, chữ nhật, vuông, thoi, bình hành, thang…) và <b>cập nhật công thức, số đo ngay</b>. Nút “📐 Mô phỏng trực quan” cũng tự xuất hiện ở các câu phù hợp trong <b>Luyện tập</b>, <b>Slide trình chiếu</b>, <b>Bài giảng điện tử</b> và <b>Bài học ở nhà</b>.</p>
-   <textarea id="mv-in" rows="3" style="width:100%" placeholder="VD: y = 2x + 1   ·   Tìm x: x + 35 = 82   ·   Hình chữ nhật có chiều dài 12 m, chiều rộng 8 m"></textarea>
+  const VD=['Tính nhiệt lượng cần để đun nóng 2 kg nước từ 20°C lên 100°C, biết nhiệt dung riêng của nước là 4200 J/kg.K.','Một bóng đèn có điện trở 12 Ω mắc vào hiệu điện thế 6 V. Tính cường độ dòng điện.','Cân bằng phương trình: Fe + HCl → FeCl2 + H2','Điểm kiểm tra của tổ 1: 7; 8; 6; 9; 10; 8. Tính điểm trung bình.','S = a × b với a = 5, b = 3','Giải hệ phương trình: x + y = 5 và 2x - y = 1','Hai xe khởi hành cùng lúc từ A và B ngược chiều nhau, quãng đường AB dài 180 km. Xe thứ nhất đi với vận tốc 40 km/giờ, xe thứ hai 50 km/giờ. Sau mấy giờ hai xe gặp nhau?','Một ô tô đi với vận tốc 45 km/giờ trên quãng đường dài 135 km. Hỏi ô tô đi hết bao lâu?','Tổng của hai số là 64, hiệu của hai số là 18. Tìm hai số.','Tổng hai số là 96. Số bé bằng 3/5 số lớn. Tìm hai số.','Mẹ hơn con 28 tuổi. Tuổi mẹ gấp 5 lần tuổi con. Tính tuổi mỗi người.','Tam giác ABC có đáy 8 cm, chiều cao 5 cm. Tính diện tích.','y = 2x + 1','y = -x² + 4 và điểm A(1; 3)','Tìm x: x + 35 = 82','3x - 5 = 2x + 4','So sánh 2/3 và 3/4','1/2 + 1/3 = ?','Một mảnh vườn hình chữ nhật có chiều dài 12 m, chiều rộng 8 m. Tính chu vi và diện tích.','Hình thang có đáy lớn 10 cm, đáy bé 6 cm, chiều cao 4 cm.','Hình tròn có bán kính 5 cm.','Hình hộp chữ nhật có chiều dài 6 cm, chiều rộng 4 cm, chiều cao 3 cm. Tính thể tích.','25% của 80 là bao nhiêu?','47 + 38 = ?','6 × 4 = ?','17 : 5 = ?','Vẽ các điểm A(2; 3), B(-1; 2), C(-2; -1).'];
+  sec.innerHTML=`<div class="card"><h2>📐 Máy vẽ mô phỏng trực quan</h2><p class="note">Gõ hoặc dán một câu hỏi/đề bài – máy tự nhận diện <b>công thức Vật lí – KHTN (nhiệt lượng, định luật Ôm, áp suất, khối lượng riêng, công, công suất…), phương trình hoá học (tự cân bằng), dãy số liệu (biểu đồ, trung bình, trung vị), công thức tự gõ (S = a × b…), hàm số, hệ phương trình, phương trình (tìm x), chuyển động, tổng – hiệu – tỉ, phân số, phần trăm, phép tính, toạ độ điểm, hình học phẳng và hình khối</b> rồi vẽ mô phỏng có thanh trượt đổi số liệu, bút viết/tô như bảng thông minh. Với hình học có <b>bảng dựng hình</b>: vẽ điểm, đoạn thẳng, đa giác, đường tròn, đường cao, trung điểm – mọi điểm <b>tự bắt vào lưới/điểm có sẵn</b>, kéo đỉnh để đổi hình; máy <b>tự nhận dạng hình</b> (tam giác vuông/cân/đều, chữ nhật, vuông, thoi, bình hành, thang…) và <b>cập nhật công thức, số đo ngay</b>. Nút “📐 Mô phỏng trực quan” cũng tự xuất hiện ở các câu phù hợp trong <b>Luyện tập</b>, <b>Slide trình chiếu</b>, <b>Bài giảng điện tử</b> và <b>Bài học ở nhà</b>.</p>
+   <textarea id="mv-in" rows="2" style="width:100%" placeholder="VD: y = 2x + 1   ·   Tìm x: x + 35 = 82   ·   Hình chữ nhật có chiều dài 12 m, chiều rộng 8 m"></textarea>
    <div class="btns" style="margin-top:8px"><button class="btn" id="mv-go" type="button">📐 Vẽ mô phỏng</button><button class="btn sec" id="mv-trong" type="button">✏️ Bảng dựng hình trống</button><span class="note" id="mv-st"></span></div>
    <p class="note" style="margin-top:10px"><b>Ví dụ nhanh:</b></p><div id="mv-vd">${VD.map(v=>`<button type="button" class="mv-nut" data-vd="${E(v)}">${E(v.length>48?v.slice(0,46)+'…':v)}</button>`).join('')}</div></div>`;
   const ref=document.getElementById('t-mp');(ref&&ref.parentNode?ref.parentNode:document.querySelector('main')).insertBefore(sec,ref?ref.nextSibling:null);
   b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));try{document.getElementById('nav').classList.remove('mo');document.getElementById('nav-mat').classList.remove('mo');const tn=document.getElementById('nav-ten');if(tn)tn.textContent=b.textContent.trim()}catch(e){}
    document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-mv'));try{store.set('tab','mv')}catch(e){}try{scrollTo(0,0)}catch(e){}};
   const go=()=>{const t=document.getElementById('mv-in').value.trim();if(!t){document.getElementById('mv-st').textContent='Hãy gõ một câu hỏi.';return}const n=ND.nhanDien(t).filter(sp=>dung(sp)).length;document.getElementById('mv-st').textContent=n?'':'Chưa nhận diện được dữ kiện – đã mở bảng dựng hình để thầy cô tự vẽ.';mo(t)};
-  document.getElementById('mv-go').onclick=go;document.getElementById('mv-trong').onclick=()=>mo('',{tuDo:true});document.getElementById('mv-vd').addEventListener('click',e=>{const x=e.target.closest('[data-vd]');if(!x)return;document.getElementById('mv-in').value=x.dataset.vd;go()});
+  document.getElementById('mv-go').onclick=go;{const ta=document.getElementById('mv-in'),xt=document.createElement('div');xt.className='mv-xt';ta.insertAdjacentElement('afterend',xt);xt.insertAdjacentElement('beforebegin',banPhim(ta,xt));ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||!e.shiftKey)){e.preventDefault();go()}})}document.getElementById('mv-trong').onclick=()=>mo('',{tuDo:true});document.getElementById('mv-vd').addEventListener('click',e=>{const x=e.target.closest('[data-vd]');if(!x)return;document.getElementById('mv-in').value=x.dataset.vd;go()});
   try{window.navXep&&setTimeout(()=>navXep(),0)}catch(_){}try{if(store.get('tab')==='mv')setTimeout(()=>b.click(),300)}catch(e){}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(dungTab,0));else setTimeout(dungTab,0);
 })();
