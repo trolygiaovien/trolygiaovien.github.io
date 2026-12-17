@@ -1,135 +1,148 @@
-/* v15.9.271 – NHÂN VẬT HỌC SINH 3D TỰ DỰNG (dùng cho các bài lớp 1–2: cơ thể em, giác quan…).
-   Dựng hoàn toàn bằng hình khối đơn giản, không dùng dữ liệu bên ngoài. Mỗi bộ phận có vật liệu riêng để tô sáng khi chọn.
-   BH_NV.tao(T,{gioi:'trai'|'gai',da,toc,ao,quan,giay}) → {goc,bo:{id:{meshes,mk}},lam(ten),capNhat(t,dt),doiDa(hex),doiToc(hex),vat:{…}} */
+/* v15.9.272 – NHÂN VẬT HỌC SINH 3D CHÂN THỰC (dùng cho các bài lớp 1–2: cơ thể em, giác quan…).
+   Người, quần áo, tóc, mắt: tài sản MakeHuman 1.1 (CC0 1.0), dữ liệu nằm trên máy chủ kho (gp_nguoi_trai / gp_nguoi_gai).
+   Lưới da người có khung xương (SkinnedMesh), chia theo vùng bộ phận để chỉ, tô sáng, bấm chọn.
+   BH_NV.san() → Promise (giải nén trước khi dựng bài)
+   BH_NV.tao(T,{gioi:'trai'|'gai'}) → {goc,bo:{id:{meshes,mk}},lam(ten,thamSo),capNhat(t,dt),doiDa(hex),doiToc(hex),vat} */
 (function(){
 'use strict';
-const V3=(T,x,y,z)=>new T.Vector3(x,y,z);
-function tao(T,o){o=Object.assign({gioi:'trai',da:0xf6c9a0,toc:0x2b1d16,ao:null,quan:null,giay:null},o||{});
- const gai=o.gioi==='gai';const AO=o.ao||(gai?0xf48fb1:0xffd54f),QUAN=o.quan||(gai?0xf48fb1:0x7cb342),GIAY=o.giay||(gai?0xf06292:0xff8a50);
- const goc=new T.Group();const bo={};const daM=[],tocM=[];
- const vl=(c,r)=>new T.MeshStandardMaterial({color:c,roughness:r==null?.62:r,metalness:0});
- const mesh=(g,m,cha,x,y,z)=>{const k=new T.Mesh(g,m);k.position.set(x||0,y||0,z||0);(cha||goc).add(k);return k};
- const dk=(id,ms,mk)=>{bo[id]=bo[id]||{meshes:[],mk:null};bo[id].meshes.push(...ms);if(mk)bo[id].mk=mk};
- const diem=(cha,x,y,z)=>{const d=new T.Object3D();d.position.set(x,y,z);cha.add(d);return d};
- const mDa=()=>{const m=vl(o.da,.55);daM.push(m);return m};
- /* ---------- thân ---------- */
- const nguc=mesh(new T.CylinderGeometry(.125,.1325,.15,28,1,false,-Math.PI/2,Math.PI),vl(AO),goc,0,.745,0);
- const bung=mesh(new T.CylinderGeometry(.1325,.14,.15,28,1,false,-Math.PI/2,Math.PI),vl(AO),goc,0,.595,0);
- const lung=mesh(new T.CylinderGeometry(.125,.14,.3,28,1,false,Math.PI/2,Math.PI),vl(AO),goc,0,.67,0);
- dk('nguc',[nguc],diem(goc,-.06,.75,.13));dk('bung',[bung],diem(goc,.05,.59,.14));dk('lung',[lung],diem(goc,0,.68,-.14));
- const vaiTr=mesh(new T.SphereGeometry(.126,28,14,0,Math.PI*2,0,Math.PI/2),vl(AO),goc,0,.82,0);vaiTr.scale.y=.42;
- const vT=mesh(new T.SphereGeometry(.055,20,14),vl(AO),goc,.14,.79,0),vP=mesh(new T.SphereGeometry(.055,20,14),vl(AO),goc,-.14,.79,0);
- dk('vai',[vaiTr,vT,vP],diem(goc,-.15,.83,0));
- if(gai){const vay=mesh(new T.CylinderGeometry(.14,.25,.22,32,1,true),vl(QUAN),goc,0,.42,0);vay.material.side=T.DoubleSide;dk('vay',[vay]);
-  [-.15,0,.15].forEach(x=>{const ch=mesh(new T.SphereGeometry(.012,8,6),vl(0xffffff),goc,x,.43,.2)})}
- else{const hong=mesh(new T.CylinderGeometry(.14,.145,.1,28),vl(QUAN),goc,0,.5,0);dk('quan',[hong])}
- const co=mesh(new T.CylinderGeometry(.045,.05,.12,20),mDa(),goc,0,.87,0);dk('co',[co],diem(goc,-.04,.88,.03));
- /* ---------- đầu ---------- */
- const dau=new T.Group();dau.position.set(0,.9,0);goc.add(dau);
- const soc=mesh(new T.SphereGeometry(.17,40,30),mDa(),dau,0,.17,0);dk('dau',[soc],diem(dau,.13,.26,.06));
- const toc=[];const tocV=()=>{const m=vl(o.toc,.75);tocM.push(m);return m};
- const tc=mesh(new T.SphereGeometry(.18,40,20,0,Math.PI*2,0,Math.PI*.5),tocV(),dau,0,.175,-.006);tc.rotation.x=-.42;toc.push(tc);
- const tc2=mesh(new T.SphereGeometry(.177,40,20,0,Math.PI*2,0,Math.PI*.36),tocV(),dau,0,.18,0);tc2.rotation.x=.12;toc.push(tc2);
- if(gai){[-1,1].forEach(s=>{const b=mesh(new T.SphereGeometry(.055,20,16),tocV(),dau,s*.17,.27,-.05);b.scale.set(.8,1.1,.8);toc.push(b);
-   const no=mesh(new T.SphereGeometry(.03,14,10),vl(0xe53935),dau,s*.14,.3,-.02);no.scale.set(1.6,.8,.6);toc.push(no)});
-  const sau=mesh(new T.SphereGeometry(.175,30,16,0,Math.PI*2,Math.PI*.45,Math.PI*.3),tocV(),dau,0,.17,-.012);sau.rotation.x=-.5;toc.push(sau)}
- dk('toc',toc,diem(dau,-.08,.33,.02));
- /* mắt */
- const mat=[];[-1,1].forEach(s=>{const tr=mesh(new T.SphereGeometry(.032,24,16),vl(0xffffff,.3),dau,s*.06,.19,.148);tr.scale.set(1,1.15,.55);mat.push(tr);
-  const con=mesh(new T.SphereGeometry(.02,20,14),vl(0x2a1a12,.2),dau,s*.06,.186,.162);con.scale.set(1,1.1,.6);mat.push(con);
-  const sg=mesh(new T.SphereGeometry(.0065,10,8),new T.MeshBasicMaterial({color:0xffffff}),dau,s*.06+.007,.196,.174);mat.push(sg);
-  const may=mesh(new T.CapsuleGeometry(.0045,.03,4,8),vl(o.toc,.8),dau,s*.062,.238,.14);may.rotation.z=Math.PI/2+s*.12;mat.push(may)});
- dk('mat',mat,diem(dau,-.06,.19,.17));
- const mui=mesh(new T.SphereGeometry(.019,16,12),mDa(),dau,0,.14,.166);mui.scale.set(1,.85,1);dk('mui',[mui],diem(dau,0,.14,.18));
- const cuoi=mesh(new T.TorusGeometry(.034,.0065,8,24,Math.PI),vl(0xc62828,.4),dau,0,.105,.152);cuoi.rotation.z=Math.PI;cuoi.scale.set(1,.75,1);
- const ha=mesh(new T.SphereGeometry(.03,20,14),vl(0x7a1a1a,.5),dau,0,.09,.152);ha.scale.set(1,.0001,.4);
- dk('mieng',[cuoi,ha],diem(dau,0,.09,.16));
- const luoi=mesh(new T.SphereGeometry(.022,18,12),vl(0xf06292,.35),dau,0,.072,.16);luoi.scale.set(1,.0001,.6);dk('luoi',[luoi],diem(dau,0,.065,.17));
- [-1,1].forEach(s=>{const m=mesh(new T.CircleGeometry(.024,20),new T.MeshBasicMaterial({color:0xff8a80,transparent:true,opacity:.45,depthWrite:false}),dau,s*.1,.13,.134);m.lookAt(s*.1*4,.13,.134*4+.5);m.rotation.y=s*.6});
- const tai=[];[-1,1].forEach(s=>{const t=mesh(new T.SphereGeometry(.042,18,14),mDa(),dau,s*.168,.165,-.005);t.scale.set(.45,1,.75);tai.push(t)});dk('tai',tai,diem(dau,-.18,.165,0));
- /* ---------- tay (IK hai đoạn) ---------- */
- const tay={};const banTay=[],tayMs=[];
- [['T',1],['P',-1]].forEach(([k,s])=>{const vai=new T.Group();vai.position.set(s*.15,.8,0);goc.add(vai);
-  const ong=mesh(new T.CylinderGeometry(.05,.046,.09,20),vl(AO),vai,0,-.045,0);
-  const tren=mesh(new T.CapsuleGeometry(.034,.12,6,14),mDa(),vai,0,-.09,0);
-  const khuyu=new T.Group();khuyu.position.set(0,-.17,0);vai.add(khuyu);
-  const duoi=mesh(new T.CapsuleGeometry(.031,.11,6,14),mDa(),khuyu,0,-.07,0);
-  const bt=mesh(new T.SphereGeometry(.043,20,14),mDa(),khuyu,0,-.165,.004);bt.scale.set(.85,1.1,.62);
-  const ngon=mesh(new T.CapsuleGeometry(.012,.025,4,8),mDa(),khuyu,s*-.03,-.15,.022);ngon.rotation.z=s*.6;
-  tayMs.push(ong,tren,duoi);banTay.push(bt,ngon);
-  tay[k]={vai,khuyu,s,muc:V3(T,s*.2,.49,.03),hien:V3(T,s*.2,.49,.03),cam:diem(khuyu,0,-.17,.04)}});
- dk('tay',tayMs,diem(tay.P.khuyu,0,-.02,0));dk('banTay',banTay,diem(tay.P.khuyu,0,-.17,.02));
- /* ---------- chân ---------- */
- const chan={};const chanMs=[],giay=[];
- [['T',1],['P',-1]].forEach(([k,s])=>{const hong=new T.Group();hong.position.set(s*.072,.5,0);goc.add(hong);
-  if(!gai){const q=mesh(new T.CylinderGeometry(.064,.06,.14,20),vl(QUAN),hong,0,-.07,0);chanMs.push(q)}
-  const dui=mesh(new T.CapsuleGeometry(.05,.14,6,14),mDa(),hong,0,-.12,0);
-  const goi=new T.Group();goi.position.set(0,-.24,0);hong.add(goi);
-  const cang=mesh(new T.CapsuleGeometry(.044,.13,6,14),mDa(),goi,0,-.1,0);
-  const ta=mesh(new T.CylinderGeometry(.047,.047,.03,16),vl(0xffffff),goi,0,-.19,0);
-  const g=mesh(new T.SphereGeometry(.055,20,14),vl(GIAY,.5),goi,0,-.222,.03);g.scale.set(.95,.6,1.55);
-  chanMs.push(dui,cang,ta);giay.push(g);chan[k]={hong,goi}});
- dk('chan',chanMs,diem(chan.P.goi,0,-.02,.03));dk('banChan',giay,diem(chan.P.goi,0,-.22,.1));
- /* ---------- đồ vật ---------- */
- const vat={};
+const CAO_MAT=1.09;            /* chiều cao tầm mắt sau khi phóng (≈ em 7–8 tuổi, cao ~1,25 m) */
+const DS={};                   /* gioi → dữ liệu đã giải nén */
+async function giaiNen(b64){const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));return new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
+const taiAnh=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+async function san(){const G=window.BH_NGUOI||{};
+ for(const g in G){if(DS[g])continue;const d=G[g];const L=[];
+  for(const m of d.luoi){const buf=await giaiNen(m.d);const n=m.nv;let o=0;const lay=(k,C)=>{const a=new C(buf.slice(o,o+k));o+=k;return a};
+   L.push(Object.assign({},m,{q:lay(n*6,Uint16Array),nr:lay(n*3,Int8Array),uv:lay(n*4,Uint16Array),si:lay(n*4,Uint8Array),sw:lay(n*4,Uint8Array),ix:lay(m.ni*(m.u32?4:2),m.u32?Uint32Array:Uint16Array)}))}
+  const anh={};for(const k in d.tex)anh[k]=await taiAnh(d.tex[k]);
+  DS[g]={xuong:d.xuong,luoi:L,anh,moc:d.moc}}}
+function tao(T,o){o=Object.assign({gioi:'trai'},o||{});const D=DS[o.gioi]||DS.trai||DS[Object.keys(DS)[0]];
+ if(!D)throw new Error('chưa tải dữ liệu nhân vật');
+ const gai=o.gioi==='gai';const goc=new T.Group();
+ /* phóng to cho đúng tầm vóc */
+ const yMat=D.moc.matT[1];const K=CAO_MAT/yMat;
+ /* ---------- khung xương ---------- */
+ const bones=[],BN={};
+ D.xuong.forEach(([ten,cha,hx,hy,hz])=>{const b=new T.Bone();b.name=ten;const H=new T.Vector3(hx,hy,hz).multiplyScalar(K);b.userData.H=H;
+  if(cha>=0){const p=bones[cha];b.position.copy(H).sub(p.userData.H);p.add(b)}else{b.position.copy(H);goc.add(b)}bones.push(b);BN[ten]=b});
+ goc.updateMatrixWorld(true);const sk=new T.Skeleton(bones);
+ /* ---------- vật liệu ---------- */
+ const tx={};const tex=k=>{if(!k||!D.anh[k])return null;if(!tx[k]){const t=new T.Texture(D.anh[k]);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;tx[k]=t}return tx[k]};
+ const daM=[],tocM=[],bo={},tatCa=[];
+ const vatLieu=m=>{const p={map:tex(m.tex),roughness:.62,metalness:0};
+  if(m.mau)p.color=new T.Color(m.mau[0],m.mau[1],m.mau[2]);
+  if(m.ten==='toc'){Object.assign(p,{alphaTest:.45,side:T.DoubleSide,roughness:.5})}
+  if(m.ten==='mayMat'||m.ten==='longMi'){Object.assign(p,{transparent:true,alphaTest:.15,depthWrite:false,side:T.DoubleSide})}
+  if(m.ten==='mat'){Object.assign(p,{roughness:.15,alphaTest:.5})}
+  if(m.ten==='than'){p.roughness=.55}
+  if(m.ten==='ao'){p.roughness=.85}
+  const vl=new T.MeshStandardMaterial(p);if(m.ten==='than')daM.push(vl);if(m.ten==='toc'||m.ten==='mayMat')tocM.push(vl);return vl};
+ /* ---------- lưới có da (SkinnedMesh) theo vùng ---------- */
+ D.luoi.forEach(m=>{const n=m.nv,P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2);
+  for(let i=0;i<n;i++){for(let j=0;j<3;j++){P[i*3+j]=(m.mn[j]+m.q[i*3+j]/65535*(m.mx[j]-m.mn[j]))*K;N[i*3+j]=m.nr[i*3+j]/127}U[i*2]=m.uv[i*2]/65535;U[i*2+1]=m.uv[i*2+1]/65535}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(N,3));g.setAttribute('uv',new T.BufferAttribute(U,2));
+  g.setAttribute('skinIndex',new T.BufferAttribute(new Uint16Array(m.si),4));g.setAttribute('skinWeight',new T.BufferAttribute(new Float32Array(Array.from(m.sw,x=>x/255)),4));g.setIndex(new T.BufferAttribute(m.ix,1));
+  const me=new T.SkinnedMesh(g,vatLieu(m));me.frustumCulled=false;me.name=m.ten+'·'+m.vung;if(m.ten==='mayMat'||m.ten==='longMi')me.renderOrder=3;
+  goc.add(me);me.bind(sk);tatCa.push(me);
+  const v=m.vung;(bo[v]=bo[v]||{meshes:[],mk:null}).meshes.push(me)});
+ /* ---------- điểm gắn nhãn: tâm vùng (bên phải cơ thể với tay, chân, tai, mắt…), gắn vào xương để đi theo cử động ---------- */
+ const BEN={tay:1,banTay:1,chan:1,banChan:1,tai:1,mat:1,vai:1};
+ const XG={dau:'head',toc:'head',mat:'head',mui:'head',mieng:'jaw',luoi:'jaw',tai:'head',co:'neck02',vai:'clavicle.R',nguc:'spine02',bung:'spine04',lung:'spine03',tay:'lowerarm01.R',banTay:'wrist.R',chan:'lowerleg01.R',banChan:'foot.R'};
+ for(const id in bo){const c=new T.Vector3();let n=0;bo[id].meshes.forEach(me=>{const p=me.geometry.attributes.position;for(let i=0;i<p.count;i+=3){const x=p.getX(i);if(BEN[id]&&x>0)continue;c.x+=x;c.y+=p.getY(i);c.z+=p.getZ(i);n++}});
+  if(n)c.divideScalar(n);if(id==='mat'||id==='mui'||id==='mieng'||id==='luoi'){let zm=-9;bo[id].meshes.forEach(me=>{const p=me.geometry.attributes.position;for(let i=0;i<p.count;i++)if(Math.abs(p.getY(i)-c.y)<.03&&(!BEN[id]||p.getX(i)<=0))zm=Math.max(zm,p.getZ(i))});if(zm>-9)c.z=zm}
+  const b=BN[XG[id]]||BN.head;const mk=new T.Object3D();b.updateWorldMatrix(true,false);mk.position.copy(c).sub(new T.Vector3().setFromMatrixPosition(b.matrixWorld));b.add(mk);bo[id].mk=mk}
+ /* mốc trên mặt (hệ toạ độ goc, tư thế gốc) để đặt tay đúng chỗ */
+ goc.updateMatrixWorld(true);const mw=x=>{x.updateWorldMatrix(true,false);return new T.Vector3().setFromMatrixPosition(x.matrixWorld)};
+ const Lm={taiR:mw(bo.tai.mk),matR:mw(bo.mat.mk),mieng:mw(bo.mieng.mk),dinh:mw(BN.head).add(new T.Vector3(0,.16,0))};
+ Lm.taiL=Lm.taiR.clone();Lm.taiL.x*=-1;Lm.matL=Lm.matR.clone();Lm.matL.x*=-1;
+ const LM=(v,dx,dy,dz)=>[v.x+(dx||0),v.y+(dy||0),v.z+(dz||0)];
+ /* các tên cũ vẫn dùng */
+ if(!bo.luoi&&bo.mieng)bo.luoi=bo.mieng;
+ /* ---------- đồ vật cầm tay ---------- */
+ const vl=(c,r)=>new T.MeshStandardMaterial({color:c,roughness:r==null?.5:r,metalness:0});
+ const wR=BN['wrist.R'],wL=BN['wrist.L'];const vat={};
+ const camP=new T.Object3D();camP.position.set(-.012,-.07,.03);wR.add(camP);
  vat.bong=new T.Mesh(new T.IcosahedronGeometry(.07,2),new T.MeshStandardMaterial({color:0xffffff,roughness:.4,flatShading:true}));vat.bong.visible=false;goc.add(vat.bong);
- const bc=vat.bong.geometry;const cl=[];for(let i=0;i<bc.attributes.position.count;i++){const y=bc.attributes.position.getY(i),x=bc.attributes.position.getX(i);const den=Math.abs(Math.sin(x*60)+Math.cos(y*60))>1.2;cl.push(...(den?[.1,.1,.1]:[1,1,1]))}bc.setAttribute('color',new T.Float32BufferAttribute(cl,3));vat.bong.material.vertexColors=true;
- vat.but=new T.Mesh(new T.CylinderGeometry(.007,.007,.14,10),vl(0x42a5f5));vat.but.visible=false;tay.P.khuyu.add(vat.but);vat.but.position.set(0,-.18,.04);vat.but.rotation.x=1.2;
- vat.mic=new T.Group();const mc=new T.Mesh(new T.CylinderGeometry(.012,.008,.1,12),vl(0x333333));const md=new T.Mesh(new T.SphereGeometry(.024,14,10),vl(0x9e9e9e,.3));md.position.y=.06;vat.mic.add(mc,md);vat.mic.visible=false;tay.P.khuyu.add(vat.mic);vat.mic.position.set(0,-.17,.03);vat.mic.rotation.x=-.5;
- vat.banChai=new T.Mesh(new T.BoxGeometry(.012,.11,.01),vl(0x4fc3f7));vat.banChai.visible=false;tay.P.khuyu.add(vat.banChai);vat.banChai.position.set(0,-.2,.03);vat.banChai.rotation.x=1.4;
- const day=new T.Mesh(new T.TorusGeometry(.33,.006,6,60,Math.PI),vl(0xe53935));day.visible=false;goc.add(day);vat.day=day;
- const bang=new T.Mesh(new T.CylinderGeometry(.052,.052,.1,18),vl(0xfafafa,.9));bang.visible=false;chan.P.goi.add(bang);bang.position.set(0,-.1,0);vat.bang=bang;
- /* ---------- tư thế ---------- */
- const J={dY:0,dX:0,dZ:0,y:0,xoay:0,mieng:0,luoi:0,hT:0,hP:0,gT:0,gP:0};const Jd=Object.assign({},J);
- const HAND={T:V3(T,.2,.49,.03),P:V3(T,-.2,.49,.03)};
- let ten='dung',t0=0,thamSo={};
+ {const bc=vat.bong.geometry;const cl=[];for(let i=0;i<bc.attributes.position.count;i++){const y=bc.attributes.position.getY(i),x=bc.attributes.position.getX(i);const den=Math.abs(Math.sin(x*60)+Math.cos(y*60))>1.2;cl.push(...(den?[.1,.1,.1]:[1,1,1]))}bc.setAttribute('color',new T.Float32BufferAttribute(cl,3));vat.bong.material.vertexColors=true}
+ vat.but=new T.Mesh(new T.CylinderGeometry(.005,.005,.13,10),vl(0x42a5f5));vat.but.visible=false;wR.add(vat.but);vat.but.position.set(-.01,-.07,.03);vat.but.rotation.x=1.2;
+ vat.mic=new T.Group();{const mc=new T.Mesh(new T.CylinderGeometry(.011,.008,.1,12),vl(0x333333));const md=new T.Mesh(new T.SphereGeometry(.022,14,10),vl(0x9e9e9e,.3));md.position.y=.06;vat.mic.add(mc,md)}vat.mic.visible=false;wR.add(vat.mic);vat.mic.position.set(-.01,-.06,.03);
+ vat.banChai=new T.Mesh(new T.BoxGeometry(.01,.1,.008),vl(0x4fc3f7));vat.banChai.visible=false;wR.add(vat.banChai);vat.banChai.position.set(-.01,-.08,.03);vat.banChai.rotation.x=1.4;
+ vat.day=new T.Mesh(new T.TorusGeometry(.33,.005,6,60,Math.PI),vl(0xe53935));vat.day.visible=false;goc.add(vat.day);
+ vat.bang=new T.Mesh(new T.CylinderGeometry(.05,.047,.12,20),vl(0xfafafa,.9));vat.bang.visible=false;BN['lowerleg01.R'].add(vat.bang);
+ {const a=BN['lowerleg01.R'],b=BN['foot.R'];vat.bang.position.copy(b.position).multiplyScalar(.45)}
+ /* ---------- tư thế (cùng tên với nhân vật cũ để các bài không phải sửa) ---------- */
+ const J={dY:0,dX:0,dZ:0,y:0,mieng:0,luoi:0,hT:0,hP:0,gT:0,gP:0,than:0};
+ const vaiW=k=>BN['upperarm01.'+k].userData.H;
+ const HAND={L:new T.Vector3(.2,.49,.03),R:new T.Vector3(-.2,.49,.03)};
+ const hY=vaiW('L').y-.8;   /* lệch tầm vai so với khung cũ */
+ const V=(a)=>a?new T.Vector3(a[0],a[1],a[2]):null;
+ let ten='dung',t0=-1,thamSo={};
  const tuThe={
   dung:()=>({}),
-  vay:t=>({P:[-.3,1.12+.03*Math.sin(t*8),.06+.05*Math.sin(t*8)],dZ:.12*Math.sin(t*2),mieng:.4}),
-  di:t=>{const s=Math.sin(t*5.5);return{hT:.45*s,hP:-.45*s,gT:Math.max(0,-s)*.5,gP:Math.max(0,s)*.5,T:[.2,.5,-.13*s+.03],P:[-.2,.5,.13*s+.03],y:Math.abs(Math.cos(t*5.5))*.015}},
-  nhay:t=>{const u=Math.abs(Math.sin(t*4.5));const a=t*9;return{y:u*.11,gT:.4*(1-u),gP:.4*(1-u),hT:-.2*(1-u),hP:-.2*(1-u),T:[.3,.66+.05*Math.sin(a),.05+.05*Math.cos(a)],P:[-.3,.66+.05*Math.sin(a),.05+.05*Math.cos(a)],day:1,dayG:a}},
-  quayDau:t=>({dY:.85*Math.sin(t*2.2)}),
-  nghi:t=>({dZ:.18,dX:-.08,P:[-.11,1.14,.15],T:[.2,.5,.05],mieng:0}),
-  camNam:t=>({P:[-.11,.75+.02*Math.sin(t*2),.3],bong:1}),
-  ve:t=>({P:[-.12+.07*Math.sin(t*3),.92+.06*Math.cos(t*4.5),.36],but:1,dX:.12}),
-  hat:t=>({mieng:.5+.5*Math.abs(Math.sin(t*6)),dZ:.12*Math.sin(t*2.5),P:[-.07,.98,.2],mic:1,T:[.32,.75+.05*Math.sin(t*2.5),.08]}),
+  vay:t=>({P:[-.28,1.12+.03*Math.sin(t*8),.06+.05*Math.sin(t*8)],hdP:[-.25+.3*Math.sin(t*8),1,.1],poP:[-1,-.3,0],dZ:.1*Math.sin(t*2),mieng:.25}),
+  di:t=>{const s=Math.sin(t*5.5);return{hT:.42*s,hP:-.42*s,gT:Math.max(0,-s)*.5,gP:Math.max(0,s)*.5,T:[.2,.52,-.12*s+.03],P:[-.2,.52,.12*s+.03],y:Math.abs(Math.cos(t*5.5))*.012}},
+  nhay:t=>{const u=Math.abs(Math.sin(t*4.5));const a=t*9;return{y:u*.1,gT:.4*(1-u),gP:.4*(1-u),hT:-.2*(1-u),hP:-.2*(1-u),T:[.3,.66+.05*Math.sin(a),.05+.05*Math.cos(a)],P:[-.3,.66+.05*Math.sin(a),.05+.05*Math.cos(a)],day:1,dayG:a}},
+  quayDau:t=>({dY:.8*Math.sin(t*2.2)}),
+  nghi:t=>({dZ:.12,dX:-.06,P:LM(Lm.mieng,-.02,-.05,.05),hdP:[.1,1,.3],poP:[-.3,-1,.2],mieng:0}),
+  camNam:t=>({P:[-.11,.75+.02*Math.sin(t*2),.28],hdP:[0,.2,1],bong:1}),
+  ve:t=>({P:[-.12+.07*Math.sin(t*3),.92+.06*Math.cos(t*4.5),.34],but:1,dX:.12}),
+  hat:t=>({mieng:.4+.4*Math.abs(Math.sin(t*6)),dZ:.1*Math.sin(t*2.5),P:LM(Lm.mieng,-.01,-.09,.09),hdP:[.1,1,.2],poP:[-.6,-1,0],mic:1,T:[.3,.75+.05*Math.sin(t*2.5),.08]}),
   daBong:t=>{const u=Math.max(0,Math.sin(t*4));return{hP:-1.0*u,gP:.6*(1-u),hT:.08,T:[.26,.6,-.05],P:[-.26,.6,.08],bong:2,bongK:u}},
-  bitTai:()=>({T:[.2,1.07,.02],P:[-.2,1.07,.02]}),
-  bitMat:()=>({T:[.055,1.09,.2],P:[-.055,1.09,.2],dX:.05}),
-  ruaTay:t=>({T:[.03+.025*Math.sin(t*9),.7,.22],P:[-.03+.025*Math.sin(t*9),.7+.012*Math.cos(t*9),.22],dX:.25}),
-  ruaMat:t=>({T:[.06,1.03+.04*Math.sin(t*7),.2],P:[-.06,1.03+.04*Math.sin(t*7),.2]}),
-  danhRang:t=>({P:[-.04+.03*Math.sin(t*10),.99,.22],banChai:1,T:[.2,.5,.05]}),
-  chaiToc:t=>({P:[-.15+.05*Math.sin(t*5),1.18+.06*Math.cos(t*5),.04],dZ:-.1}),
-  tam:t=>({T:[-.05+.07*Math.sin(t*6),.72,.17],P:[.06-.07*Math.sin(t*6),.62,.17]}),
-  khap:t=>{const s=Math.sin(t*3.5);return{hT:.3*s,hP:-.15*s,gT:Math.max(0,-s)*.4,y:-.02*Math.max(0,s),dZ:.05*s,T:[.2,.5,.05],P:[-.2,.5,.05],bang:1}},
+  bitTai:()=>({T:LM(Lm.taiL,.02,-.01,-.01),P:LM(Lm.taiR,-.02,-.01,-.01),hdT:[-.15,1,.1],hdP:[.15,1,.1],poT:[1,-.2,0],poP:[-1,-.2,0]}),
+  bitMat:()=>({T:LM(Lm.matL,.0,-.005,.045),P:LM(Lm.matR,-.0,-.005,.045),hdT:[-.35,1,.15],hdP:[.35,1,.15],poT:[.7,-1,0],poP:[-.7,-1,0],dX:.05}),
+  ruaTay:t=>({T:[.03+.025*Math.sin(t*9),.72,.22],P:[-.03+.025*Math.sin(t*9),.72+.012*Math.cos(t*9),.22],dX:.25}),
+  ruaMat:t=>({T:LM(Lm.matL,.01,-.03+.03*Math.sin(t*7),.045),P:LM(Lm.matR,-.01,-.03+.03*Math.sin(t*7),.045),hdT:[-.35,1,.15],hdP:[.35,1,.15],poT:[.7,-1,0],poP:[-.7,-1,0]}),
+  danhRang:t=>({P:LM(Lm.mieng,-.07+.015*Math.sin(t*10),-.015,.06),hdP:[1,.25,.1],poP:[-.4,-1,0],banChai:1}),
+  chaiToc:t=>({P:LM(Lm.dinh,-.07+.03*Math.sin(t*5),-.01+.02*Math.cos(t*5),.02),hdP:[.8,.4,.1],poP:[-1,0,0],dZ:-.1}),
+  tam:t=>({T:[-.05+.07*Math.sin(t*6),.74,.16],P:[.06-.07*Math.sin(t*6),.64,.16]}),
+  khap:t=>{const s=Math.sin(t*3.5);return{hT:.3*s,hP:-.15*s,gT:Math.max(0,-s)*.4,y:-.02*Math.max(0,s),dZ:.05*s,bang:1}},
   cham:()=>({P:thamSo.diem||[-.2,.8,.3]}),
-  chao:t=>({dX:.35*Math.max(0,Math.sin(t*1.6)),T:[.08,.6,.16],P:[-.08,.6,.16]}),
-  luoi:t=>({luoi:1,mieng:.7}),
+  chao:t=>({than:.3*Math.max(0,Math.sin(t*1.6)),dX:.15*Math.max(0,Math.sin(t*1.6)),T:[.08,.6,.14],P:[-.08,.6,.14]}),
+  luoi:t=>({luoi:1,mieng:.55}),
   ngui:t=>({dX:-.12,dZ:.06*Math.sin(t*2)}),
   nhin:t=>({dY:.35,dX:-.05})};
  const lam=(n,p)=>{ten=tuThe[n]?n:'dung';thamSo=p||{};t0=-1};
- const tmp=V3(T,0,0,0),E=V3(T,0,0,0),Yd=V3(T,0,-1,0),q1=new T.Quaternion(),q2=new T.Quaternion();
- const ik=(k)=>{const a=tay[k],S=a.vai.position,L1=.17,L2=.168;tmp.copy(a.hien).sub(S);let d=Math.min(L1+L2-.002,Math.max(.06,tmp.length()));const dir=tmp.normalize().clone();
-  const x=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-x*x));const pole=V3(T,a.s*.5,-.3,-1).normalize();const p=pole.sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
-  E.copy(S).add(dir.clone().multiplyScalar(x)).add(p.multiplyScalar(h));const u=E.clone().sub(S).normalize();const w=S.clone().add(dir.multiplyScalar(d)).sub(E).normalize();
-  q1.setFromUnitVectors(Yd,u);a.vai.quaternion.copy(q1);q2.setFromUnitVectors(Yd,w);a.khuyu.quaternion.copy(q1.clone().invert().multiply(q2))};
- let tg=0;
- const capNhat=(t,dt)=>{if(t0<0)t0=t;tg=t-t0;const P=tuThe[ten](tg);const k=Math.min(1,dt*9);let dong=ten!=='dung';
+ /* IK hai đoạn cho tay: vai → khuỷu → cổ tay */
+ const tay={};['L','R'].forEach(k=>{const A=BN['upperarm01.'+k],B=BN['lowerarm01.'+k],C=BN['wrist.'+k];
+  const a0=A.userData.H,b0=B.userData.H,c0=C.userData.H;tay[k]={A,B,s:k==='L'?1:-1,L1:a0.distanceTo(b0),L2:b0.distanceTo(c0),u0:b0.clone().sub(a0).normalize(),w0:c0.clone().sub(b0).normalize(),C,h0:BN['finger3-1.'+k].userData.H.clone().sub(c0).normalize(),hien:HAND[k].clone()}});
+ const qa=new T.Quaternion(),qb=new T.Quaternion(),qp=new T.Quaternion(),vS=new T.Vector3(),vE=new T.Vector3(),gInv=new T.Matrix4();
+ const ik=k=>{const a=tay[k];goc.updateMatrixWorld(true);gInv.copy(goc.matrixWorld).invert();
+  a.A.parent.updateWorldMatrix(true,false);vS.setFromMatrixPosition(a.A.matrixWorld).applyMatrix4(gInv);
+  const dich=a.hd?a.hien.clone().addScaledVector(a.hd.clone().normalize(),-.045):a.hien;const tmp=dich.clone().sub(vS);const d0=tmp.length();if(!a.hd)tmp.multiplyScalar(Math.max(.05,d0-.05)/d0);const d=Math.min(a.L1+a.L2-.002,Math.max(.05,tmp.length()));const dir=tmp.normalize();
+  const x=(a.L1*a.L1-a.L2*a.L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,a.L1*a.L1-x*x));
+  const pole=(a.po?a.po.clone():new T.Vector3(a.s*.5,-.3,-1)).normalize();const pp=pole.sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
+  vE.copy(vS).addScaledVector(dir,x).addScaledVector(pp,h);const u=vE.clone().sub(vS).normalize();const w=vS.clone().addScaledVector(dir,d).sub(vE).normalize();
+  /* hướng thế giới (trong hệ goc) → quay cục bộ */
+  const gq=new T.Quaternion();goc.getWorldQuaternion(gq);a.A.parent.getWorldQuaternion(qp);qp.premultiply(gq.clone().invert());
+  qa.setFromUnitVectors(a.u0,u);a.A.quaternion.copy(qp.clone().invert().multiply(qa));
+  qb.setFromUnitVectors(a.w0,w);const giua=a.B.parent;giua.updateWorldMatrix(true,false);const qg=new T.Quaternion();giua.getWorldQuaternion(qg);qg.premultiply(gq.clone().invert());
+  a.B.quaternion.copy(qg.invert().multiply(qb));
+  /* hướng bàn tay */
+  if(a.hd){const cha=a.C.parent;cha.updateWorldMatrix(true,false);const qc=new T.Quaternion();cha.getWorldQuaternion(qc);qc.premultiply(gq.clone().invert());
+   const qh=new T.Quaternion().setFromUnitVectors(a.h0,a.hd.clone().normalize());a.C.quaternion.copy(qc.invert().multiply(qh))}else a.C.quaternion.identity()};
+ const viTriGoc=BN.root.position.clone();
+ const capNhat=(t,dt)=>{if(t0<0)t0=t;const tg=t-t0;const P=tuThe[ten](tg);const k=Math.min(1,dt*9);let dong=ten!=='dung';
   for(const j in J){const m=P[j]!=null?P[j]:0;if(Math.abs(J[j]-m)>.0005){J[j]+=(m-J[j])*k;dong=true}}
-  ['T','P'].forEach(s=>{const m=P[s]?V3(T,...P[s]):HAND[s];if(tay[s].hien.distanceTo(m)>.0005){tay[s].hien.lerp(m,k);dong=true}ik(s)});
-  dau.rotation.set(J.dX,J.dY,J.dZ);goc.position.y=J.y;
-  chan.T.hong.rotation.x=-J.hT;chan.P.hong.rotation.x=-J.hP;chan.T.goi.rotation.x=J.gT;chan.P.goi.rotation.x=J.gP;
-  ha.scale.y=Math.max(.0001,J.mieng*.7);cuoi.visible=J.mieng<.25;luoi.scale.y=Math.max(.0001,J.luoi*.5);luoi.position.set(0,.072-J.luoi*.012,.16+J.luoi*.012);
+  BN.root.position.set(viTriGoc.x,viTriGoc.y+J.y,viTriGoc.z);
+  BN.spine03.rotation.set(J.than,0,0);
+  BN.neck02.rotation.set(J.dX*.4,J.dY*.4,J.dZ*.4);BN.head.rotation.set(J.dX*.6,J.dY*.6,J.dZ*.6);
+  BN.jaw.rotation.set(J.mieng*.32,0,0);
+  if(BN.tongue00){BN.tongue00.position.z=(BN.tongue00.userData.z0==null?(BN.tongue00.userData.z0=BN.tongue00.position.z):BN.tongue00.userData.z0)+J.luoi*.02}
+  BN['upperleg01.L'].rotation.set(-J.hT,0,0);BN['upperleg01.R'].rotation.set(-J.hP,0,0);BN['lowerleg01.L'].rotation.set(J.gT,0,0);BN['lowerleg01.R'].rotation.set(J.gP,0,0);
+  ['L','R'].forEach(s=>{const a=tay[s],c=s==='L'?'T':'P';const hd=P['hd'+c],po=P['po'+c];
+   if(hd){const v=new T.Vector3(...hd);a.hd=a.hd?a.hd.lerp(v,k):v}else a.hd=null;a.po=po?new T.Vector3(...po):null});
+  ['L','R'].forEach(s=>{const m=V(P[s==='L'?'T':'P'])||HAND[s];if(tay[s].hien.distanceTo(m)>.0005){tay[s].hien.lerp(m,k);dong=true}ik(s)});
   vat.but.visible=!!P.but;vat.mic.visible=!!P.mic;vat.banChai.visible=!!P.banChai;vat.bang.visible=!!P.bang;
-  if(P.bong===1){vat.bong.visible=true;tay.P.cam.updateWorldMatrix(true,false);vat.bong.position.setFromMatrixPosition(tay.P.cam.matrixWorld);goc.worldToLocal(vat.bong.position);vat.bong.position.z+=.05}
+  if(P.bong===1){vat.bong.visible=true;camP.updateWorldMatrix(true,false);vat.bong.position.setFromMatrixPosition(camP.matrixWorld);goc.worldToLocal(vat.bong.position);vat.bong.position.z+=.05}
   else if(P.bong===2){vat.bong.visible=true;vat.bong.position.set(-.07,.07+P.bongK*.05,.2+P.bongK*.35);vat.bong.rotation.x+=dt*6*P.bongK}else vat.bong.visible=false;
-  if(P.day){day.visible=true;day.position.set(0,.66,.05);day.rotation.set(P.dayG,0,0);}else day.visible=false;
+  if(P.day){vat.day.visible=true;vat.day.position.set(0,.66,.05);vat.day.rotation.set(P.dayG,0,0)}else vat.day.visible=false;
   return dong};
- const nv={goc,bo,dau,tay,chan,vat,lam,capNhat,get ten(){return ten},
-  doiDa(c){daM.forEach(m=>m.color.setHex(c))},doiToc(c){tocM.forEach(m=>m.color.setHex(c));bo.mat.meshes.filter((m,i)=>i%4===3).forEach(m=>m.material.color.setHex(c))}};
- lam('dung');return nv}
-/* chữ / biểu tượng nổi trong không gian 3D */
+ /* màu da, màu tóc: nhân với ảnh gốc (giữ chi tiết thật) */
+ const DA0=0xf6c9a0;const ti=(c,b)=>{const x=new T.Color(c),y=new T.Color(b);return new T.Color(Math.min(1,x.r/y.r),Math.min(1,x.g/y.g),Math.min(1,x.b/y.b))};
+ const nv={goc,bo,vat,lam,capNhat,xuong:BN,luoi:tatCa,Lm,tay,get ten(){return ten},
+  doiDa(c){const m=ti(c,DA0);daM.forEach(x=>x.color.copy(m))},
+  doiToc(c){const x=new T.Color(c);const l=Math.max(x.r,x.g,x.b)||1;tocM.forEach(m=>m.color.setRGB(Math.min(1,x.r/l*1.6*Math.max(.25,l)),Math.min(1,x.g/l*1.6*Math.max(.25,l)),Math.min(1,x.b/l*1.6*Math.max(.25,l))))}};
+ lam('dung');capNhat(0,1);return nv}
 function emoji(T,ch,co){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.font='96px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,64,70);
  const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthTest:false}));s.scale.setScalar(co||.16);s.renderOrder=20;return s}
-window.BH_NV={tao,emoji};
+window.BH_NV={tao,emoji,san,chanThuc:true};
 })();

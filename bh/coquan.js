@@ -14,7 +14,7 @@ BH.coQuan=function(cfg){BH._cfg=cfg;
  BH.cho('⏳ Đang tải mô hình cơ thể 3D…<br><small>(lần đầu có thể mất vài giây)</small>');
  const M=window.BH_GP;window.BH_GP=null;
  if(!M||(Object.keys(M).length&&!window.DecompressionStream)){BH.cho('Không tải được mô hình. Hãy dùng trình duyệt Chrome, Edge hoặc Safari mới.');return}
- giai(M).then(G=>BH.bai(dungBai(cfg,G))).catch(e=>{console.error(e);BH.cho('Không mở được mô hình ('+e.message+').')})};
+ Promise.resolve(window.BH_NV&&BH_NV.san&&BH_NV.san()).then(()=>giai(M)).then(G=>BH.bai(dungBai(cfg,G))).catch(e=>{console.error(e);BH.cho('Không mở được mô hình ('+e.message+').')})};
 
 function dungBai(cfg,G){
  const C={P:{},mk:{},cfg,G};
