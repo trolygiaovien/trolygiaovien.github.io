@@ -251,15 +251,14 @@ function chay(B){
  const khoaP='bh_phieu_'+(B.ten||'').slice(0,60);
  const docP=()=>{try{return JSON.parse(localStorage.getItem(khoaP)||'{"ghi":[],"nx":""}')}catch(x){return {ghi:[],nx:''}}};
  const luuP=d=>{try{localStorage.setItem(khoaP,JSON.stringify(d))}catch(x){}};
- function moPhieu(){const d=docP();const o=E('div');o.id='bh-phieu';o.innerHTML='<div><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">📝 Phiếu quan sát</b><button class="bh-nut" data-x>✕</button></div><div class="bh-sec">'+esc(B.ten||'')+'</div><div class="ghi"></div><label style="font-weight:700;font-size:13px">Em quan sát được gì? Em rút ra điều gì?</label><textarea placeholder="Ghi lại điều em thấy trên mô hình…"></textarea><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="bh-nut" data-g>＋ Ghi lại bước đang học</button><button class="bh-nut" data-t>⬇ Tải phiếu</button><button class="bh-nut" data-c>Xoá ghi chép</button></div></div>';
+ function moPhieu(){const d=docP();const o=E('div');o.id='bh-phieu';o.innerHTML='<div><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">📝 Phiếu quan sát</b><button class="bh-nut" data-x>✕</button></div><div class="bh-sec">'+esc(B.ten||'')+' · Ghi chép lưu trên máy này, chỉ xem trong ứng dụng (không tải xuống).</div><div class="ghi"></div><label style="font-weight:700;font-size:13px">Em quan sát được gì? Em rút ra điều gì?</label><textarea placeholder="Ghi lại điều em thấy trên mô hình…"></textarea><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="bh-nut" data-g>＋ Ghi lại bước đang học</button><button class="bh-nut" data-c>Xoá ghi chép</button></div></div>';
   document.body.appendChild(o);const ghi=o.querySelector('.ghi'),ta=o.querySelector('textarea');ta.value=d.nx||'';
   const veG=()=>{ghi.textContent=d.ghi.length?d.ghi.map((x,i)=>(i+1)+'. '+x).join('\n'):'Chưa có ghi chép. Bấm “Ghi lại bước đang học”.'};veG();
   ta.oninput=()=>{d.nx=ta.value;luuP(d)};
   o.onclick=e=>{const t=e.target;if(t===o||t.hasAttribute('data-x')){o.remove();return}
    if(t.hasAttribute('data-g')){const s=S[bi];const nvx=Object.values(nv).filter(x=>x.ok).length,tong=Object.keys(nv).length;d.ghi.push('Bước '+(bi+1)+' · '+(s.tieude||s.ten)+(tong?' · hoàn thành '+nvx+'/'+tong+' nhiệm vụ':''));luuP(d);veG()}
    if(t.hasAttribute('data-c')){d.ghi=[];d.nx='';ta.value='';luuP(d);veG()}
-   if(t.hasAttribute('data-t')){const txt='\ufeffPHIẾU QUAN SÁT\n'+(B.mon||'')+'\n'+(B.ten||'')+'\nNgày: '+new Date().toLocaleDateString('vi-VN')+'\n\nCác bước đã quan sát:\n'+d.ghi.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\nNhận xét của em:\n'+(ta.value||'')+'\n';
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='Phieu-quan-sat.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}}}
+}}
  /* ---- tự giảng: đọc lần lượt từng bước, có phụ đề, tự chuyển bước ---- */
  const pd=$('#bh-pd2');let tg=null;const tgB=$('#bh-tg');
  const vanBan=s=>((s.tieude||'')+'. '+(s.nd||'')+' '+(s.doc||'')).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
