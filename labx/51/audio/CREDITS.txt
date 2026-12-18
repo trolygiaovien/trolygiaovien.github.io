@@ -1,0 +1,5 @@
+Giọng tổng hợp tiếng Việt • Piper vi_VN-vais1000-medium. Âm thanh mới tạo từ kịch bản Truyền chuyển động bằng bánh răng, chỉnh nhịp nghỉ và chuyển MP3. Không phân phối mô hình trong gói này.
+https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN/vais1000/medium
+Nguồn dữ liệu VAIS 1000 Vietnamese Speech Synthesis Corpus, IEEE DataPort
+https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
