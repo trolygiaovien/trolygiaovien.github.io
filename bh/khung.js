@@ -201,7 +201,14 @@ function chay(B){
  /* ---- dựng cảnh của bài ---- */
  B.dung(ctx);
  /* ---- bước ---- */
- const S=B.buoc;let bi=-1;const xongBuoc=new Set();let nv={};
+ /* v15.9.291 – Soạn theo lớp: giáo viên chọn/ẩn, sắp xếp bước và thêm ghi chú riêng; nội dung kiến thức đã duyệt KHÔNG sửa được (giữ chính xác) */
+ const MA_TC=((location.search.match(/[?&]b=([a-z0-9]+)/)||[])[1])||'';const kTC='tlgv_bhtc_'+MA_TC;
+ const laGV=(()=>{try{const a=JSON.parse(localStorage.getItem('tlgv_auth')||'null');const v=a&&a.nd&&a.nd.vaiTro;return v==='giaovien'||v==='admin'}catch(x){return false}})();
+ const docTC=()=>{try{const c=JSON.parse(localStorage.getItem(kTC)||'null');return c&&Array.isArray(c.thuTu)?c:null}catch(x){return null}};
+ B.buoc.forEach((s,k)=>{s._g=k});
+ let S=B.buoc;const TC=docTC();
+ if(TC){const an=new Set(TC.an||[]);const tt=TC.thuTu.filter(k=>k>=0&&k<B.buoc.length&&!an.has(k));B.buoc.forEach((s,k)=>{if(!tt.includes(k)&&!an.has(k))tt.push(k)});const S2=tt.map(k=>B.buoc[k]);if(S2.length)S=S2}
+ const ghiTC=(TC&&TC.ghi)||{};let bi=-1;const xongBuoc=new Set();let nv={};
  const bar=$('#bh-b');S.forEach((s,i)=>{const b=E('button','bh-s','<i>'+(i+1)+'</i>'+esc(s.ten));b.onclick=()=>{ctx.dungTuGiang&&ctx.dungTuGiang();moBuoc(i)};bar.appendChild(b);s._b=b});
  const pb=$('#bh-pb');
  ctx.xong=id=>{if(!nv[id]||nv[id].ok)return;nv[id].ok=true;const el=nv[id].el;if(el){el.classList.add('ok');el.querySelector('.o').textContent='✓'}ctx.dung();ctx.nhanXong(id);ve();
@@ -249,6 +256,7 @@ function chay(B){
   $('#bh-pt').textContent='Bước '+(i+1)+' · '+(s.loai||s.ten);$('#bh-pd').textContent=(i+1)+'/'+S.length;
   pb.innerHTML='<h2>'+esc(s.tieude)+'</h2>'+(s.nd?'<p>'+s.nd+'</p>':'');pb.scrollTop=0;
   if(s.nv&&s.nv.length){const h=ctx.hop('<span class="bh-tag">Nhiệm vụ</span>'+(s.nvHd?'<div style="margin-bottom:4px">'+s.nvHd+'</div>':''));s.nv.forEach(x=>{const d=E('div','bh-nv','<span class="o"></span><span>'+x.ten+'</span>');h.appendChild(d);nv[x.id]={el:d,ok:false}})}
+  if(ghiTC[s._g])ctx.hop('<span class="bh-tag" style="background:#fdf0d5;color:#7a4b00">✎ Ghi chú của thầy cô</span><div>'+esc(ghiTC[s._g])+'</div>');
   ctx.nhan([]);s.vao&&s.vao(ctx,pb);if(s.gn)ctx.ghiNho(s.gn);if(s.cam)dk.dat(s.cam.p,s.cam.t);
   if(!s.nv||!s.nv.length){xongBuoc.add(i);s._b.classList.add('xong')}
   $('#bh-tr').style.visibility=i?'':'hidden';$('#bh-sa').style.visibility=i<S.length-1?'':'hidden';ve()}
@@ -261,7 +269,7 @@ function chay(B){
  let noi=false;const tmB=$('#bh-tm');
  /* giọng đọc thu sẵn (mã bước ổn định: <mã bài>-<số bước 2 chữ số>), nếu không có thì dùng giọng máy */
  const MA_BAI=((location.search.match(/[?&]b=([a-z0-9]+)/)||[])[1])||'';
- const maBuoc=i=>MA_BAI+'-'+String(i+1).padStart(2,'0');ctx.maBuoc=()=>maBuoc(bi);
+ const maBuoc=i=>MA_BAI+'-'+String(((S[i]&&S[i]._g)!=null?S[i]._g:i)+1).padStart(2,'0');ctx.maBuoc=()=>maBuoc(bi);
  let am=null;const dungAm=()=>{if(am){am.onended=am.ontimeupdate=am.onerror=null;try{am.pause()}catch(x){}am=null}};
  const amBuoc=i=>{const k=maBuoc(i);return (window.BH_AM||{})[k]?{src:BH_AM[k],loi:(window.BH_AM_LOI||{})[k]||''}:null};
  ctx.phatAm=(i,cap,xong)=>{dungAm();const a=amBuoc(i);if(!a)return false;const my=new Audio(a.src);am=my;const cau=(a.loi||'').split(/(?<=[.!?…:])\s+/).filter(Boolean);
@@ -326,7 +334,22 @@ function chay(B){
   else if(g==='gan'){dk.r/=1.2;dk.ap()}else if(g==='xa'){dk.r*=1.2;dk.ap()}
   else if(g==='nhan'){khung.classList.toggle('anNhan');b.classList.toggle('on')}
   else if(g==='full'){const el=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()}catch(x){}}
-  else if(g==='phieu')moPhieu();ve()};
+  else if(g==='phieu')moPhieu();else if(g==='soan')moSoan();ve()};
+ function moSoan(){if(!laGV)return;const c=docTC()||{};const an=new Set(c.an||[]);const ghi=Object.assign({},c.ghi||{});
+  let tt=(c.thuTu||[]).filter(k=>k<B.buoc.length);B.buoc.forEach((x,k)=>{if(!tt.includes(k))tt.push(k)});
+  const o=E('div');o.id='bh-phieu';const ve2=()=>{o.innerHTML='<div><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">🧩 Soạn theo lớp của tôi</b><button class="bh-nut" data-x>✕</button></div><div class="bh-sec">Chọn bước dạy, sắp xếp thứ tự và thêm ghi chú cho lớp mình. Nội dung kiến thức và đáp án đã được kiểm duyệt theo SGK nên không sửa ở đây. Thiết lập lưu trên máy này.</div>'+
+   tt.map((k,j)=>'<div style="border:1px solid #dfe6e4;border-radius:10px;padding:7px;margin:6px 0'+(an.has(k)?';opacity:.55':'')+'"><div style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-h="'+k+'"'+(an.has(k)?'':' checked')+' aria-label="Dạy bước này"><b style="flex:1;font-size:14px">'+(k+1)+'. '+esc(B.buoc[k].ten)+'</b><button class="bh-nut" data-u="'+j+'" aria-label="Lên"'+(j?'':' disabled')+'>▲</button><button class="bh-nut" data-d="'+j+'" aria-label="Xuống"'+(j<tt.length-1?'':' disabled')+'>▼</button></div><textarea data-n="'+k+'" maxlength="400" placeholder="Ghi chú của thầy cô cho bước này (tuỳ chọn)" style="min-height:38px;margin-top:5px">'+esc(ghi[k]||'')+'</textarea></div>').join('')+
+   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="bh-nut" data-s style="background:#1d5556;color:#fff">Lưu và áp dụng</button><button class="bh-nut" data-r>Khôi phục theo SGK</button></div><div class="bh-sec">Mẹo: ẩn bước có thể làm mất phần chuẩn bị của bước sau – hãy chạy thử trước giờ dạy.</div></div>'};
+  const thu=()=>o.querySelectorAll('textarea[data-n]').forEach(t=>{const v=t.value.trim();if(v)ghi[t.dataset.n]=v;else delete ghi[t.dataset.n]});
+  ve2();document.body.appendChild(o);
+  o.addEventListener('click',e=>{const b=e.target.closest('button,input');if(e.target===o||(b&&b.hasAttribute('data-x'))){o.remove();return}if(!b)return;thu();
+   if(b.dataset.h!=null){const k=+b.dataset.h;b.checked?an.delete(k):an.add(k);if(an.size>=tt.length){an.delete(k);ctx.bao('Cần giữ ít nhất một bước.')}ve2()}
+   else if(b.dataset.u!=null){const j=+b.dataset.u;[tt[j-1],tt[j]]=[tt[j],tt[j-1]];ve2()}
+   else if(b.dataset.d!=null){const j=+b.dataset.d;[tt[j+1],tt[j]]=[tt[j],tt[j+1]];ve2()}
+   else if(b.hasAttribute('data-s')){try{localStorage.setItem(kTC,JSON.stringify({thuTu:tt,an:[...an],ghi,luc:Date.now()}))}catch(x){}location.reload()}
+   else if(b.hasAttribute('data-r')){try{localStorage.removeItem(kTC)}catch(x){}location.reload()}})}
+ if(laGV){const gn=$('#bh-gn'),bt=E('button',null,'🧩');bt.dataset.g='soan';bt.title='Soạn theo lớp của tôi';gn.insertBefore(bt,gn.querySelector('[data-g="phieu"]'))}
+ if(TC&&(TC.an||[]).length){setTimeout(()=>ctx.bao('Bài đang dạy theo thiết lập của thầy cô ('+S.length+'/'+B.buoc.length+' bước).'),1200)}
  const khoaP='bh_phieu_'+(B.ten||'').slice(0,60);
  const docP=()=>{try{return JSON.parse(localStorage.getItem(khoaP)||'{"ghi":[],"nx":""}')}catch(x){return {ghi:[],nx:''}}};
  const luuP=d=>{try{localStorage.setItem(khoaP,JSON.stringify(d))}catch(x){}};
