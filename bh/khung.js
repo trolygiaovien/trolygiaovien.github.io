@@ -236,8 +236,17 @@ function chay(B){
  $('#bh-xoay').onclick=e=>{dk.tu=!dk.tu;e.currentTarget.classList.toggle('on',dk.tu)};
  /* thuyết minh (đọc bằng giọng tiếng Việt của máy, nếu có) */
  let noi=false;const tmB=$('#bh-tm');
- function stopNoi(){try{speechSynthesis.cancel()}catch(e){}noi=false;tmB.textContent='🔈 Thuyết minh'}
- tmB.onclick=()=>{if(noi){stopNoi();return}try{const s=S[bi];const tx=(s.tieude+'. '+(s.nd||'')+' '+(s.doc||'')).replace(/<[^>]+>/g,'');const u=new SpeechSynthesisUtterance(tx);u.lang='vi-VN';u.rate=.95;
+ /* giọng đọc thu sẵn (mã bước ổn định: <mã bài>-<số bước 2 chữ số>), nếu không có thì dùng giọng máy */
+ const MA_BAI=((location.search.match(/[?&]b=([a-z0-9]+)/)||[])[1])||'';
+ const maBuoc=i=>MA_BAI+'-'+String(i+1).padStart(2,'0');ctx.maBuoc=()=>maBuoc(bi);
+ let am=null;const dungAm=()=>{if(am){am.onended=am.ontimeupdate=am.onerror=null;try{am.pause()}catch(x){}am=null}};
+ const amBuoc=i=>{const k=maBuoc(i);return (window.BH_AM||{})[k]?{src:BH_AM[k],loi:(window.BH_AM_LOI||{})[k]||''}:null};
+ ctx.phatAm=(i,cap,xong)=>{dungAm();const a=amBuoc(i);if(!a)return false;const my=new Audio(a.src);am=my;const cau=(a.loi||'').split(/(?<=[.!?…:])\s+/).filter(Boolean);
+  const tong=cau.reduce((x,c)=>x+c.length,0)||1;my.ontimeupdate=()=>{if(am!==my||!cap||!my.duration)return;let u=my.currentTime/my.duration*tong,k=0;while(k<cau.length-1&&u>cau[k].length){u-=cau[k].length;k++}cap(cau[k]||'')};
+  my.onended=()=>{if(am!==my)return;am=null;cap&&cap('');xong&&xong()};my.onerror=()=>{if(am!==my)return;am=null;xong&&xong(true)};my.play().catch(()=>{if(am===my){am=null;xong&&xong(true)}});return true};
+ ctx.dungAm=dungAm;
+ function stopNoi(){try{speechSynthesis.cancel()}catch(e){}dungAm();noi=false;tmB.textContent='🔈 Thuyết minh';const p=document.getElementById('bh-pd2');if(p&&!(ctx._tg))p.textContent=''}
+ tmB.onclick=()=>{if(noi){stopNoi();return}const pd0=document.getElementById('bh-pd2');if(ctx.phatAm(bi,t=>{pd0.textContent=t},()=>stopNoi())){noi=true;tmB.textContent='⏸ Dừng đọc';return}try{const s=S[bi];const tx=(s.tieude+'. '+(s.nd||'')+' '+(s.doc||'')).replace(/<[^>]+>/g,'');const u=new SpeechSynthesisUtterance(tx);u.lang='vi-VN';u.rate=.95;
   const v=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang));if(v)u.voice=v;else ctx.bao('Máy chưa có giọng đọc tiếng Việt – lời đọc có thể không chuẩn.');
   u.onend=stopNoi;speechSynthesis.speak(u);noi=true;tmB.textContent='⏸ Dừng đọc'}catch(e){ctx.bao('Trình duyệt không hỗ trợ đọc.')}};
  /* ---- góc nhìn nhanh, nhãn, toàn màn hình, phiếu quan sát ---- */
@@ -262,7 +271,7 @@ function chay(B){
  /* ---- tự giảng: đọc lần lượt từng bước, có phụ đề, tự chuyển bước ---- */
  const pd=$('#bh-pd2');let tg=null;const tgB=$('#bh-tg');
  const vanBan=s=>((s.tieude||'')+'. '+(s.nd||'')+' '+(s.doc||'')).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
- function dungTG(){if(!tg)return;tg.huy=true;clearTimeout(tg.h);clearInterval(tg.i);try{speechSynthesis.cancel()}catch(x){}tg=null;pd.textContent='';tgB.textContent='▶ Tự giảng';tgB.classList.remove('on')}
+ function dungTG(){if(!tg)return;tg.huy=true;ctx.dungAm&&ctx.dungAm();ctx._tg=null;clearTimeout(tg.h);clearInterval(tg.i);try{speechSynthesis.cancel()}catch(x){}tg=null;pd.textContent='';tgB.textContent='▶ Tự giảng';tgB.classList.remove('on')}
  function giangBuoc(){if(!tg)return;const s=S[bi];const cau=vanBan(s).split(/(?<=[.!?…:])\s+/).filter(Boolean);let k=0;const my=tg;
   const xong=()=>{if(my.huy)return;if(bi<S.length-1){moBuoc(bi+1);my.h=setTimeout(giangBuoc,900)}else dungTG()};
   const giong=(()=>{try{return speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))}catch(x){return null}})();
@@ -271,8 +280,9 @@ function chay(B){
    else my.h=setTimeout(noiCau,Math.max(2200,c.length*70))};
   /* nếu bước có nút chạy minh hoạ (▶…), tự bấm để mô hình chuyển động khi giảng */
   const nut=[...document.querySelectorAll('#bh-pb button')].find(b=>/^▶/.test(b.textContent.trim())&&!b.disabled);if(nut)setTimeout(()=>{if(!my.huy)nut.click()},600);
+  if(ctx.phatAm(bi,t=>{if(!my.huy)pd.textContent=t},loi=>{if(my.huy)return;if(loi)noiCau();else my.h=setTimeout(xong,900)}))return;
   noiCau()}
- tgB.onclick=()=>{if(tg){dungTG();return}stopNoi();tg={};tgB.textContent='■ Dừng giảng';tgB.classList.add('on');giangBuoc()};
+ tgB.onclick=()=>{if(tg){dungTG();return}stopNoi();tg={};ctx._tg=tg;tgB.textContent='■ Dừng giảng';tgB.classList.add('on');giangBuoc()};
  ctx.dungTuGiang=dungTG;
  /* phím cách: chạy minh hoạ của bước */
  addEventListener('keydown',e=>{if(e.code!=='Space'||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;const nut=[...document.querySelectorAll('#bh-pb button')].find(b=>/^[▶↺]/.test(b.textContent.trim())&&!b.disabled);if(nut){e.preventDefault();nut.click()}});
@@ -285,7 +295,7 @@ function chay(B){
  new ResizeObserver(coDan).observe(khung);coDan();
  /* vòng vẽ */
  let t0=performance.now();
- function vong(now){requestAnimationFrame(vong);if(document.hidden)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;ctx.thoiGian+=dt;
+ function vong(now){requestAnimationFrame(vong);if(document.hidden)return;const dt=Math.max(0,Math.min(.05,(now-t0)/1000));t0=now;ctx.thoiGian+=dt;
   let dong=dk.buoc(now);if(B.capNhat&&B.capNhat(ctx,dt,now))dong=true;const s=S[bi];if(s&&s.capNhat&&s.capNhat(ctx,dt))dong=true;
   if(dong||canVe){canVe=false;if(comp)comp.render();else R.render(scene,cam);veNhan()}}
  requestAnimationFrame(vong);
