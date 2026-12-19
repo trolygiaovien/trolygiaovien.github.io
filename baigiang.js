@@ -285,12 +285,13 @@
  function lienKet(){let u;try{u=new URL(location.href)}catch(e){return}const ga=u.searchParams.get('gadt'),mp=u.searchParams.get('mp');if(!ga&&!mp)return;
   const xoa=()=>{try{u.searchParams.delete('gadt');u.searchParams.delete('mp');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}};
   if(mp){let n=0;const t=setInterval(()=>{if(++n>40)return clearInterval(t);const [k,i]=mp.split(':');if(k==='s'&&window.TLGV_SIM&&TLGV_SIM.DS.length){clearInterval(t);xoa();TLGV_SIM.mo(i)}else if(k==='h'&&window.TLGV_MP){clearInterval(t);xoa();const x=TLGV_MP.thuVien[+i];if(x)TLGV_MP.mo(x[1],x[0],x[4])}},500);return}
-  const [l,m,v]=ga.split('|');const can=(+l>=6)?'thcs':'th';try{if(localStorage.getItem('tlgv_cap')!==can){localStorage.setItem('tlgv_cap',can);store.set('lop',String(l));location.reload();return}}catch(e){}
+  const [l,m,v,tenB]=ga.split('|');const can=(+l>=6)?'thcs':'th';try{if(localStorage.getItem('tlgv_cap')!==can){localStorage.setItem('tlgv_cap',can);store.set('lop',String(l));location.reload();return}}catch(e){}
   setTimeout(()=>{xoa();const nb=$('#nav button[data-t="ai"]');if(!nb)return;nb.click();const set=(id,val)=>{const s=document.getElementById(id);if(s&&[...s.options].some(o=>o.value==val||o.text==val)){s.value=val;s.dispatchEvent(new Event('change'))}};
    set('k-lop',l);set('k-mon',m);set('k-baisgk',v);const go=$('#k-go');if(go)go.click();
-   const st=$('#k-st');if(st)st.insertAdjacentHTML('afterend','<div id="k-gadt-mo" class="note" style="margin:8px 0;padding:8px 12px;border:2px solid #c43e1c;border-radius:10px;background:#fff3e0">📊 <b>Bài giảng điện tử của bài này:</b> <button class="btn" type="button" onclick="document.getElementById(\'k-gadt\').click()">▶ Trình chiếu giáo án điện tử</button> </div>')},1500)}
+   const st=$('#k-st');if(st)st.insertAdjacentHTML('afterend','<div id="k-gadt-mo" class="note" style="margin:8px 0;padding:8px 12px;border:2px solid #c43e1c;border-radius:10px;background:#fff3e0">📊 <b>Bài giảng điện tử của bài này:</b> <button class="btn" type="button" id="k-gadt-mo-b">▶ Trình chiếu giáo án điện tử</button> </div>');
+   const mo=()=>{if(tenB)trinhChieu({lop:+l,mon:m,ten:tenB,st:$('#k-st')||{}});else{const g=document.getElementById('k-gadt');if(g)g.click()}};const bb=document.getElementById('k-gadt-mo-b');if(bb)bb.onclick=mo;if(tenB)setTimeout(mo,800)},1500)}
  /* link dùng trong KHBD */
- window.TLGV_BG={tai,trinhChieu,dsMP,linkBai:(l,m,v)=>URL_APP+'?gadt='+encodeURIComponent([l,m,v].join('|'))};
+ window.TLGV_BG={tai,trinhChieu,dsMP,linkBai:(l,m,v,ten)=>URL_APP+'?gadt='+encodeURIComponent([l,m,v].concat(ten?[ten]:[]).join('|'))};
  const khoi=()=>{nutSoan();setTimeout(lienKet,2500)};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',khoi);else khoi();
 })();
