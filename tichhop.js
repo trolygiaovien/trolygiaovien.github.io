@@ -180,7 +180,18 @@
  const HDRE={kd:/khởi động|mở đầu/i,kp:/khám phá|hình thành|kiến thức mới|hệ thống/i,lt:/luyện tập|thực hành/i,vd:/vận dụng|trải nghiệm|mở rộng/i};
 
  const soBai=t=>{const m=String(t||'').match(/Bài\s*(\d+)/i);return m?+m[1]:null};
- function dsMP(l,m,ten){const r=[],n=soBai(ten);if(n==null)return r;
+ /* v15.9.304: tài nguyên số của ĐÚNG bài lấy từ nguồn chung TLGV_BG.taiNguyen (mô phỏng ds.json đã duyệt, bài học 3D, mô phỏng tương tác,
+    bài giảng tương tác, Xưởng lắp ghép 3D) – mỗi mục đã gán hoạt động (hd: kp = Hình thành kiến thức, lt = Luyện tập/Thực hành); KHBD ghi TÊN học liệu, không nhúng link tải */
+ const NHTN={'3d':'Bài học 3D','mp':'Mô phỏng','bgtt':'Bài giảng tương tác','x3':'Xưởng lắp ghép 3D'};
+ function tnGV(x,nls){const n=nls&&nls.length?' (NLS '+nls.map(z=>z[0]).join(', ')+')':'';
+  if(x.loai==='x3')return `Tổ chức thực hành lắp ghép 3D trên <i>Xưởng lắp ghép 3D – “${E(x.ten)}”</i>${n}${x.muc&&x.muc.length?' (nhiệm vụ: '+x.muc.map((t,j)=>(j+1)+') '+E(t)).join('; ')+')':''}: mời HS lên bảng tương tác lắp theo nhiệm vụ, máy tự kiểm tra “đã lắp đúng”; cả lớp nhận xét, GV chốt kiến thức.`;
+  if(x.loai==='3d')return `Trình chiếu bài học 3D <i>“${E(x.ten)}”</i>${n}: cho HS quan sát mô hình 3D theo từng bước, trả lời câu hỏi trong bài, rút ra kiến thức.`;
+  if(x.loai==='bgtt')return `Tổ chức bài giảng tương tác <i>“${E(x.ten)}”</i>${n}: HS lần lượt thực hiện các hoạt động trên màn hình (kéo – thả, chọn), nhận phản hồi, rút ra ghi nhớ.`;
+  return `Trình chiếu mô phỏng <i>“${E(x.ten)}”</i>${n}: cho HS dự đoán, thay đổi dữ liệu trên mô phỏng, quan sát kết quả rồi rút ra nhận xét.`}
+ const tnHS=x=>x.loai==='x3'?'Lên bảng lắp ghép theo nhiệm vụ (khi được mời); quan sát, nhận xét kết quả lắp của bạn.':x.loai==='3d'?'Quan sát mô hình 3D, trả lời câu hỏi, nêu kết luận.':x.loai==='bgtt'?'Thực hiện các hoạt động tương tác, nêu điều rút ra.':'Dự đoán, thao tác mô phỏng (khi được mời), nêu nhận xét, kết luận.';
+ let _choTN='';
+ function dsMP(l,m,ten){if(window.TLGV_BG&&TLGV_BG.taiNguyen){const k=l+'|'+m+'|'+ten;if(!TLGV_BG.sanSang()&&_choTN!==k){_choTN=k;TLGV_BG.napTN().then(ok=>{if(ok&&_choTN===k)apDungLai()}).catch(()=>{})}return TLGV_BG.taiNguyen(l,m,ten).filter(x=>!x.cho)}
+  const r=[],n=soBai(ten);if(n==null)return r;
   try{if(window.tlgvMP3D)tlgvMP3D(l,m,ten).forEach(x=>r.push(x))}catch(e){}
   if(m==='Toán'&&window.TLGV_MP)TLGV_MP.thuVien.forEach((x,i)=>{if(String(x[2])===String(l)&&soBai(x[3])===n)r.push({k:'h',i,ten:x[0],mota:x[4]||''})});
   if(window.TLGV_SIM)TLGV_SIM.DS.forEach(x=>{if(x.mon===m&&String(x.lop)===String(l)&&soBai(x.bai)===n)r.push({k:'s',i:x.id,ten:x.ten,mota:x.mota||''})});return r}
@@ -250,6 +261,15 @@
   if(el){const blk=el.tagName==='TD'?el.closest('table'):el;blk.parentNode.insertBefore(w,blk);return true}return false}
  function bangHD(root){const h=hdg(root,/^III\.\s/i);const ts=[...root.querySelectorAll('table')];
   return ts.find(t=>(!h||(h.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING))&&/giáo viên/i.test(t.textContent.slice(0,400)))||null}
+ /* v15.9.304: mọi bảng hoạt động sau mục III (giáo án soạn sẵn nhiều tiết = nhiều bảng) */
+ function bangHDs(root){const h=hdg(root,/^III\.\s/i);return [...root.querySelectorAll('table')].filter(t=>(!h||(h.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING))&&/giáo viên/i.test(t.textContent.slice(0,400)))}
+ /* tên hoạt động của một khối (bảng: chữ đậm dòng đầu; khung 5512 dạng đoạn: đoạn "Hoạt động N…") */
+ const tenKhoi=k=>{if(!k)return '';const el=k.rows?(k.rows[0]&&k.rows[0].cells[0]&&k.rows[0].cells[0].querySelector('b')):(k.els&&k.els[0]&&(k.els[0].querySelector('b')||k.els[0]));return String(el&&el.textContent||'').replace(/\s+/g,' ').trim()};
+ /* chọn hoạt động để chèn học liệu: kp → hoạt động Hình thành kiến thức/Khám phá ĐẦU TIÊN; lt → hoạt động Luyện tập/Thực hành đầu tiên sau đó
+    (phân loại theo từ khoá xuất hiện SỚM NHẤT trong tên – "Vận dụng – trải nghiệm, củng cố" là Vận dụng; dùng chung TLGV_BG.loaiTen với bài giảng) */
+ function timTN(ks,l,thcs){const LD=(window.TLGV_BG&&TLGV_BG.loaiDS)?TLGV_BG.loaiDS(ks.map(tenKhoi),thcs):ks.map(k=>k.loai);const L=ks.map((k,i)=>[k,LD[i]]);const iKP=L.findIndex(x=>x[1]==='kp');
+  if(l!=='lt')return ((L.find(x=>x[1]==='kp')||L.find(x=>x[1]==='lt')||L[L.length-1])||[])[0];
+  return ((L.find((x,i)=>x[1]==='lt'&&i>iKP)||L.find(x=>x[1]==='lt')||L.filter(x=>x[1]==='vd').pop()||L[L.length-1])||[])[0]}
  function khoiHD(tb){const ks=[];let cur=null;
   [...tb.rows].forEach(tr=>{if(tr.querySelector('th'))return;const b=tr.cells[0]&&tr.cells[0].querySelector('b');const tt=b?b.textContent:'';
    const loai=Object.keys(HDRE).find(k=>HDRE[k].test(tt));
@@ -276,7 +296,7 @@
    if(n2.length||pp.length)mt+=`<p style="margin:4px 0"><b>* Lồng ghép:</b> ${n2.map(x=>E(T(x.mt,b))).join(' ')}${pp.length?` Phương pháp, kĩ thuật dạy học: ${pp.map(x=>E(x[1])).join(', ')}.`:''}</p>`;
    if(mt&&!chen(root,/^II\.\s/i,mt)){const w=document.createElement('div');w.innerHTML=mt;w.setAttribute('data-th-add','');root.appendChild(w)}
    /* 2) Học liệu số, đồ dùng */
-   if(mps.length||sgk||window.TLGV_BG){const hl=`<div style="margin:6px 0;padding:6px 10px;border:1px dashed #90caf9;border-radius:8px"><p style="margin:2px 0"><b>* Học liệu số của bài:</b></p><ul style="margin:2px 0">${mps.map(x=>`<li>Mô phỏng: <span class="mpcard" data-k="${x.k}" data-i="${E(String(x.i))}" style="color:#1565c0;text-decoration:underline;cursor:pointer">${E(x.ten)}</span>${x.mota?' – '+E(x.mota):''}</li>`).join('')}${window.TLGV_BG?`<li><b>Giáo án điện tử:</b> <a href="${E(TLGV_BG.linkBai(lop,b.mon,(($('#k-baisgk')||{}).value||''),ten))}" data-th-gadt data-l="${lop}" data-m="${E(b.mon)}" data-ten="${E(ten)}">Bài giảng điện tử “${E(ten)}”</a> (xem trực tiếp trên Trợ lý Giáo viên)${tuLink(lop,b.mon,ten)} · <span data-th-gadt data-l="${lop}" data-m="${E(b.mon)}" data-ten="${E(ten)}" style="color:#c43e1c;text-decoration:underline;cursor:pointer">▶ trình chiếu trên ứng dụng</span></li>`:''}${sgk?`<li>SGK/giáo trình điện tử: <span data-th-sgk style="color:#1565c0;text-decoration:underline;cursor:pointer">Nội dung SGK ${E(b.mon)} ${lop} trong ứng dụng</span>${(window.TLGV_SGK&&TLGV_SGK.ds(lop,b.mon).length)?'; sách giáo khoa (mở bên cạnh để đối chiếu, tự nhớ trang): '+TLGV_SGK.nut(lop,b.mon,(($('#k-baisgk')||{}).value||'')):''}; sách điện tử chính thức tại <a href="https://hanhtrangso.nxbgd.vn/" target="_blank" rel="noopener">hanhtrangso.nxbgd.vn</a> (NXB Giáo dục Việt Nam).</li>`:''}</ul></div>`;
+   if(mps.length||sgk||window.TLGV_BG){const hl=`<div style="margin:6px 0;padding:6px 10px;border:1px dashed #90caf9;border-radius:8px"><p style="margin:2px 0"><b>* Học liệu số của bài:</b></p><ul style="margin:2px 0">${mps.map((x,j)=>`<li>${E(NHTN[x.loai]||'Mô phỏng')}: <span class="mpcard" data-k="${x.k}" data-i="${E(String(x.i))}" style="color:#1565c0;text-decoration:underline;cursor:pointer">${E(x.ten)}</span>${x.mota?' – '+E(x.mota):''}<i data-tn-hd="${j}"></i></li>`).join('')}${window.TLGV_BG?`<li><b>Giáo án điện tử:</b> <a href="${E(TLGV_BG.linkBai(lop,b.mon,(($('#k-baisgk')||{}).value||''),ten))}" data-th-gadt data-l="${lop}" data-m="${E(b.mon)}" data-ten="${E(ten)}">Bài giảng điện tử “${E(ten)}”</a> (xem trực tiếp trên Trợ lý Giáo viên)${tuLink(lop,b.mon,ten)} · <span data-th-gadt data-l="${lop}" data-m="${E(b.mon)}" data-ten="${E(ten)}" style="color:#c43e1c;text-decoration:underline;cursor:pointer">▶ trình chiếu trên ứng dụng</span></li>`:''}${sgk?`<li>SGK/giáo trình điện tử: <span data-th-sgk style="color:#1565c0;text-decoration:underline;cursor:pointer">Nội dung SGK ${E(b.mon)} ${lop} trong ứng dụng</span>${(window.TLGV_SGK&&TLGV_SGK.ds(lop,b.mon).length)?'; sách giáo khoa (mở bên cạnh để đối chiếu, tự nhớ trang): '+TLGV_SGK.nut(lop,b.mon,(($('#k-baisgk')||{}).value||'')):''}; sách điện tử chính thức tại <a href="https://hanhtrangso.nxbgd.vn/" target="_blank" rel="noopener">hanhtrangso.nxbgd.vn</a> (NXB Giáo dục Việt Nam).</li>`:''}</ul></div>`;
     if(!chen(root,/^III\.\s/i,hl))chen(root,/^II\.\s/i,hl)}
    const dd=n2.filter(x=>x.dd).map(x=>x.dd);if(nls.length&&!dd.length)dd.push('Thiết bị số (máy chiếu/TV, máy tính) và học liệu số phục vụ năng lực số đã chọn.');if(dd.length)chen(root,/^III\.\s/i,`<p style="margin:4px 0">- ${dd.map(E).join(' ')}</p>`);
    /* 3) Tiến trình dạy học */
@@ -287,7 +307,7 @@
     const dan=(k,gv,hs)=>{if(!k)return;let r=[...k.rows].reverse().find(tr=>tr.cells.length>=2&&tr.cells[0].colSpan===1);if(!r){dong(k,'- '+gv,'- '+hs);return}
      const a=document.createElement('span');a.setAttribute('data-th-add','');a.innerHTML='<br>- '+gv;r.cells[0].appendChild(a);const c=document.createElement('span');c.setAttribute('data-th-add','');c.innerHTML='<br>- '+hs;r.cells[1].appendChild(c)};
     if(sgk)dan(tim('kd'),`Cho HS mở SGK/giáo trình điện tử bài “${E(ten)}” (trình chiếu trang bài học), quan sát tranh, nêu nội dung bài.`,'Quan sát trang sách điện tử, nêu điều quan sát được.');
-    mps.slice(0,3).forEach((x,i)=>dan(tim(i===0?'kp':i===1?'lt':'vd'),`Trình chiếu mô phỏng <i>“${E(x.ten)}”</i>${nls.length?' (NLS '+nls.map(n=>n[0]).join(', ')+')':''}: cho HS dự đoán, thay đổi dữ liệu trên mô phỏng, quan sát kết quả rồi rút ra nhận xét.`,'Dự đoán, thao tác mô phỏng (khi được mời), nêu nhận xét, kết luận.'));
+    {const ksA=[].concat(...bangHDs(root).map(khoiHD));mps.forEach((x,j)=>{const k=timTN(ksA.length?ksA:ks,x.hd,thcs);dan(k,tnGV(x,nls),tnHS(x));x.hdTen=tenKhoi(k);ghiHD(root,j,x.hdTen)})}
     if(nls.length&&!mps.length)dan(tim('kp'),`(NLS ${nls.map(n=>n[0]).join(', ')}) Tổ chức cho HS ${nls.map(n=>n[1].toLowerCase()).join('; ')} phù hợp nội dung bài, có hướng dẫn của GV.`,'Thực hiện nhiệm vụ trên thiết bị số theo hướng dẫn; chia sẻ kết quả.');
     n1.forEach(x=>{const k=tim(x.hd);if(thcs)dong(k,the5512(x,b,lop),'',true);else{const z=chiTiet(x,b,lop);if(z){const ma=maTH(x,lop,nls),R='<span style="color:#c00000">',Z='</span>';dong(k,`<b>Tích hợp ${E(loi(x.ten))}${ma?' ('+E(ma)+')':''}</b> <i style="font-weight:normal">(khoảng 3–5 phút)</i>`,'',true);
      dong(k,`${R}- ${E(z.d)}${Z}${ANH(z.a)}`,`${R}- ${E(z.h)}${Z}`);dong(k,`${R}- GV giao nhiệm vụ: ${E(z.v)}${Z}`,`${R}- HS thực hiện nhiệm vụ, trình bày kết quả; các bạn nhận xét.${Z}`);
@@ -301,14 +321,17 @@
      const sau=(k,html)=>{const w=document.createElement('div');w.setAttribute('data-th-add','');w.style.cssText='margin:6px 0 8px 14px;padding:6px 10px;border-left:3px solid #90caf9';w.innerHTML=html;k.last.parentNode.insertBefore(w,k.last.nextSibling);k.last=w};
      const dan2=(k,gv,hs)=>{const d=k.els.find(e=>/^\s*d\)/.test(e.textContent));const sp=document.createElement('span');sp.setAttribute('data-th-add','');sp.innerHTML=`<br>- GV: ${gv} HS: ${hs}`;(d||k.els[k.els.length-1]).appendChild(sp)};
      if(sgk)dan2(tim('kd'),`Cho HS mở SGK điện tử bài “${E(ten)}”, quan sát nội dung trang bài học.`,'Quan sát, nêu nội dung bài.');
-     mps.slice(0,3).forEach((x,i)=>dan2(tim(i===0?'kp':i===1?'lt':'vd'),`Trình chiếu mô phỏng <i>“${E(x.ten)}”</i>${nls.length?' (NLS '+nls.map(n=>n[0]).join(', ')+')':''}, cho HS dự đoán, thay đổi dữ liệu, quan sát và rút ra nhận xét.`,'Dự đoán, thao tác mô phỏng, nêu nhận xét, kết luận.'));
+     mps.forEach((x,j)=>{const k=timTN(ks,x.hd,thcs);if(!k)return;dan2(k,tnGV(x,nls),tnHS(x));x.hdTen=tenKhoi(k);ghiHD(root,j,x.hdTen)});
      if(nls.length&&!mps.length)dan2(tim('kp'),`(NLS ${nls.map(n=>n[0]).join(', ')}) Tổ chức cho HS ${nls.map(n=>n[1].toLowerCase()).join('; ')} phù hợp nội dung bài.`,'Thực hiện nhiệm vụ trên thiết bị số, chia sẻ kết quả.');
      n1.forEach(x=>sau(tim(x.hd),the5512(x,b,lop)));
      n2.forEach(x=>{if(x.id==='nls'&&(mps.length||nls.length))return;const z=chiTiet(x,b,lop);if(z)dan2(tim(x.hd),`(Lồng ghép ${E(loi(x.ten))}) ${E(z.d)} ${E(z.v)} Chốt: ${E(z.c)}${ANH(z.a)}`,E(z.h));else dan2(tim(x.hd),E(T(x.gv,b)),E(T(x.hs,b)))});pp.forEach(x=>dan2(tim(x[2]),E(x[3]),E(x[4])))}}
    /* 4) Tích hợp sâu: phụ lục phương án hoạt động */
    if(o.muc==='sau'&&n1.concat(n2).length){const pl=phuLuc(n1.concat(n2),b,thcs);if(!chen(root,/^IV\.\s/i,pl)){const w=document.createElement('div');w.innerHTML=pl;w.setAttribute('data-th-add','');root.appendChild(w)}}
+   try{const M=window._KHBD_TTM,kk=window.tlgvTTKey&&tlgvTTKey(lop,b.mon,ten);if(o.hl.includes('mp')&&M&&kk&&M[kk])M[kk].tn=mps.map(x=>Object.assign({},x))}catch(_){}   /* v15.9.304: bài giảng điện tử dùng đúng danh sách này */
    const mk=document.createElement('span');mk.setAttribute('data-th-goc','');mk.hidden=true;root.appendChild(mk)}
   catch(e){console.warn('tích hợp',e)}finally{_dang=false}}
+ /* ghi "(dùng ở hoạt động: …)" cạnh học liệu trong mục Học liệu số */
+ function ghiHD(root,j,ten){const i=root.querySelector(`[data-tn-hd="${j}"]`);if(!i)return;const t=String(ten||'').replace(/\s+/g,' ').trim().replace(/[.:]\s*$/,'');if(t)i.textContent=' (dùng ở hoạt động: '+t+')'}
  /* v15.9.175: ghi chú vị trí cần chèn ảnh trong toàn bộ giáo án (GV tự chèn) – không in, vẫn giữ khi tải Word để GV thay bằng ảnh */
  const RE_ANH=[[/quan sát\s+(?:các\s+|bức\s+)?(tranh|hình|ảnh|tranh ảnh)[^.;:<]{0,70}/i,m=>m[0]],[/(?:tranh|hình ảnh|ảnh)\s+(?:minh họa|minh hoạ|SGK|trong SGK|trang\s*\d+)[^.;:<]{0,60}/i,m=>m[0]],[/bản đồ[^.;:<]{0,60}/i,m=>m[0]],[/(?:trình chiếu|xem)\s+(?:video|clip)[^.;:<]{0,60}/i,m=>'khung hình/ảnh thay thế cho '+m[0]],[/biển báo[^.;:<]{0,50}/i,m=>m[0]],[/(?:sơ đồ|biểu đồ)\s[^.;:<]{0,50}/i,m=>m[0]],[/vật thật|mẫu vật/i,m=>'ảnh '+m[0]+' (khi không có sẵn)']];
  function ghiAnh(){const out=$('#k-out');if(!out)return;const root=out.querySelector('.sheet')||out;if(!/KẾ HOẠCH BÀI DẠY|GIÁO ÁN|KHBD|BÀI DẠY/i.test(root.textContent.slice(0,1500)))return;if(root.querySelector('[data-th-anhxong]'))return;
