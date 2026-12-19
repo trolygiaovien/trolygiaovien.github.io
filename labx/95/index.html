@@ -1,0 +1,66 @@
+<!doctype html><html lang="vi"><meta charset=utf-8><script src="../nhung2.js?v=1"></script><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1"><title>Xưởng lắp ghép 3D</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#e4eaef;color:#1d3446;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:#fff;border:1px solid #c8d4de;border-radius:9px;padding:6px 10px;font-weight:600}button:hover{border-color:#2f7d9a}button.on{background:#1f6f8b;color:#fff;border-color:#1f6f8b}
+select{width:100%;padding:7px 8px;border:1px solid #c8d4de;border-radius:9px;background:#fff}
+#app{display:grid;grid-template-columns:290px minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 10px;background:#f6f8fa;border-bottom:1px solid #d3dde5}
+header h1{font-size:16px;margin:0 8px 0 0;white-space:nowrap}header .sp{flex:1}
+.pn{background:#f7f9fb;overflow:auto;padding:10px;border-right:1px solid #d3dde5}#ben{border-right:0;border-left:1px solid #d3dde5}
+.pn h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4a6478;margin:12px 0 6px}.pn h3:first-child{margin-top:0}
+.chon{display:grid;gap:6px}.chon label{display:flex;align-items:center;gap:6px;font-size:13px}
+.tvn{font-weight:700;font-size:12.5px;color:#2f5b74;margin:10px 0 4px}.tvl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tvb{display:flex;align-items:center;gap:6px;text-align:left;padding:7px;font-weight:600;font-size:12.5px;line-height:1.25;min-height:44px}.tvb .ic{font-size:20px;flex:none}
+#canh{position:relative;overflow:hidden;background:#e9eef2}#x3-canvas{position:absolute;inset:0;touch-action:none}#x3-canvas canvas{display:block;touch-action:none;cursor:grab}
+#x3-nhan{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nh{position:absolute;transform:translate(-50%,-130%);background:#ffffffe6;border:1px solid #c2cfd9;border-radius:7px;padding:2px 7px;font-size:12px;white-space:nowrap;color:#1d3446;box-shadow:0 1px 3px #0002}
+.nh b{margin-left:5px;color:#b71c1c}.nh.on{border-color:#1f6f8b;background:#e3f4fa}.nh.phu,.nh.kt{transform:translate(-50%,-50%);background:#fffbe6;border-color:#e0c96a;font-size:11.5px}.nh.dinh{transform:translate(-50%,-50%);background:#1d3446;color:#fff;border:0;font-weight:700;padding:1px 6px}
+.nh.cuc{transform:translate(-50%,-100%);background:#263238;color:#fff;border:0;font-size:11px;padding:1px 5px}
+#x3-canhbao{position:absolute;left:10px;right:10px;top:10px;display:grid;gap:6px;pointer-events:none;z-index:3}.cb{background:#fff8e1;border:1px solid #f0c36d;border-left:5px solid #f0a020;border-radius:8px;padding:7px 10px;font-size:13px;box-shadow:0 2px 6px #0001}.cb.do{background:#fdecea;border-color:#ef9a9a;border-left-color:#d32f2f}
+#goc{position:absolute;right:10px;bottom:10px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;z-index:2}#goc button{background:#ffffffe6;padding:5px 8px;font-size:12.5px}
+#goiy{position:absolute;left:10px;bottom:10px;font-size:12px;color:#4a6478;background:#ffffffcc;border-radius:8px;padding:4px 8px;pointer-events:none;max-width:60%}
+.mh{font-weight:800;color:#1f6f8b;margin:14px 0 6px}.gt{color:#4a6478;font-size:12.5px;margin:6px 0}
+.mb{display:block;width:100%;text-align:left;margin:4px 0;font-weight:600}.mb.on{background:#e3f4fa;border-color:#1f6f8b;color:#14506a}
+.nv{background:#fff;border:1px solid #d3dde5;border-radius:10px;padding:10px;margin-top:8px}.nv p{margin:5px 0}.nv ol{margin:6px 0;padding-left:20px}.nv li{margin:3px 0}.nv li.xong{color:#2e7d32;font-weight:600}
+.kq{margin-top:8px;padding:7px 9px;border-radius:8px;background:#f1f4f7;font-weight:700}.kq.dung{background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7}
+.kt{margin-top:8px;padding:8px 10px;background:#eef6ff;border-radius:8px;font-size:13px}.nvb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#x3-tt label{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:13px;flex-wrap:wrap}#x3-tt label input[type=number]{width:80px;padding:5px;border:1px solid #c8d4de;border-radius:7px}#x3-tt label select{flex:1;min-width:120px}
+#x3-tt label input[type=text]{flex:1;padding:5px;border:1px solid #c8d4de;border-radius:7px;min-width:100px}#x3-tt label i{color:#6a8293;font-style:normal;font-size:12px}
+.tth{font-weight:800;font-size:15px;margin:2px 0 8px}.ttb{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.ttb button{padding:5px 8px;font-size:12.5px}.ttb button.do,button.do{color:#b71c1c}.ttb button.hd,.hd{background:#fff7e0;border-color:#e6c36a}
+.so{display:grid;gap:3px;margin:8px 0;background:#fff;border:1px solid #d3dde5;border-radius:9px;padding:7px 9px}.so div{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;border-bottom:1px dashed #e1e8ee;padding:2px 0}.so div:last-child{border:0}.so span{color:#4a6478;flex:1;min-width:110px}.so b{color:#14506a}.so i{width:100%;color:#7a8f9e;font-size:12px}
+#x3-hop{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:20}#x3-hop[hidden]{display:none}#x3-hop .hn{background:#fff;border-radius:14px;padding:16px;width:min(440px,94vw);max-height:80vh;overflow:auto}
+.dsb{display:flex;gap:6px;align-items:center;margin:5px 0}.dsb button:first-child{flex:1;text-align:left}
+#x3-tb{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#1d3446;color:#fff;padding:8px 14px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}#x3-tb.hien{opacity:1;transform:translate(-50%,0)}
+#x3-phao{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}#x3-phao[hidden]{display:none}#x3-phao i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:roi 1.6s ease-in forwards}@keyframes roi{to{transform:translateY(105vh) rotate(540deg)}}
+#tabs{display:none}.cre{font-size:11px;color:#7a8f9e;margin-top:16px}
+@media (max-width:760px){
+ #app{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr)}header{gap:4px;padding:6px}header h1{font-size:14px;width:100%}header button{padding:5px 7px;font-size:12.5px}
+ #tabs{display:flex;gap:4px;padding:5px 6px;background:#f6f8fa;border-bottom:1px solid #d3dde5}#tabs button{flex:1}
+ .pn,#canh{grid-row:3;grid-column:1}.pn{border:0}
+ body[data-tab=canh] .pn,body[data-tab=tv] #canh,body[data-tab=tv] #ben,body[data-tab=tt] #canh,body[data-tab=tt] #trai{display:none}
+ body:not([data-tab]) .pn{display:none}.tvl{grid-template-columns:1fr 1fr}#goiy{display:none}
+}
+</style>
+<body data-tab=canh>
+<div id=app>
+<header><h1>🧊 Xưởng lắp ghép 3D</h1>
+<button id=x3-undo title="Hoàn tác (Ctrl+Z)">↶</button><button id=x3-redo title="Làm lại (Ctrl+Y)">↷</button>
+<button id=x3-nhieu title="Bấm lần lượt nhiều vật để chọn cùng lúc">☑ Chọn nhiều</button><button id=x3-noi title="Hiện các điểm nối / cọc nối">⊙ Điểm nối</button><button id=x3-nhanbtn class=on title="Hiện nhãn">🏷 Nhãn</button>
+<span class=sp></span><button id=x3-luu>💾 Lưu</button><button id=x3-mo>📂 Mở</button><button id=x3-xoahet class=do>🗑 Xoá hết</button><button id=x3-full title="Toàn màn hình">⛶</button></header>
+<div id=tabs><button data-tab=tv>📚 Thư viện</button><button data-tab=canh class=on>🧩 Bàn lắp</button><button data-tab=tt>⚙️ Thuộc tính</button></div>
+<aside class=pn id=trai>
+<h3>Chọn bài học</h3>
+<div class=chon><select id=x3-mon aria-label="Môn"></select><select id=x3-lop aria-label="Lớp"></select><select id=x3-bai aria-label="Bài"></select></div>
+<div id=x3-muc></div>
+<h3>Thư viện linh kiện</h3>
+<label class=gt style="display:flex;gap:6px;align-items:center"><input type=checkbox id=x3-tatca> Hiện tất cả linh kiện của bộ</label>
+<div id=x3-tv></div>
+<p class=cre>Đồ hoạ 3D: three.js (giấy phép MIT). Mô hình do Trợ lý Giáo viên dựng, kiến thức theo SGK Kết nối tri thức với cuộc sống. Thiết kế chỉ lưu trên máy này.</p>
+</aside>
+<main id=canh><div id=x3-canvas></div><div id=x3-nhan></div><div id=x3-canhbao hidden></div>
+<div id=goiy>Kéo nền: xoay · chuột phải hoặc Shift+kéo: dời · cuộn/chụm: phóng to · kéo cọc → cọc: nối dây</div>
+<div id=goc><button data-g=truoc>Trước</button><button data-g=tren>Trên</button><button data-g=ben>Bên</button><button data-g=cheo>Chéo</button></div></main>
+<aside class=pn id=ben><h3>Thuộc tính</h3><div id=x3-tt></div></aside>
+</div>
+<div id=x3-hop hidden><div class=hn></div></div><div id=x3-tb></div><div id=x3-phao hidden></div>
+<script src="../../bh/three.min.js"></script><script src="../../labnap.js?v=264" data-v="264" data-ds="@labx/95/lab"></script></html>
