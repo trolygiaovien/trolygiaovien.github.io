@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Giám sát hệ thống – Trợ lý Giáo viên</title>
+<script src="config.js"></script>
+<style>
+:root{--bg:#f4f7f6;--the:#fff;--chu:#17312f;--mo:#5d7472;--vien:#dde7e5;--xanh:#1d7a63;--do:#c23b2c;--cam:#c27a12;--vang:#b7950b;--nen2:#eef4f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1716;--the:#172221;--chu:#e4efed;--mo:#93aaa7;--vien:#263634;--nen2:#1c2a28}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--chu);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px}h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:22px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.mo{color:var(--mo);font-size:13px}
+.nut{border:1px solid var(--vien);background:var(--the);color:var(--chu);border-radius:9px;padding:6px 11px;cursor:pointer;font:inherit;font-size:14px}.nut.on{background:var(--xanh);color:#fff;border-color:var(--xanh)}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:12px 14px}.so{font-size:26px;font-weight:700}.nhan{color:var(--mo);font-size:13px}
+.kt{display:flex;gap:8px;flex-wrap:wrap}.kt span{padding:4px 10px;border-radius:99px;font-size:13px;background:var(--nen2)}.ok{color:var(--xanh)}.hong{color:var(--do)}
+svg{width:100%;height:190px;display:block}.loi{border-left:4px solid var(--cam);margin:10px 0}.loi.d{border-left-color:var(--do)}.loi.v{border-left-color:var(--vang)}
+.loi h3{margin:0 0 4px;font-size:15px}.loi ol{margin:6px 0 6px 20px;padding:0}.loi a{color:var(--xanh);word-break:break-all}.chi{white-space:pre-wrap;font-size:13px;background:var(--nen2);border-radius:8px;padding:6px 8px;margin:6px 0}
+.chu{display:flex;gap:14px;font-size:12px;color:var(--mo);flex-wrap:wrap}.chu i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+</style></head><body><main>
+<div class="top"><div><h1>Giám sát hệ thống</h1><div class="mo" id="capnhat">Đang tải…</div></div>
+<div><button class="nut" data-g="6">6 giờ</button> <button class="nut on" data-g="24">24 giờ</button> <button class="nut" data-g="168">7 ngày</button> <button class="nut" id="lai">↻</button> <button class="nut" id="thu">Gửi tin thử Telegram</button></div></div>
+<div id="nd"></div></main>
+<script>
+(function(){
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let gio=24;
+function tok(){try{const a=JSON.parse(localStorage.getItem('tlgv_auth')||'null');return a&&a.nd&&(a.nd.vaiTro==='admin'||a.nd.laAdmin)?a.nd.khoToken:(a&&a.nd&&a.nd.khoToken)||''}catch(e){return ''}}
+const gioVN=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+function bieuDo(ds,buoc,cot,mau,nhan){if(!ds.length)return '<div class="mo">Chưa có số liệu.</div>';const W=1000,Hh=170,mx=Math.max(1,...ds.map(d=>Math.max(...cot.map(c=>+d[c]||0)))),bw=W/ds.length;
+ let s='<svg viewBox="0 0 '+W+' '+(Hh+20)+'" preserveAspectRatio="none" role="img" aria-label="'+esc(nhan)+'">';
+ ds.forEach((d,i)=>{let y=Hh;cot.forEach((c,k)=>{const h=(+d[c]||0)/mx*(Hh-10);y-=h;s+='<rect x="'+(i*bw+1)+'" y="'+y+'" width="'+Math.max(1,bw-2)+'" height="'+h+'" fill="'+mau[k]+'"><title>'+gioVN(d.p*60e3)+' · '+c+': '+(+d[c]||0)+'</title></rect>'})});
+ return s+'<text x="2" y="12" font-size="12" fill="currentColor" opacity=".6">'+mx+'</text></svg>'}
+async function tai(){const t=tok();if(!t){$('#nd').innerHTML='<div class="the">🔒 Hãy đăng nhập tài khoản <b>quản trị</b> tại <a href="/">trolygiaovienonline.vn</a> trên trình duyệt này rồi mở lại trang.</div>';$('#capnhat').textContent='';return}
+ const u=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');let j;
+ try{j=await (await fetch(u+'/gs/tt?gio='+gio,{headers:{'x-tlgv-token':t}})).json()}catch(e){$('#nd').innerHTML='<div class="the hong">Không tải được số liệu: '+esc(e.message)+'</div>';return}
+ if(!j.ok){$('#nd').innerHTML='<div class="the">🔒 '+esc(j.nd||'Chỉ quản trị xem được trang này.')+'</div>';return}
+ const ds=j.ds||[],sum=k=>ds.reduce((a,d)=>a+(+d[k]||0),0),n=sum('n'),gn=sum('gn'),k=j.kiem||{};
+ const kt=(ten,x,f)=>'<span class="'+(x&&x.ok?'ok':'hong')+'">'+(x&&x.ok?'✓':'✗')+' '+ten+(x?(x.ok?(f?' · '+f(x):''):' · '+esc(x.loi||'')):' · chưa đo')+'</span>';
+ let h='<div class="luoi" style="margin-top:14px">'+
+  '<div class="the"><div class="so">'+j.online+'</div><div class="nhan">Tài khoản hoạt động (5 phút)</div></div>'+
+  '<div class="the"><div class="so">'+j.tk24+'</div><div class="nhan">Tài khoản hoạt động (24 giờ)</div></div>'+
+  '<div class="the"><div class="so">'+n.toLocaleString('vi-VN')+'</div><div class="nhan">Lượt gọi máy chủ ('+(gio<48?gio+' giờ':gio/24+' ngày')+')</div></div>'+
+  '<div class="the"><div class="so '+(sum('loi')?'hong':'')+'">'+sum('loi')+'</div><div class="nhan">Lượt lỗi · JS: '+sum('js')+'</div></div>'+
+  '<div class="the"><div class="so">'+(n?Math.round(sum('ms')/n):0)+' ms</div><div class="nhan">Phản hồi trung bình</div></div>'+
+  '<div class="the"><div class="so">'+(gn?Math.round(sum('gms')/gn):0)+' ms</div><div class="nhan">Apps Script trung bình</div></div></div>';
+ h+='<h2>Kiểm tra định kỳ (5 phút)</h2><div class="the"><div class="kt">'+kt('Trang web',k.web,x=>Math.round(x.ms)+' ms')+kt('Apps Script',k.gas,x=>Math.round(x.ms)+' ms')+kt('Kho KV',k.kv)+kt('Bản sao dữ liệu',k.sao,x=>'cách '+Math.round((Date.now()-x.r)/60e3)+' phút')+kt('Phiên bản',k.ver,x=>(x.r||{}).web+(x.r&&x.r.web!==x.r.gh?' ≠ GitHub '+x.r.gh:' = GitHub'))+'</div><div class="mo" style="margin-top:6px">Lần đo gần nhất: '+(k.luc?gioVN(k.luc):'chưa có')+'</div></div>';
+ if((j.dang||[]).length)h+='<h2>Đang cảnh báo</h2><div class="the">'+j.dang.map(d=>'<div>⚠️ '+esc(d.ten)+' <span class="mo">· báo lúc '+gioVN(d.luc)+'</span></div>').join('')+'</div>';
+ h+='<h2>Lượt gọi máy chủ</h2><div class="the">'+bieuDo(ds,j.buoc,['n'],['#1d7a63'],'Lượt gọi')+'<div class="chu"><span><i style="background:#1d7a63"></i>Lượt gọi / '+j.buoc+' phút</span></div></div>';
+ h+='<h2>Lỗi</h2><div class="the">'+bieuDo(ds,j.buoc,['ban','hong','mang','js'],['#c23b2c','#e07b39','#b7950b','#6c5ce7'],'Lỗi')+'<div class="chu"><span><i style="background:#c23b2c"></i>Apps Script bận</span><span><i style="background:#e07b39"></i>Apps Script lỗi</span><span><i style="background:#b7950b"></i>Mất kết nối</span><span><i style="background:#6c5ce7"></i>Lỗi JavaScript</span></div></div>';
+ h+='<h2>Người dùng cùng lúc (cao nhất mỗi khoảng)</h2><div class="the">'+bieuDo(ds,j.buoc,['online'],['#2e86de'],'Người dùng')+'</div>';
+ h+='<h2>Danh sách sự cố & cách khắc phục</h2>'+((j.ev||[]).length?j.ev.map(e=>'<div class="the loi '+(e.muc==='🔴'?'d':e.muc==='🟡'?'v':'')+'"><h3>'+e.muc+' '+esc(e.ten)+' <span class="mo">('+esc(e.ma)+') · '+e.dem+' lần · gần nhất '+gioVN(e.cuoi)+'</span></h3><div class="chi">'+esc(e.nd)+(e.mau?'\n'+esc(e.mau):'')+'</div><b>Cách khắc phục</b><ol>'+e.cach.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ol>'+e.link.map(l=>'<div>🔗 <a href="'+esc(l)+'" target="_blank" rel="noopener">'+esc(l)+'</a></div>').join('')+'</div>').join(''):'<div class="the ok">✓ Không có sự cố trong khoảng thời gian này.</div>');
+ $('#nd').innerHTML=h;$('#capnhat').textContent='Cập nhật '+new Date().toLocaleTimeString('vi-VN')+' · tự làm mới mỗi phút';}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gio=+b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));tai()});
+$('#lai').onclick=tai;$('#thu').onclick=async()=>{try{const u=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');const j=await (await fetch(u+'/gs/thu',{method:'POST',headers:{'x-tlgv-token':tok()}})).json();alert(j.nd||'?')}catch(e){alert(e.message)}};tai();setInterval(tai,60000);
+})();
+</script></body></html>
