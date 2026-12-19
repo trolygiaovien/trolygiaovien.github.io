@@ -23,16 +23,21 @@ svg{width:100%;height:190px;display:block}.loi{border-left:4px solid var(--cam);
 (function(){
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let gio=24;
-function tok(){try{const a=JSON.parse(localStorage.getItem('tlgv_auth')||'null');return a&&a.nd&&(a.nd.vaiTro==='admin'||a.nd.laAdmin)?a.nd.khoToken:(a&&a.nd&&a.nd.khoToken)||''}catch(e){return ''}}
+let TK='';
+async function tok(){if(TK)return TK;let a=null;try{a=JSON.parse(localStorage.getItem('tlgv_auth')||'null')}catch(e){}
+ if(!a||!a.token)return '';
+ try{const u=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');const j=await (await fetch(u+'/api',{method:'POST',body:JSON.stringify({a:'toi',token:a.token,_kt:(a.nd&&a.nd.khoToken)||''})})).json();
+  if(j&&j.ok&&j.nd&&j.nd.khoToken){TK=j.nd.khoToken;window._VT=j.nd.vaiTro||'';return TK}}catch(e){}
+ return (a.nd&&a.nd.khoToken)||''}
 const gioVN=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
 function bieuDo(ds,buoc,cot,mau,nhan){if(!ds.length)return '<div class="mo">Chưa có số liệu.</div>';const W=1000,Hh=170,mx=Math.max(1,...ds.map(d=>Math.max(...cot.map(c=>+d[c]||0)))),bw=W/ds.length;
  let s='<svg viewBox="0 0 '+W+' '+(Hh+20)+'" preserveAspectRatio="none" role="img" aria-label="'+esc(nhan)+'">';
  ds.forEach((d,i)=>{let y=Hh;cot.forEach((c,k)=>{const h=(+d[c]||0)/mx*(Hh-10);y-=h;s+='<rect x="'+(i*bw+1)+'" y="'+y+'" width="'+Math.max(1,bw-2)+'" height="'+h+'" fill="'+mau[k]+'"><title>'+gioVN(d.p*60e3)+' · '+c+': '+(+d[c]||0)+'</title></rect>'})});
  return s+'<text x="2" y="12" font-size="12" fill="currentColor" opacity=".6">'+mx+'</text></svg>'}
-async function tai(){const t=tok();if(!t){$('#nd').innerHTML='<div class="the">🔒 Hãy đăng nhập tài khoản <b>quản trị</b> tại <a href="/">trolygiaovienonline.vn</a> trên trình duyệt này rồi mở lại trang.</div>';$('#capnhat').textContent='';return}
+async function tai(){const t=await tok();if(!t){$('#nd').innerHTML='<div class="the">🔒 Hãy đăng nhập tài khoản <b>quản trị</b> tại <a href="/">trolygiaovienonline.vn</a> trên trình duyệt này rồi mở lại trang.</div>';$('#capnhat').textContent='';return}
  const u=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');let j;
  try{j=await (await fetch(u+'/gs/tt?gio='+gio,{headers:{'x-tlgv-token':t}})).json()}catch(e){$('#nd').innerHTML='<div class="the hong">Không tải được số liệu: '+esc(e.message)+'</div>';return}
- if(!j.ok){$('#nd').innerHTML='<div class="the">🔒 '+esc(j.nd||'Chỉ quản trị xem được trang này.')+'</div>';return}
+ if(!j.ok){$('#nd').innerHTML='<div class="the">🔒 Trang này chỉ dành cho tài khoản quản trị. '+(window._VT&&window._VT!=='admin'?'Trình duyệt này đang đăng nhập tài khoản <b>'+esc(window._VT)+'</b> — hãy đăng xuất và đăng nhập tài khoản quản trị tại <a href="/">trolygiaovienonline.vn</a>.':'Hãy mở <a href="/">trolygiaovienonline.vn</a>, đăng nhập lại tài khoản quản trị rồi quay lại trang này.')+'</div>';$('#capnhat').textContent='';return}
  const ds=j.ds||[],sum=k=>ds.reduce((a,d)=>a+(+d[k]||0),0),n=sum('n'),gn=sum('gn'),k=j.kiem||{};
  const kt=(ten,x,f)=>'<span class="'+(x&&x.ok?'ok':'hong')+'">'+(x&&x.ok?'✓':'✗')+' '+ten+(x?(x.ok?(f?' · '+f(x):''):' · '+esc(x.loi||'')):' · chưa đo')+'</span>';
  let h='<div class="luoi" style="margin-top:14px">'+
@@ -50,6 +55,6 @@ async function tai(){const t=tok();if(!t){$('#nd').innerHTML='<div class="the">�
  h+='<h2>Danh sách sự cố & cách khắc phục</h2>'+((j.ev||[]).length?j.ev.map(e=>'<div class="the loi '+(e.muc==='🔴'?'d':e.muc==='🟡'?'v':'')+'"><h3>'+e.muc+' '+esc(e.ten)+' <span class="mo">('+esc(e.ma)+') · '+e.dem+' lần · gần nhất '+gioVN(e.cuoi)+'</span></h3><div class="chi">'+esc(e.nd)+(e.mau?'\n'+esc(e.mau):'')+'</div><b>Cách khắc phục</b><ol>'+e.cach.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ol>'+e.link.map(l=>'<div>🔗 <a href="'+esc(l)+'" target="_blank" rel="noopener">'+esc(l)+'</a></div>').join('')+'</div>').join(''):'<div class="the ok">✓ Không có sự cố trong khoảng thời gian này.</div>');
  $('#nd').innerHTML=h;$('#capnhat').textContent='Cập nhật '+new Date().toLocaleTimeString('vi-VN')+' · tự làm mới mỗi phút';}
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gio=+b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));tai()});
-$('#lai').onclick=tai;$('#thu').onclick=async()=>{try{const u=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');const j=await (await fetch(u+'/gs/thu',{method:'POST',headers:{'x-tlgv-token':tok()}})).json();alert(j.nd||'?')}catch(e){alert(e.message)}};tai();setInterval(tai,60000);
+$('#lai').onclick=tai;$('#thu').onclick=async()=>{try{const u=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');const j=await (await fetch(u+'/gs/thu',{method:'POST',headers:{'x-tlgv-token':await tok()}})).json();alert(j.nd||'?')}catch(e){alert(e.message)}};tai();setInterval(tai,60000);
 })();
 </script></body></html>
