@@ -9468,8 +9468,8 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
  gk1_tv4:{lop:'4',mon:'Tiếng Việt',ki:'Giữa học kì I',time:60,tn:6,tl:3,tv:true,ghi:'Kiểm tra Đọc 10 đ (đọc thành tiếng 3–4 đ; đọc hiểu + luyện từ và câu 6–7 đ) và kiểm tra Viết 10 đ (bài tập làm văn).'},
  hk1_toan2:{lop:'2',mon:'Toán',ki:'Cuối học kì I',time:35,tn:3,tl:7,ds:0,ghi:'10 câu: 3 trắc nghiệm + 7 tự luận, mỗi câu 1 điểm; mức 5/3/2 câu.'}};
  const dat=(id,v,ev)=>{const e=document.getElementById(id);if(!e||v==null)return;if(e.type==='checkbox')e.checked=!!v;else e.value=String(v);e.dispatchEvent(new Event(ev||'change',{bubbles:true}))};
- S.addEventListener('change',()=>{const m=M[S.value];if(!m)return;dat('d-lop',m.lop);setTimeout(()=>{dat('d-mon',m.mon);setTimeout(()=>{dat('d-ki',m.ki);dat('d-time',m.time,'input');const ct=document.getElementById('d-ct');if(ct&&+m.lop>5)dat('d-ct','7991');else if(ct)dat('d-ct','cu');
-  dat('d-tn',m.tn,'input');dat('d-tl',m.tl,'input');if(m.ds!=null)dat('d-ds',m.ds,'input');if(m.tv!=null)dat('d-tvct',m.tv);
+ S.addEventListener('change',()=>{const m=M[S.value];if(!m)return;dat('d-lop',m.lop);setTimeout(()=>{dat('d-mon',m.mon);setTimeout(()=>{dat('d-time',m.time,'input');const ct=document.getElementById('d-ct');if(ct&&+m.lop>5)dat('d-ct','7991');else if(ct)dat('d-ct','cu');
+  dat('d-tn',m.tn,'input');dat('d-tl',m.tl,'input');if(m.ds!=null)dat('d-ds',m.ds,'input');if(m.tv!=null)dat('d-tvct',m.tv);setTimeout(()=>{const k=document.getElementById('d-ki');if(k&&k.value!==m.ki){k.value=m.ki;k.dispatchEvent(new Event('change',{bubbles:true}))}const t=document.getElementById('d-time');if(t&&+t.value!==m.time){t.value=m.time;t.dispatchEvent(new Event('input',{bubbles:true}))}},150);
   let n=document.getElementById('d-mtghi');if(!n){n=document.createElement('p');n.id='d-mtghi';n.className='note';n.style.cssText='color:#1d5556;margin:4px 0';S.closest('.row').after(n)}n.textContent='📋 '+m.ghi+' (Mẫu tham khảo – nhà trường có thể điều chỉnh theo kế hoạch kiểm tra của trường.)'},60)},60)});
 })();</script>
 </body>
