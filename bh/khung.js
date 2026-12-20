@@ -81,8 +81,8 @@ table.bh-bang{width:100%;border-collapse:collapse;font-size:14px;background:#fff
 #bh-tn .b i{font-style:normal;background:#e3efed;border-radius:6px;padding:0 6px}#bh-tn .b.on{background:#d9f26b}#bh-tn .b.ok i{background:#5aa83f;color:#fff}
 #bh-dem{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;background:rgba(5,24,36,.8);color:#fff;border-radius:10px;padding:5px 12px;font:600 13px inherit;font-family:inherit;min-width:150px;text-align:center}
 #bh-dem .v{height:5px;background:#33515a;border-radius:9px;margin-top:4px}#bh-dem .v b{display:block;height:5px;border-radius:9px;background:#d9f26b}
-#bh-dd{position:absolute;inset:0;z-index:8;background:rgba(10,30,35,.55);display:flex;align-items:center;justify-content:center;padding:12px}
-#bh-dd>div{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:92%;overflow:auto;padding:14px 16px;text-align:center}
+#bh-dd{position:absolute;left:0;right:0;bottom:0;z-index:8;background:none;display:flex;justify-content:center;padding:8px;pointer-events:none}
+#bh-dd>div{pointer-events:auto;background:rgba(255,255,255,.97);border-radius:14px;box-shadow:0 -4px 18px rgba(0,0,0,.25);max-width:760px;width:100%;overflow:auto;padding:8px 12px;text-align:center;position:relative}#bh-dd.thu>div>*:not(.bh-dd-tg):not(.bh-tag){display:none}#bh-dd>div h3{font-size:17px;margin:6px 0 2px}#bh-dd>div .o>div{min-height:50px}#bh-dd>div .o{margin:6px 0}#bh-dd .bh-dd-tg{position:absolute;top:6px;right:8px;border:1px solid #9fbfba;background:#fff;border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;color:#1d5556}
 #bh-dd .o{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}#bh-dd .o>div{border:2px dashed #9fbfba;border-radius:12px;min-height:70px;padding:6px;cursor:pointer}
 #bh-dd .o h4{margin:0 0 4px;font-size:14px}.bh-ss td,.bh-ss th{padding:4px 6px;border-top:1px solid #dfe6e4;font-size:13.5px;text-align:left}
 @media (max-width:760px){#bh-dd .o{grid-template-columns:repeat(3,1fr);gap:5px}#bh-dd .o>div{min-height:48px;padding:3px}#bh-dd .o h4{font-size:12px}#bh-dd>div{padding:10px}#bh-dd h3{font-size:15px}#bh-tn{left:8px;top:80px;max-width:60%}#bh-tn .b{font-size:11px;padding:3px 7px}}
@@ -212,7 +212,7 @@ function chay(B){
  const bar=$('#bh-b');S.forEach((s,i)=>{const b=E('button','bh-s','<i>'+(i+1)+'</i>'+esc(s.ten));b.onclick=()=>{ctx.dungTuGiang&&ctx.dungTuGiang();moBuoc(i)};bar.appendChild(b);s._b=b});
  const pb=$('#bh-pb');
  ctx.xong=id=>{if(!nv[id]||nv[id].ok)return;nv[id].ok=true;const el=nv[id].el;if(el){el.classList.add('ok');el.querySelector('.o').textContent='✓'}ctx.dung();ctx.nhanXong(id);ve();
-  if(Object.values(nv).every(x=>x.ok)){xongBuoc.add(bi);S[bi]._b.classList.add('xong');const s=S[bi];if(s.xong){const tb=E('div','bh-tb ok',s.xong);pb.appendChild(tb);tb.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  if(Object.values(nv).every(x=>x.ok)){xongBuoc.add(bi);try{ctx.moGhiNho()}catch(_){}S[bi]._b.classList.add('xong');const s=S[bi];if(s.xong){const tb=E('div','bh-tb ok',s.xong);pb.appendChild(tb);tb.scrollIntoView({behavior:'smooth',block:'nearest'})}
    ctx.bao(bi<S.length-1?'🎉 Hoàn thành! Bấm ▶ để sang bước tiếp theo.':'🎉 Em đã hoàn thành bài học!')}};
  ctx.daXong=id=>!!(nv[id]&&nv[id].ok);
  ctx.hop=(html,cls)=>{const d=E('div','bh-hop'+(cls?' '+cls:''),html||'');pb.appendChild(d);return d};
@@ -238,7 +238,10 @@ function chay(B){
   const kho=E('div');tr.forEach(x=>{const b=E('button','bh-chip',esc(x.t));b.onclick=()=>{if(b.disabled)return;if(q.dung[k]===x.t||(q.tuongDuong&&q.tuongDuong(k,x.t))){b.classList.add('ok');b.disabled=true;kq.appendChild(b);k++;ctx.tieng(520+k*60,.1);q.moi&&q.moi(k);if(k===q.dung.length){q.nv&&ctx.xong(q.nv)}}else{b.classList.add('sai');ctx.saiT();setTimeout(()=>b.classList.remove('sai'),400)}};kho.appendChild(b)});
   w.innerHTML='<div class="bh-sec">'+(q.hd||'Bấm lần lượt theo đúng thứ tự.')+'</div>';w.appendChild(kq);w.appendChild(kho);el.appendChild(w);return w};
  /* ô "Ghi nhớ" của bước */
- ctx.ghiNho=html=>{const d=E('div','bh-hop bh-gn','<span class="bh-tag" style="background:#fff1d6;color:#8a5a00">📌 Ghi nhớ</span><div>'+html+'</div>');pb.appendChild(d);return d};
+ ctx.ghiNho=html=>{const d=E('div','bh-hop bh-gn','<span class="bh-tag" style="background:#fff1d6;color:#8a5a00">📌 Ghi nhớ</span><div class="bh-gn-nd">'+html+'</div><button type="button" class="bh-gn-mo" style="display:none;margin-top:6px;border:1px solid #d9b36a;background:#fffaf0;border-radius:999px;padding:3px 12px;font-size:12px;cursor:pointer">👁 Giáo viên xem trước</button>');pb.appendChild(d);
+  /* v15.9.308: ghi nhớ (đáp án) chỉ hiện sau khi học sinh làm xong nhiệm vụ của bước – không lộ đáp án lúc dự đoán */
+  setTimeout(()=>{const ks=Object.values(nv);if(ks.length&&!ks.every(x=>x.ok)){d.classList.add('cho');const nd=d.querySelector('.bh-gn-nd'),mo=d.querySelector('.bh-gn-mo');nd.dataset.h=nd.innerHTML;nd.innerHTML='<i style="color:#8a5a00">Ghi nhớ sẽ hiện khi em hoàn thành các nhiệm vụ ở trên.</i>';mo.style.display='';mo.onclick=()=>ctx.moGhiNho()}},0);return d};
+ ctx.moGhiNho=()=>pb.querySelectorAll('.bh-gn.cho').forEach(d=>{const nd=d.querySelector('.bh-gn-nd'),mo=d.querySelector('.bh-gn-mo');if(nd.dataset.h!=null)nd.innerHTML=nd.dataset.h;d.classList.remove('cho');if(mo)mo.style.display='none'});
  /* chọn tốc độ (nhịp tim, dòng chảy…) */
  ctx.tocDo=(el,q)=>{const w=E('div',null,'<div class="bh-sec" style="margin-bottom:4px">'+(q.ten||'Tốc độ')+'</div>');q.ds.forEach(([t,v])=>{const b=E('button','bh-chip'+(v===q.dau?' chon':''),esc(t));b.onclick=()=>{w.querySelectorAll('.bh-chip').forEach(x=>x.classList.toggle('chon',x===b));q.doi(v)};w.appendChild(b)});el.appendChild(w);return w};
  /* luyện tập nhiều câu, từng câu một, có mức độ (Biết – Hiểu – Vận dụng theo TT 27/2020) */
@@ -284,8 +287,8 @@ function chay(B){
  /* ===== THÍ NGHIỆM (tham khảo cách tổ chức thí nghiệm tương tác): dự đoán → tiến hành theo bước con → so sánh → kết luận ===== */
  /* dự đoán trước khi làm: xếp thẻ vào nhóm, không chấm đúng/sai; trả về Promise<{thẻ:nhóm}> */
  ctx.duDoan=q=>new Promise(ok=>{const kh=$('#bh-3d');const o=E('div');o.id='bh-dd';const tl={};let chonT=null;
-  o.innerHTML='<div><span class="bh-tag" style="background:#fff1d6;color:#8a5a00">🤔 Dự đoán trước khi làm</span><h3 style="margin:8px 0 2px">'+q.hoi+'</h3><div class="bh-sec">Bấm một thẻ rồi bấm vào nhóm em chọn. Chưa cần đúng – làm thí nghiệm rồi kiểm tra nhé!</div><div class="kho" style="margin:6px 0"></div><div class="o"></div><button class="bh-ch" style="text-align:center;background:#1d5556;color:#fff" disabled>Xác nhận dự đoán</button></div>';
-  kh.appendChild(o);const kho=o.querySelector('.kho'),ob=o.querySelector('.o'),xn=o.querySelector('button');
+  o.innerHTML='<div><button type="button" class="bh-dd-tg" title="Thu gọn để xem hình và đề bài">👁 Xem hình</button><span class="bh-tag" style="background:#fff1d6;color:#8a5a00">🤔 Dự đoán trước khi làm</span><h3 style="margin:8px 0 2px">'+q.hoi+'</h3><div class="bh-sec">Bấm một thẻ rồi bấm vào nhóm em chọn. Chưa cần đúng – làm thí nghiệm rồi kiểm tra nhé!</div><div class="kho" style="margin:6px 0"></div><div class="o"></div><button class="bh-ch" style="text-align:center;background:#1d5556;color:#fff" disabled>Xác nhận dự đoán</button></div>';
+  kh.appendChild(o);{const inn=o.firstElementChild,cao=()=>{inn.style.maxHeight=Math.max(150,Math.round(kh.clientHeight*0.48))+'px'};cao();addEventListener('resize',cao)}{const tg=o.querySelector('.bh-dd-tg');tg.onclick=e=>{e.stopPropagation();const t=o.classList.toggle('thu');tg.textContent=t?'🤔 Mở bảng dự đoán':'👁 Xem hình'}}const kho=o.querySelector('.kho'),ob=o.querySelector('.o'),xn=o.querySelector('button');
   const ns=q.nhom.map((t,k)=>{const d=E('div',null,'<h4>'+esc(t)+'</h4>');d.onclick=()=>{if(!chonT)return;tl[chonT.t]=k;d.appendChild(chonT.b);chonT.b.classList.remove('chon');chonT=null;xn.disabled=Object.keys(tl).length<q.the.length};ob.appendChild(d);return d});
   q.the.forEach(t=>{const b=E('button','bh-chip',esc(t));b.onclick=e=>{e.stopPropagation();kho.querySelectorAll('.chon').forEach(z=>z.classList.remove('chon'));o.querySelectorAll('.bh-chip.chon').forEach(z=>z.classList.remove('chon'));chonT={t,b};b.classList.add('chon')};kho.appendChild(b)});
   xn.onclick=()=>{o.remove();ctx._duDoan=tl;ok(tl)}});
