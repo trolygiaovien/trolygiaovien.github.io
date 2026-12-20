@@ -5008,7 +5008,9 @@ $('#d-go').onclick=async()=>{
  [1,2,3].forEach(m=>{for(let i=0;i<tnN[m-1];i++){const it=take(mc,m,ord[m],1)||take(mc,m,ord[m]);if(it)tn.push(it)}});
  if(dhTN.length)tn.unshift(...dhTN);
  /* v15.9.310: Toán, Tiếng Việt… lớp 1–2: câu trắc nghiệm 3 phương án A, B, C (theo dạng đề phổ biến của lớp 1–2) */
- {const _pa=+(($('#d-pa')||{}).value||0)||(+lop<=2?3:4);if(_pa===3)tn.forEach((it,i)=>{if(it&&Array.isArray(it.mc)&&it.mc.length>3&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)&&it.right!=null){const sai=it.mc.filter(o=>String(o)!==String(it.right));tn[i]={...it,mc:shuffle([it.right,...sai.slice(0,2)])}}})}
+ {const _pa=+(($('#d-pa')||{}).value||0)||(+lop<=2?3:4);if(_pa===3)tn.forEach((it,i)=>{if(it&&Array.isArray(it.mc)&&it.mc.length>3&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)&&it.right!=null){const sai=it.mc.filter(o=>String(o)!==String(it.right));tn[i]={...it,mc:shuffle([it.right,...sai.slice(0,2)])}}});
+  /* chọn 4 phương án mà câu trong kho chỉ có 3 → bổ sung 1 phương án nhiễu tự động (câu có đáp số) */
+  if(_pa===4)tn.forEach((it,i)=>{if(it&&Array.isArray(it.mc)&&it.mc.length===3&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)){let n=null;try{n=typeof nhieuTD==='function'?nhieuTD(it):null}catch(e){}const them=n&&n.list?n.list.find(o=>!it.mc.some(m=>String(m)===String(o))):null;if(them!=null)tn[i]={...it,mc:shuffle([...it.mc,them])}}})}
  [1,2,3].forEach(m=>{for(let i=0;i<tlN[m-1];i++){const it=take(tl,m,[m],1)||take(mc,m,[m],1)||take(tl,m,ord[m],1)||take(mc,m,ord[m],1)||take(tl,m,[m])||take(mc,m,[m])||take(tl,m,ord[m])||take(mc,m,ord[m]);if(it)tlq.push(it)}});
  if(dhTL.length)tlq.unshift(...dhTL);
  /* v15.9.126: CẤU TRÚC CV 7991 (THCS): PHẦN II Đúng/Sai (mỗi câu 4 ý), PHẦN III Trả lời ngắn */
