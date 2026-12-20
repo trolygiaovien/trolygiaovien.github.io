@@ -81,7 +81,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 
 /* ---------- tự gắn nút “📖 SGK” cạnh nội dung cần tra cứu ---------- */
 const RE=/(sách giáo khoa|\bSGK\b|\btrang\s*\d{1,3}\b|\btr\.\s*\d{1,3}\b|bài đọc|đọc hiểu|đọc (?:bài|đoạn|văn bản|câu chuyện|bài thơ|đoạn thơ|thầm|to)|văn bản\s*[«“"])/i;
-const VUNG=[['#k-out','#k-lop','#k-mon'],['#p-out','#p-lop','#p-mon'],['#d-out','#d-lop','#d-mon'],['#pd-out','#pd-lop','#pd-mon'],['#bd-out','#bd-lop','#bd-mon'],['#kd-out','#kd-lop','#kd-mon'],['#lt-quiz','#lt-lop','#lt-mon']];
+const VUNG=[['#k-out','#k-lop','#k-mon'],['#p-out','#p-lop','#p-mon'],['#pd-out','#pd-lop','#pd-mon'],['#bd-out','#bd-lop','#bd-mon'],['#kd-out','#kd-lop','#kd-mon'],['#lt-quiz','#lt-lop','#lt-mon']];
 function chip(l,m,pt){const d=ds(l,m);if(!d.length)return null;let i=0;if(d.length>1&&pt&&/^Tập/.test(d[0][0])){/* trang lớn thường ở tập 2 – để mặc định tập theo bài */}
  const s=document.createElement('span');s.className='sgk-chip noprint';s.setAttribute('data-sgkpdf','');s.dataset.l=l;s.dataset.m=m;s.dataset.i=i;if(pt)s.dataset.pt=pt;s.setAttribute('contenteditable','false');s.title='Mở sách giáo khoa bên cạnh để đối chiếu';s.textContent='📖 SGK'+(pt?' tr.'+pt:'');return s}
 function quet(root,l,m){if(!root||!l||!m||!ds(l,m).length)return;let n=0;
