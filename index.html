@@ -934,7 +934,7 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
    <label id="d-ctw">Cấu trúc đề<select id="d-ct"><option value="7991" selected>Theo CV 7991 – 4 phần (THCS)</option><option value="cu">Trắc nghiệm + tự luận</option></select></label>
    <label><span id="d-tnlb">Câu trắc nghiệm</span><input id="d-tn" type="number" min="0" max="60" value="6" list="d-tn-sg" inputmode="numeric"><datalist id="d-tn-sg"><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></datalist></label>
    <label>Câu tự luận<input id="d-tl" type="number" min="0" max="40" value="4" list="d-tl-sg" inputmode="numeric"><datalist id="d-tl-sg"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></datalist></label>
-   <label class="d7991">Câu Đúng/Sai (mỗi câu 4 ý)<input id="d-ds" type="number" min="0" max="8" value="2" inputmode="numeric"></label>
+   <label class="d7991" title="Điểm các phần: Trắc nghiệm – Đúng/Sai – Trả lời ngắn (phần còn lại là Tự luận)">Phân bổ điểm<select id="d-79d"><option value="">Tự động (CV 7991)</option><option value="3-2-2">TN 3 – Đ/S 2 – TLN 2 – TL 3</option><option value="3-4-0">TN 3 – Đ/S 4 – TL 3 (Tin, Công nghệ)</option><option value="4-3-0">TN 4 – Đ/S 3 – TL 3 (KHTN)</option><option value="2-2-0">TN 2 – Đ/S 2 – TL 6</option></select></label><label class="d7991">Câu Đúng/Sai (mỗi câu 4 ý)<input id="d-ds" type="number" min="0" max="8" value="2" inputmode="numeric"></label>
    <label class="d7991">Câu trả lời ngắn<input id="d-tln" type="number" min="0" max="12" value="4" inputmode="numeric"></label><label class="dth" title="Mỗi câu 4 ý a, b, c, d – học sinh ghi Đ hoặc S; tính trong số câu trắc nghiệm, 1 điểm/câu">Trong đó: câu Đúng/Sai (4 ý)<input id="d-thds" type="number" min="0" max="3" value="1" inputmode="numeric"></label><label class="dth" title="Câu nối cột A – B, điền từ vào chỗ chấm (có từ gợi ý) lấy từ ngân hàng; tính trong số câu trắc nghiệm">Câu nối / điền khuyết (ít nhất)<input id="d-thnd" type="number" min="0" max="4" value="1" inputmode="numeric"></label><label class="dth note chk" style="flex-direction:row;gap:6px;align-items:center;min-width:190px"><input type="checkbox" id="d-ghim" style="width:auto" checked> Ghi mức (M1, M2, M3) sau mỗi câu</label><label class="note chk" style="flex-direction:row;gap:6px;align-items:center;min-width:230px"><input type="checkbox" id="d-doiso" style="width:auto" checked> Các mã đề đổi số liệu (câu Toán tự sinh)</label><label class="dtv note chk hide" style="flex-direction:row;gap:6px;align-items:center;min-width:300px"><input type="checkbox" id="d-tvct" style="width:auto" checked> Tiếng Việt: cấu trúc Đọc (10 đ) + Viết (10 đ)</label><label class="dtv hide" style="min-width:170px">Giấy phần Viết<select id="d-oli"><option value="tu" title="Lớp 1: 5 ô li; lớp 2–5: 4 ô li">Theo lớp</option><option value="5">Vở 5 ô li</option><option value="4">Vở 4 ô li</option><option value="dong">Dòng kẻ chấm</option></select></label>
    <label><span id="d-tile-nhan">Tỉ lệ độ khó (Nhận biết – Thông hiểu – Vận dụng)</span><select id="d-tile"><option value="5,3,2" selected>Dễ 50% – Vừa 30% – Khó 20%</option><option value="4,4,2">Dễ 40% – Vừa 40% – Khó 20%</option><option value="4,3,3">Dễ 40% – Vừa 30% – Khó 30%</option><option value="tc">Tự chọn %…</option></select></label>
    <label id="d-tcwrap" class="hide" style="min-width:250px">Nhập % tự chọn (Dễ – Vừa – Khó)
@@ -4546,7 +4546,43 @@ function oLi(nDong,lop){let k=(document.getElementById('d-oli')||{}).value||'tu'
  const ngang=r=>(r===0||r===N||r%o===0)?dam:cham,doc=c=>(c===0||c===cot)?dam:cham;
  for(let r=0;r<N;r++)h+=`<tr style="height:${li};mso-height-rule:exactly">`+Array.from({length:cot},(_,c)=>`<td style="width:10mm;height:${li};padding:0;font-size:1pt;line-height:1pt;background:#fff;border-top:${ngang(r)};border-bottom:${ngang(r+1)};border-left:${doc(c)};border-right:${doc(c+1)}">&nbsp;</td>`).join('')+'</tr>';
  return `<div class="oliw" data-o="${o}" data-n="${nDong}" style="--o:${o}"><table class="oli" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:160mm;table-layout:fixed;margin:4px 0 8px">${h}</table></div>`}
+
+/* v15.9.310: ĐỀ NGỮ VĂN THCS (CV 7991 – dạng đề phổ biến): PHẦN I. ĐỌC HIỂU (4,0 đ) – văn bản tự soạn đúng thể loại đã học + 8 câu trắc nghiệm (0,25 đ) + 2 câu tự luận (1,0 đ);
+   PHẦN II. VIẾT (6,0 đ) – Câu 1 đoạn văn (2,0 đ), Câu 2 bài văn đúng kiểu bài đã học (4,0 đ). Có đáp án – hướng dẫn chấm, ma trận, bản đặc tả. */
+function deNguVan(){const lop=+$('#d-lop').value,mon=$('#d-mon').value,ki=$('#d-ki').value,D=(window.TLGV_DHNV||{})[String(lop)];if(!D)return false;
+ const k=/Giữa học kì I$/.test(ki)?'gk1':/Cuối học kì I$/.test(ki)?'ck1':/Giữa học kì II/.test(ki)?'gk2':'cn';const L=D.filter(b=>b.ki===k);if(!L.length)return false;
+ const B=L[Math.floor(Math.random()*L.length)],nMa=Math.max(1,+$('#d-ma').value||1),tg=+$('#d-time').value||90,L4='ABCD',tho=/thơ|lục bát|Đường luật|song thất/i.test(B.the_loai)&&!/truyện thơ/i.test(B.the_loai)||(/truyện thơ/i.test(B.the_loai));
+ const vbHTML=()=>`<p><b>Đọc văn bản sau và thực hiện các yêu cầu:</b></p><p style="text-align:center"><b>${esc(B.ten.toUpperCase())}</b></p>`+(tho?`<div style="margin:0 0 4pt 3cm">${String(B.vb).split(/\n\n+/).map(k=>'<p style="margin:0 0 6pt">'+k.split('\n').map(esc).join('<br>')+'</p>').join('')}</div>`:String(B.vb).split(/\n+/).map(t=>`<p style="text-indent:1cm;text-align:justify;margin:0 0 3pt">${esc(t)}</p>`).join(''))+(B.chu_thich?`<p style="font-size:12pt;margin-top:4pt"><i>Chú thích:</i><br>${String(B.chu_thich).split('\n').map(x=>'<i>'+esc(x)+'</i>').join('<br>')}</p>`:'');
+ const dong=n=>'<div class="line"></div>'.repeat(n);let html='',keys=[];
+ for(let v=0;v<nMa;v++){const ma=nMa>1?String(101+v):'';const tn=B.tn.map(q=>({...q,mc:shuffle(q.mc.slice())}));
+  keys.push({ma,k:tn.map((q,i)=>(i+1)+'–'+L4[q.mc.indexOf(B.tn[i].mc[0])])});
+  html+=`<div class="${v?'pb':''}"><div class="sheet">${typeof logoHTML==='function'?logoHTML():''}${hdDe({lop,mon,ki,tg,ma,diem:true,truong:$('#d-truong').value})}`;
+  html+=`<p><b>PHẦN I. ĐỌC HIỂU (4,0 điểm)</b></p>${vbHTML()}<p><b>Trả lời các câu hỏi từ câu 1 đến câu 8 bằng cách chọn đáp án đúng (mỗi câu 0,25 điểm):</b></p>`;
+  html+=tn.map((q,i)=>`<div class="cau"><b>Câu ${i+1}.</b> ${esc(q.q)}${optsHTML({mc:q.mc})}</div>`).join('');
+  html+=`<p><b>Thực hiện các yêu cầu từ câu 9 đến câu 10:</b></p>`+B.tl.map((q,i)=>`<div class="cau"><b>Câu ${9+i}.</b> <i>(1,0 điểm)</i> ${esc(q.q)}${dong(Math.max(3,+q.d||3))}</div>`).join('');
+  html+=`<p style="margin-top:12px"><b>PHẦN II. VIẾT (6,0 điểm)</b></p><div class="cau"><b>Câu 1.</b> <i>(2,0 điểm)</i> ${esc(B.doan.q)}</div><div class="cau"><b>Câu 2.</b> <i>(4,0 điểm)</i> ${esc(B.viet.q)}</div>`;
+  html+=`<div class="het">———— HẾT ————</div><p style="text-align:center"><i>Cán bộ coi kiểm tra không giải thích gì thêm.</i></p></div></div>`}
+ const md=['Nhận biết','Thông hiểu','Vận dụng'];
+ html+=`<div class="pb"><div class="sheet"><h2>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM</h2><div class="sub">${esc('BÀI KIỂM TRA '+ki.toUpperCase()+' – MÔN '+mon.toUpperCase()+' – LỚP '+lop)}</div>
+  <p><b>PHẦN I. ĐỌC HIỂU (4,0 điểm)</b></p><p><b>Trắc nghiệm</b> (mỗi câu đúng 0,25 điểm):</p>${keys.map(k=>`<p>${k.ma?'<b>Mã đề '+k.ma+':</b> ':''}${k.k.join('; ')}</p>`).join('')}
+  ${B.tl.map((q,i)=>`<p><b>Câu ${9+i}</b> (1,0 điểm): ${esc(q.a)}</p>`).join('')}
+  <p><b>PHẦN II. VIẾT (6,0 điểm)</b></p><p><b>Câu 1</b> (2,0 điểm): ${esc(B.doan.a)}</p><p><b>Câu 2</b> (4,0 điểm): ${esc(B.viet.a)}</p>
+  <h2 style="margin-top:20px">MA TRẬN ĐỀ</h2><table><tr><th>TT</th><th>Kĩ năng</th><th>Nội dung / Đơn vị kiến thức</th><th>Nhận biết</th><th>Thông hiểu</th><th>Vận dụng</th><th>Tổng</th></tr>
+  <tr><td>1</td><td>Đọc hiểu</td><td>${esc(B.the_loai)}: “${esc(B.ten)}”</td><td>4 TN (1,0 đ)</td><td>4 TN + 1 TL (2,0 đ)</td><td>1 TL (1,0 đ)</td><td>10 câu – 4,0 đ</td></tr>
+  <tr><td>2</td><td>Viết</td><td>Viết đoạn văn; viết bài văn theo kiểu bài đã học</td><td></td><td></td><td>2 câu (6,0 đ)</td><td>2 câu – 6,0 đ</td></tr>
+  <tr><th colspan="3">Tỉ lệ</th><th>10%</th><th>30%</th><th>60%</th><th>100%</th></tr></table>
+  <h2 style="margin-top:20px">BẢN ĐẶC TẢ ĐỀ KIỂM TRA</h2><table><tr><th>TT</th><th>Kĩ năng</th><th>Mức độ</th><th>Câu</th><th>Yêu cầu cần đạt</th></tr>
+  <tr><td>1</td><td>Đọc hiểu</td><td>Nhận biết</td><td>1–4</td><td>Nhận biết thể loại, phương thức biểu đạt, chi tiết, nhân vật, đặc điểm hình thức của văn bản ${esc(B.the_loai.toLowerCase())}.</td></tr>
+  <tr><td></td><td></td><td>Thông hiểu</td><td>5–8, 9</td><td>Hiểu tác dụng của biện pháp tu từ, nghĩa của từ ngữ; lí giải chi tiết, nội dung, chủ đề của văn bản.</td></tr>
+  <tr><td></td><td></td><td>Vận dụng</td><td>10</td><td>Liên hệ, rút ra bài học, nêu ý kiến về vấn đề đặt ra trong văn bản.</td></tr>
+  <tr><td>2</td><td>Viết</td><td>Vận dụng</td><td>II.1, II.2</td><td>Viết đoạn văn và bài văn đúng kiểu bài, bố cục rõ ràng, diễn đạt mạch lạc, có sáng tạo.</td></tr></table></div></div>`;
+ LAST.d={khoa:lop+'|'+mon,qs:B.tn.map(q=>q.q).concat(B.tl.map(q=>q.q)),items:[],qdKeys:[],dhnv:B.id};
+ $('#d-out').innerHTML=html;return true}
 /* v15.9.309: NGỮ LIỆU ĐỌC HIỂU cho đề Tiếng Việt tiểu học (văn bản sáng tác riêng + câu hỏi theo văn bản), tải từ máy chủ kho khi cần */
+const _bhNap={};
+function napBH(ten,bien){if(window[bien])return Promise.resolve(window[bien]);if(_bhNap[ten])return _bhNap[ten];
+ _bhNap[ten]=(async()=>{try{const tok=window.tlgvKhoTok?tlgvKhoTok():'',base=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');if(!tok||!base)return null;
+  const r=await fetch(base+'/lab?f=bh%2F'+ten,{headers:{'x-tlgv-token':tok}});if(!r.ok)return null;const sc=document.createElement('script');sc.textContent=await r.text();document.head.appendChild(sc);return window[bien]||null}catch(e){return null}finally{if(!window[bien])delete _bhNap[ten]}})();return _bhNap[ten]}
 let _dhNap=null;
 function napDH(){if(window.TLGV_DH)return Promise.resolve(window.TLGV_DH);if(_dhNap)return _dhNap;
  _dhNap=(async()=>{try{const tok=window.tlgvKhoTok?tlgvKhoTok():'',base=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');if(!tok||!base)return null;
@@ -4909,6 +4945,7 @@ function phanBoND(nd,lop,mon,ki){const K=kiChuDe(lop,mon),idxT=mon==='Toán'?toa
  return {fam:t=>hoND(t),ci:t=>C[t]!=null?C[t]:('?'+hoND(t)),w}}
 $('#d-go').onclick=async()=>{
  {const _l=+$('#d-lop').value;if(_l>=2&&_l<=5&&$('#d-mon').value==='Tiếng Việt'){try{await napDH()}catch(e){}}}
+ {const _l=+$('#d-lop').value;if(_l>=6&&_l<=9&&/^Ngữ văn$/i.test($('#d-mon').value)&&$('#d-ki').value){try{await napBH('dhnv','TLGV_DHNV')}catch(e){}if(deNguVan())return}}
  {const o=$('#d-out');if(o)o.classList.remove('md-khoa')}
  BAILOC=($('#d-locbai')&&$('#d-locbai').checked&&$('#d-bai')&&$('#d-bai').value&&$('#d-skills').dataset.phamvi!=='bai')?baiKW($('#d-bai').selectedOptions[0].text):null;setTimeout(()=>BAILOC=null,0);
  const lop=+$('#d-lop').value,mon=$('#d-mon').value,nd=chosenND($('#d-skills'),lop,mon,$('#d-bs').checked);_MTMON=mon;
@@ -4988,8 +5025,10 @@ $('#d-go').onclick=async()=>{
  const _VAR={};let _lan1=true;const _ve=()=>{_MDSUA=true;
  const _tong=tn.length+thDS.length+tlq.length,_yc=nTN+nTL;
  const _xm=banXM(nd);const _nTNc=tn.length+thDS.length,thieu=(_nTNc<nTN||tlq.length<nTL)?`<p class="note noprint" style="color:#c0392b;background:#fdecea;border:1px solid #f5c6cb;padding:10px 12px;border-radius:8px">⚠ <b>Kho câu hỏi của nội dung đã chọn chưa đủ:</b> đã đặt <b>${nTN} câu trắc nghiệm + ${nTL} câu tự luận</b>, đề hiện có <b>${_nTNc} câu trắc nghiệm + ${tlq.length} câu tự luận</b> (thiếu ${Math.max(0,nTN-_nTNc)} TN, ${Math.max(0,nTL-tlq.length)} TL). Hệ thống không tự lấy câu loại khác để bù. Hãy chọn thêm nội dung, giảm số câu, hoặc vào <b>Ngân hàng câu hỏi của GV</b> thêm câu.</p>`:'';
- const _pDS=_79?(tlnq.length?2:4)*(dsq.length?1:0):0,_pTLN=_79?(dsq.length?2:4)*(tlnq.length?1:0):0;
- const _pTHDS=thDS.length*1,_TONG=_TV?7:10;const ptTN=_79?(tn.length?3:0):tn.length*0.5,ptTL=_TONG-ptTN-_pDS-_pTLN-_pTHDS,eTN=tn.length?ptTN/tn.length:0;
+ let _pDS=_79?(tlnq.length?2:4)*(dsq.length?1:0):0,_pTLN=_79?(dsq.length?2:4)*(tlnq.length?1:0):0;
+ /* v15.9.310: phân bổ điểm theo dạng đề phổ biến (giáo viên chọn): 3–2–2–3 (CV 7991), 3–4–0–3 (Tin, Công nghệ…), 4–3–0–3 (KHTN…) */
+ const _pb79=_79&&$('#d-79d')?$('#d-79d').value:'';let _ptTN79=null;if(_pb79){const [a1,a2,a3]=_pb79.split('-').map(Number);if(tn.length)_ptTN79=a1;if(dsq.length)_pDS=a2;if(tlnq.length)_pTLN=a3}
+ const _pTHDS=thDS.length*1,_TONG=_TV?7:10;const ptTN=_79?(tn.length?(_ptTN79!=null?_ptTN79:3):0):tn.length*0.5,ptTL=_TONG-ptTN-_pDS-_pTLN-_pTHDS,eTN=tn.length?ptTN/tn.length:0;
  /* v15.9.126: điểm tự luận theo bước 0,5 – câu mức cao hơn nhận phần dư (không còn 1,75 điểm lẻ) */
  /* v15.9.308: điểm tự luận THEO MỨC (trọng số M1 = 1; M2 = 1,5; M3 = 2), bước 0,5 – câu dễ không được điểm cao hơn câu khó */
  const pts=(()=>{const n=tlq.length;if(!n)return [];const W={1:1,2:1.5,3:2},w=tlq.map(q=>W[q.m]||1.5),sw=w.reduce((a,b)=>a+b,0);const st=ptTL/n>=0.5?0.5:0.25;
@@ -9505,6 +9544,6 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
  try{new MutationObserver(()=>{if(dang)return;const l=sl.value,ok=[...sm.options].every(o=>(MP_LOP[o.value]||[]).map(String).includes(l));if(!ok){mpLop();(window.mpVe2||mpVe)()}}).observe(sm,{childList:true})}catch(e){}
  mpLop();
 })();</script>
-<script>/* giữ Kì kiểm tra đã chọn khi trang tải lại trong phiên */(function(){let k='';try{k=sessionStorage.getItem('tlgv_deki')||''}catch(_){}const e=document.getElementById('d-ki');if(!k||!e)return;e.dataset.gvki=k;setTimeout(()=>{if(!e.value){e.value=k;try{napKiVaoDe();dTTNote()}catch(_){}}},900)})();</script><script>(function(){const e=document.getElementById('d-oli');if(!e)return;try{const v=localStorage.getItem('tlgv_deoli');if(v)e.value=v}catch(_){}e.addEventListener('change',()=>{try{localStorage.setItem('tlgv_deoli',e.value)}catch(_){}})})();</script>
+<script>/* v15.9.310: chọn phân bổ điểm THCS → tự đặt số câu tương ứng (0,25 đ/câu trắc nghiệm, Đ/S mỗi câu 1 đ, trả lời ngắn 0,5 đ/câu) */(function(){const e=document.getElementById('d-79d');if(!e)return;e.addEventListener('change',()=>{if(!e.value)return;const [a,b,c]=e.value.split('-').map(Number);const dat=(id,v)=>{const x=document.getElementById(id);if(x){x.value=v;x.dataset.gv='1';x.dispatchEvent(new Event('input',{bubbles:true}))}};dat('d-tn',Math.round(a/0.25));dat('d-ds',b);dat('d-tln',Math.round(c/0.5))})})();</script><script>/* giữ Kì kiểm tra đã chọn khi trang tải lại trong phiên */(function(){let k='';try{k=sessionStorage.getItem('tlgv_deki')||''}catch(_){}const e=document.getElementById('d-ki');if(!k||!e)return;e.dataset.gvki=k;setTimeout(()=>{if(!e.value){e.value=k;try{napKiVaoDe();dTTNote()}catch(_){}}},900)})();</script><script>(function(){const e=document.getElementById('d-oli');if(!e)return;try{const v=localStorage.getItem('tlgv_deoli');if(v)e.value=v}catch(_){}e.addEventListener('change',()=>{try{localStorage.setItem('tlgv_deoli',e.value)}catch(_){}})})();</script>
 </body>
 </html>
