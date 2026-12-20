@@ -24,7 +24,7 @@
   inflight[key]=(async()=>{try{
    const c=await tuCache(key);
    if(c&&!c.cu&&c.j&&c.j.ds&&(!window.KHO_VER||c.j.ver===window.KHO_VER)){apDung(mon,lop,c.j.ds,c.j.ver);return true}
-   if(!laDangNhap()||!token()){if(c&&c.j&&c.j.ds){apDung(mon,lop,c.j.ds,c.j.ver);return true}window.KHO_LY_DO='Cần đăng nhập để dùng kho câu hỏi đầy đủ (đang dùng kho mẫu).';return false}
+   if(!laDangNhap()||!token()){if(c&&c.j&&c.j.ds){apDung(mon,lop,c.j.ds,c.j.ver);return true}window.KHO_LY_DO=(typeof AU!=='undefined'&&AU&&AU.nd&&AU.nd.khach)?'Đang ở chế độ khách dùng thử nên chỉ có kho mẫu. Đã có tài khoản (đã thanh toán)? Bấm "Đăng nhập" ở thanh trên cùng.':'Phiên đăng nhập trên máy đã hết – hãy tải lại trang hoặc đăng nhập lại để dùng kho đầy đủ (đang dùng kho mẫu).';return false}
    let r;try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),25000);r=await fetch(URL_KHO+'/kho?m='+encodeURIComponent(mon)+'&l='+lop+kcQ(),{headers:{'x-tlgv-token':token()},signal:ctl.signal});clearTimeout(to)}
    catch(e){if(c&&c.j&&c.j.ds){apDung(mon,lop,c.j.ds,c.j.ver);return true}window.KHO_LY_DO='Không kết nối được máy chủ kho (đang dùng kho mẫu).';return false}
    let j=null;try{j=await r.json()}catch(e){}
