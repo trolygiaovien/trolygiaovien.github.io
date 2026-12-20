@@ -137,30 +137,43 @@
    const tenHD=t=>bo(String(t||'').replace(/^\s*\d+\.\s*/,''));const theoHD=h=>tn.filter(y=>!y._dat&&y.hdTen&&tenHD(y.hdTen)===tenHD(h.ten)).map(y=>(y._dat=1,y));
    /* --- kế hoạch trang --- */
    const plan=[];const add=x=>{plan.push(x);return plan.length};
+   /* v15.9.308: THỜI LƯỢNG MỘT TIẾT – tiểu học 35 phút, THCS 45 phút (Chương trình GDPT 2018, TT 32/2018; Điều lệ trường tiểu học TT 28/2020).
+      Lấy số phút ghi trong KHBD của giáo viên nếu có; không có thì chia theo tỉ lệ khung, cộng đủ 1 tiết. */
+   const TOT=thcs?45:35,DD=2,MAC=thcs?{kd:5,kp:18,lt:14,vd:6}:{kd:4,kp:14,lt:11,vd:4};
+   const TG=(()=>{const r={kd:0,kp:0,lt:0,vd:0};acts.forEach(h=>{const t=String(h.ten||'')+' '+String(h.tg||h.thoi_gian||'');const m2=t.match(/(\d{1,2})\s*(?:–|-)\s*(\d{1,2})\s*ph/i),m1=t.match(/(\d{1,2})\s*ph(?:ú|u)t/i);const v=m2?Math.round((+m2[1]+ +m2[2])/2):m1?+m1[1]:0;if(v&&r[h._l]!=null)r[h._l]+=v});
+     const tong=r.kd+r.kp+r.lt+r.vd;const goc=(tong>=TOT*0.6&&tong<=TOT+5)?r:MAC;Object.keys(goc).forEach(k=>{if(!goc[k])goc[k]=MAC[k]});
+     const s2=goc.kd+goc.kp+goc.lt+goc.vd,he=(TOT-DD)/s2;const o={};let cong=0;['kd','kp','lt','vd'].forEach(k=>{o[k]=Math.max(2,Math.round(goc[k]*he));cong+=o[k]});o.kp+=(TOT-DD)-cong;o.dd=DD;o.tong=TOT;return o})();
+   /* v15.9.308: TÍCH HỢP / LỒNG GHÉP môn học (nếu KHBD có) – trình chiếu ngay trong hoạt động đã gắn */
+   const LG=(tt&&Array.isArray(tt.lg)?tt.lg:[]).map(x=>Object.assign({},x,{sec:({kd:'kd',kp:'kp',lt:'lt',vd:'vd'})[x.hd]||'vd',_dat:0}));
+   const lgSec=sec=>LG.filter(x=>!x._dat&&(sec==='*'||x.sec===sec)).forEach(x=>{x._dat=1;add({k:'lg',it:x,sec:x.sec})});
    add({k:'bia'});
    add({k:'muc',sec:'kd',t:K.kd[0],c:'EF6C00',sub:K.kd[1]+(kd.length?' · Trò chơi: Hộp quà bí mật':''),kd:kd.length?1:0});
    if(hook)add({k:'hook',h:hook});
    kd.forEach((it,i)=>{const q=add({k:'quiz',it,n:i+1,tag:K.kd[0],kd:1});it._q=q;it._d=add({k:'fb',ok:1,it,hide:1});it._s=add({k:'fb',ok:0,it,hide:1})});
    kdTL.forEach((it,i)=>{it._q=add({k:'tl',it,n:kd.length+i+1,tag:K.kd[0]});it._a=add({k:'tlda',it,hide:1})});
    add({k:'yc',ds:yc,t:K.yc});
+   lgSec('kd');
    add({k:'muc',sec:'kp',t:K.kp[0],c:'7B1FA2',sub:K.kp[1]+' · '+ten});
    const hdTN=(h,sec,k)=>{add({k:k||'hd',h,hd:h,sec});const ys=theoHD(h);if(ys.length)add({k:'tn',ds:ys,sec:ys.some(y=>y.hd==='lt')?'lt':'kp',vt:sec})};
    const vdTen=new Set(vd.slice(0,2).map(h=>tenHD(h.ten)));
    if(kp.length){kp.slice(0,6).forEach((h,i)=>{hdTN(h,'kp');if(i===0){const r=tnKP.filter(y=>!y._dat&&!y.hdTen).map(y=>(y._dat=1,y));if(r.length)add({k:'tn',ds:r,sec:'kp'})}})}
    else if(chot.length)add({k:'chot',ds:chot});
    {const r=tnKP.filter(y=>!y._dat).map(y=>(y._dat=1,y));if(r.length)add({k:'tn',ds:r,sec:'kp'})}
+   lgSec('kp');
    add({k:'muc',sec:'lt',t:K.lt[0],c:'2E7D32',sub:K.lt[1]+(lt.length?' · Rung chuông vàng':'')});
    ltA.slice(0,3).forEach(h=>hdTN(h,'lt'));
    {const r=tnLT.filter(y=>!y._dat&&!(y.hdTen&&vdTen.has(tenHD(y.hdTen)))).map(y=>(y._dat=1,y));if(r.length)add({k:'tn',ds:r,sec:'lt'})}
    lt.forEach((it,i)=>{const q=add({k:'quiz',it,n:i+1,tag:K.lt[0]});it._q=q;it._d=add({k:'fb',ok:1,it,hide:1});it._s=add({k:'fb',ok:0,it,hide:1})});
    tl2.forEach((it,i)=>{it._q=add({k:'tl',it,n:lt.length+i+1,tag:K.lt[0]});it._a=add({k:'tlda',it,hide:1})});
+   lgSec('lt');
    add({k:'muc',sec:'vd',t:K.vd[0],c:'00838F',sub:K.vd[1]+' · Liên hệ thực tế'});
    if(vd.length)vd.slice(0,2).forEach(h=>hdTN(h,'vd','vd'));else add({k:'vd',hd:null});
    {const r=tn.filter(y=>!y._dat).map(y=>(y._dat=1,y));if(r.length)add({k:'tn',ds:r,sec:'lt',vt:'vd'})}
    vdT.forEach((it,i)=>{if(laMC(it)){const q=add({k:'quiz',it,n:i+1,tag:K.vd[0]});it._q=q;it._d=add({k:'fb',ok:1,it,hide:1});it._s=add({k:'fb',ok:0,it,hide:1})}else{it._q=add({k:'tl',it,n:i+1,tag:K.vd[0]});it._a=add({k:'tlda',it,hide:1})}});
+   lgSec('vd');lgSec('*');
    add({k:'dando',hd:by('ket').pop()||null});const KET=add({k:'ket'});
    const tiep=n=>{for(let i=n;i<plan.length;i++)if(!plan[i].hide)return i+1;return KET};
-   return {g,tt,thcs,K,kd,lt,tl2,S,mps,tn,yc,kp,chot,vd,plan,KET,tiep,hook}}
+   return {g,tt,thcs,K,kd,lt,tl2,S,mps,tn,yc,kp,chot,vd,plan,KET,tiep,hook,TG,LG}}
  async function tai(o){const st=o.st||{textContent:''};const {lop:l,mon:m,ten}=o;
   try{if(!ten){st.textContent='Hãy chọn bài trước.';return}
    if(!laQT())return trinhChieu(o);   /* chỉ quản trị được tải .pptx; người dùng khác xem trực tiếp trong ứng dụng */
@@ -190,7 +203,13 @@
      if(S.gv)s.addText('Giáo viên: '+S.gv,{x:1.6,y:4.95,w:10.1,h:0.5,fontSize:18,color:'455A64',align:'center',fontFace:F});
      s.addNotes('Chào cả lớp. Hôm nay chúng ta học '+ten+'.');}
     else if(x.k==='muc'){nen(s);s.addText(x.t,{x:0.8,y:2.1,w:11.7,h:2,fontSize:66,fit:'shrink',bold:true,italic:true,color:x.c,align:'center',fontFace:F,outline:{size:3,color:'FFFFFF'},shadow:{type:'outer',blur:4,offset:3,angle:45,color:'1565C0',opacity:0.4}});
-     if(x.sub)s.addText(cat(x.sub,80),{x:1.5,y:4.2,w:10.3,h:0.7,fontSize:22,color:'37474F',align:'center',fontFace:F,fit:'shrink'})}
+     if(x.sub)s.addText(cat(x.sub,80),{x:1.5,y:4.2,w:10.3,h:0.7,fontSize:22,color:'37474F',align:'center',fontFace:F,fit:'shrink'});
+     if(D.TG&&D.TG[x.sec]){s.addText('⏱ Khoảng '+D.TG[x.sec]+' phút  ·  Tiết học '+D.TG.tong+' phút',{x:3.4,y:4.95,w:6.5,h:0.55,fontSize:18,bold:true,color:'FFFFFF',align:'center',fontFace:F,fill:{color:x.c||'1565C0'},rectRadius:0.12});
+      const SEC=['kd','kp','lt','vd'],TEN={kd:D.K.kd[0],kp:D.K.kp[0],lt:D.K.lt[0],vd:D.K.vd[0]};let xx=1.2;const ww=10.9/(D.TG.tong-D.TG.dd);
+      SEC.forEach(k=>{const w2=D.TG[k]*ww;s.addText(TEN[k]+' '+D.TG[k]+'′',{x:xx,y:5.75,w:w2-0.05,h:0.42,fontSize:11,bold:k===x.sec,color:k===x.sec?'FFFFFF':'455A64',align:'center',fontFace:F,fill:{color:k===x.sec?(x.c||'1565C0'):'ECEFF1'},fit:'shrink'});xx+=w2})}}
+    else if(x.k==='lg'){nen(s);khung(s,0.6,1.3,12.1,5.4);const it=x.it;tieuDe(s,(it.nhom===1?'🔗 Tích hợp: ':'🔗 Lồng ghép: ')+cat(it.ten,60),'AD1457');
+     const ds=[it.d&&('Nội dung: '+it.d),it.v&&('Nhiệm vụ: '+it.v),it.q&&('Câu hỏi: '+it.q),it.c&&('Chốt: '+it.c)].filter(Boolean);
+     s.addText((ds.length?ds:['Liên hệ nội dung '+it.ten+' với bài học.']).slice(0,4).map(t=>({text:cat(t,230),options:{bullet:true,breakLine:true}})),{x:1.0,y:1.6,w:11.3,h:4.8,fontSize:21,color:'263238',fontFace:F,valign:'top',paraSpaceAfter:10,fit:'shrink'})}
     else if(x.k==='yc'){nen(s);khung(s,0.6,1.3,12.1,5.4);tieuDe(s,x.t||'🎯 Yêu cầu cần đạt','E53935');
      s.addText((x.ds.length?x.ds:['Nắm được kiến thức trọng tâm của bài và vận dụng giải bài tập.']).slice(0,6).map(t=>({text:cat(t,200),options:{bullet:true,breakLine:true}})),{x:1.0,y:1.55,w:11.3,h:4.9,fontSize:22,color:'263238',fontFace:F,valign:'top',paraSpaceAfter:10,fit:'shrink'})}
     else if(x.k==='hd'){const h=x.h;nen(s);khung(s,0.6,1.3,12.1,5.4);tieuDe(s,'🔍 '+cat(h.ten,70),'7B1FA2');
@@ -278,7 +297,9 @@
    let _hop=0;plan.forEach(x=>{if(x.hide)return;let h='';
     if(x.k==='quiz'&&x.kd&&!_hop&&D.kd.length){_hop=1;sl.push(`<section class="sl" data-k="hop">${nenCo}<div class="khung"><h2 style="color:#EF6C00">🎁 Hộp quà bí mật</h2><div class="sub">Chọn một hộp quà – trả lời đúng câu hỏi trong hộp để nhận quà!</div><div class="hops">${D.kd.map((_,j)=>`<button class="hopq" data-hop="${j}"><span>🎁</span><b>Hộp ${j+1}</b></button>`).join('')}</div></div></section>`)}
     if(x.k==='bia')h=`${nenCo}<div class="khung bia"><div class="mon">${HX(m.toUpperCase())}</div><h1>${tt(ten)}</h1><div class="sub">Lớp ${l}${S.truong?' · '+HX(S.truong):''}</div>${S.gv?`<div class="sub">Giáo viên: ${HX(S.gv)}</div>`:''}</div>`;
-    else if(x.k==='muc'){h=`${nenCo}<div class="muc" style="color:#${x.c}">${HX(x.t)}</div><div class="sub c">${tt(x.sub||'')}${x.sec==='lt'&&D.lt.length?'<br>Mỗi câu 20 giây':''}</div>`;}
+    else if(x.k==='muc'){const _tg=D.TG&&D.TG[x.sec];h=`${nenCo}<div class="muc" style="color:#${x.c}">${HX(x.t)}</div><div class="sub c">${tt(x.sub||'')}${x.sec==='lt'&&D.lt.length?'<br>Mỗi câu 20 giây':''}</div>`+(_tg?`<div class="tgp" style="text-align:center;margin-top:10px"><span style="display:inline-block;background:#${x.c};color:#fff;font-weight:700;border-radius:999px;padding:6px 16px">⏱ Khoảng ${_tg} phút · Tiết học ${D.TG.tong} phút</span></div><div style="display:flex;gap:3px;max-width:900px;margin:10px auto 0">${['kd','kp','lt','vd'].map(k=>`<div style="flex:${D.TG[k]};text-align:center;font-size:13px;padding:4px 2px;border-radius:6px;${k===x.sec?'background:#'+x.c+';color:#fff;font-weight:700':'background:#ECEFF1;color:#455A64'}">${HX(D.K[k][0])} ${D.TG[k]}′</div>`).join('')}</div>`:'');}
+    else if(x.k==='lg'){const it=x.it;const ds=[it.d&&('<b>Nội dung:</b> '+tt(it.d)),it.v&&('<b>Nhiệm vụ:</b> '+tt(it.v)),it.q&&('<b>Câu hỏi:</b> '+tt(it.q)),it.c&&('<b>Chốt:</b> '+tt(it.c))].filter(Boolean);
+     h=`${nenCo}<div class="khung"><h2 style="color:#AD1457">${it.nhom===1?'🔗 Tích hợp':'🔗 Lồng ghép'}: ${HX(it.ten)}</h2><ul class="ds">${(ds.length?ds:['Liên hệ nội dung '+HX(it.ten)+' với bài học.']).slice(0,4).map(t=>`<li><span>🔗</span>${t}</li>`).join('')}</ul>${it.tl?`<div class="chot">💬 Dự kiến: ${tt(it.tl)}</div>`:''}</div>`}
     else if(x.k==='hook'){const hd=x.h;h=`${nenCo}<div class="khung"><h2 style="color:#EF6C00">💭 Em có biết?</h2>${bl((hd.buoc||[]).map(b=>b.gv||b.hs).filter(Boolean).slice(0,4),'❓')}</div>`}
     else if(x.k==='yc')h=`${nenCo}<div class="khung"><h2 style="color:#E53935">${HX(x.t||'🎯 Yêu cầu cần đạt')}</h2>${bl((x.ds.length?x.ds:['Nắm được kiến thức trọng tâm của bài và vận dụng giải bài tập.']).slice(0,6))}</div>`;
     else if(x.k==='hd'){const hd=x.h;const hs=hdDong(hd,D.thcs);const sec=D.K[x.sec||'kp']||D.K.kp;h=`${nenCo}<div class="tag" style="background:${x.sec==='lt'?'#2E7D32':'#7B1FA2'}">${HX(sec[1])}</div><div class="khung"><h2 style="color:${x.sec==='lt'?'#2E7D32':'#7B1FA2'}">${x.sec==='lt'?'✏️':'🔍'} ${tt(hd.ten)}</h2>${bl(hs.length?hs:[hd.muc_tieu||''],'▸')}${hd.chot?`<div class="chot">📌 ${tt(hd.chot)}</div>`:''}</div>`}
@@ -303,6 +324,7 @@
      if(x.k==='yc')return 'Đọc yêu cầu cần đạt cùng học sinh; nhấn mạnh 1–2 yêu cầu trọng tâm sẽ kiểm tra cuối giờ.';
      if(x.k==='hd'){const g=gvb(x.h);return (x.h.muc_tieu&&!D.thcs?'Mục tiêu hoạt động: '+x.h.muc_tieu+'. ':'')+(g.length?(D.thcs?'d) Tổ chức thực hiện: ':'Giáo viên: ')+g.join(' → '):'Hướng dẫn học sinh làm việc cá nhân/cặp đôi, quan sát và hỗ trợ.')+(x.h.chot?' Chốt: '+x.h.chot:'')}
      if(x.k==='chot')return 'Cho học sinh đọc to phần ghi nhớ; kiểm tra nhanh bằng 1 câu hỏi miệng.';
+     if(x.k==='lg'){const it=x.it;return 'Tích hợp/lồng ghép '+it.ten+' (khoảng 2–4 phút, nằm trong thời lượng hoạt động): '+[it.d,it.v&&('Giao nhiệm vụ: '+it.v),it.q&&('Hỏi: '+it.q+(it.tl?' – Dự kiến: '+it.tl:'')),it.c&&('Chốt: '+it.c)].filter(Boolean).join(' ')}
      if(x.k==='tn'&&x.sec==='lt')return 'Mở Xưởng lắp ghép 3D/mô phỏng đúng bài: mời 1–2 HS lên bảng tương tác thực hiện nhiệm vụ, cả lớp quan sát, góp ý; máy tự kiểm tra kết quả; GV chốt kiến thức vận dụng.';
      if(x.k==='mp'||x.k==='tn')return 'Trình chiếu mô phỏng: yêu cầu học sinh DỰ ĐOÁN trước, sau đó thay đổi thông số để kiểm chứng; hỏi “Điều gì thay đổi? Điều gì giữ nguyên? Vì sao?”; chốt kiến thức từ quan sát.';
      if(x.k==='quiz'){const it=x.it;return 'Đọc câu hỏi, cho học sinh suy nghĩ'+(x.tag==='Luyện tập'?' 20 giây':'')+'. Đáp án: '+it.right+'.'+(it.g?' Giải thích: '+it.g:'')}

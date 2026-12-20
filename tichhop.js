@@ -328,7 +328,10 @@
      n2.forEach(x=>{if(x.id==='nls'&&(mps.length||nls.length))return;const z=chiTiet(x,b,lop);if(z)dan2(tim(x.hd),`(Lồng ghép ${E(loi(x.ten))}) ${E(z.d)} ${E(z.v)} Chốt: ${E(z.c)}${ANH(z.a)}`,E(z.h));else dan2(tim(x.hd),E(T(x.gv,b)),E(T(x.hs,b)))});pp.forEach(x=>dan2(tim(x[2]),E(x[3]),E(x[4])))}}
    /* 4) Tích hợp sâu: phụ lục phương án hoạt động */
    if(o.muc==='sau'&&n1.concat(n2).length){const pl=phuLuc(n1.concat(n2),b,thcs);if(!chen(root,/^IV\.\s/i,pl)){const w=document.createElement('div');w.innerHTML=pl;w.setAttribute('data-th-add','');root.appendChild(w)}}
-   try{const M=window._KHBD_TTM,kk=window.tlgvTTKey&&tlgvTTKey(lop,b.mon,ten);if(o.hl.includes('mp')&&M&&kk&&M[kk])M[kk].tn=mps.map(x=>Object.assign({},x))}catch(_){}   /* v15.9.304: bài giảng điện tử dùng đúng danh sách này */
+   try{const M=window._KHBD_TTM,kk=window.tlgvTTKey&&tlgvTTKey(lop,b.mon,ten);if(o.hl.includes('mp')&&M&&kk&&M[kk])M[kk].tn=mps.map(x=>Object.assign({},x))}catch(_){}
+   /* v15.9.308: bài giảng điện tử trình chiếu cả phần TÍCH HỢP / LỒNG GHÉP đúng hoạt động đã gắn trong KHBD */
+   try{const M=window._KHBD_TTM,kk=window.tlgvTTKey&&tlgvTTKey(lop,b.mon,ten);if(M&&kk&&M[kk])M[kk].lg=n1.map(x=>[x,1]).concat(n2.filter(x=>!(x.id==='nls'&&(mps.length||nls.length))).map(x=>[x,2])).map(([x,nh])=>{let z=null;try{z=chiTiet(x,b,lop)}catch(_){}
+     return {ten:loi(x.ten),nhom:nh,hd:x.hd||'vd',d:z?z.d:T(x.gv||'',b),v:z?z.v:'',c:z?z.c:'',h:z?z.h:T(x.hs||'',b),q:z&&z.q||'',tl:z&&z.tl||'',a:z&&z.a||''}})}catch(_){}   /* v15.9.304: bài giảng điện tử dùng đúng danh sách này */
    const mk=document.createElement('span');mk.setAttribute('data-th-goc','');mk.hidden=true;root.appendChild(mk)}
   catch(e){console.warn('tích hợp',e)}finally{_dang=false}}
  /* ghi "(dùng ở hoạt động: …)" cạnh học liệu trong mục Học liệu số */
