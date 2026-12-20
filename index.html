@@ -537,9 +537,9 @@ footer a,#auth a,.note a{color:var(--pri)}
 body:has(#game:not(.hide)) #kh-bar,body:has(#game:not(.hide)) #pwa-fab,body:has(#game:not(.hide)) #ht-nhan,body:has(#game:not(.hide)) #ht-nut{display:none!important}
 body.khach:has(#game:not(.hide)){padding-top:0!important}
 </style>
-<script>/* v15.9.307: tải lại trang / rời màn hình rồi quay lại → giữ nguyên mục đang mở (cả khi điện thoại tự đóng thẻ chạy nền: lưu tạm trên máy 15 phút);
+<script>/* v15.9.307: tải lại trang / rời màn hình rồi quay lại → giữ nguyên mục đang mở (cả khi điện thoại tự đóng thẻ chạy nền: lưu tạm trên máy 4 tiếng);
    mở mới sau thời gian dài → Tổng quan */(function(){try{var ph=sessionStorage.getItem('tlgv_phien'),vt=JSON.parse(sessionStorage.getItem('tlgv_vt')||'null');
- if(!(ph&&vt&&vt.t)){var l=JSON.parse(localStorage.getItem('tlgv__vt')||'null');if(l&&l.t&&l.ts&&Date.now()-l.ts<15*60000)vt=l;else vt=null}
+ if(!(ph&&vt&&vt.t)){var l=JSON.parse(localStorage.getItem('tlgv__vt')||'null');if(l&&l.t&&l.ts&&Date.now()-l.ts<4*3600000)vt=l;else vt=null}
  if(vt&&vt.t)window._tlgvKP=vt;sessionStorage.setItem('tlgv_phien','1')}catch(e){}})();</script>
 <script>/* v15.9.265: tải lại trang / mở lại thẻ cũ → luôn vào Tổng quan (bỏ dấu vị trí cũ trên địa chỉ); liên kết #t=… mở mới vẫn dùng được */(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}try{var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},ty=n.type||(performance.navigation&&performance.navigation.type===1?'reload':'');var h=location.hash||'';var bo=/^#m-/.test(h);if(!bo&&/[#&]t=/.test(h)){var ss=null;try{ss=sessionStorage.getItem('tlgv_dl')}catch(e){}if(ty==='navigate'||!ty||ss===h){try{sessionStorage.setItem('tlgv_dl',h)}catch(e){}}else bo=true}if(bo)history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>
 <script>/* v15.9.264: mô phỏng nạp dữ liệu qua máy chủ kho – khung mô phỏng (cùng trang) lấy mã phiên tại đây */window.tlgvKhoTok=function(){try{return (typeof AU!=='undefined'&&AU&&AU.nd&&AU.nd.khoToken)||''}catch(e){return ''}};</script>
