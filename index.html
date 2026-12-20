@@ -931,6 +931,7 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
    <label>Trường<input id="d-truong" placeholder="Trường Tiểu học …"></label>
   </div>
   <div class="row" style="margin-top:8px">
+   <label style="min-width:260px">Mẫu đề tham khảo (điền sẵn thông số)<select id="d-mautruong"><option value="">— Tự đặt thông số —</option><option value="gk1_toan4">Giữa kì I · Toán 4 · 40 phút · 8 TN (0,5 đ) + 5 TL (6 đ)</option><option value="gk1_tv4">Giữa kì I · Tiếng Việt 4 · 60 phút · Đọc 10 + Viết 10</option><option value="hk1_toan2">Cuối kì I · Toán 2 · 35 phút · 3 TN + 7 TL</option></select></label>
    <label id="d-ctw">Cấu trúc đề<select id="d-ct"><option value="7991" selected>Theo CV 7991 – 4 phần (THCS)</option><option value="cu">Trắc nghiệm + tự luận</option></select></label>
    <label><span id="d-tnlb">Câu trắc nghiệm</span><input id="d-tn" type="number" min="0" max="60" value="6" list="d-tn-sg" inputmode="numeric"><datalist id="d-tn-sg"><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></datalist></label>
    <label>Câu tự luận<input id="d-tl" type="number" min="0" max="40" value="4" list="d-tl-sg" inputmode="numeric"><datalist id="d-tl-sg"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></datalist></label>
@@ -9460,6 +9461,16 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
  /* môn mở rộng được nạp sau (danh mục mô phỏng) → dựng lại danh sách theo lớp */
  try{new MutationObserver(()=>{if(dang)return;const l=sl.value,ok=[...sm.options].every(o=>(MP_LOP[o.value]||[]).map(String).includes(l));if(!ok){mpLop();(window.mpVe2||mpVe)()}}).observe(sm,{childList:true})}catch(e){}
  mpLop();
+})();</script>
+<script>/* v15.9.308: MẪU ĐỀ THAM KHẢO – điền sẵn thông số theo cấu trúc đề giữa kì/cuối kì phổ biến ở các trường tiểu học (giáo viên vẫn chỉnh được) */
+(function(){const S=document.getElementById('d-mautruong');if(!S)return;const M={
+ gk1_toan4:{lop:'4',mon:'Toán',ki:'Giữa học kì I',time:40,tn:8,tl:5,ds:0,ghi:'Phần 1 – Trắc nghiệm: 8 câu × 0,5 đ = 4 đ. Phần 2 – Tự luận 6 đ: đặt tính rồi tính (1–2 đ), so sánh/giá trị của chữ số (1 đ), bài toán có lời văn (2 đ), câu vận dụng (1 đ).'},
+ gk1_tv4:{lop:'4',mon:'Tiếng Việt',ki:'Giữa học kì I',time:60,tn:6,tl:3,tv:true,ghi:'Kiểm tra Đọc 10 đ (đọc thành tiếng 3–4 đ; đọc hiểu + luyện từ và câu 6–7 đ) và kiểm tra Viết 10 đ (bài tập làm văn).'},
+ hk1_toan2:{lop:'2',mon:'Toán',ki:'Cuối học kì I',time:35,tn:3,tl:7,ds:0,ghi:'10 câu: 3 trắc nghiệm + 7 tự luận, mỗi câu 1 điểm; mức 5/3/2 câu.'}};
+ const dat=(id,v,ev)=>{const e=document.getElementById(id);if(!e||v==null)return;if(e.type==='checkbox')e.checked=!!v;else e.value=String(v);e.dispatchEvent(new Event(ev||'change',{bubbles:true}))};
+ S.addEventListener('change',()=>{const m=M[S.value];if(!m)return;dat('d-lop',m.lop);setTimeout(()=>{dat('d-mon',m.mon);setTimeout(()=>{dat('d-ki',m.ki);dat('d-time',m.time,'input');const ct=document.getElementById('d-ct');if(ct&&+m.lop>5)dat('d-ct','7991');else if(ct)dat('d-ct','cu');
+  dat('d-tn',m.tn,'input');dat('d-tl',m.tl,'input');if(m.ds!=null)dat('d-ds',m.ds,'input');if(m.tv!=null)dat('d-tvct',m.tv);
+  let n=document.getElementById('d-mtghi');if(!n){n=document.createElement('p');n.id='d-mtghi';n.className='note';n.style.cssText='color:#1d5556;margin:4px 0';S.closest('.row').after(n)}n.textContent='📋 '+m.ghi+' (Mẫu tham khảo – nhà trường có thể điều chỉnh theo kế hoạch kiểm tra của trường.)'},60)},60)});
 })();</script>
 </body>
 </html>
