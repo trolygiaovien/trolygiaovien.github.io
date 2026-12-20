@@ -4149,6 +4149,7 @@ function psWordSvg(c){const F=19,cv=document.createElement('canvas').getContext(
  c.querySelectorAll('.ngoac').forEach(el=>{el.removeAttribute('class');el.setAttribute('style','font-size:21pt')});}
 async function taiWordHTML(el,ten){
  const c=el.cloneNode(true);try{psWordSvg(c)}catch(e){}
+ try{c.querySelectorAll('.oliw').forEach(d=>{const o=+d.dataset.o||4,n=+d.dataset.n||10,p=document.createElement('p');p.setAttribute('style','margin:3pt 0 6pt;line-height:normal');p.appendChild(oLiAnh(o,n));d.replaceWith(p)})}catch(e){}
  await Promise.all([...c.querySelectorAll('svg')].map(async sv=>{try{sv.replaceWith(await svgPng(sv))}catch(e){}}));c.querySelectorAll('span[data-psw] img').forEach(im=>{im.setAttribute('align','absmiddle');im.setAttribute('style','vertical-align:middle')});c.querySelectorAll('.noprint,button,.note').forEach(x=>x.remove());
  c.querySelectorAll('.pb').forEach(x=>{const br=document.createElement('br');br.setAttribute('clear','all');br.setAttribute('style','page-break-before:always');x.parentNode.insertBefore(br,x)});
  c.querySelectorAll('.hd').forEach(x=>{const sp=[...x.children].map(s=>s.innerHTML);x.outerHTML=`<table class="nb" style="width:100%;border:0"><tr>${sp.map((h,i)=>`<td style="border:0;${i?'text-align:right':''}">${h}</td>`).join('')}</tr></table>`});
@@ -4542,7 +4543,14 @@ function oLi(nDong,lop){let k=(document.getElementById('d-oli')||{}).value||'tu'
  const o=+k,cot=16,li=(10/o).toFixed(2)+'mm',dam='1pt solid #000',cham='.5pt dotted #000',N=nDong*o;let h='';
  const ngang=r=>(r===0||r===N||r%o===0)?dam:cham,doc=c=>(c===0||c===cot)?dam:cham;
  for(let r=0;r<N;r++)h+=`<tr style="height:${li};mso-height-rule:exactly">`+Array.from({length:cot},(_,c)=>`<td style="width:10mm;height:${li};padding:0;font-size:1pt;line-height:1pt;background:#fff;border-top:${ngang(r)};border-bottom:${ngang(r+1)};border-left:${doc(c)};border-right:${doc(c+1)}">&nbsp;</td>`).join('')+'</tr>';
- return `<div class="oliw" style="--o:${o}"><table class="oli" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:160mm;table-layout:fixed;margin:4px 0 8px">${h}</table></div>`}
+ return `<div class="oliw" data-o="${o}" data-n="${nDong}" style="--o:${o}"><table class="oli" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:160mm;table-layout:fixed;margin:4px 0 8px">${h}</table></div>`}
+/* Ảnh ô li độ phân giải in (300 dpi) dùng khi xuất Word: Word không giữ được nét chấm và chiều cao dòng 2–2,5 mm của bảng HTML */
+function oLiAnh(o,nDong){const P=300/25.4,W=160,H=nDong*10,c=document.createElement('canvas');c.width=Math.round(W*P);c.height=Math.round(H*P)+4;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#000';
+ const ke=(x1,y1,x2,y2,dam)=>{g.lineWidth=dam?4:2;g.setLineDash(dam?[]:[3,5]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+ const N=nDong*o,y=r=>Math.round(r*(10/o)*P)+2,x=q=>Math.min(c.width-2,Math.round(q*10*P)+2);
+ for(let r=0;r<=N;r++){if(r%o)ke(0,y(r),c.width,y(r),false)}for(let q=1;q<16;q++)ke(x(q),0,x(q),y(N),false);
+ for(let r=0;r<=N;r+=o)ke(0,y(r),c.width,y(r),true);ke(x(0),0,x(0),y(N),true);ke(x(16),0,x(16),y(N),true);
+ const im=document.createElement('img');im.src=c.toDataURL('image/png');im.setAttribute('width','605');im.setAttribute('height',String(Math.round(605*H/W)));im.setAttribute('style','width:16cm;height:'+(H/10)+'cm');im.alt='Giấy '+o+' ô li';return im}
 (function(){if(document.getElementById('oli-css'))return;const st=document.createElement('style');st.id='oli-css';
  st.textContent='.oliw{container-type:inline-size;width:100%}.oliw table.oli{width:100%!important}.oliw table.oli tr,.oliw table.oli td{height:calc(100cqw / 16 / var(--o))!important;max-height:calc(100cqw / 16 / var(--o))}.oliw table.oli td{width:auto!important}@media print{.oliw table.oli{page-break-inside:auto}.oliw table.oli tr{page-break-inside:avoid}}';document.head.appendChild(st)})();
 /* v15.9.121: TRÌNH BÀY CHUẨN đề/phiếu – kí hiệu Toán (dấu trừ “−”, biến và tên điểm in nghiêng), phương án xếp 4/2/1 cột thẳng hàng, hình có chú thích “Hình n” */
