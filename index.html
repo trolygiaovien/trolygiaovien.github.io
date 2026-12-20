@@ -7516,6 +7516,7 @@ function _sdtCu(){try{const v=JSON.parse(localStorage.getItem('tlgv__lastUser')|
 function _moDNCu(sdt,msg){hienDN(msg);try{const i=$('#dn-sdt');if(i&&sdt&&!i.value)i.value=sdt;const m=$('#dn-mk');if(m)setTimeout(()=>m.focus(),50)}catch(e){}}
 function khoiPhucPhien(cu){
  const sdt=(cu&&cu.nd&&cu.nd.sdt)||_sdtCu();
+ if(sdt&&!_sdtCu()){try{localStorage.setItem('tlgv__lastUser',JSON.stringify(sdt))}catch(e){}}
  if(cu&&cu.token&&!(cu.nd&&cu.nd.khach)){
   hienDN('Đang kiểm tra phiên đăng nhập trên máy này…');AU=cu;
   goi('toi').then(j=>{if(!j||!j.ok||!j.nd)throw new Error('x');AU.nd=j.nd;AU.hetHan=+j.hetHan||Date.now()+7*86400000;_storeSet('auth',AU);location.reload()})
