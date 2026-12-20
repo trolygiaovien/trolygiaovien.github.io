@@ -4538,8 +4538,9 @@ const dongKe=n=>'<div class="line"></div>'.repeat(n);
    (đường kẻ đậm liền ở đầu dòng, các ô li bên trong kẻ chấm), đường kẻ dọc cách nhau bằng chiều cao 1 dòng (ô vuông lớn). Dạng bảng nên in và xuất Word đều chuẩn. */
 function oLi(nDong,lop){let k=(document.getElementById('d-oli')||{}).value||'tu';if(k==='tu')k=(+lop<=1?'5':'4');if(k==='dong')return dongKe(nDong);
  const o=+k,cot=Math.floor(160/(2*o)),rong=cot*2*o,dam='1pt solid #000',cham='.5pt dotted #000',w=(2*o)+'mm';let h='';
- for(let r=0;r<nDong*o;r++){const tr=r%o===0?dam:cham,bt=r===nDong*o-1?'border-bottom:'+dam+';':'';
-  h+='<tr style="height:2mm;mso-height-rule:exactly">'+Array.from({length:cot},(_,c)=>`<td style="width:${w};height:2mm;padding:0;font-size:1pt;line-height:1pt;border-top:${tr};${bt}border-left:${c?cham:dam};${c===cot-1?'border-right:'+dam+';':''}">&nbsp;</td>`).join('')+'</tr>'}
+ const N=nDong*o,ngang=r=>(r===0||r===N||r%o===0)?dam:cham,doc=c=>(c===0||c===cot)?dam:cham;
+ for(let r=0;r<N;r++){/* ghi đủ 4 cạnh của từng ô để bảng không bị kiểu chung của trang/Word đè lên */
+  h+='<tr style="height:2mm;mso-height-rule:exactly">'+Array.from({length:cot},(_,c)=>`<td style="width:${w};height:2mm;padding:0;font-size:1pt;line-height:1pt;background:#fff;border-top:${ngang(r)};border-bottom:${ngang(r+1)};border-left:${doc(c)};border-right:${doc(c+1)}">&nbsp;</td>`).join('')+'</tr>'}
  return `<table class="oli" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:${rong}mm;table-layout:fixed;margin:4px 0 8px">${h}</table>`}
 /* v15.9.121: TRÌNH BÀY CHUẨN đề/phiếu – kí hiệu Toán (dấu trừ “−”, biến và tên điểm in nghiêng), phương án xếp 4/2/1 cột thẳng hàng, hình có chú thích “Hình n” */
 let _MTMON='',_HINH=0,_MAUCU=false;/* _MAUCU: người dùng chọn “Mẫu cũ” → trình bày như trước 15.9.121 */
