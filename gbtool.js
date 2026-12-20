@@ -219,15 +219,26 @@ function nenTrang3D(fr){const tra=[];try{dsKhung(fr.contentWindow,0,0).forEach(o
   const bg=sc.background;tra.push(()=>{sc.background=bg});sc.background=T?new T.Color('#ffffff'):bg;
   sc.traverse(ob=>{if(ob.type==='GridHelper'||(ob.userData&&ob.userData.nen)){const v=ob.visible;ob.visible=false;tra.push(()=>{ob.visible=v})}})})}catch(e){}return()=>tra.forEach(f=>{try{f()}catch(e){}})}
 /* Xưởng 3D: chỉ lấy vùng khung 3D (canvas lớn nhất) + nhãn chữ hiện trên hình */
+/* TÁCH NỀN: loang từ mép ảnh qua các điểm có màu gần màu nền (sàn, lưới, nền trời…) → tô trắng; mô hình ở giữa được giữ nguyên */
+function tachNen(cv){try{const g=cv.getContext('2d'),W=cv.width,H=cv.height,im=g.getImageData(0,0,W,H),d=im.data;
+  const dem={};const lay=(x,y)=>{const q=(y*W+x)*4;return [d[q],d[q+1],d[q+2]]};for(let x=0;x<W;x+=3){[0,H-1].forEach(y=>{const c=lay(x,y),k=(c[0]>>3)+','+(c[1]>>3)+','+(c[2]>>3);dem[k]=(dem[k]||0)+1})}for(let y=0;y<H;y+=3){[0,W-1].forEach(x=>{const c=lay(x,y),k=(c[0]>>3)+','+(c[1]>>3)+','+(c[2]>>3);dem[k]=(dem[k]||0)+1})}
+  const mau=Object.entries(dem).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>e[0].split(',').map(v=>v*8+4));
+  const gan=q=>mau.some(m=>Math.abs(d[q]-m[0])+Math.abs(d[q+1]-m[1])+Math.abs(d[q+2]-m[2])<90);
+  const da=new Uint8Array(W*H),st=[];const day=(x,y)=>{const i=y*W+x;if(da[i])return;const q=i*4;if(!gan(q))return;da[i]=1;st.push(i)};
+  for(let x=0;x<W;x++){day(x,0);day(x,H-1)}for(let y=0;y<H;y++){day(0,y);day(W-1,y)}
+  while(st.length){const i=st.pop(),x=i%W,y=(i/W)|0,q=i*4;const nb=[[x+1,y],[x-1,y],[x,y+1],[x,y-1]];for(const [a,b] of nb){if(a<0||b<0||a>=W||b>=H)continue;const j=b*W+a;if(da[j])continue;const r=j*4;
+    if(Math.abs(d[r]-d[q])+Math.abs(d[r+1]-d[q+1])+Math.abs(d[r+2]-d[q+2])<60&&gan(r)){da[j]=1;st.push(j)}}}
+  for(let i=0;i<W*H;i++)if(da[i]){const q=i*4;d[q]=d[q+1]=d[q+2]=255;d[q+3]=255}g.putImageData(im,0,0)}catch(e){}return cv}
 function catKhung3D(fr,c){try{const K=dsKhung(fr.contentWindow,0,0),goc=fr.getBoundingClientRect(),k=c.width/goc.width;let best=null;
   K.forEach(o=>o.w.document.querySelectorAll('canvas').forEach(cv=>{const r=cv.getBoundingClientRect();if(!best||r.width*r.height>best.w*best.h)best={x:o.ox+r.left,y:o.oy+r.top,w:r.width,h:r.height}}));if(!best||best.w<100)return c;
   /* 1) lấy riêng vùng khung 3D */const o2=document.createElement('canvas');o2.width=Math.round(best.w*k);o2.height=Math.round(best.h*k);const g=o2.getContext('2d');g.drawImage(c,best.x*k,best.y*k,best.w*k,best.h*k,0,0,o2.width,o2.height);
+  tachNen(o2);
   /* 2) khung bao mô hình (bỏ nền trắng) */const d=g.getImageData(0,0,o2.width,o2.height).data,W=o2.width,H=o2.height;let x0=W,y0=H,x1=-1,y1=-1;
   for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const q=(y*W+x)*4;if(d[q]<240||d[q+1]<240||d[q+2]<240){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
   if(x1<0)return o2;const m=30*k;let X0=x0,Y0=y0,X1=x1,Y1=y1;
   /* 3) chỉ ghi nhãn nằm trên/sát mô hình; nhãn trôi xa bị bỏ để không thừa khoảng trống */
   g.font=`${Math.round(12*k)}px Arial`;g.textBaseline='middle';
-  K.forEach(o=>o.w.document.querySelectorAll('.nh').forEach(n=>{const r=n.getBoundingClientRect();if(!r.width)return;const tx=(n.innerText||n.textContent).replace(/\s+/g,' ').trim();if(!tx)return;
+  K.forEach(o=>o.w.document.querySelectorAll('.nh').forEach(n=>{const r=n.getBoundingClientRect();if(!r.width)return;const tx=[...n.childNodes].map(z=>z.textContent).join(' ').replace(/\s+/g,' ').trim();if(!tx)return;
    const x=(o.ox+r.left-best.x)*k,y=(o.oy+r.top-best.y)*k,h=r.height*k,tw=g.measureText(tx).width+10*k;if(x+tw<x0-m||x>x1+m||y+h<y0-m||y>y1+m)return;
    g.fillStyle='rgba(255,255,255,.95)';g.strokeStyle='#94a3b8';g.lineWidth=1;g.beginPath();g.rect(x,y,tw,h);g.fill();g.stroke();g.fillStyle='#0f172a';g.fillText(tx,x+5*k,y+h/2);X0=Math.min(X0,x);Y0=Math.min(Y0,y);X1=Math.max(X1,x+tw);Y1=Math.max(Y1,y+h)}));
   /* 4) cắt sát, chừa lề 12 px */const p=12*k;X0=Math.max(0,X0-p);Y0=Math.max(0,Y0-p);X1=Math.min(W,X1+p);Y1=Math.min(H,Y1+p);const o3=document.createElement('canvas');o3.width=Math.round(X1-X0);o3.height=Math.round(Y1-Y0);o3.getContext('2d').drawImage(o2,X0,Y0,o3.width,o3.height,0,0,o3.width,o3.height);return o3}catch(e){return c}}
@@ -535,5 +546,5 @@ const st=document.createElement('style');st.textContent=`
 .gb-mds{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;max-height:55vh;overflow:auto}.gb-mds button{text-align:left;border:1px solid #e0e7ff;background:#f8faff;border-radius:8px;padding:6px 8px;cursor:pointer;font-size:12.5px}.gb-mds button:hover{background:#eef2ff}
 .nd .gb-hinh,.nd .gb-3d,.nd .gb-ve{cursor:pointer}.nd[contenteditable="true"] .gb-hinh:hover,.nd[contenteditable="true"] .gb-3d:hover,.nd[contenteditable="true"] .gb-ve:hover{outline:2px dashed #14b8a6;outline-offset:2px}
 @media print{.gb-mp{display:none!important}}`;document.head.appendChild(st);
-window.TLGV_GBTOOL={ve3D,veHinhSVG,tinhBang,chupKhung,anhTrang,catKhung3D,nenTrang3D,catVien};
+window.TLGV_GBTOOL={ve3D,veHinhSVG,tinhBang,chupKhung,anhTrang,catKhung3D,nenTrang3D,catVien,tachNen};
 })();
