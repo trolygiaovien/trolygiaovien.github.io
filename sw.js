@@ -1,13 +1,15 @@
-/* v15.9.24/25 — Mở nhanh, không treo khi mạng chập chờn.
-   - File có ?v=<phiên bản> (js/json): lấy từ bộ nhớ đệm ngay; chưa có thì tải về rồi lưu.
-   - Trang chính và file khác: thử mạng tối đa vài giây; quá hạn/mất mạng thì dùng bản đã lưu. */
-const V='15.9.304',C='tlgv-v'+V;
-const JS=['config.js','loa.js','maymp.js','maymp2.js','dautruong.js','rungchuong.js','luyenviet.js','kho_mau.js','loigiai_toan.js','hinhanh.js','hinhvat.js','hgtoan.js','mophong_thcs.js','mophong_tuongtac.js','sua_sim.js','sim_moi_toan.js','sim_moi_kh.js','sim_moi_khtn.js','baove.js','mophong_plus.js','hoclieu.js','tichhop.js','baigiang.js','soantuan.js','giobai.js','sgkpdf.js','thidiem_ps.js','goiy.js','bgtt.js','tg.js','sua_sim2.js','hinhsgk6.js','hinhth.js','sinhth.js','bttoan79.js','vatoan.js','cttoan.js','chuanhoa.js','vatoan2.js','hotrott.js','baocao.js','nopbai.js','truong.js','thongke.js','kho.js','diaphuong.js','congthuc.js','hotro.js','ct_yccd.json'];
-const F=['./','manifest.json','icon-192.png','icon-512.png'].concat(JS.map(f=>f+'?v='+V));
-/* Cài đặt: file lõi (trang + mã) BẮT BUỘC tải đủ, thiếu thì không kích hoạt bản mới (bản cũ vẫn chạy); ảnh/icon tuỳ chọn. */
+/* v15.9.307 — Mở nhanh, ít tải lại:
+   - Tệp có ?v=<mã băm nội dung>: lấy từ bộ nhớ đệm ngay (tệp không đổi giữa các phiên bản thì KHÔNG tải lại).
+   - Trang chính và tệp khác: thử mạng tối đa vài giây; quá hạn/mất mạng thì dùng bản đã lưu.
+   - Bộ nhớ đệm cố định 'tlgv-tep' (không xoá cả khối khi lên phiên bản); kho câu hỏi 'tlgv-kho' giữ nguyên. */
+const V='15.9.307',C='tlgv-tep';
+const F=["./", "manifest.json", "icon-192.png", "icon-512.png", "baigiang.js?v=ca769d54ab", "baocao.js?v=72c6821b83", "baove.js?v=d3bc9186f6", "bgtt.js?v=809c68daf5", "bttoan79.js?v=875ea8e004", "chuanhoa.js?v=38daadb972", "config.js?v=7dd07a87a3", "congthuc.js?v=190abee802", "ct_yccd.json?v=81db4cd5df", "cttoan.js?v=cd3a1951b7", "dautruong.js?v=44567854a8", "diaphuong.js?v=83a8e3760e", "giobai.js?v=32ddae2b36", "goiy.js?v=d737f35f85", "hgtoan.js?v=cfc83f2af3", "hinhanh.js?v=fa0b0d9ca2", "hinhsgk6.js?v=18e0578cd9", "hinhth.js?v=5a55dfc4d5", "hinhvat.js?v=f0f8fde612", "hoclieu.js?v=e2d7557ec4", "hotro.js?v=d2f82e1d77", "hotrott.js?v=cf190df4fa", "kho.js?v=575eba74e7", "kho_mau.js?v=933d7f3928", "loa.js?v=410fa9e7c3", "loigiai_toan.js?v=6c87d481f3", "luyenviet.js?v=468c83360b", "maymp.js?v=ba868b5902", "maymp2.js?v=fc1e7dcd23", "mophong_plus.js?v=fa1ff71592", "mophong_thcs.js?v=556a506147", "mophong_tuongtac.js?v=98681316ee", "nopbai.js?v=a6dc969890", "rungchuong.js?v=43348a4e2b", "sgkpdf.js?v=dee9678f91", "sim_moi_kh.js?v=d64856eb12", "sim_moi_khtn.js?v=9a6caf5c05", "sim_moi_toan.js?v=6b67da199e", "sinhth.js?v=9eb7fa7d8c", "soantuan.js?v=e45ae01087", "sua_sim.js?v=bcf2305563", "sua_sim2.js?v=ffcebbd5a3", "tg.js?v=6b060d4fbe", "thidiem_ps.js?v=ebda521e7f", "thongke.js?v=c0ca909c04", "tichhop.js?v=b16a536a34", "truong.js?v=f9c7772e7e", "vatoan.js?v=8be0bf0dfe", "vatoan2.js?v=cb0a948f1b"];
 const OPT=['manifest.json','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>{const p=c.add(new Request(u,{cache:'reload'}));return OPT.includes(u)?p.catch(()=>{}):p}))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('tlgv-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.match(u).then(r=>{if(r&&u!=='./')return;const p=c.add(new Request(u,{cache:'reload'}));return OPT.includes(u)?p.catch(()=>{}):p})))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tlgv-v')).map(x=>caches.delete(x))))
+ .then(()=>caches.open(C)).then(c=>c.keys().then(ks=>{const giu=new Set(F.map(u=>new URL(u,self.registration.scope).href));
+   return Promise.all(ks.filter(r=>{const u=new URL(r.url);return u.searchParams.has('v')&&/^[0-9a-f]{10}$/.test(u.searchParams.get('v'))&&!giu.has(r.url)}).map(r=>c.delete(r)))}))
+ .then(()=>self.clients.claim()))});
 function luu(req,r){if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(req,cp)).catch(()=>{})}return r}
 function mangTruoc(req,ms){
  return new Promise(res=>{let xong=false;
