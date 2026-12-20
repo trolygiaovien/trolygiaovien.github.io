@@ -9174,7 +9174,7 @@ setTimeout(()=>{try{dtNCau()}catch(e){}},1200);
  const _okL0=x=>!_LABDUYET.has('-'+x.id)&&(!!x.kd||_LABDUYET.has(x.id));const _thayOK=()=>{const L=window._LAB||[],k=L.length+'|'+[..._LABDUYET].join(',');if(_thayOK.k!==k||_thayOK.L!==L){_thayOK.k=k;_thayOK.L=L;_thayOK.s=new Set(L.filter(z=>z.thay&&_okL0(z)).map(z=>z.thay))}return _thayOK.s};const okL=x=>_okL0(x)&&!(x&&x.id&&_thayOK().has(x.id));window.labOk=okL;
  const KHO=()=>String(((window.TLGV_CFG||{}).KHO_URL)||'').replace(/\/+$/,'');
  async function nap(ep){if(!ep&&_LAB&&Date.now()-_napLuc<120000)return;_napLuc=Date.now();
-  try{if(!_LAB){const [a,b]=await Promise.all([fetch('lab22/ds.json?v=4').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('labx/ds.json?v=e094efe7f4').then(r=>r.ok?r.json():[]).catch(()=>[])]);const ids=new Set(a.map(z=>z.id));window._LAB=a.concat(b.filter(z=>!ids.has(z.id)))}}catch(e){}   /* v15.9.262: thêm kho Xưởng khám phá (labx) */
+  try{if(!_LAB){const [a,b]=await Promise.all([fetch('lab22/ds.json?v=4').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('labx/ds.json?v=68b00264a6').then(r=>r.ok?r.json():[]).catch(()=>[])]);const ids=new Set(a.map(z=>z.id));window._LAB=a.concat(b.filter(z=>!ids.has(z.id)))}}catch(e){}   /* v15.9.262: thêm kho Xưởng khám phá (labx) */
   try{const r=await fetch(KHO()+'/labduyet',{cache:'no-store'});const j=await r.json();if(j&&j.ok)window._LABDUYET=new Set(j.ds||[])}catch(e){}
   monThem();try{window.mpVe2&&mpVe2()}catch(e){}}
  window.labNap=nap;
