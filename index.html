@@ -1977,7 +1977,7 @@ setInterval(gui,30000);document.addEventListener('visibilitychange',function(){i
 
 <script src="hinhvat.js?v=f0f8fde612" defer></script><script src="hinhanh.js?v=fa0b0d9ca2"></script><script src="hinhsgk6.js?v=18e0578cd9"></script><script src="hgtoan.js?v=cfc83f2af3" defer></script><script src="hinhth.js?v=5a55dfc4d5" defer></script><script src="sinhth.js?v=9eb7fa7d8c" defer></script><script src="bttoan79.js?v=875ea8e004" defer></script><script src="vatoan.js?v=8be0bf0dfe" defer></script><script src="cttoan.js?v=cd3a1951b7" defer></script><script src="chuanhoa.js?v=38daadb972" defer></script><script src="vatoan2.js?v=cb0a948f1b" defer></script><script src="hotrott.js?v=cf190df4fa" defer></script><script src="baocao.js?v=72c6821b83" defer></script><script src="mophong_thcs.js?v=556a506147" defer></script><script src="mophong_tuongtac.js?v=98681316ee" defer></script><script src="sua_sim.js?v=bcf2305563" defer></script><script src="sim_moi_toan.js?v=6b67da199e" defer></script><script src="sim_moi_kh.js?v=d64856eb12" defer></script><script src="sim_moi_khtn.js?v=9a6caf5c05" defer></script><script src="sua_sim2.js?v=ffcebbd5a3" defer></script><script src="baove.js?v=d3bc9186f6" defer></script><script src="mophong_plus.js?v=fa1ff71592" defer></script><script src="loa.js?v=410fa9e7c3" defer></script><script src="maymp.js?v=ba868b5902" defer></script><script src="maymp2.js?v=fc1e7dcd23" defer></script><script>window.dtxG=function(){try{return G}catch(e){return null}};</script><script src="dautruong.js?v=44567854a8" defer></script><script src="rungchuong.js?v=43348a4e2b" defer></script><script src="luyenviet.js?v=468c83360b" defer></script><script src="hoclieu.js?v=e2d7557ec4" defer></script><script src="thidiem_ps.js?v=ebda521e7f" defer></script>
 <script src="goiy.js?v=d737f35f85" defer></script><script src="bgtt.js?v=809c68daf5" defer></script><script src="tichhop.js?v=ff03ed5584" defer></script>
-<script src="sgkpdf.js?v=2fcee3fcde" defer></script><script src="baigiang.js?v=ede9945707" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=c8711320ff" defer></script><script src="gbtool.js?v=a3bcb89d74" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
+<script src="sgkpdf.js?v=2fcee3fcde" defer></script><script src="baigiang.js?v=ede9945707" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=c8711320ff" defer></script><script src="gbtool.js?v=950754dfc7" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
 <script src="truong.js?v=f9c7772e7e" defer></script>
 <script src="thongke.js?v=c0ca909c04" defer></script>
 <script src="kho.js?v=575eba74e7" defer></script><script>
@@ -9190,6 +9190,13 @@ setTimeout(()=>{try{dtNCau()}catch(e){}},1200);
   const lopSel=document.getElementById('mp-lop'),lops=(Array.isArray(sm.lop)?sm.lop:[sm.lop]).map(String),lop=lopSel&&lops.includes(String(lopSel.value))?lopSel.value:lops[0];
   const b=baiCuaSim(sm,lop),buoc=buocTu(sm.mota),t0=Date.now();const thamTen=Object.values(sm.tham||{}).map(q=>q.ten).filter(Boolean).map(x=>/^[A-ZĐÀ-Ỹ][a-zà-ỹ]/.test(x)?x[0].toLowerCase()+x.slice(1):x);
   const G=(sm.gv&&typeof sm.gv==='object')?sm.gv:{muctieu:'Quan sát mô phỏng để hiểu: '+sm.ten,hoi:[thamTen.length?'Theo em, khi thay đổi '+thamTen.slice(0,2).join(', ')+' thì điều gì trên hình sẽ thay đổi?':'Theo em, điều gì sẽ xảy ra trong mô phỏng này?','Số đo nào thay đổi, số đo nào giữ nguyên?','Em rút ra được kết luận gì?'],cungco:[]};const kDD='mpDD:'+sm.id;box.classList.add('bdmp');
+  /* v15.9.310: nút Trình chiếu luôn ở thanh tiêu đề (cạnh Đóng), bấm là phủ kín màn hình; mở từ bài giảng đang trình chiếu thì tự phủ kín */
+  try{const hang=box.children[0],dong=hang&&hang.querySelector('.sim-x');if(dong&&!hang.querySelector('.bdmp-tc')){const tc=document.createElement('button');tc.type='button';tc.className='bdmp-tc';tc.textContent='⛶ Trình chiếu';dong.parentNode.insertBefore(tc,dong);dong.classList.add('bdmp-dong');
+   const nhan=()=>{tc.textContent=md.classList.contains('mpp-tc')?'⤡ Thu nhỏ':'⛶ Trình chiếu'};
+   const bat=(on,fs)=>{md.classList.toggle('mpp-tc',on);nhan();try{if(on&&fs&&md.requestFullscreen&&document.fullscreenElement!==md)md.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}};
+   tc.onclick=()=>bat(!md.classList.contains('mpp-tc'),true);
+   document.addEventListener('fullscreenchange',function f(){if(!document.getElementById('mp-modal')){document.removeEventListener('fullscreenchange',f);return}setTimeout(nhan,0)});
+   if(document.getElementById('bv-xem'))bat(true,true)}}catch(_){}
   const moTa=box.children[1];if(moTa)moTa.classList.add('bdmp-mota');
   const head=document.createElement('div');head.className='bdmp-head';
   head.innerHTML=`<div class="bdmp-meta"><span class="bdmp-chip">${ESC(sm.mon)} ${ESC(lop)}</span>${b?`<span class="bdmp-bai">Bổ trợ ${ESC(b.ten)} · ${ESC(b.cd)}</span>`:`<span class="bdmp-bai">${ESC(sm.bai||'')}</span>`}</div>
@@ -9250,6 +9257,21 @@ setTimeout(()=>{try{dtNCau()}catch(e){}},1200);
 .bdmp-o{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bdmp-o button{text-align:left;border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:7px 10px;font-size:14px;cursor:pointer}.bdmp-o button span{display:inline-block;width:22px;height:22px;border-radius:50%;background:#e2e8f0;text-align:center;font-weight:800;margin-right:4px}.bdmp-o button.ok{background:#dcfce7;border-color:#16a34a}.bdmp-o button.sai{background:#fee2e2;border-color:#dc2626}
 .bdmp-fb{margin-top:5px;font-weight:600;font-size:13.5px}.bdmp-tong{background:#ecfeff;border:1.5px solid #67e8f9;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
 .bdmp-th h3{margin:4px 0;color:#0f5f58}.bdmp-o3{margin:8px 0}.bdmp-o3 ol,.bdmp-o3 ul{margin:4px 0 0 20px}.bdmp-rr{width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #cbd5e1;padding:8px;font-size:14px}
+#mp-modal .bdmp-tc{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #0b5f58;margin-right:6px}
+#mp-modal .bdmp-dong{border:1.5px solid #ef9a9a!important;background:#fff!important;color:#c62828!important;border-radius:999px!important;padding:6px 14px!important;font-weight:700;cursor:pointer}#mp-modal .bdmp>div:first-child{display:flex;align-items:center;gap:8px}#mp-modal .bdmp>div:first-child>b{flex:1;min-width:0}
+.bdmp>.mpp-nut [data-mpp="tc"]{display:none!important}
+#mp-modal.mpp-tc{padding:0!important;background:#fff!important}
+#mp-modal.mpp-tc>.bdmp{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(300px,31%);grid-auto-flow:row dense;column-gap:18px;row-gap:6px;align-content:start;width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;border-radius:0!important;padding:10px 18px!important;overflow:auto;box-sizing:border-box;font-size:16px}
+#mp-modal.mpp-tc>.bdmp>*{grid-column:1/-1;min-width:0}
+#mp-modal.mpp-tc>.bdmp .bdmp-head{display:contents}
+#mp-modal.mpp-tc>.bdmp .bdmp-meta{grid-column:1/-1;margin:0}#mp-modal.mpp-tc>.bdmp .bdmp-tabs{grid-column:1/-1}
+#mp-modal.mpp-tc>.bdmp:not(.bdmp-an1)>.sim-ve{grid-column:1;grid-row:span 12;align-self:start;position:sticky;top:0}
+#mp-modal.mpp-tc>.bdmp:not(.bdmp-an1) .bdmp-nv,#mp-modal.mpp-tc>.bdmp:not(.bdmp-an1)>.mpp-nut,#mp-modal.mpp-tc>.bdmp:not(.bdmp-an1)>.mpp-gv,#mp-modal.mpp-tc>.bdmp:not(.bdmp-an1)>.sim-dk,#mp-modal.mpp-tc>.bdmp:not(.bdmp-an1)>.sim-tt,#mp-modal.mpp-tc>.bdmp:not(.bdmp-an1)>.sim-so{grid-column:2}
+#mp-modal.mpp-tc>.bdmp .bdmp-nv{margin-top:0}#mp-modal.mpp-tc>.bdmp .bdmp-nvt{font-size:17px}
+#mp-modal.mpp-tc>.bdmp .sim-ve svg{width:100%!important;height:auto;max-height:calc(100vh - 150px)!important}
+#mp-modal.mpp-tc>.bdmp .sim-tt{grid-template-columns:1fr!important;font-size:15px}#mp-modal.mpp-tc>.bdmp .sim-so{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important;font-size:17px!important}
+#mp-modal.mpp-tc>.bdmp .bdmp-p0,#mp-modal.mpp-tc>.bdmp .bdmp-p2,#mp-modal.mpp-tc>.bdmp .bdmp-p3{max-width:1100px;width:100%;justify-self:center;font-size:17px}
+@media (max-width:760px){#mp-modal.mpp-tc>.bdmp{grid-template-columns:1fr}#mp-modal.mpp-tc>.bdmp:not(.bdmp-an1)>*{grid-column:1!important;grid-row:auto!important;position:static!important}#mp-modal.mpp-tc>.bdmp .sim-ve svg{max-height:55vh!important}}
 #mp-modal:fullscreen{background:#fff}#mp-modal:fullscreen>.bdmp{max-width:none!important;max-height:100vh!important;height:100vh}
 @media (max-width:600px){.bdmp-o{grid-template-columns:1fr}}</style>
 <script>/* v15.9.207: MÔ PHỎNG MỞ RỘNG (gói 846 mô phỏng do ChatGPT soạn – thư mục lab22/)

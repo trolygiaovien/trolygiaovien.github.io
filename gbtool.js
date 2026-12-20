@@ -245,7 +245,7 @@ function catKhung3D(fr,c){try{const K=dsKhung(fr.contentWindow,0,0),goc=fr.getBo
   if(x1<0)return o2;const m=30*k;let X0=x0,Y0=y0,X1=x1,Y1=y1;
   /* 3) chỉ ghi nhãn nằm trên/sát mô hình; nhãn trôi xa bị bỏ để không thừa khoảng trống */
   g.font=`${Math.round(12*k)}px Arial`;g.textBaseline='middle';
-  K.forEach(o=>o.w.document.querySelectorAll('.nh,.bh-n').forEach(n=>{const r=n.getBoundingClientRect();if(!r.width||o.w.getComputedStyle(n).display==='none'||o.w.getComputedStyle(n).visibility==='hidden')return;const tx=[...n.childNodes].map(z=>z.textContent).join(' ').replace(/\s+/g,' ').trim();if(!tx)return;
+  K.forEach(o=>o.w.document.querySelectorAll('.nh,.bh-n').forEach(n=>{const r=n.getBoundingClientRect();if(!r.width||o.w.getComputedStyle(n).display==='none'||o.w.getComputedStyle(n).visibility==='hidden')return;const tx=(n.dataset&&n.dataset.t)||[...n.childNodes].map(z=>z.textContent).join(' ').replace(/\s+/g,' ').trim();if(!tx)return;
    const x=(o.ox+r.left-best.x)*k,y=(o.oy+r.top-best.y)*k,h=r.height*k,tw=g.measureText(tx).width+10*k;if(x+tw<x0-m||x>x1+m||y+h<y0-m||y>y1+m)return;
    g.fillStyle='rgba(255,255,255,.95)';g.strokeStyle='#94a3b8';g.lineWidth=1;g.beginPath();g.rect(x,y,tw,h);g.fill();g.stroke();g.fillStyle='#0f172a';g.fillText(tx,x+5*k,y+h/2);X0=Math.min(X0,x);Y0=Math.min(Y0,y);X1=Math.max(X1,x+tw);Y1=Math.max(Y1,y+h)}));
   /* 4) cắt sát, chừa lề 12 px */const p=12*k;X0=Math.max(0,X0-p);Y0=Math.max(0,Y0-p);X1=Math.min(W,X1+p);Y1=Math.min(H,Y1+p);const o3=document.createElement('canvas');o3.width=Math.round(X1-X0);o3.height=Math.round(Y1-Y0);o3.getContext('2d').drawImage(o2,X0,Y0,o3.width,o3.height,0,0,o3.width,o3.height);return o3}catch(e){return c}}
