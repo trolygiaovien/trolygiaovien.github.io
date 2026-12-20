@@ -2752,11 +2752,12 @@ function homeDraw(){try{
   const _H=(store.get('ltHist',[])||[]).filter(r=>!r.tuChoi),soLuot=_H.length;
   const tb=soLuot?Math.round(_H.reduce((p,c)=>p+(c.diem||0),0)/soLuot*10)/10:0;
   const truongLop=(S2.lop?'Lớp '+S2.lop:'')+((S2.lop&&S2.truong)?' · ':'')+(S2.truong||(S2.lop?'':'Chưa đặt'));
-  stats=[['🎒',truongLop,'Trường/lớp của con'],['👩‍🏫',gvTen,'GV. Giáo viên của lớp'],['📨',choLam?'1 bài':'Không','Bài chờ con làm'],['📝',soLuot,'Lượt đã luyện'],['⭐',soLuot?String(tb).replace('.',','):'—','Điểm TB /10']];}
+  stats=[['🎒',truongLop,'Trường/lớp của con'],['👩‍🏫',gvTen,'GV. Giáo viên của lớp'],['📨',choLam?'1 bài':'Không',choLam?'Bài chờ con làm – bấm để làm ngay':'Bài chờ con làm',choLam?'do':''],['📝',soLuot,'Lượt đã luyện'],['⭐',soLuot?String(tb).replace('.',','):'—','Điểm TB /10']];}
  else{const soLop=(dsLop()||[]).length,hs=(store.get('ds','')||'').split('\n').map(x=>x.trim()).filter(Boolean).length;const tenL=(typeof lopHienTen==='function'?lopHienTen():'')||'';const kND=String(lopLuu());
   /* v15.9.183: ghi rõ phạm vi – lớp đang chọn và khối học liệu đang mở (không hiện chung chung "Tiểu học 1–5") */
   stats=[['🏫',soLop,'Lớp đang quản lí'],['👧',hs,'HS lớp '+(tenL||'hiện tại')],['📚','Lớp '+kND+' · '+cap,'Học liệu đang mở'],['🗓️',(typeof tuanHocHienTai==='function'?'Tuần '+Math.min(35,tuanHocHienTai()):'—'),'Tuần học (tính từ 5/9)']];}
- $('#dh-stats').innerHTML=stats.map(s=>`<div class="st"><span class="si">${s[0]}</span><div><b class="${String(s[1]).length>7?'sm':''}">${esc(s[1])}</b><span>${esc(s[2])}</span></div></div>`).join('');
+ $('#dh-stats').innerHTML=stats.map(s=>`<div class="st${s[3]==='do'?' st-do':''}"${s[3]==='do'?' role="button" tabindex="0" title="Có bài giáo viên giao – bấm để làm"':''}><span class="si">${s[0]}</span><div><b class="${String(s[1]).length>7?'sm':''}">${esc(s[1])}</b><span>${esc(s[2])}</span></div></div>`).join('');
+ {const dd=document.querySelector('#dh-stats .st-do');if(dd){const mo=()=>{const b=document.querySelector('#nav button[data-t="lt"]')||document.querySelector('#dh-qa .qa[data-go="lt"]');if(b)b.click()};dd.onclick=mo;dd.onkeydown=e=>{if(e.key==='Enter')mo()}}}
  if(!ph){const tenL=(typeof lopHienTen==='function'?lopHienTen():'')||'',kL=khoiCuaTen(tenL),kND=+lopLuu();
   if(kL&&kL!==kND)$('#dh-stats').insertAdjacentHTML('beforeend',`<div class="note" style="grid-column:1/-1;background:#fff7e6;border:1px solid #f3d19c;border-radius:8px;padding:6px 10px">⚠ Lớp hiện tại là <b>${esc(tenL)}</b> nhưng học liệu đang mở là <b>lớp ${kND}</b> (dùng khi cố ý ôn kiến thức lớp khác). Bài giao vẫn gửi cho lớp ${esc(tenL)}. <button type="button" class="btn sec" id="dh-vekhoi" style="padding:3px 10px">Về học liệu lớp ${kL}</button></div>`);
   const vb=$('#dh-vekhoi');if(vb)vb.onclick=()=>{try{localStorage.setItem('tlgv_cap',kL>=6?'thcs':'th')}catch(_){}store.set('lop',String(kL));location.reload()}}
@@ -9565,5 +9566,12 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
 #dh-qa .qa-grp .qa.qa[data-go="mp"]{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:1.5px solid #66bb6a}
 #dh-qa .qa-grp .qa.qa[data-go="pbt"]{background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:1.5px solid #ffb74d}
 #dh-qa .qa-grp .qa.qa[data-go="de"]{background:linear-gradient(135deg,#f3e5f5,#e1bee7);border:1.5px solid #ba68c8}
+</style><style>/* v15.9.310: có bài giáo viên giao → ô "Bài chờ con làm" sáng đỏ, nhấp nháy nhẹ cho dễ thấy */
+#dh-stats .st.st-do{background:linear-gradient(135deg,#ff5252,#d50000)!important;border-color:#b71c1c!important;color:#fff;cursor:pointer;position:relative;animation:stDo 1.6s ease-in-out infinite;box-shadow:0 6px 18px rgba(213,0,0,.35)}
+#dh-stats .st.st-do b,#dh-stats .st.st-do span{color:#fff!important}
+#dh-stats .st.st-do::after{content:'MỚI';position:absolute;top:-8px;right:-6px;background:#ffeb3b;color:#b71c1c;font:800 11px Inter,system-ui,sans-serif;padding:2px 7px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#dh-stats .st.st-do:hover{filter:brightness(1.08)}
+@keyframes stDo{0%,100%{box-shadow:0 6px 18px rgba(213,0,0,.35)}50%{box-shadow:0 0 0 6px rgba(255,82,82,.25),0 6px 22px rgba(213,0,0,.5)}}
+@media (prefers-reduced-motion:reduce){#dh-stats .st.st-do{animation:none}}
 </style></body>
 </html>
