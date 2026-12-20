@@ -4537,11 +4537,14 @@ const dongKe=n=>'<div class="line"></div>'.repeat(n);
 /* v15.9.308: giấy ô li phần Viết (đề tiểu học) – kẻ bảng như vở ô li thật: mỗi ô li cao 2 mm, mỗi dòng gồm 4 hoặc 5 ô li
    (đường kẻ đậm liền ở đầu dòng, các ô li bên trong kẻ chấm), đường kẻ dọc cách nhau bằng chiều cao 1 dòng (ô vuông lớn). Dạng bảng nên in và xuất Word đều chuẩn. */
 function oLi(nDong,lop){let k=(document.getElementById('d-oli')||{}).value||'tu';if(k==='tu')k=(+lop<=1?'5':'4');if(k==='dong')return dongKe(nDong);
- const o=+k,cot=Math.floor(160/(2*o)),rong=cot*2*o,dam='1pt solid #000',cham='.5pt dotted #000',w=(2*o)+'mm';let h='';
- const N=nDong*o,ngang=r=>(r===0||r===N||r%o===0)?dam:cham,doc=c=>(c===0||c===cot)?dam:cham;
- for(let r=0;r<N;r++){/* ghi đủ 4 cạnh của từng ô để bảng không bị kiểu chung của trang/Word đè lên */
-  h+='<tr style="height:2mm;mso-height-rule:exactly">'+Array.from({length:cot},(_,c)=>`<td style="width:${w};height:2mm;padding:0;font-size:1pt;line-height:1pt;background:#fff;border-top:${ngang(r)};border-bottom:${ngang(r+1)};border-left:${doc(c)};border-right:${doc(c+1)}">&nbsp;</td>`).join('')+'</tr>'}
- return `<table class="oli" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:${rong}mm;table-layout:fixed;margin:4px 0 8px">${h}</table>`}
+ /* Khổ chuẩn như vở ô li / giấy kiểm tra ô li: mỗi dòng cao 1 cm (vở 4 ô li: ô li 2,5 mm; vở 5 ô li: ô li 2 mm), đường kẻ dọc cách 1 cm → ô vuông lớn 1 cm × 1 cm, 16 ô trên khổ 16 cm.
+    Trên màn hình/khi in: bảng giãn đủ bề ngang trang và giữ đúng tỉ lệ (container query). Khi xuất Word: dùng kích thước mm ghi sẵn trong từng ô. */
+ const o=+k,cot=16,li=(10/o).toFixed(2)+'mm',dam='1pt solid #000',cham='.5pt dotted #000',N=nDong*o;let h='';
+ const ngang=r=>(r===0||r===N||r%o===0)?dam:cham,doc=c=>(c===0||c===cot)?dam:cham;
+ for(let r=0;r<N;r++)h+=`<tr style="height:${li};mso-height-rule:exactly">`+Array.from({length:cot},(_,c)=>`<td style="width:10mm;height:${li};padding:0;font-size:1pt;line-height:1pt;background:#fff;border-top:${ngang(r)};border-bottom:${ngang(r+1)};border-left:${doc(c)};border-right:${doc(c+1)}">&nbsp;</td>`).join('')+'</tr>';
+ return `<div class="oliw" style="--o:${o}"><table class="oli" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:160mm;table-layout:fixed;margin:4px 0 8px">${h}</table></div>`}
+(function(){if(document.getElementById('oli-css'))return;const st=document.createElement('style');st.id='oli-css';
+ st.textContent='.oliw{container-type:inline-size;width:100%}.oliw table.oli{width:100%!important}.oliw table.oli tr,.oliw table.oli td{height:calc(100cqw / 16 / var(--o))!important;max-height:calc(100cqw / 16 / var(--o))}.oliw table.oli td{width:auto!important}@media print{.oliw table.oli{page-break-inside:auto}.oliw table.oli tr{page-break-inside:avoid}}';document.head.appendChild(st)})();
 /* v15.9.121: TRÌNH BÀY CHUẨN đề/phiếu – kí hiệu Toán (dấu trừ “−”, biến và tên điểm in nghiêng), phương án xếp 4/2/1 cột thẳng hàng, hình có chú thích “Hình n” */
 let _MTMON='',_HINH=0,_MAUCU=false;/* _MAUCU: người dùng chọn “Mẫu cũ” → trình bày như trước 15.9.121 */
 const mauTB=()=>{try{return localStorage.getItem('tlgv_maude')||'chuan'}catch(e){return 'chuan'}};
