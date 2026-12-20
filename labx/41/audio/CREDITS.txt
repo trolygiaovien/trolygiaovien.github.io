@@ -1,0 +1,2 @@
+Thuyết minh tiếng Việt tổng hợp cục bộ từ lời tự soạn cho Lịch sử và Địa lí 6. Piper vi_VN-vais1000-medium. Không phát hành mô hình giọng.
+https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN/vais1000/medium
