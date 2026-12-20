@@ -45,7 +45,7 @@
   const sb=soDau(b),st=soDau(ten);if(sb==null||sb!==st)return false;if(!tb||!tt)return true;
   const A=tb.split(' ').filter(w=>w.length>1),B=new Set(tt.split(' '));if(!A.length)return true;return A.filter(w=>B.has(w)).length/A.length>=0.5}
  let _X3=null,_x3P=null;
- function napX3(){if(_X3)return Promise.resolve(_X3);return _x3P||(_x3P=fetch('labx/95/bai.json?v=307').then(r=>r.ok?r.json():{m:{}}).then(j=>(_X3=(j&&j.m)||{})).catch(()=>{_x3P=null;return {}}))}
+ function napX3(){if(_X3)return Promise.resolve(_X3);return _x3P||(_x3P=fetch('labx/95/bai.json?v=308').then(r=>r.ok?r.json():{m:{}}).then(j=>(_X3=(j&&j.m)||{})).catch(()=>{_x3P=null;return {}}))}
  function x3Bai(l,m,ten){if(!_X3||!ten)return null;const L=_X3[m+'|'+(+l)]||[];const n=bo(ten),th=than(ten),so=soDau(ten);
   let r=L.find(x=>bo(x[0])===n)||(th&&L.find(x=>than(x[0])===th));if(r)return r;if(so==null)return null;
   const c=L.filter(x=>soDau(x[0])===so&&cungBai(x[0],ten));if(c.length<=1)return c[0]||null;
