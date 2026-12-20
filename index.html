@@ -9493,8 +9493,8 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
  $('d-auto').onchange=()=>{try{localStorage.setItem('tlgv_deauto',$('d-auto').checked?'1':'0')}catch(e){}apDung()};
  try{const v=localStorage.getItem('tlgv_deoli');if(v)$('d-oli').value=v}catch(e){}$('d-oli').onchange=()=>{try{localStorage.setItem('tlgv_deoli',$('d-oli').value)}catch(e){}};
  $('d-autobtn').onclick=()=>{$('d-auto').checked=!$('d-auto').checked;$('d-auto').onchange()};
- ['d-lop','d-mon','d-ki'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',()=>setTimeout(apDung,120))});
- setTimeout(apDung,600);document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#nav button[data-t="de"]'))setTimeout(apDung,300)},true);
+ ['d-lop','d-mon','d-ki'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',()=>{setTimeout(apDung,120);setTimeout(apDung,1200)})});
+ [600,1800,3500].forEach(t=>setTimeout(apDung,t));document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#nav button[data-t="de"]'))setTimeout(apDung,300)},true);
 })();</script>
 </body>
 </html>
