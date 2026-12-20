@@ -97,8 +97,8 @@
   const st=document.createElement('style');st.textContent=`#gio-nut{position:fixed;bottom:14px;z-index:58;width:54px;height:54px;border-radius:50%;border:none;background:#ef6c00;color:#fff;font-size:25px;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;align-items:center;justify-content:center;transition:transform .15s}#gio-nut:hover{transform:scale(1.07)}
    #gio-nhan{position:fixed;bottom:16px;z-index:58;background:#fff;color:#c25400;border:1.5px solid #f0b27a;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.14);cursor:pointer;white-space:nowrap;display:none}#gio-nhan:hover{background:#fff4ea}
    @media print{#gio-nut,#gio-nhan{display:none!important}}`;document.head.appendChild(st);
-  const b=document.createElement('button');b.id='gio-nut';b.type='button';b.className='noprint';b.textContent='🧺';b.title='Thêm bài đang xem vào Giỏ bài của tôi';b.setAttribute('aria-label','Thêm vào giỏ bài');
-  const nh=document.createElement('div');nh.id='gio-nhan';nh.className='noprint';nh.textContent='Thêm vào giỏ bài';
+  const b=document.createElement('button');b.id='gio-nut';b.type='button';b.className='noprint';b.textContent='🧺';b.title='Thêm bài đang xem vào giỏ bài để sửa và sử dụng';b.setAttribute('aria-label','Thêm vào giỏ bài để sửa và sử dụng');
+  const nh=document.createElement('div');nh.id='gio-nhan';nh.className='noprint';nh.textContent='Thêm vào giỏ bài để sửa và sử dụng';
   document.body.appendChild(b);document.body.appendChild(nh);
   const bam=async()=>{const h=khungHienTai();if(!h)return;const tt=tieuDe(h.el,h.k);const ten=prompt('Tên bài lưu vào giỏ:',tt.ten);if(ten===null)return;await luuBai('gio',h.k,h.el,ten.trim()||tt.ten);thongBao('✅ Đã thêm vào Giỏ bài của tôi.')};
   b.onclick=bam;nh.onclick=bam;
