@@ -53,16 +53,20 @@
  const sanSang=()=>!!window._LAB&&!!_X3;
  function napTN(){return Promise.all([window._LAB||!window.labNap?null:Promise.resolve().then(()=>labNap()).catch(()=>{}),napX3()]).then(()=>sanSang())}
  const NHAN={'3d':'Bài học 3D','mp':'Mô phỏng','bgtt':'Bài giảng tương tác','x3':'Xưởng lắp ghép 3D'};
- function taiNguyen(l,m,ten){const kp3=[],kpB=[],mp=[],x3=[];if(!ten||!m)return [];const qt=laQT();
+ function taiNguyen(l,m,ten){const kp3=[],kpB=[],mp=[],x3=[],bc=[];const HDB={khoi_dong:'kd',kham_pha:'kp',luyen_tap:'lt',van_dung:'vd'};if(!ten||!m)return [];const qt=laQT();
   try{(window._LAB||[]).forEach(x=>{if(!(x.bai||x.bai_lq)||!(x.g||[]).some(([mm,ll])=>mm===m&&+ll===+l)||!(cungBai(x.bai,ten)||(x.bai_lq||[]).some(b=>cungBai(b,ten))))return;const duyet=!window.labOk||labOk(x);if(!duyet&&!qt)return;
-   const la3=String(x.id).indexOf('bh_')===0;(la3?kp3:mp).push({k:'g',i:x.id,loai:la3?'3d':'mp',ten:x.ten,mota:x.muc||x.de||'',anh:x.anh||'',cho:duyet?0:1})})}catch(e){}
+   const la3=String(x.id).indexOf('bh_')===0;
+   /* v15.9.307: mô phỏng có các bước gắn hoạt động (steps[]) → mỗi hoạt động một đoạn, mở thẳng đúng bước, tự khớp giáo án */
+   if(Array.isArray(x.b)&&x.b.length){const G={};x.b.forEach(st=>{const h=HDB[st.hd]||st.hd||'kp';(G[h]=G[h]||[]).push(st)});
+    Object.keys(G).forEach(h=>{const ds=G[h];bc.push({k:'g',i:x.id+'@'+ds[0].id,loai:la3?'3d':'mp',ten:x.ten+' – '+ds.map(t=>t.ten).join(', '),mota:ds.map(t=>t.mt).filter(Boolean).join(' ')||x.muc||x.de||'',anh:x.anh||'',cho:duyet?0:1,hd:h,buoc:1})});return}
+   (la3?kp3:mp).push({k:'g',i:x.id,loai:la3?'3d':'mp',ten:x.ten,mota:x.muc||x.de||'',anh:x.anh||'',cho:duyet?0:1})})}catch(e){}
   try{if(window.TLGV_BGTT)TLGV_BGTT.DS.forEach(x=>{if(x.mon===m&&+x.lop===+l&&cungBai(x.bai,ten))kpB.push({k:'b',i:x.id,loai:'bgtt',ten:x.ten,mota:'Bài giảng tương tác '+(x.canh||[]).length+' hoạt động: '+(x.canh||[]).map(c=>c.nhan).filter(Boolean).join(' → ')+'.'})})}catch(e){}
   try{if(window.TLGV_SIM)TLGV_SIM.DS.forEach(x=>{if(x.mon===m&&[].concat(x.lop).map(Number).includes(+l)&&cungBai(x.bai,ten))mp.unshift({k:'s',i:x.id,loai:'mp',ten:x.ten,mota:x.mota||''})})}catch(e){}
   try{if(m==='Toán'&&window.TLGV_MP)TLGV_MP.thuVien.forEach((x,i)=>{if(String(x[2])===String(l)&&cungBai(x[3],ten))mp.push({k:'h',i,loai:'mp',ten:x[0],mota:x[4]||''})})}catch(e){}
   try{const x=x3Bai(l,m,ten);if(x)x3.push({k:'x3',i:[m,+l,x[0],1].join('|'),loai:'x3',ten:x[0],muc:x[1]||[],mota:(x[1]||[]).length?'Nhiệm vụ lắp ghép: '+x[1].map((t,j)=>(j+1)+') '+t).join('; ')+'. Máy tự kiểm tra “đã lắp đúng”.':'Lắp ghép mô hình 3D theo bài, máy tự kiểm tra.'})}catch(e){}
   /* thứ tự & giới hạn: Khám phá ≤ 4 (3D trước), Luyện tập: Xưởng 3D + tối đa 2 mô phỏng tiếp theo */
   const kp=kp3.concat(kpB,mp).slice(0,4).map(x=>Object.assign(x,{hd:'kp'}));const du=kp3.concat(kpB,mp).slice(4,6).map(x=>Object.assign(x,{hd:'lt'}));
-  return kp.concat(x3.map(x=>Object.assign(x,{hd:'lt'})),du)}
+  return kp.concat(x3.map(x=>Object.assign(x,{hd:'lt'})),du,bc.slice(0,6))}
  /* tương thích cũ (soantuan.js…): trả cùng danh sách */
  function dsMP(l,m,ten){return taiNguyen(l,m,ten).map(x=>Object.assign({},x,{ten:(x.loai==='3d'?'🧊 Bài học 3D: ':x.loai==='x3'?'🧩 Lắp ghép 3D: ':x.loai==='bgtt'?'🎬 Bài giảng tương tác: ':'')+x.ten}))}
  /* mở một tài nguyên trong ứng dụng (khung #labm / mô phỏng / bài giảng tương tác) – không tải, không in */

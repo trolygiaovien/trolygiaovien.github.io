@@ -268,6 +268,7 @@
  /* chọn hoạt động để chèn học liệu: kp → hoạt động Hình thành kiến thức/Khám phá ĐẦU TIÊN; lt → hoạt động Luyện tập/Thực hành đầu tiên sau đó
     (phân loại theo từ khoá xuất hiện SỚM NHẤT trong tên – "Vận dụng – trải nghiệm, củng cố" là Vận dụng; dùng chung TLGV_BG.loaiTen với bài giảng) */
  function timTN(ks,l,thcs){const LD=(window.TLGV_BG&&TLGV_BG.loaiDS)?TLGV_BG.loaiDS(ks.map(tenKhoi),thcs):ks.map(k=>k.loai);const L=ks.map((k,i)=>[k,LD[i]]);const iKP=L.findIndex(x=>x[1]==='kp');
+  if(l==='kd'||l==='vd'){const z=l==='kd'?L.find(x=>x[1]==='kd'):L.filter(x=>x[1]==='vd').pop();if(z)return z[0]}   /* v15.9.307: bước mô phỏng gắn Khởi động / Vận dụng */
   if(l!=='lt')return ((L.find(x=>x[1]==='kp')||L.find(x=>x[1]==='lt')||L[L.length-1])||[])[0];
   return ((L.find((x,i)=>x[1]==='lt'&&i>iKP)||L.find(x=>x[1]==='lt')||L.filter(x=>x[1]==='vd').pop()||L[L.length-1])||[])[0]}
  function khoiHD(tb){const ks=[];let cur=null;
