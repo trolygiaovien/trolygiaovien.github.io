@@ -7401,10 +7401,10 @@ function batDemo(){if(window._DEMO_ON)return;window._DEMO_ON=1;document.body.cla
 /* ---- giao diện đăng nhập ---- */
 function hienDN(msg){$('#auth').classList.remove('hide');
  /* Hiện nút Đăng ký NGAY theo trạng thái đã lưu để tránh "lúc hiện lúc không" */
- try{const c=JSON.parse(localStorage.getItem('tlgv_choDangKy')||'null');if(c&&c.cho){$('#dn-dk').classList.remove('hide');$('#dn-dk').textContent='Chưa có tài khoản? Đăng ký dùng thử miễn phí'+(c.ngay?' '+c.ngay+' ngày':'');}}catch(e){}
+ try{const c=JSON.parse(localStorage.getItem('tlgv_choDangKy')||'null');if(c&&c.cho){$('#dn-dk').classList.remove('hide');$('#dn-dk').textContent='Chưa có tài khoản? Đăng ký dùng thử miễn phí'+(c.ngay?' '+(+c.ngay+1)+' ngày':'');}}catch(e){}
  if(API&&!hienDN.da){hienDN.da=1;const ac=new AbortController();setTimeout(()=>ac.abort(),10000);
   fetch(API,{method:'POST',body:JSON.stringify({a:'bangGia'}),signal:ac.signal}).then(r=>r.json()).then(j=>{if(!j.ok)return;
-   if(j.choDangKy){$('#dn-dk').classList.remove('hide');$('#dn-dk').textContent=`Chưa có tài khoản? Đăng ký dùng thử miễn phí ${j.dungThu} ngày`;try{localStorage.setItem('tlgv_choDangKy',JSON.stringify({cho:1,ngay:j.dungThu}))}catch(e){}}
+   if(j.choDangKy){$('#dn-dk').classList.remove('hide');$('#dn-dk').textContent=`Chưa có tài khoản? Đăng ký dùng thử miễn phí ${+j.dungThu+1} ngày`;try{localStorage.setItem('tlgv_choDangKy',JSON.stringify({cho:1,ngay:j.dungThu}))}catch(e){}}
    else{$('#dn-dk').classList.add('hide');try{localStorage.setItem('tlgv_choDangKy',JSON.stringify({cho:0}))}catch(e){}}
   }).catch(()=>{})}
  $('#dn-loi').textContent=msg||'';setTimeout(()=>$('#dn-sdt').focus(),50)}
@@ -7498,9 +7498,9 @@ function khCss(){if($('#kh-css'))return;const st=document.createElement('style')
 @media print{#kh-bar{display:none!important}}`;document.head.appendChild(st)}
 const KH_GT=`Sau thời gian dùng thử, mỗi tháng chỉ từ <b>${KH_GIA}</b> để sử dụng <b>mọi chức năng</b>, không phát sinh chi phí khác.`;
 function chonVaiTro(){khCss();$('#auth').classList.add('hide');let d=$('#kh-chon');if(!d){d=document.createElement('div');d.id='kh-chon';document.body.appendChild(d)}
- d.innerHTML=`<div class="card"><h2>Trợ lý Giáo viên &amp; Phụ huynh</h2><p class="note">Dùng thử ngay, <b>chưa cần đăng ký</b> trong ngày đầu tiên. Bạn là:</p>
+ d.innerHTML=`<div class="card"><h2>Trợ lý Giáo viên &amp; Phụ huynh</h2><p class="note"><b>Dùng thử miễn phí 10 ngày.</b> Ngày đầu tiên dùng ngay, <b>chưa cần đăng ký</b>. Bạn là:</p>
  <div class="kh2"><button type="button" data-vt="giaovien">👩‍🏫 Giáo viên<small>Soạn bài, phiếu bài tập, đề kiểm tra, mô phỏng, quản lý lớp…</small></button><button type="button" data-vt="phuhuynh">👨‍👩‍👧 Phụ huynh<small>Cho con luyện tập, ôn bài, xem SGK, theo dõi kết quả…</small></button></div>
- <p class="note" style="margin:6px 0">Sau 1 ngày, đăng ký miễn phí bằng số điện thoại để <b>dùng thử tiếp 9 ngày</b> và <b>tải tài liệu về</b>. ${KH_GT}</p>
+ <p class="note" style="margin:6px 0">Sau ngày đầu, đăng ký miễn phí bằng số điện thoại để <b>dùng tiếp 9 ngày còn lại</b> (đủ 10 ngày) và <b>tải tài liệu về</b>. ${KH_GT}</p>
  <p class="note" id="kh-loi" style="color:var(--warn)"></p><button type="button" class="btn sec" id="kh-dn">Đã có tài khoản? Đăng nhập</button></div>`;
  d.onclick=async e=>{const b=e.target.closest('[data-vt]');if(e.target.id==='kh-dn'){d.remove();hienDN();return}if(!b)return;
   d.querySelectorAll('[data-vt]').forEach(x=>x.disabled=true);$('#kh-loi').textContent='Đang mở dùng thử…';
@@ -7527,15 +7527,15 @@ function khoiPhucPhien(cu){
  khachKhoiDong()}
 function khachKhoiDong(){const k=khGet();if(k&&k.tok&&Date.now()<k.het)return batKhach(k);if(k&&k.t0&&Date.now()>=(k.het||k.t0+86400000))return yeuCauDK(k.vt);chonVaiTro()}
 function yeuCauDK(vt){AU=null;document.body.classList.remove('khach');const b=$('#kh-bar');if(b)b.remove();
- hienDN('Bạn đã dùng hết 1 ngày dùng thử không cần đăng ký. Hãy đăng ký (miễn phí, chỉ cần số điện thoại) để dùng thử tiếp 9 ngày và tải tài liệu về.');
+ hienDN('Bạn đã dùng hết ngày đầu (không cần đăng ký) trong 10 ngày dùng thử. Hãy đăng ký (miễn phí, chỉ cần số điện thoại) để dùng tiếp 9 ngày còn lại và tải tài liệu về.');
  $('#dn-form').classList.add('hide');$('#dk-form').classList.remove('hide');const v=$('#dk-vaitro');if(v&&vt){v.value=vt;v.dispatchEvent(new Event('change',{bubbles:true}))}
- const g=$('#dk-gt');if(g)g.innerHTML='Bạn đã dùng thử 1 ngày. Đăng ký miễn phí để <b>dùng thử tiếp 9 ngày</b> và tải tài liệu về. '+KH_GT}
+ const g=$('#dk-gt');if(g)g.innerHTML='Bạn đã dùng ngày đầu trong 10 ngày dùng thử. Đăng ký miễn phí để <b>dùng tiếp 9 ngày còn lại</b> và tải tài liệu về. '+KH_GT}
 function goiDK(viec){khCss();let m=$('#kh-dk');if(m)m.remove();m=document.createElement('div');m.id='kh-dk';
  m.innerHTML=`<div class="card"><h2>🔒 Đăng ký để ${esc(viec||'tải tài liệu')}</h2><p>Bạn đang <b>dùng thử không cần đăng ký</b> nên chỉ xem được, chưa ${esc(viec||'tải tài liệu về')}.</p><p>Đăng ký miễn phí bằng số điện thoại để <b>dùng thử đầy đủ</b> (được tải, in tài liệu). ${KH_GT}</p><div class="btns"><button class="btn" data-k="dk">Đăng ký dùng thử ngay</button><button class="btn sec" data-k="dong">Để sau</button></div></div>`;
  document.body.appendChild(m);m.onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(e.target===m||k==='dong')m.remove();if(k==='dk'){m.remove();const kk=khGet()||{};yeuCauDK(kk.vt||(AU&&AU.nd&&AU.nd.vaiTro)||'giaovien');const g=$('#dk-gt');if(g)g.innerHTML='Đăng ký miễn phí để dùng thử đầy đủ và tải tài liệu về. '+KH_GT;$('#dn-loi').textContent=''}};return false}
 function batKhach(k){AU={token:'',hetHan:k.het,nd:{sdt:'',ten:'Khách dùng thử',vaiTro:k.vt,khach:1,dangThu:1,khoToken:k.tok}};document.body.classList.add('khach');$('#auth').classList.add('hide');khCss();
  const bar=document.createElement('div');bar.id='kh-bar';bar.className='noprint';document.body.appendChild(bar);
- const ve=()=>{const con=k.het-Date.now();if(con<=0){yeuCauDK(k.vt);return}const h=Math.floor(con/3600000),mi=Math.floor(con%3600000/60000);bar.innerHTML=(window.innerWidth<=768?`🎁 Dùng thử: còn ${h} giờ ${mi} phút <button type="button">Đăng ký thêm 9 ngày</button> <button type="button" data-dn="1">Đăng nhập</button>`:`🎁 Dùng thử không cần đăng ký – còn ${h} giờ ${mi} phút · chỉ xem, chưa tải tài liệu <button type="button">Đăng ký dùng thử thêm 9 ngày</button> <button type="button" data-dn="1">Đã có tài khoản? Đăng nhập</button>`)};
+ const ve=()=>{const con=k.het-Date.now();if(con<=0){yeuCauDK(k.vt);return}const h=Math.floor(con/3600000),mi=Math.floor(con%3600000/60000);bar.innerHTML=(window.innerWidth<=768?`🎁 Dùng thử 10 ngày · ngày đầu còn ${h} giờ ${mi} phút <button type="button">Đăng ký dùng tiếp 9 ngày</button> <button type="button" data-dn="1">Đăng nhập</button>`:`🎁 Dùng thử miễn phí 10 ngày – ngày đầu không cần đăng ký, còn ${h} giờ ${mi} phút · chỉ xem, chưa tải tài liệu <button type="button">Đăng ký để dùng tiếp 9 ngày còn lại</button> <button type="button" data-dn="1">Đã có tài khoản? Đăng nhập</button>`)};
  ve();setInterval(ve,60000);bar.onclick=e=>{if(e.target.tagName!=='BUTTON')return;if(e.target.dataset.dn){_moDNCu(_sdtCu(),'Đăng nhập tài khoản của bạn để dùng đầy đủ (kho câu hỏi, tải tài liệu…).');return}goiDK('tải tài liệu về')};
  /* chỉ xem: chặn tải Word/ảnh/PDF, in, chia sẻ */
  ['taiWord','taiWordHTML','taiAnh','inAn','chiaSeZalo','taiPDF'].forEach(f=>{try{if(typeof window[f]==='function')window[f]=async()=>goiDK('tải tài liệu về')}catch(e){}});window.print=()=>goiDK('in tài liệu');
@@ -7828,7 +7828,7 @@ $('#dk-form').onsubmit=async e=>{e.preventDefault();const L=m=>$('#dk-loi').text
   {const mr=+(j.nd.mocReset||0);if(mr&&rawGet('_mocReset')!==String(mr)){xoaDuLieuMay();dirtySet([])}}   /* v15.9.22: quản trị đã reset số liệu → xoá dữ liệu cũ trên máy */
   AU={token:j.token,hetHan:j.hetHan,nd:j.nd};_storeSet('auth',AU);_storeSet('_lastUser',j.nd.sdt);if(j.nd.mocReset)_storeSet('_mocReset',+j.nd.mocReset);
   try{sessionStorage.setItem('tlgv_vuadangky','1');if(vaiTro==='phuhuynh')localStorage.setItem('tlgv_phmoi','1')}catch(e){}
-  alert(j.daThu?'Đăng ký thành công. Tuy nhiên MÁY NÀY đã dùng thử miễn phí trước đó, nên tài khoản mới không còn thời gian dùng thử — mỗi máy chỉ được dùng thử miễn phí 1 lần. Thầy/cô vui lòng chọn gói để tiếp tục sử dụng (dữ liệu vẫn được giữ nguyên).':(vaiTro==='phuhuynh'?`Đăng ký thành công! Bạn được dùng thử miễn phí ${j.dungThu} ngày.\n\nBước tiếp theo: vào Cài đặt để ĐĂNG KÝ LỚP HỌC CHO CON (tên, lớp của con) — app sẽ hiện thông báo, bấm vào là tới ngay.`:`Đăng ký thành công! Thầy/cô được dùng thử miễn phí ${j.dungThu} ngày.`));location.reload()}
+  alert(j.daThu?'Đăng ký thành công. Tuy nhiên MÁY NÀY đã dùng thử miễn phí trước đó, nên tài khoản mới không còn thời gian dùng thử — mỗi máy chỉ được dùng thử miễn phí 1 lần. Thầy/cô vui lòng chọn gói để tiếp tục sử dụng (dữ liệu vẫn được giữ nguyên).':(vaiTro==='phuhuynh'?`Đăng ký thành công! Bạn được dùng thử miễn phí ${j.dungThu} ngày (cùng ngày đầu không cần đăng ký là đủ 10 ngày dùng thử).\n\nBước tiếp theo: vào Cài đặt để ĐĂNG KÝ LỚP HỌC CHO CON (tên, lớp của con) — app sẽ hiện thông báo, bấm vào là tới ngay.`:`Đăng ký thành công! Thầy/cô được dùng thử miễn phí ${j.dungThu} ngày (cùng ngày đầu không cần đăng ký là đủ 10 ngày dùng thử).`));location.reload()}
  catch(err){L(err.message);b.disabled=false}};
 /* ---------- GIA HẠN QUA CHUYỂN KHOẢN ---------- */
 let GH={bang:null,don:null,t:null,batBuoc:false};
