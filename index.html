@@ -931,7 +931,6 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
    <label>Trường<input id="d-truong" placeholder="Trường Tiểu học …"></label>
   </div>
   <div class="row" style="margin-top:8px">
-   <label style="min-width:260px">Mẫu đề tham khảo (điền sẵn thông số)<select id="d-mautruong"><option value="">— Tự đặt thông số —</option><option value="gk1_toan4">Giữa kì I · Toán 4 · 40 phút · 8 TN (0,5 đ) + 5 TL (6 đ)</option><option value="gk1_tv4">Giữa kì I · Tiếng Việt 4 · 60 phút · Đọc 10 + Viết 10</option><option value="hk1_toan2">Cuối kì I · Toán 2 · 35 phút · 3 TN + 7 TL</option></select></label>
    <label id="d-ctw">Cấu trúc đề<select id="d-ct"><option value="7991" selected>Theo CV 7991 – 4 phần (THCS)</option><option value="cu">Trắc nghiệm + tự luận</option></select></label>
    <label><span id="d-tnlb">Câu trắc nghiệm</span><input id="d-tn" type="number" min="0" max="60" value="6" list="d-tn-sg" inputmode="numeric"><datalist id="d-tn-sg"><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></datalist></label>
    <label>Câu tự luận<input id="d-tl" type="number" min="0" max="40" value="4" list="d-tl-sg" inputmode="numeric"><datalist id="d-tl-sg"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></datalist></label>
@@ -4535,6 +4534,16 @@ const soDong=it=>{const q=String(it&&it.q||''),a=String(it&&(it.a!=null?it.a:it.
   if(/Giải thích|Vì sao|Tại sao|So sánh|Trình bày|Nêu ý nghĩa|Em có suy nghĩ/i.test(q))n=Math.max(n,3)}
  return Math.max(1,Math.min(12,n||2))};
 const dongKe=n=>'<div class="line"></div>'.repeat(n);
+/* v15.9.308: giấy ô li cho phần Viết của đề tiểu học (5 ô li hoặc 4 ô li – giáo viên chọn). Vẽ ra ảnh PNG để in và xuất Word giữ nguyên. */
+const _oliC={};
+function oLi(nDong,lop){let k=(document.getElementById('d-oli')||{}).value||'tu';if(k==='tu')k=(+lop<=1?'5':'4');if(k==='dong')return dongKe(nDong);
+ const o=+k,mm=8,W=160,cot=W/2,hang=nDong*o,H=hang*2,key=o+'_'+nDong;
+ if(!_oliC[key]){const c=document.createElement('canvas');c.width=W*mm;c.height=H*mm+2;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<=cot;i++){const x=Math.round(i*2*mm)+.5;g.strokeStyle='#c9b8e6';g.lineWidth=1;g.beginPath();g.moveTo(x,0);g.lineTo(x,H*mm);g.stroke()}
+  for(let j=0;j<=hang;j++){const y=Math.round(j*2*mm)+.5,dam=j%o===0;g.strokeStyle=dam?'#7a5bb5':'#c9b8e6';g.lineWidth=dam?2:1;g.beginPath();g.moveTo(0,y);g.lineTo(W*mm,y);g.stroke()}
+  g.strokeStyle='#e05a5a';g.lineWidth=2;g.beginPath();g.moveTo(12*mm+.5,0);g.lineTo(12*mm+.5,H*mm);g.stroke();_oliC[key]=c.toDataURL('image/png')}
+ const wpx=605,hpx=Math.round(wpx*H/W);
+ return `<p style="margin:4px 0 2px;font-size:11pt"><i>(Học sinh viết vào phần giấy ${o} ô li dưới đây)</i></p><img class="oli" alt="Giấy ${o} ô li" src="${_oliC[key]}" width="${wpx}" height="${hpx}" style="width:16cm;max-width:100%;height:auto;display:block;margin:2px 0 8px">`}
 /* v15.9.121: TRÌNH BÀY CHUẨN đề/phiếu – kí hiệu Toán (dấu trừ “−”, biến và tên điểm in nghiêng), phương án xếp 4/2/1 cột thẳng hàng, hình có chú thích “Hình n” */
 let _MTMON='',_HINH=0,_MAUCU=false;/* _MAUCU: người dùng chọn “Mẫu cũ” → trình bày như trước 15.9.121 */
 const mauTB=()=>{try{return localStorage.getItem('tlgv_maude')||'chuan'}catch(e){return 'chuan'}};
@@ -4992,8 +5001,8 @@ $('#d-go').onclick=async()=>{
    html+=`<p><b>A. KIỂM TRA ĐỌC (10 điểm)</b></p><p><b>I. Đọc thành tiếng kết hợp kiểm tra nghe – nói (3 điểm)</b></p><p><i>Giáo viên kiểm tra từng học sinh (trong các tiết ôn tập cuối kì): học sinh bốc thăm, đọc một đoạn (khoảng 1 phút) trong các bài đọc đã học${baiDoc.length?': '+baiDoc.map(esc).join('; '):''} và trả lời 1 câu hỏi về nội dung đoạn đọc do giáo viên nêu.</i></p>`;
    html+=`<p><b>II. Đọc hiểu kết hợp kiểm tra kiến thức tiếng Việt (7 điểm)</b> – <i>Thời gian: khoảng 25–35 phút</i></p>`+(vb?`<div style="border:1px solid #999;padding:8px 12px;margin:6px 0;white-space:pre-wrap">${esc(vb)}</div><p><i>Đọc văn bản trên và trả lời câu hỏi:</i></p>`:'')+tnPhan().replace(/PHẦN I\. TRẮC NGHIỆM/,'Phần 1. Trắc nghiệm').replace(/PHẦN II\. TỰ LUẬN/,'Phần 2. Tự luận');
    html+=`<p style="margin-top:14px"><b>B. KIỂM TRA VIẾT (10 điểm)</b> – <i>Thời gian: khoảng 35–40 phút</i></p>`;
-   if(+lop<=3)html+=`<p><b>1. Nghe – viết (4 điểm)</b></p><p><i>Giáo viên đọc cho học sinh viết một đoạn văn/đoạn thơ ngắn trong bài đọc đã học (hoặc văn bản ngoài SGK có độ dài tương đương).</i></p>${dongKe(5)}<p><b>2. Viết đoạn văn (6 điểm)</b></p><p>${vietQ?mtTxt(vietQ.q):'Giáo viên ra đề viết đoạn văn theo yêu cầu cần đạt của kì kiểm tra.'}</p>${dongKe(10)}`;
-   else html+=`<p><b>Viết bài văn (10 điểm)</b></p><p>${vietQ?mtTxt(vietQ.q):'Giáo viên ra đề viết bài văn theo yêu cầu cần đạt của kì kiểm tra.'}</p>${dongKe(16)}`;
+   if(+lop<=3)html+=`<p><b>1. Nghe – viết (4 điểm)</b></p><p><i>Giáo viên đọc cho học sinh viết một đoạn văn/đoạn thơ ngắn trong bài đọc đã học (hoặc văn bản ngoài SGK có độ dài tương đương).</i></p>${oLi(5,lop)}<p><b>2. Viết đoạn văn (6 điểm)</b></p><p>${vietQ?mtTxt(vietQ.q):'Giáo viên ra đề viết đoạn văn theo yêu cầu cần đạt của kì kiểm tra.'}</p>${oLi(8,lop)}`;
+   else html+=`<p><b>Viết bài văn (10 điểm)</b></p><p>${vietQ?mtTxt(vietQ.q):'Giáo viên ra đề viết bài văn theo yêu cầu cần đạt của kì kiểm tra.'}</p>${oLi(12,lop)}`;
    html+=`<p class="note" style="margin-top:10px"><i>Điểm môn Tiếng Việt tổng hợp từ bài Đọc và bài Viết theo hướng dẫn của nhà trường/Sở (thường là (Đọc + Viết) : 2); điểm bài kiểm tra ghi số nguyên theo TT27.</i></p>`}
   else html+=tnPhan();
   }
@@ -9462,15 +9471,30 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
  try{new MutationObserver(()=>{if(dang)return;const l=sl.value,ok=[...sm.options].every(o=>(MP_LOP[o.value]||[]).map(String).includes(l));if(!ok){mpLop();(window.mpVe2||mpVe)()}}).observe(sm,{childList:true})}catch(e){}
  mpLop();
 })();</script>
-<script>/* v15.9.308: MẪU ĐỀ THAM KHẢO – điền sẵn thông số theo cấu trúc đề giữa kì/cuối kì phổ biến ở các trường tiểu học (giáo viên vẫn chỉnh được) */
-(function(){const S=document.getElementById('d-mautruong');if(!S)return;const M={
- gk1_toan4:{lop:'4',mon:'Toán',ki:'Giữa học kì I',time:40,tn:8,tl:5,ds:0,ghi:'Phần 1 – Trắc nghiệm: 8 câu × 0,5 đ = 4 đ. Phần 2 – Tự luận 6 đ: đặt tính rồi tính (1–2 đ), so sánh/giá trị của chữ số (1 đ), bài toán có lời văn (2 đ), câu vận dụng (1 đ).'},
- gk1_tv4:{lop:'4',mon:'Tiếng Việt',ki:'Giữa học kì I',time:60,tn:6,tl:3,tv:true,ghi:'Kiểm tra Đọc 10 đ (đọc thành tiếng 3–4 đ; đọc hiểu + luyện từ và câu 6–7 đ) và kiểm tra Viết 10 đ (bài tập làm văn).'},
- hk1_toan2:{lop:'2',mon:'Toán',ki:'Cuối học kì I',time:35,tn:3,tl:7,ds:0,ghi:'10 câu: 3 trắc nghiệm + 7 tự luận, mỗi câu 1 điểm; mức 5/3/2 câu.'}};
- const dat=(id,v,ev)=>{const e=document.getElementById(id);if(!e||v==null)return;if(e.type==='checkbox')e.checked=!!v;else e.value=String(v);e.dispatchEvent(new Event(ev||'change',{bubbles:true}))};
- S.addEventListener('change',()=>{const m=M[S.value];if(!m)return;dat('d-lop',m.lop);setTimeout(()=>{dat('d-mon',m.mon);setTimeout(()=>{dat('d-time',m.time,'input');const ct=document.getElementById('d-ct');if(ct&&+m.lop>5)dat('d-ct','7991');else if(ct)dat('d-ct','cu');
-  dat('d-tn',m.tn,'input');dat('d-tl',m.tl,'input');if(m.ds!=null)dat('d-ds',m.ds,'input');if(m.tv!=null)dat('d-tvct',m.tv);setTimeout(()=>{const k=document.getElementById('d-ki');if(k&&k.value!==m.ki){k.value=m.ki;k.dispatchEvent(new Event('change',{bubbles:true}))}const t=document.getElementById('d-time');if(t&&+t.value!==m.time){t.value=m.time;t.dispatchEvent(new Event('input',{bubbles:true}))}},150);
-  let n=document.getElementById('d-mtghi');if(!n){n=document.createElement('p');n.id='d-mtghi';n.className='note';n.style.cssText='color:#1d5556;margin:4px 0';S.closest('.row').after(n)}n.textContent='📋 '+m.ghi+' (Mẫu tham khảo – nhà trường có thể điều chỉnh theo kế hoạch kiểm tra của trường.)'},60)},60)});
+<script>/* v15.9.308: TẠO ĐỀ TỰ ĐỘNG THEO QUY ĐỊNH – giáo viên chỉ chọn Lớp, Môn, Kì và nội dung; số câu, dạng câu, thời gian, cấu trúc do hệ thống tự đặt
+   (Tiểu học: TT 27/2020 – thang 10, đề theo 3 mức; THCS: TT 22/2021, CV 7991). Muốn chỉnh tay: bấm "Tùy chỉnh". */
+(function(){const tn=document.getElementById('d-tn');if(!tn)return;const row=tn.closest('.row');const $=i=>document.getElementById(i);
+ const thanh=document.createElement('div');thanh.id='d-tudong';thanh.className='row';thanh.style.cssText='margin-top:8px;align-items:center;gap:10px;background:#eef7f5;border:1px solid #b7d9d2;border-radius:10px;padding:8px 12px';
+ thanh.innerHTML='<label class="chk" style="flex-direction:row;gap:6px;align-items:center;min-width:auto;font-weight:600"><input type="checkbox" id="d-auto" style="width:auto" checked> Tự động theo quy định</label><span class="note" id="d-autotxt" style="flex:1;color:#1d5556"></span><label id="d-oliw" style="min-width:auto;flex-direction:row;align-items:center;gap:6px;display:none">Giấy phần Viết <select id="d-oli" style="width:auto"><option value="tu">Tự chọn theo lớp</option><option value="5">Vở 5 ô li</option><option value="4">Vở 4 ô li</option><option value="dong">Dòng kẻ chấm</option></select></label><button type="button" class="btn sec" id="d-autobtn" style="padding:4px 10px">⚙ Tùy chỉnh</button>';
+ row.before(thanh);
+ let bat=true;try{bat=localStorage.getItem('tlgv_deauto')!=='0'}catch(e){}$('d-auto').checked=bat;
+ const KT=(lop,mon)=>{lop=+lop;const thcs=lop>=6;
+  if(thcs)return{ct:'7991',ghi:'Cấu trúc 4 phần theo CV 7991 (trắc nghiệm nhiều lựa chọn – đúng/sai – trả lời ngắn – tự luận)'};
+  if(mon==='Toán'){const b={1:[4,6,35],2:[3,7,35],3:[6,5,40],4:[8,5,40],5:[8,5,40]}[lop]||[6,4,40];return{ct:'cu',tn:b[0],tl:b[1],tg:b[2],thds:0,thnd:0,ghi:b[0]+' câu trắc nghiệm + '+b[1]+' câu tự luận (đặt tính, so sánh, bài toán có lời văn, câu vận dụng) · '+b[2]+' phút · thang 10'}}
+  if(mon==='Tiếng Việt'){const b=lop<=2?[4,2,40]:lop===3?[5,3,40]:[6,3,60];return{ct:'cu',tn:b[0],tl:b[1],tg:b[2],thds:0,thnd:1,tv:true,ghi:'Kiểm tra Đọc (đọc thành tiếng + đọc hiểu: '+b[0]+' câu trắc nghiệm, '+b[1]+' câu tự luận) và Viết (bài tập làm văn) · '+b[2]+' phút'}}
+  return{ct:'cu',tn:8,tl:2,tg:35,thds:1,thnd:1,ghi:'8 câu trắc nghiệm (có 1 câu Đúng/Sai, 1 câu nối/điền) + 2 câu tự luận · 35 phút · thang 10'}};
+ const dat=(id,v,ev)=>{const e=$(id);if(!e||v==null)return;if(e.type==='checkbox'){if(e.checked===!!v)return;e.checked=!!v}else{if(String(e.value)===String(v))return;e.value=String(v)}e.dispatchEvent(new Event(ev||'change',{bubbles:true}))};
+ let dang=false;
+ function apDung(){const on=$('d-auto').checked;{const L=+(($('d-lop')||{}).value),M=($('d-mon')||{}).value;$('d-oliw').style.display=(L>=1&&L<=5&&M==='Tiếng Việt')?'flex':'none'}row.style.display=on?'none':'';$('d-autobtn').textContent=on?'⚙ Tùy chỉnh':'↺ Về tự động';
+  const lop=($('d-lop')||{}).value,mon=($('d-mon')||{}).value,ki=($('d-ki')||{}).value||'';if(!on){$('d-autotxt').textContent='Đang chỉnh tay số câu, dạng câu.';return}
+  const k=KT(lop,mon);dang=true;
+  try{dat('d-ct',k.ct);if(k.tn!=null){dat('d-tn',k.tn,'input');dat('d-tl',k.tl,'input')}if(k.thds!=null)dat('d-thds',k.thds,'input');if(k.thnd!=null)dat('d-thnd',k.thnd,'input');if(k.tv)dat('d-tvct',true);if(k.tg&&!(+lop>=6))dat('d-time',k.tg,'input');const vb=$('d-tvvb');if(vb&&vb.value)vb.value='';}finally{dang=false}
+  $('d-autotxt').innerHTML='<b>'+(mon||'')+' '+(lop||'')+(ki?' · '+ki:'')+':</b> '+k.ghi+'. Nội dung lấy theo các bài em chọn bên dưới.'}
+ $('d-auto').onchange=()=>{try{localStorage.setItem('tlgv_deauto',$('d-auto').checked?'1':'0')}catch(e){}apDung()};
+ try{const v=localStorage.getItem('tlgv_deoli');if(v)$('d-oli').value=v}catch(e){}$('d-oli').onchange=()=>{try{localStorage.setItem('tlgv_deoli',$('d-oli').value)}catch(e){}};
+ $('d-autobtn').onclick=()=>{$('d-auto').checked=!$('d-auto').checked;$('d-auto').onchange()};
+ ['d-lop','d-mon','d-ki'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',()=>setTimeout(apDung,120))});
+ setTimeout(apDung,600);document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#nav button[data-t="de"]'))setTimeout(apDung,300)},true);
 })();</script>
 </body>
 </html>
