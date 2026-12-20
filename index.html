@@ -468,7 +468,7 @@ footer a,#auth a,.note a{color:var(--pri)}
  nav .nav-k{flex-direction:column;flex-wrap:nowrap;gap:1px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--ac);padding:4px 4px 6px;margin:10px 0 2px;box-shadow:0 8px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.22)}
  nav .nav-k .nav-g{color:var(--ac);margin:6px 8px 4px;opacity:.95}
  nav .nav-k button{padding:7px 10px}
- /* v15.9.185: menu tự ẩn sau 5 giây khi vào một chức năng; đưa chuột sát lề trái để hiện lại */
+ /* v15.9.185: menu tự ẩn khi chuột rời menu lúc đang ở một chức năng; đưa chuột sát lề trái để hiện lại */
  header{transition:left .25s ease}nav{transition:transform .25s ease,box-shadow .25s}main,footer{transition:margin-left .25s ease}#ub{transition:left .25s ease}
  body.nav-an header{left:calc(-1 * var(--sb))}body.nav-an nav{transform:translateX(-100%)}   /* header KHÔNG dùng transform: #ub (fixed) nằm trong header sẽ bị kéo theo */
  body.nav-an main,body.nav-an footer{margin-left:0}body.nav-an #ub{left:0}
@@ -2701,7 +2701,7 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
 /* v15.9.186: bảng ký hiệu & nút Máy tính bám sát mép trên (ngay dưới thanh tài khoản nếu đang hiện) */
 (function(){const set=()=>{let t=0;try{const ub=document.getElementById('ub');if(ub&&!ub.classList.contains('hide')&&getComputedStyle(ub).position==='fixed'){const r=ub.getBoundingClientRect();if(r.height&&r.bottom>0)t=Math.round(r.bottom)}}catch(e){}const z=(window.ZM&&ZM())||1;document.documentElement.style.setProperty('--kp-top',Math.round(t/z+4)+'px')};
  set();addEventListener('resize',set);try{new MutationObserver(set).observe(document.getElementById('ub'),{attributes:true,attributeFilter:['class','style']})}catch(e){}setInterval(set,3000)})();
-/* v15.9.185: máy tính – menu trái tự ẩn sau 5 giây khi đang ở một chức năng (không phải Tổng quan); chuột sát lề trái → hiện; nút 📌 để ghim */
+/* v15.9.185 (v15.9.307: ẩn ngay khi chuột rời menu): máy tính – menu trái tự ẩn khi đang ở một chức năng (không phải Tổng quan); chuột sát lề trái → hiện; nút 📌 để ghim */
 (function(){const nav=document.getElementById('nav'),hd=document.querySelector('header');if(!nav||!hd)return;
  const B=document.body,mq=matchMedia('(min-width:769px)');let ghim=false,t1=null,t2=null;try{ghim=!!store.get('navGhim',false)}catch(e){}
  const mep=document.createElement('div');mep.id='nav-mep';mep.title='Hiện menu';mep.innerHTML='<span>☰ Menu</span>';B.appendChild(mep);
@@ -2710,15 +2710,17 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
  const laHome=()=>{const b=nav.querySelector('button.on');return !b||b.dataset.t==='home'};
  const dangDung=()=>nav.matches(':hover')||hd.matches(':hover')||(document.activeElement&&document.activeElement.id==='nav-tim');
  const tuAn=()=>!mq.matches||ghim||laHome()||document.body.classList.contains('hh-ctv');
- const an=()=>{clearTimeout(t1);if(tuAn()){B.classList.remove('nav-an','nav-hien');return}if(dangDung()){t1=setTimeout(an,1500);return}B.classList.add('nav-an');B.classList.remove('nav-hien')};
- const capNhat=()=>{clearTimeout(t1);if(tuAn()){B.classList.remove('nav-an','nav-hien');return}if(B.classList.contains('nav-an')){if(B.classList.contains('nav-hien'))t1=setTimeout(an,900)}else t1=setTimeout(an,5000)};
+ const an=()=>{clearTimeout(t1);if(tuAn()){B.classList.remove('nav-an','nav-hien');return}if(dangDung())return;B.classList.add('nav-an');B.classList.remove('nav-hien')};   /* v15.9.307: chuột rời menu → ẩn ngay (không chờ 5 giây) */
+ const capNhat=()=>{clearTimeout(t1);if(tuAn()){B.classList.remove('nav-an','nav-hien');return}if(B.classList.contains('nav-an')){if(B.classList.contains('nav-hien'))t1=setTimeout(an,150)}else t1=setTimeout(an,150)};
+ const roi=()=>{clearTimeout(t1);t1=setTimeout(an,150)};nav.addEventListener('mouseleave',roi);hd.addEventListener('mouseleave',roi);
+ try{const tim=document.getElementById('nav-tim');if(tim)tim.addEventListener('blur',roi)}catch(_){}
  const hien=()=>{if(!B.classList.contains('nav-an'))return;clearTimeout(t2);B.classList.add('nav-hien')};
  nav.addEventListener('click',e=>{if(e.target.closest('button[data-t]'))setTimeout(capNhat,0)});
  pin.onclick=e=>{e.stopPropagation();ghim=!ghim;try{store.set('navGhim',ghim)}catch(_){}vePin();capNhat()};
  mep.addEventListener('mouseenter',hien);mep.addEventListener('click',hien);
  document.addEventListener('mousemove',e=>{if(!B.classList.contains('nav-an'))return;
   if(!B.classList.contains('nav-hien')){if(e.clientX<=6)hien();return}
-  const w=nav.getBoundingClientRect().right;if(e.clientX>w+30){clearTimeout(t2);t2=setTimeout(()=>{if(!dangDung())B.classList.remove('nav-hien')},700)}else clearTimeout(t2)},{passive:true});
+  const w=nav.getBoundingClientRect().right;if(e.clientX>w+30){clearTimeout(t2);t2=setTimeout(()=>{if(!dangDung())B.classList.remove('nav-hien')},150)}else clearTimeout(t2)},{passive:true});
  (mq.addEventListener?mq.addEventListener('change',capNhat):mq.addListener(capNhat));
  setTimeout(capNhat,0);
 })();
