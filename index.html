@@ -4913,7 +4913,12 @@ $('#d-go').onclick=async()=>{
  /* v15.9.308: CHUẨN HOÁ ĐỀ TIỂU HỌC (TT27) – câu Đúng/Sai 4 ý, câu nối cột / điền khuyết trình bày đúng dạng; Tiếng Việt: Đọc + Viết */
  const _TH=+lop<=5&&mauTB()!=='cu',_TV=_TH&&+lop>=2&&mon==='Tiếng Việt'&&$('#d-tvct')&&$('#d-tvct').checked;
  const laViet=it=>/^\s*(Viết|Em hãy viết|Hãy viết)\b[^?]{0,40}(bài văn|đoạn văn|đoạn|bài)/i.test(String(it.q||''))&&!it.mc;
- let vietQ=null;if(_TV){const wp=[];[3,2,1].forEach(m=>{tl[m]=tl[m].filter(it=>{if(laViet(it)){wp.push(it);return false}return true})});vietQ=wp.find(it=>it.m===3)||wp[0]||null;if(vietQ)usedQ.add(vietQ.q)}
+ let vietQ=null;if(_TV){const wp=[];[3,2,1].forEach(m=>{tl[m]=tl[m].filter(it=>{if(laViet(it)){wp.push(it);return false}return true})});{const hop=it=>{const q=String(it.q||'');if(/mở bài|kết bài|câu mở đầu|câu kết/i.test(q))return false;return +lop>=4?/bài văn/i.test(q):/đoạn văn/i.test(q)};const tot=wp.filter(hop);
+   vietQ=tot.find(it=>it.m===3)||tot[0]||null;
+   /* không có đề viết phù hợp trong kho → dùng đề viết mặc định theo lớp/kì (KNTT), không để dòng hướng dẫn cho giáo viên trên đề */
+   if(!vietQ){const hk2=/II|năm/.test(String(($('#d-ki')||{}).value||''));const D={2:hk2?'Viết đoạn văn (4 – 5 câu) kể về một việc em đã làm để chăm sóc cây xanh hoặc con vật em yêu thích.':'Viết đoạn văn (4 – 5 câu) kể về một việc em đã làm cùng người thân.',3:hk2?'Viết đoạn văn (khoảng 5 – 7 câu) nêu lí do em thích hoặc không thích một nhân vật trong câu chuyện em đã đọc, đã nghe.':'Viết đoạn văn (khoảng 5 – 7 câu) nêu tình cảm, cảm xúc của em đối với một người thân trong gia đình.',4:hk2?'Viết bài văn miêu tả một cây hoa, cây ăn quả hoặc cây bóng mát mà em yêu thích.':'Viết bài văn thuật lại một hoạt động trải nghiệm em đã tham gia và chia sẻ suy nghĩ, cảm xúc của em về hoạt động đó.',5:hk2?'Viết bài văn tả một người thân trong gia đình em.':'Viết bài văn tả phong cảnh một nơi ở quê hương em hoặc nơi em đã từng đến.'};
+    if(D[+lop])vietQ={q:D[+lop],a:'',m:3}}
+   else usedQ.add(vietQ.q)}}
  const thDS=[];
  if(_TH){const nD=Math.max(0,Math.min(3,+($('#d-thds')||{}).value||0)),tong=tnN[0]+tnN[1]+tnN[2];
   const coPA=it=>!it.img&&Array.isArray(it.mc)&&it.mc.length>=2&&it.right!=null&&String(it.q).length<=170&&!/\n/.test(String(it.q))&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)&&!/^(Cả|Tất cả)/i.test(String(it.right));
