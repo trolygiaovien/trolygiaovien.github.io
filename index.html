@@ -2657,7 +2657,7 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
 /* Sắp xếp menu theo NHÓM (có tiêu đề nhóm); nhóm không còn nút nào hiện thì ẩn tiêu đề */
 (function(){const nav=document.getElementById('nav');if(!nav)return;
  /* v15.9.184: menu xếp theo trình tự công việc từng vai trò; ô tìm chức năng; thu gọn nhóm */
- const GV=[['',['home']],['Chuẩn bị bài dạy',['ai','kh','ct','sgk','hl','cth','mp','mv']],['Bài tập & đề kiểm tra',['pbt','de','lv','kd','nhq','gio']],['Dạy học phân hóa',['pd','bd']],['Theo dõi & đánh giá',['kqkt','tk','so','nx']],['Lớp của tôi',['qll','dd','tkb','lop','tr']],['Góc học sinh',['lt','kq','tc','dt','tb','nbo']],['Cài đặt & hỗ trợ',['cd','giong','hd','ctv','qt']]];
+ const GV=[['',['home']],['Chuẩn bị bài dạy',['ai','gio','kh','ct','sgk','hl','cth','mp','mv']],['Bài tập & đề kiểm tra',['pbt','de','lv','kd','nhq']],['Dạy học phân hóa',['pd','bd']],['Theo dõi & đánh giá',['kqkt','tk','so','nx']],['Lớp của tôi',['qll','dd','tkb','lop','tr']],['Góc học sinh',['lt','kq','tc','dt','tb','nbo']],['Cài đặt & hỗ trợ',['cd','giong','hd','ctv','qt']]];
  const PH=[['',['home']],['Con học hôm nay',['lt','tc','dt','tb','nbo','kq']],['Ôn luyện thêm',['pbt','de','lv','kd','pd','bd','gio']],['Học liệu',['sgk','hl','cth','mp','mv','ai']],['Cài đặt & hỗ trợ',['cd','giong','hd','ctv','qt']]];
  const TEN={home:'🏠 Tổng quan',qll:'🏫 Quản lý lớp học',dd:'📋 Điểm danh',tkb:'🗓️ Thời khóa biểu',lop:'🧰 Công cụ lớp học',tr:'🏛️ Trường của tôi',ct:'🗺️ Chương trình dạy',kh:'📅 Kế hoạch dạy học',ai:'📝 Soạn bài',sgk:'📖 Nội dung SGK',cth:'📐 Công thức cần nhớ',mp:'🧪 Mô phỏng',tc:'🔔 Rung Chuông Vàng',dt:'⚔️ Đấu trường',pbt:'📄 Phiếu bài tập',de:'🧾 Đề kiểm tra',kd:'🗂️ Kho đề tham khảo',nhq:'🏦 Ngân hàng câu hỏi của tôi',pd:'🌱 Hỗ trợ HS yếu',bd:'🏆 Bồi dưỡng HS giỏi',kqkt:'📊 Kết quả kiểm tra HS',tk:'📉 Thống kê lớp',so:'📒 Sổ đánh giá',nx:'💬 Nhận xét',lt:'✏️ Luyện tập & làm bài được giao',kq:'📈 Kết quả luyện tập',tb:'📬 Thông báo',nbo:'📷 Nộp bài offline',cd:'⚙️ Cài đặt',giong:'🔊 Cài giọng đọc',hd:'❓ Hướng dẫn',hl:'📚 Học liệu số',gio:'🧺 Giỏ bài của tôi',ctv:'💼 Cộng tác viên',qt:'🔐 Quản trị'};
  const TEN_PH={gio:'🧺 Bài đã lưu',lt:'✏️ Luyện tập & bài được giao',kq:'📈 Kết quả của con',ai:'🖥️ Slide giảng bài',pbt:'📄 Phiếu bài tập cho con',de:'🧾 Đề kiểm tra thử'};
@@ -2765,8 +2765,8 @@ function homeDraw(){try{
    ['📖 Học liệu',['sgk','hl','cth','mp','mv','ai']],
    ['⚙️ Cài đặt & hỗ trợ',['cd','giong','hd','ctv','qt']]
  ]:[
-   ['📝 Chuẩn bị bài dạy',['ai','ctw','ct','sgk','hl','cth','mp','mv']],
-   ['📄 Bài tập & đề kiểm tra',['pbt','de','lv','kd','nhq','gio']],
+   ['📝 Chuẩn bị bài dạy',['ai','gio','ctw','ct','sgk','hl','cth','mp','mv']],
+   ['📄 Bài tập & đề kiểm tra',['pbt','de','lv','kd','nhq']],
    ['🌱 Dạy học phân hóa',['pd','bd']],
    ['📊 Theo dõi & đánh giá',['kqkt','tk','so','nx']],
    ['🏫 Lớp của tôi',['qll','dd','tkb','lop','tr']],
