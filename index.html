@@ -9554,5 +9554,16 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
  const doi=()=>{const th=+l.value<=5;if(n)n.textContent=th?'Tỉ lệ mức độ (TT27: Mức 1 – Mức 2 – Mức 3)':'Tỉ lệ mức độ (Biết – Hiểu – Vận dụng)';
   const ten=th?['Mức 1','Mức 2','Mức 3']:['Biết','Hiểu','Vận dụng'];[...t.options].forEach(o=>{if(o.value==='tc'){o.textContent='Tự chọn %…';return}const v=o.value.split(',');o.textContent=ten.map((x,i)=>x+' '+v[i]+'0%').join(' – ')})};
  l.addEventListener('change',()=>setTimeout(doi,50));setTimeout(doi,800)})();</script><script>/* v15.9.310: chọn phân bổ điểm THCS → tự đặt số câu tương ứng (0,25 đ/câu trắc nghiệm, Đ/S mỗi câu 1 đ, trả lời ngắn 0,5 đ/câu) */(function(){const e=document.getElementById('d-79d');if(!e)return;e.addEventListener('change',()=>{if(!e.value)return;const [a,b,c]=e.value.split('-').map(Number);const dat=(id,v)=>{const x=document.getElementById(id);if(x){x.value=v;x.dataset.gv='1';x.dispatchEvent(new Event('input',{bubbles:true}))}};dat('d-tn',Math.round(a/0.25));dat('d-ds',b);dat('d-tln',Math.round(c/0.5))})})();</script><script>/* giữ Kì kiểm tra đã chọn khi trang tải lại trong phiên */(function(){let k='';try{k=sessionStorage.getItem('tlgv_deki')||''}catch(_){}const e=document.getElementById('d-ki');if(!k||!e)return;e.dataset.gvki=k;setTimeout(()=>{if(!e.value){e.value=k;try{napKiVaoDe();dTTNote()}catch(_){}}},900)})();</script><script>(function(){const e=document.getElementById('d-oli');if(!e)return;try{const v=localStorage.getItem('tlgv_deoli');if(v)e.value=v}catch(_){}e.addEventListener('change',()=>{try{localStorage.setItem('tlgv_deoli',e.value)}catch(_){}})})();</script>
-</body>
+<style>/* v15.9.310: lối tắt — màu các ô nổi bật GIỐNG NHAU ở mọi loại tài khoản (giáo viên, phụ huynh, học sinh); thắng kiểu chung của nhóm "Dùng hằng ngày" */
+#dh-qa .qa-grp .qa.qa[data-go="tc"],#dh-qa .qa-grp .qa.qa[data-go="dt"]{grid-column:1/-1;min-height:78px;padding:12px 16px;border:0;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.18)}
+#dh-qa .qa-grp .qa.qa[data-go="tc"]{background:linear-gradient(135deg,#fbc02d,#ff6f00)}
+#dh-qa .qa-grp .qa.qa[data-go="dt"]{background:linear-gradient(135deg,#8e24aa,#e53935)}
+#dh-qa .qa-grp .qa.qa[data-go="tc"] .ql,#dh-qa .qa-grp .qa.qa[data-go="dt"] .ql{font-size:19px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+#dh-qa .qa-grp .qa.qa[data-go="tc"] .qd,#dh-qa .qa-grp .qa.qa[data-go="dt"] .qd{font-size:13px;color:rgba(255,255,255,.95)}
+#dh-qa .qa-grp .qa.qa[data-go="tc"] .qi,#dh-qa .qa-grp .qa.qa[data-go="dt"] .qi{font-size:30px;background:rgba(255,255,255,.22);box-shadow:none}
+#dh-qa .qa-grp .qa.qa[data-go="ai"]{background:linear-gradient(135deg,#e3f2fd,#bbdefb);border:1.5px solid #64b5f6}
+#dh-qa .qa-grp .qa.qa[data-go="mp"]{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:1.5px solid #66bb6a}
+#dh-qa .qa-grp .qa.qa[data-go="pbt"]{background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:1.5px solid #ffb74d}
+#dh-qa .qa-grp .qa.qa[data-go="de"]{background:linear-gradient(135deg,#f3e5f5,#e1bee7);border:1.5px solid #ba68c8}
+</style></body>
 </html>
