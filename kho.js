@@ -48,7 +48,8 @@
   /* v15.9.154: giữ TOÀN BỘ lựa chọn của mục (bài SGK, kiểu bài, mẫu, số câu…) – trước đây ở Soạn bài phải chọn lại bài lần 2 */
   const L=el(px+'-lop'),sec=L&&L.closest('section'),F=window.TLGV_FORM,snap=(sec&&F)?F.chup(sec):null;
   try{el(px+'-mon').dispatchEvent(new Event('change'))}catch(_){}
-  if(snap){try{return F.tra(sec,snap)}catch(_){}return}
+  const _cc=()=>{try{if(box&&window.laCC&&laCC(px)){box.querySelectorAll('input[type=checkbox]:not([disabled])').forEach(i=>i.checked=true);box.dispatchEvent(new Event('change',{bubbles:true}))}}catch(_){}};
+  if(snap){try{return Promise.resolve(F.tra(sec,snap)).then(_cc,_cc)}catch(_){}_cc();return}
   try{const sb=el(px+'-bai');if(bai&&sb&&sb.options&&[...sb.options].some(o=>o.value===bai)){sb.value=bai;if(typeof applyBai==='function')applyBai(px)}
    else if(box&&giu.length){box.querySelectorAll('input').forEach(i=>{if(giu.includes(i.value))i.checked=true});box.dispatchEvent(new Event('change',{bubbles:true}))}}catch(_){}}
  /* Tải trước khi đổi Lớp/Môn ở các mục, và khi tải xong thì vẽ lại danh sách chủ đề của mục đó */

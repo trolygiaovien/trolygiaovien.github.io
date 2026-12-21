@@ -68,15 +68,16 @@
  /* ---------- giữ lựa chọn (lớp, môn, bài, chủ đề…) của từng mục ---------- */
  const SEC=['pbt','de','ai','pd','bd','kd','nx','sgk','cth','kh','mp','tc','ct','hl'];
  const khoaF=tab=>'gioFrm_'+acc()+'_'+tab;
- function chupForm(sec){const o={};sec.querySelectorAll('input[id],select[id],textarea[id]').forEach(x=>{if(/^(s-pin|ai-key)$/.test(x.id)||x.type==='password'||x.type==='file')return;o[x.id]=(x.type==='checkbox'||x.type==='radio')?{c:x.checked}:{v:x.value}});
+ function chupForm(sec){const o={};sec.querySelectorAll('input[id],select[id],textarea[id]').forEach(x=>{if(/^(s-pin|ai-key)$/.test(x.id)||x.type==='password'||x.type==='file')return;o[x.id]=(x.type==='checkbox'||x.type==='radio')?{c:x.checked}:(x.tagName==='SELECT'?{v:x.value,i:x.selectedIndex}:{v:x.value})});
   sec.querySelectorAll('.skills').forEach(b=>{if(b.id)o['#'+b.id]=[...b.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.value)});return o}
  const capOK=v=>{const n=+v;if(!(n>=1&&n<=9))return true;try{return ((n>=6)?'thcs':'th')===(typeof capHienTai==='function'?capHienTai():((n>=6)?'thcs':'th'))}catch(e){return true}};
  async function traForm(sec,o){if(!o)return;const ids=Object.keys(o).filter(k=>k[0]!=='#');
   for(const id of ids){const x=document.getElementById(id);if(!x||!sec.contains(x))continue;const v=o[id];
-   if(x.tagName==='SELECT'){if(v.v==null||x.value===v.v)continue;if(/-lop$/.test(id)&&!capOK(v.v))continue;if(![...x.options].some(op=>op.value===v.v))continue;x.value=v.v;x.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,30))}}
+   if(x.tagName==='SELECT'){const _o=v.i!=null&&x.options[v.i];if(_o&&_o.value===v.v&&!_o.disabled){if(x.selectedIndex===v.i)continue;if(/-lop$/.test(id)&&!capOK(v.v))continue;x.selectedIndex=v.i;x.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,30));continue}if(v.v==null||x.value===v.v)continue;if(/-lop$/.test(id)&&!capOK(v.v))continue;if(![...x.options].some(op=>op.value===v.v))continue;x.value=v.v;x.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,30))}}
   for(const id of ids){const x=document.getElementById(id);if(!x||!sec.contains(x)||x.tagName==='SELECT')continue;const v=o[id];
    if('c' in v){if(x.checked!==v.c){x.checked=v.c;x.dispatchEvent(new Event('change',{bubbles:true}))}}else if(x.value!==v.v&&x.type!=='date'||x.type==='date'&&v.v&&x.value!==v.v){x.value=v.v;if(x.dataset)x.dataset.gioKp='1'}}
-  Object.keys(o).filter(k=>k[0]==='#').forEach(k=>{const b=document.getElementById(k.slice(1));if(!b||!sec.contains(b))return;let doi=false;b.querySelectorAll('input[type=checkbox]').forEach(i=>{const c=o[k].includes(i.value);if(!i.disabled&&i.checked!==c){i.checked=c;doi=true}});if(doi)b.dispatchEvent(new Event('change',{bubbles:true}))})}
+  Object.keys(o).filter(k=>k[0]==='#').forEach(k=>{const b=document.getElementById(k.slice(1));if(!b||!sec.contains(b))return;if(window.laCC&&laCC(k.slice(1).replace(/-skills$/,''))){b.querySelectorAll('input[type=checkbox]:not([disabled])').forEach(i=>i.checked=true);b.dispatchEvent(new Event('change',{bubbles:true}));return}   /* v15.9.320: mục Cuối cấp luôn tick đủ nội dung ôn */
+let doi=false;b.querySelectorAll('input[type=checkbox]').forEach(i=>{const c=o[k].includes(i.value);if(!i.disabled&&i.checked!==c){i.checked=c;doi=true}});if(doi)b.dispatchEvent(new Event('change',{bubbles:true}))})}
  window.TLGV_FORM={chup:chupForm,tra:traForm};
  function ganForm(){SEC.forEach(tab=>{const sec=document.getElementById('t-'+tab);if(!sec||sec._gioF)return;sec._gioF=1;let t=null;const ghi=()=>{clearTimeout(t);t=setTimeout(()=>{try{localStorage.setItem('tlgv_'+khoaF(tab),JSON.stringify(chupForm(sec)))}catch(e){}},400)};
   sec.addEventListener('change',ghi,true);sec.addEventListener('input',ghi,true)})}
