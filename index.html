@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.318">
+<head><meta name="tlgv-ver" content="15.9.319">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -2885,7 +2885,7 @@ window._khoiKho=null;
 function khoiDuocGV(){try{const nd=AU&&AU.nd;if(nd&&nd.dangThu&&!nd.hetHan)return null;   /* v15.9.96: đang dùng thử → mở mọi khối (máy chủ kho giới hạn 3 đề/môn ở khối ngoài khối đăng ký) */
  return khoiDangKy()}catch(e){return null}}
 function khoiDangKy(){try{const nd=AU&&AU.nd;if(nd&&nd.vaiTro==='phuhuynh'&&!(typeof laAdmin==='function'&&laAdmin())){   /* v15.9.96: phụ huynh chỉ dùng tài liệu khối đã đăng ký cho con */
-  const d=store.get('conDS',[])||[],mo3=typeof con3Mo!=='function'||con3Mo();const ks=d.slice(0,4).filter((c,i)=>c&&(i<2||(typeof soConMo==='function'?i-2<soConMo():mo3))).map(c=>+c.khoi||khoiCuaTen(c.lop)).filter(k=>k>=1&&k<=12);return ks.length?[...new Set(ks)]:null}
+  const d=store.get('conDS',[])||[],mo3=typeof con3Mo!=='function'||con3Mo();const ks=d.slice(0,4).filter((c,i)=>c&&(i<2||(typeof soConMo==='function'?i-2<soConMo():mo3))).map(c=>+c.khoi||khoiCuaTen(c.lop)).filter(k=>k>=1&&k<=12);if(!ks.length)return null;return [...new Set(ks.concat((nd.khoiThemDs||[]).map(Number).filter(k=>k>=1&&k<=12)))]}   /* v15.9.319: + khối quản trị mở thêm cho phụ huynh */
  if(!nd||nd.vaiTro!=='giaovien'||(typeof laAdmin==='function'&&laAdmin()))return null;
   let ds=nd.khoiDay?[+nd.khoiDay].concat((nd.khoiThemDs||[]).map(Number)):(Array.isArray(window._khoiKho)&&window._khoiKho.length?window._khoiKho.map(Number):null);
   if(!ds)return null;return [...new Set(ds.concat((nd.khoiCon||[]).map(Number)))].filter(k=>k>=1&&k<=12)}catch(e){return null}}
@@ -7718,7 +7718,7 @@ $('#qt-ds').onclick=async e=>{const b=e.target.closest('button[data-qt]');if(!b)
    await goi('suaTaiKhoan',{sdt:s,hanDung:d})}
   else if(k==='mk'){const mk=prompt('Mật khẩu tạm mới cho '+s+' (giáo viên sẽ phải đổi khi đăng nhập):',mkNgauNhien());if(!mk)return;await goi('datLaiMK',{sdt:s,mk});hienTin(tinGui(s,mk,x.ten))}
   else if(k==='sua'){const ten=prompt('Họ tên:',x.ten||'');if(ten===null)return;const tr=prompt('Trường:',x.truong||'');if(tr===null)return;const gc=prompt('Ghi chú:',x.ghiChu||'');await goi('suaTaiKhoan',{sdt:s,ten,truong:tr,ghiChu:gc===null?x.ghiChu:gc})}
-  else if(k==='khoi'){const kd=prompt('Khối dạy đăng ký của '+s+' (1–9, để trống = giữ nguyên):',x.khoiDay||'');if(kd===null)return;const kt=prompt('Các khối dạy THÊM (ngoài khối đăng ký), cách nhau dấu phẩy – vd: 5, 6. Để trống = không có. (Dùng đến hết hạn dùng của tài khoản):',String(x.khoiThem||''));if(kt===null)return;const o={sdt:s};if(String(kd).trim()!=='')o.khoiDay=+kd;o.khoiThem=String(kt);await goi('suaTaiKhoan',o);await qtTai();alert('✅ Đã cập nhật khối cho '+s+'. Người dùng đăng nhập lại để áp dụng.');return}
+  else if(k==='khoi'){const _ph=x.vaiTro==='phuhuynh';const kd=_ph?'':prompt('Khối dạy đăng ký của '+s+' (1–9, để trống = giữ nguyên):',x.khoiDay||'');if(kd===null)return;const kt=_ph?prompt('PHỤ HUYNH '+s+' – các khối MỞ THÊM (ngoài khối của con), cách nhau dấu phẩy – vd: 5, 9. Để trống = không mở thêm. Phụ huynh xem được tài liệu khối mở thêm, gồm cả mục Cuối cấp 5–6 (khối 5) / 9–10 (khối 9):',String(x.khoiThem||'')):prompt('Các khối dạy THÊM (ngoài khối đăng ký), cách nhau dấu phẩy – vd: 5, 6. Để trống = không có. (Dùng đến hết hạn dùng của tài khoản):',String(x.khoiThem||''));if(kt===null)return;const o={sdt:s};if(String(kd).trim()!=='')o.khoiDay=+kd;o.khoiThem=String(kt);await goi('suaTaiKhoan',o);await qtTai();alert('✅ Đã cập nhật khối cho '+s+'. Người dùng đăng nhập lại để áp dụng.');return}
   else if(k==='lenlop'){if(typeof ccQT!=='function'){alert('Chưa tải mô-đun máy chủ kho.');return}if(!confirm('Cho tài khoản '+s+' được LÊN LỚP / đổi khối lại trong năm học này?\n(Xoá lượt lên lớp đã dùng của năm học hiện tại; tài khoản tự đổi trong Cài đặt → Lên lớp.)'))return;const j=await ccQT('hd',{sdt:s,hd:'cho_lenlop'});alert('✅ Đã '+(j.hd||'cho phép lên lớp lại')+' cho '+s+'.');return}
   else if(k==='sotb'){const v=prompt('Số thiết bị được phép dùng cho tài khoản '+s+':\n• Để trống hoặc 2 = mặc định (1 điện thoại + 1 máy tính)\n• 3, 4, 5… = cho dùng thêm máy thứ 3 trở đi'+(x.soThem?'\n(Hiện đã gắn thêm '+x.soThem+' máy ngoài 1 ĐT + 1 MT)':''),x.soTB?String(x.soTB):'');if(v===null)return;const j=await goi('datSoTB',{sdt:s,n:v.trim()});alert(j.n?'Đã cho '+s+' dùng tối đa '+j.n+' thiết bị.':'Đã đưa '+s+' về mặc định: 1 điện thoại + 1 máy tính.')}
   else if(k==='tb'){if(!confirm(`Gỡ máy đang gắn với tài khoản ${s}?\nGiáo viên sẽ bị đăng xuất và lần đăng nhập tiếp theo sẽ gắn với máy mới.`))return;await goi('goThietBi',{sdt:s})}
