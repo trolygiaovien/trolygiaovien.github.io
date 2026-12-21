@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.322">
+<head><meta name="tlgv-ver" content="15.9.323">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -5002,7 +5002,7 @@ $('#d-go').onclick=async()=>{
   /* Toán: biến câu có đáp số thành mệnh đề (bỏ câu hỏi dạng "… nào/gì/ai…" vì phụ thuộc phương án); môn khác: lấy câu "dungsai" của ngân hàng – các phương án là các nhận định */
   const bt=it=>{const m=String(it.q||'').trim().match(/^(?:Tính nhẩm|Tính|Kết quả của phép tính|Giá trị của biểu thức|Đặt tính rồi tính)\s*:?\s*(.+?)\s*(?:là|bằng)?\s*[:.]?\s*$/i);if(!m)return null;const e=m[1].trim().replace(/^[^\d(−]*:\s*/,'');return (/\d/.test(e)&&/[+−\-×x:\/]/.test(e)&&!/[?…]|\.{3}/.test(e)&&e.length<=60)?e:null};const coPAT=it=>coPA(it)&&!!bt(it);
   const laDS=it=>it.dang==='dungsai'&&!it.img&&Array.isArray(it.mc)&&it.mc.length>=3&&it.mc.every(o=>String(o).length>=8&&String(o).length<=180)&&/(đúng|sai)/i.test(String(it.q));
-  for(let k=0;k<nD&&k<tong-1;k++){let y=null;
+  for(let k=0;k<nD&&k<tong-1;k++){let y=null;{const d4=window.ctDS4?take(tl,2,[2,3,1],0,x=>!!ctDS4(x)):null;if(d4)y=ctDS4(d4)}if(!y){
    if(mon==='Toán'){const z=[];const mm=[1,1,2,3];for(let j=0;j<4;j++){const m=mm[j],ciP=z.length?_pb.ci(z[0].cd):null;const it=take(mc,m,ord[m],1,coPAT,ciP)||take(mc,m,ord[m],0,coPAT,ciP)||take(mc,2,ord[2],0,coPAT);if(it)z.push(it)}
     if(z.length===4)y={cd:z[0].cd,m:2,y:z.map(it=>{const dung=Math.random()<0.5,sai=(it.mc||[]).filter(o=>String(o)!==String(it.right));const val=dung||!sai.length?String(it.right):String(pick(sai));return {it,dung:dung||!sai.length,txt:bt(it)+' = '+val+'.'}})};else z.forEach(it=>usedQ.delete(it.q))}
    else{const a1=take(mc,2,ord[2],0,laDS)||take(mc,1,ord[1],0,laDS)||take(mc,3,ord[3],0,laDS);if(a1){const a2=take(mc,2,ord[2],0,x=>laDS(x)&&_pb.ci(x.cd)===_pb.ci(a1.cd))||take(mc,2,ord[2],0,laDS)||take(mc,1,ord[1],0,laDS);
@@ -5011,6 +5011,7 @@ $('#d-go').onclick=async()=>{
      if(a2){const sai2=shuffle(a2.mc.filter(o=>String(o)!==String(a2.right)));ds=[{it:a1,dung:!ng(a1),txt:a1.right},{it:a1,dung:ng(a1),txt:sai1[0]},{it:a2,dung:!ng(a2),txt:a2.right},{it:a2,dung:ng(a2),txt:sai2[0]}]}
      else ds=[{it:a1,dung:!ng(a1),txt:a1.right},...sai1.slice(0,3).map(t=>({it:a1,dung:ng(a1),txt:t}))];
      ds=shuffle(ds).map(z=>({...z,txt:String(z.txt).replace(/^./,c=>c.toUpperCase()).replace(/([^.!?])$/,'$1.')}));if(ds.length===4)y={cd:a1.cd,m:Math.max(a1.m||2,a2?a2.m||2:1)>2?3:2,y:ds}}}
+   }
    if(y){thDS.push(y);const i=tnN[1]>0?1:(tnN[0]>0?0:2);tnN[i]--}}}
  const tn=[],tlq=[];const _79pre=+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991';
  if(_TH){const nND=Math.max(0,+($('#d-thnd')||{}).value||0);let lay=0;for(let k=0;k<nND;k++){const m=tnN[1]>0?2:(tnN[0]>0?1:3);if(tnN[m-1]<=0)break;const it=take(mc,m,ord[m],0,x=>x.dang==='noi'&&!!thNoi(x))||take(mc,m,ord[m],0,x=>x.dang==='dienkhuyet'&&thDien(x))||take(mc,1,ord[1],0,x=>(x.dang==='noi'&&!!thNoi(x))||(x.dang==='dienkhuyet'&&thDien(x)));if(!it)break;tn.push(it);tnN[m-1]--;lay++}}
@@ -5026,7 +5027,7 @@ $('#d-go').onclick=async()=>{
  const _KH=window.ctKhung?ctKhung(mon,lop,tlN[0]+tlN[1]+tlN[2]):null;
  if(_KH){const M=[];[3,2,1].forEach(m=>{for(let i=0;i<tlN[m-1];i++)M.push(m)});const _cuoi=ctCuoi(mon,lop);
   _KH.forEach(sl=>{let k=0,bd=9;M.forEach((m,i)=>{const d=Math.abs(m-sl.m);if(d<bd){bd=d;k=i}});const m=M.length?M.splice(k,1)[0]:sl.m;
-   const pd=sl.dang?(x=>_CTL(x)&&sl.dang.includes(ctPhanLoai(mon,lop,x).m)&&(!(_cuoi&&sl.dang.includes(_cuoi))||String(x.q||'').length<=230)):_CTL;
+   const pd=sl.dang?(x=>_CTL(x)&&(!window.ctHopSlot||ctHopSlot(sl,x))&&sl.dang.includes(ctPhanLoai(mon,lop,x).m)&&(!(_cuoi&&sl.dang.includes(_cuoi))||String(x.q||'').length<=230)):_CTL;
    let it=null;
    /* Đặt tính (Toán 2–5): đề thật luôn là 1 câu gồm 4 phép (a, b, c, d) đúng chương trình lớp và kì → sinh câu chuẩn khi nội dung đã chọn có phép tính */
    if(sl.dang&&sl.dang.includes('dat_tinh')&&window.ctDatTinh&&mon==='Toán'&&+lop>=2&&+lop<=5){const ndPT=nd.find(x=>/phép (cộng|trừ|nhân|chia|tính)|cộng|trừ|nhân|chia|số thập phân|số có nhiều chữ số|phạm vi/i.test(x.ten));if(ndPT){const z=ctDatTinh(lop,$('#d-ki').value);if(z){z.cd=ndPT.ten;it=z}}}
@@ -5041,9 +5042,9 @@ $('#d-go').onclick=async()=>{
  const _79=+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991',nDS=_79?Math.max(0,+$('#d-ds').value||0):0,nTLN=_79?Math.max(0,+$('#d-tln').value||0):0;
  const dsq=[],tlnq=[];
  if(_79){const laSo=it=>{const a=String(it.right!=null?it.right:it.a).trim();return a.length<=14&&/^[−-]?\d[\d\s.,\/]*\s?[^\s\d]{0,6}$/.test(a)};
-  for(let k=0;k<nTLN;k++){const m=k<Math.ceil(nTLN/2)?2:3;const it=take(mc,m,ord[m],1,laSo)||take(tl,m,ord[m],1,laSo)||take(mc,m,ord[m],0,laSo)||take(tl,m,ord[m],0,laSo);if(it)tlnq.push({...it,mc:null})}
+  for(let k=0;k<nTLN;k++){const m=k<Math.ceil(nTLN/2)?2:3;const it=take(tl,m,ord[m],0,x=>x.dang==='tln'&&!(window.ctTamLoai&&ctTamLoai(x)))||take(mc,m,ord[m],1,laSo)||take(tl,m,ord[m],1,laSo)||take(mc,m,ord[m],0,laSo)||take(tl,m,ord[m],0,laSo);if(it)tlnq.push({...it,mc:null})}
   const coPA=it=>!it.img&&Array.isArray(it.mc)&&it.mc.length>=2&&it.right!=null&&String(it.q).length<=170;
-  for(let k=0;k<nDS;k++){const y=[];const mm=[1,2,2,3];for(let j=0;j<4;j++){const m=mm[j],ciP=y.length?_pb.ci(y[0].cd):null;const it=take(mc,m,ord[m],1,coPA,ciP)||take(mc,m,ord[m],0,coPA,ciP);if(it)y.push(it)}
+  for(let k=0;k<nDS;k++){{const d4=window.ctDS4?take(tl,2,[2,3,1],0,x=>!!ctDS4(x)):null;if(d4){dsq.push(ctDS4(d4));continue}}const y=[];const mm=[1,2,2,3];for(let j=0;j<4;j++){const m=mm[j],ciP=y.length?_pb.ci(y[0].cd):null;const it=take(mc,m,ord[m],1,coPA,ciP)||take(mc,m,ord[m],0,coPA,ciP);if(it)y.push(it)}
    if(y.length===4)dsq.push({cd:y[0].cd,m:2,y:y.map((it,j)=>{const dung=Math.random()<0.5,sai=(it.mc||[]).filter(o=>String(o)!==String(it.right));const val=dung||!sai.length?String(it.right):String(pick(sai));const st=String(it.q).trim();
      const txt=menhDe(st,val);return {it,dung:dung||!sai.length,txt}})});
    else y.forEach(it=>{usedQ.delete(it.q)})}}
@@ -5087,7 +5088,7 @@ $('#d-go').onclick=async()=>{
   if(_79){/* v15.9.126: CV 7991 – 4 phần, đánh số câu lại từ 1 ở mỗi phần */
    const d0=x=>vn(x).includes(',')?vn(x):vn(x)+',0';
    if(tnv.length)html+=`<p><b>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (${d0(ptTN)} điểm).</b> <i>Học sinh trả lời từ câu 1 đến câu ${tnv.length}. Mỗi câu hỏi học sinh chỉ chọn một phương án.</i></p>`+tnv.map((q,i)=>`<div class="cau"><b>Câu ${i+1}.</b> ${qHTML(q)}</div>`).join('');
-   if(dsq.length)html+=`<p><b>PHẦN II. Câu trắc nghiệm đúng sai (${d0(_pDS)} điểm).</b> <i>Học sinh trả lời từ câu 1 đến câu ${dsq.length}. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng (Đ) hoặc sai (S).</i></p>`+dsq.map((d,i)=>`<div class="cau"><b>Câu ${i+1}.</b> Xét tính đúng, sai của các khẳng định sau:<table class="nb" style="width:100%;border:0;margin-top:4px">${d.y.map((z,j)=>`<tr><td style="border:0;vertical-align:top;width:28px">${'abcd'[j]})</td><td style="border:0">${mtTxt(z.txt)}</td><td style="border:0;width:70px;white-space:nowrap;vertical-align:top">Đ ☐ &nbsp;S ☐</td></tr>`).join('')}</table></div>`).join('');
+   if(dsq.length)html+=`<p><b>PHẦN II. Câu trắc nghiệm đúng sai (${d0(_pDS)} điểm).</b> <i>Học sinh trả lời từ câu 1 đến câu ${dsq.length}. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng (Đ) hoặc sai (S).</i></p>`+dsq.map((d,i)=>`<div class="cau"><b>Câu ${i+1}.</b> ${d.bc?mtTxt(d.bc)+' ':''}Xét tính đúng, sai của các khẳng định sau:<table class="nb" style="width:100%;border:0;margin-top:4px">${d.y.map((z,j)=>`<tr><td style="border:0;vertical-align:top;width:28px">${'abcd'[j]})</td><td style="border:0">${mtTxt(z.txt)}</td><td style="border:0;width:70px;white-space:nowrap;vertical-align:top">Đ ☐ &nbsp;S ☐</td></tr>`).join('')}</table></div>`).join('');
    if(tlnq.length)html+=`<p><b>PHẦN III. Câu trắc nghiệm trả lời ngắn (${d0(_pTLN)} điểm).</b> <i>Học sinh trả lời từ câu 1 đến câu ${tlnq.length}.</i></p>`+tlnq.map((q,i)=>`<div class="cau"><b>Câu ${i+1}.</b> ${qHTML(q)}<div style="margin-top:4px">Đáp số: ……………………</div></div>`).join('');
    if(tlq.length)html+=`<p><b>PHẦN IV. Tự luận (${d0(ptTL)} điểm).</b></p>`+tlv.map((q,i)=>`<div class="cau"><b>Câu ${i+1}.</b> <i>(${d0(pts[i])} điểm)</i> ${qHTML(q.mc?{...q,mc:null}:q).replace(/(<div class="line"><\/div>)+$/,'')}${/Đặt tính/i.test(q.q)?'':dongKe(Math.max(2,soDong(q)))}</div>`).join('');
   }else{
@@ -5095,7 +5096,7 @@ $('#d-go').onclick=async()=>{
   const tnC=(q,i)=>{const n=_TH&&q.dang==='noi'?thNoi(q):null;if(n)return `<div class="cau"><b>Câu ${i}.</b>${mT(q)} ${mtTxt(n.de)}${thNoiHTML(n)}</div>`;
    if(_TH&&q.dang==='dienkhuyet'&&thDien(q))return `<div class="cau"><b>Câu ${i}.</b>${mT(q)} ${mtTxt(q.q)}<div style="margin-top:3px"><i>(Từ ngữ gợi ý: ${q.mc.map(x=>mtTxt(x)).join('; ')})</i></div></div>`;
    return `<div class="cau"><b>Câu ${i}.</b>${mT(q)} ${qHTML(q)}</div>`};
-  const dsC=(d,i)=>`<div class="cau"><b>Câu ${i}.</b>${mT(d)} Đúng ghi <b>Đ</b>, sai ghi <b>S</b> vào ô trống:<table style="width:100%;border:0;margin-top:4px">${d.y.map((z,j)=>`<tr><td style="border:0;width:34px;vertical-align:top"><span style="display:inline-block;width:22px;height:20px;border:1px solid #000"></span></td><td style="border:0">${'abcd'[j]}) ${mtTxt(z.txt)}</td></tr>`).join('')}</table></div>`;
+  const dsC=(d,i)=>`<div class="cau"><b>Câu ${i}.</b>${mT(d)}${d.bc?' '+mtTxt(d.bc):''} Đúng ghi <b>Đ</b>, sai ghi <b>S</b> vào ô trống:<table style="width:100%;border:0;margin-top:4px">${d.y.map((z,j)=>`<tr><td style="border:0;width:34px;vertical-align:top"><span style="display:inline-block;width:22px;height:20px;border:1px solid #000"></span></td><td style="border:0">${'abcd'[j]}) ${mtTxt(z.txt)}</td></tr>`).join('')}</table></div>`;
   const nTNall=tnv.length+thDS.length;
   const tnPhan=()=>{let h='';if(nTNall){h+=`<p><b>${tlv.length?'PHẦN I. ':''}TRẮC NGHIỆM (${vn(ptTN+_pTHDS)} điểm)</b></p><p><i>${+lop>=6?'Chọn chữ cái đứng trước câu trả lời đúng.':'Khoanh vào chữ cái đặt trước câu trả lời đúng hoặc làm theo yêu cầu của từng câu.'}</i></p>`+tnv.map((q,i)=>tnC(q,i+1)).join('')+thDS.map((d,i)=>dsC(d,tnv.length+i+1)).join('')}
    if(tlv.length){h+=`<p><b>${nTNall?'PHẦN II. ':''}TỰ LUẬN (${vn(ptTL)} điểm)</b></p>`+tlv.map((q,i)=>`<div class="cau"><b>Câu ${nTNall+i+1}.</b>${mT(q)} <i>(${d1(pts[i])} điểm)</i> ${qHTML(q.mc?{...q,mc:null}:q).replace(/(<div class="line"><\/div>)+$/,'')}${/Đặt tính/i.test(q.q)?'':dongKe(Math.max(2,soDong(q)))}</div>`).join('')}return h};
