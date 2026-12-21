@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.315">
+<head><meta name="tlgv-ver" content="15.9.316">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -3628,7 +3628,7 @@ MUCLUC['9|Hoạt động trải nghiệm']=[["Các chủ đề (cả năm học)
 function baiCua(lop,mon){const k=lop+'|'+mon;if(typeof BAI!=='undefined'&&BAI[k])return BAI[k];if(typeof MUCLUC!=='undefined'&&MUCLUC[k])return MUCLUC[k].map(c=>[c[0],c[1].map(b=>[b,[]])]);return null}
 function fillBai(px){
  const lop=$('#'+px+'-lop').value,mon=$('#'+px+'-mon').value,B=baiCua(lop,mon),sel=$('#'+px+'-bai');
- $('#'+px+'-baiwrap').classList.toggle('hide',!B);
+ $('#'+px+'-baiwrap').classList.toggle('hide',!B||(window.laCC&&laCC(px)));
  sel.innerHTML='<option value="">— Tự chọn nội dung bên dưới —</option>'+(B||[]).map((c,ci)=>`<optgroup label="${esc(c[0])}">`+c[1].map((b,bi)=>`<option value="${ci}.${bi}">${esc(b[0])}</option>`).join('')+'</optgroup>').join('');
 }
 /* Nội dung Toán thuộc HỌC KÌ 2 — tính TỰ ĐỘNG theo mục lục SGK: mọi chủ đề SAU "Ôn tập học kì 1" là HK2.
@@ -4400,7 +4400,7 @@ function drawND(box,lop,mon,key,withN,fl,incBS){
   const tag=x.kind==='gen'?`${MUCTXT[x.s.muc]} · tự sinh`:`${x.t.q.length} câu`+(c[4]?` · ${c[4]} nâng cao`:'');
   return `<label class="${dis?'dis':''}"><input type="checkbox" value="${x.id}" ${dis?'disabled':''}> <span>${esc(x.ten)}<span class="tag ${x.kind==='gen'&&x.s.muc===4?'nc':''}">${tag}</span></span>${withN?`<input type="number" class="ndn" data-id="${x.id}" min="1" max="10" value="${nsv[x.id]||def}" title="Số câu của nội dung này (cả phiếu tối đa 10 câu)" style="width:56px" ${dis?'disabled':''}>`:''}</label>`}).join(''):'<p class="note">'+((window.khoCo&&!khoCo(mon,lop)&&!(window.khoMau&&khoMau()))?'⏳ Đang tải kho câu hỏi '+esc(mon)+' lớp '+lop+'… (nếu chưa đăng nhập, hãy đăng nhập để dùng kho đầy đủ).':'Chưa có nội dung cho môn này.')+'</p>';
  box.onchange=e=>{if(e&&e.target&&e.target.classList&&e.target.classList.contains('ndn')){const o=store.get(key+'n'+lop+mon,{});o[e.target.dataset.id]=+e.target.value;store.set(key+'n'+lop+mon,o);return}store.set(key+lop+mon,[...box.querySelectorAll('input:checked')].map(i=>i.value))};
- try{const _px=(box.id||'').replace('-skills','');if(_px&&typeof demND==='function')demND(_px);}catch(e){}
+ try{const _px=(box.id||'').replace('-skills','');if(_px&&laCC(_px)){box.querySelectorAll('input[type=checkbox]:not([disabled])').forEach(i=>i.checked=true)}if(_px&&typeof demND==='function')demND(_px);}catch(e){}
 }
 /* ---- Thu gọn mục Nội dung + Chọn tất cả + đếm số đã chọn ---- */
 function demND(px){const sk=$('#'+px+'-skills'),ct=$('#'+px+'-ndct');if(!sk||!ct)return;const on=[...sk.querySelectorAll('input[type=checkbox]')].filter(i=>i.checked).length;ct.textContent=on?('đã chọn '+on+' nội dung'):'chưa chọn nội dung nào';}
@@ -6571,7 +6571,7 @@ function dtKet(xongSom){if(!G.dtm)return;clearInterval(G.tk);G.tk=null;bgStop();
   `<div style="text-align:center;margin-top:10px"><button type="button" class="btn" onclick="dtStart()">🔁 Đấu lại</button> <button type="button" class="btn sec" onclick="gExit()">🏠 Về sảnh</button></div>`;sndRight();if(hang<=3)dtPhaoGiay()}
 function dtBxhKet(ds){const el=$('#gm-bxh');if(el)el.classList.add('hide')}
 
-(function(){if(!$('#t-dt'))return;lopOpts($('#dt-lop'));$('#dt-lop').value=lopLuu();const sy=()=>{fillMonSel($('#dt-mon'),+$('#dt-lop').value);dtPvVe()};$('#dt-lop').onchange=sy;sy();
+(function(){if(!$('#t-dt'))return;lopOpts($('#dt-lop'));$('#dt-lop').value=lopLuu();const sy=()=>{fillMonSel($('#dt-mon'),+$('#dt-lop').value);if(laCC('dt')&&$('#dt-pv'))$('#dt-pv').value='all';dtPvVe()};$('#dt-lop').onchange=sy;sy();
  $('#dt-mon').onchange=dtPvVe;$('#dt-pv').onchange=dtPvVe;const td=$('#dt-tiendo');if(td)td.addEventListener('change',()=>setTimeout(dtPvVe,0));
  try{const c=store.get('dtCfg',null);if(c){if(c.pv)$('#dt-pv').value=c.pv;['do','ph','sl'].forEach(k=>{if(c[k]){document.querySelectorAll('#t-dt .dt-pill[data-g="'+k+'"]').forEach(b=>b.classList.toggle('on',b.dataset.v===String(c[k])))}})}}catch(e){}
  document.getElementById('t-dt').addEventListener('click',e=>{const b=e.target.closest('.dt-pill');if(!b)return;document.querySelectorAll('#t-dt .dt-pill[data-g="'+b.dataset.g+'"]').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.g==='sl'||b.dataset.g==='do')dtTaoDoiThu();dtNCau()});
