@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.317">
+<head><meta name="tlgv-ver" content="15.9.318">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -1980,7 +1980,7 @@ setInterval(gui,30000);document.addEventListener('visibilitychange',function(){i
 <script src="sgkpdf.js?v=2fcee3fcde" defer></script><script src="baigiang.js?v=ede9945707" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=c8711320ff" defer></script><script src="gbtool.js?v=6f8792b617" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
 <script src="truong.js?v=f9c7772e7e" defer></script>
 <script src="thongke.js?v=c0ca909c04" defer></script>
-<script src="kho.js?v=f33a59853d" defer></script><script>
+<script src="kho.js?v=e85288c091" defer></script><script>
 /* Khử trùng câu hỏi giữa các chủ đề trong cùng môn–lớp (ưu tiên giữ ở chủ đề "Bài …" cụ thể; chủ đề tổng hợp/bổ sung bỏ câu trùng), tránh một đề có 2 câu giống nhau. */
 (function(){try{if(typeof NH==='undefined')return;const nz=x=>String(x==null?'':x).replace(/\s+/g,' ').trim().toLowerCase();
 /* G-04 (v15.9.17): khóa trùng = thân câu + đáp án đúng + TẬP phương án (+ mã ảnh). Trước đây chỉ so thân câu → xóa nhầm các câu cùng thân nhưng khác phương án (vd "Tiếng nào có dấu sắc?" ở từng bài). */
@@ -2799,8 +2799,10 @@ $('#p-lop').value=$('#d-lop').value=$('#n-lop').value=lopLuu();
 document.addEventListener('change',e=>{const t=e.target;if(!t||t.tagName!=='SELECT'||!/-lop$/.test(t.id||''))return;
  const n=+t.value;if(!(n>=1&&n<=9))return;             // chỉ xét lớp dạng số 1–9
  const moi=(n>=6)?'thcs':'th';
- if(moi!==capHienTai()){try{localStorage.setItem('tlgv_cap',moi)}catch(_){}store.set('lop',String(n));location.reload();}
+ if(moi!==capHienTai()){try{localStorage.setItem('tlgv_cap',moi)}catch(_){}store.set('lop',String(n));try{if(laCC(t.id.replace(/-lop$/,'')))sessionStorage.setItem('tlgv_cc',JSON.stringify({id:t.id,lop:n}));else sessionStorage.removeItem('tlgv_cc')}catch(_){}location.reload();}
 },true);
+/* v15.9.318: chọn Cuối cấp ở cấp khác (vd 9–10 khi đang ở Tiểu học) → tải lại sang cấp mới rồi CHỌN LẠI đúng mục Cuối cấp (trước đây bị về Lớp 9) */
+(function(){let cc=null;try{cc=JSON.parse(sessionStorage.getItem('tlgv_cc')||'null')}catch(_){}if(!cc)return;let lan=0;const ap=()=>{const s=document.getElementById(cc.id);const o=s&&[...s.options].find(x=>x.dataset&&x.dataset.cc&&+x.value===+cc.lop&&!x.disabled);if(o){try{sessionStorage.removeItem('tlgv_cc')}catch(_){}if(!o.selected){o.selected=true;s.dispatchEvent(new Event('change',{bubbles:true}))}return}if(++lan<8)setTimeout(ap,700);else try{sessionStorage.removeItem('tlgv_cc')}catch(_){}};setTimeout(ap,900)})();
 
 /* ---------- cài đặt ---------- */
 const S=store.get('cfg',{gv:'',truong:'',lop:''});
@@ -2888,7 +2890,7 @@ function khoiDangKy(){try{const nd=AU&&AU.nd;if(nd&&nd.vaiTro==='phuhuynh'&&!(ty
   let ds=nd.khoiDay?[+nd.khoiDay].concat((nd.khoiThemDs||[]).map(Number)):(Array.isArray(window._khoiKho)&&window._khoiKho.length?window._khoiKho.map(Number):null);
   if(!ds)return null;return [...new Set(ds.concat((nd.khoiCon||[]).map(Number)))].filter(k=>k>=1&&k<=12)}catch(e){return null}}
 window.khoiDuocGV=khoiDuocGV;window.khoiDangKy=khoiDangKy;
-function apKhoiGV(){const kd=khoiDuocGV(),thu=!kd&&AU&&AU.nd&&AU.nd.dangThu?khoiDangKy():null;document.querySelectorAll('select').forEach(sel=>{const op=[...sel.options];if(op.length<5||!op.every(o=>/^[1-9]$/.test(o.value)&&/^Lớp\s*\d/.test(o.textContent.replace(/^🔒\s*/,''))))return;
+function apKhoiGV(){const kd=khoiDuocGV(),thu=!kd&&AU&&AU.nd&&AU.nd.dangThu?khoiDangKy():null;document.querySelectorAll('select').forEach(sel=>{const op=[...sel.options];if(op.length<5||!op.every(o=>/^[1-9]$/.test(o.value)&&/^(Lớp|Cuối cấp)\s*\d/.test(o.textContent.replace(/^🔒\s*/,''))))return;
   if(thu){op.forEach(o=>{const goc=o.textContent.replace(/^🔒\s*/,'').replace(/\s*·\s*dùng thử.*$/,'');o.disabled=false;o.textContent=goc+(thu.includes(+o.value)?'':' · dùng thử (3 đề/môn)')});return}
   op.forEach(o=>{const ok=!kd||kd.includes(+o.value);o.disabled=!ok;o.textContent=(ok?'':'🔒 ')+o.textContent.replace(/^🔒\s*/,'').replace(/\s*·\s*dùng thử.*$/,'')});
   if(kd&&!kd.includes(+sel.value)){const c=(window.conGVhien&&conGVhien())?String(conGVhien().lop):'',v=kd.includes(+c)?c:String(kd[0]);sel.value=v;sel.dispatchEvent(new Event('change'))}})}
