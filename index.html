@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.320">
+<head><meta name="tlgv-ver" content="15.9.321">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -1980,7 +1980,7 @@ setInterval(gui,30000);document.addEventListener('visibilitychange',function(){i
 <script src="sgkpdf.js?v=2fcee3fcde" defer></script><script src="baigiang.js?v=ede9945707" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=ae3d661e4f" defer></script><script src="gbtool.js?v=6f8792b617" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
 <script src="truong.js?v=f9c7772e7e" defer></script>
 <script src="thongke.js?v=c0ca909c04" defer></script>
-<script src="kho.js?v=40a3b63314" defer></script><script>
+<script src="kho.js?v=40a3b63314" defer></script><script src="cautruc.js?v=ea5c7fa06d" defer></script><script>
 /* Khử trùng câu hỏi giữa các chủ đề trong cùng môn–lớp (ưu tiên giữ ở chủ đề "Bài …" cụ thể; chủ đề tổng hợp/bổ sung bỏ câu trùng), tránh một đề có 2 câu giống nhau. */
 (function(){try{if(typeof NH==='undefined')return;const nz=x=>String(x==null?'':x).replace(/\s+/g,' ').trim().toLowerCase();
 /* G-04 (v15.9.17): khóa trùng = thân câu + đáp án đúng + TẬP phương án (+ mã ảnh). Trước đây chỉ so thân câu → xóa nhầm các câu cùng thân nhưng khác phương án (vd "Tiếng nào có dấu sắc?" ở từng bài). */
@@ -5012,15 +5012,28 @@ $('#d-go').onclick=async()=>{
      else ds=[{it:a1,dung:!ng(a1),txt:a1.right},...sai1.slice(0,3).map(t=>({it:a1,dung:ng(a1),txt:t}))];
      ds=shuffle(ds).map(z=>({...z,txt:String(z.txt).replace(/^./,c=>c.toUpperCase()).replace(/([^.!?])$/,'$1.')}));if(ds.length===4)y={cd:a1.cd,m:Math.max(a1.m||2,a2?a2.m||2:1)>2?3:2,y:ds}}}
    if(y){thDS.push(y);const i=tnN[1]>0?1:(tnN[0]>0?0:2);tnN[i]--}}}
- const tn=[],tlq=[];
+ const tn=[],tlq=[];const _79pre=+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991';
  if(_TH){const nND=Math.max(0,+($('#d-thnd')||{}).value||0);let lay=0;for(let k=0;k<nND;k++){const m=tnN[1]>0?2:(tnN[0]>0?1:3);if(tnN[m-1]<=0)break;const it=take(mc,m,ord[m],0,x=>x.dang==='noi'&&!!thNoi(x))||take(mc,m,ord[m],0,x=>x.dang==='dienkhuyet'&&thDien(x))||take(mc,1,ord[1],0,x=>(x.dang==='noi'&&!!thNoi(x))||(x.dang==='dienkhuyet'&&thDien(x)));if(!it)break;tn.push(it);tnN[m-1]--;lay++}}
- [1,2,3].forEach(m=>{for(let i=0;i<tnN[m-1];i++){const it=take(mc,m,ord[m],1)||take(mc,m,ord[m]);if(it)tn.push(it)}});
+ /* v15.9.321: TRẮC NGHIỆM chỉ lấy câu thuộc dạng dành cho trắc nghiệm (cautruc.js); thiếu mới lấy câu khác */
+ const _CTN=window.ctTN?ctTN(mon,lop):null,_CTL=window.ctTL?ctTL(mon,lop):null;
+ [1,2,3].forEach(m=>{for(let i=0;i<tnN[m-1];i++){const it=(_CTN&&(take(mc,m,ord[m],1,_CTN)||take(mc,m,ord[m],0,_CTN)))||take(mc,m,ord[m],1)||take(mc,m,ord[m]);if(it)tn.push(it)}});
  if(dhTN.length)tn.unshift(...dhTN);
  /* v15.9.310: Toán, Tiếng Việt… lớp 1–2: câu trắc nghiệm 3 phương án A, B, C (theo dạng đề phổ biến của lớp 1–2) */
  {const _pa=+(($('#d-pa')||{}).value||0)||(+lop<=2?3:4);if(_pa===3)tn.forEach((it,i)=>{if(it&&Array.isArray(it.mc)&&it.mc.length>3&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)&&it.right!=null){const sai=it.mc.filter(o=>String(o)!==String(it.right));tn[i]={...it,mc:shuffle([it.right,...sai.slice(0,2)])}}});
   /* chọn 4 phương án mà câu trong kho chỉ có 3 → bổ sung 1 phương án nhiễu tự động (câu có đáp số) */
   if(_pa===4)tn.forEach((it,i)=>{if(it&&Array.isArray(it.mc)&&it.mc.length===3&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)){let n=null;try{n=typeof nhieuTD==='function'?nhieuTD(it):null}catch(e){}const them=n&&n.list?n.list.find(o=>!it.mc.some(m=>String(m)===String(o))):null;if(them!=null)tn[i]={...it,mc:shuffle([...it.mc,them])}}})}
- [1,2,3].forEach(m=>{for(let i=0;i<tlN[m-1];i++){const it=take(tl,m,[m],1)||take(mc,m,[m],1)||take(tl,m,ord[m],1)||take(mc,m,ord[m],1)||take(tl,m,[m])||take(mc,m,[m])||take(tl,m,ord[m])||take(mc,m,ord[m]);if(it)tlq.push(it)}});
+ /* v15.9.321: TỰ LUẬN theo KHUNG DẠNG của đề thật (cautruc.js): vd Toán tiểu học đặt tính → biểu thức/tìm thành phần → lời văn → câu nâng cao ngắn cuối đề */
+ const _KH=window.ctKhung?ctKhung(mon,lop,tlN[0]+tlN[1]+tlN[2]):null;
+ if(_KH){const M=[];[3,2,1].forEach(m=>{for(let i=0;i<tlN[m-1];i++)M.push(m)});const _cuoi=ctCuoi(mon,lop);
+  _KH.forEach(sl=>{let k=0,bd=9;M.forEach((m,i)=>{const d=Math.abs(m-sl.m);if(d<bd){bd=d;k=i}});const m=M.length?M.splice(k,1)[0]:sl.m;
+   const pd=sl.dang?(x=>_CTL(x)&&sl.dang.includes(ctPhanLoai(mon,lop,x).m)&&(!(_cuoi&&sl.dang.includes(_cuoi))||String(x.q||'').length<=230)):_CTL;
+   let it=take(tl,m,ord[m],1,pd)||take(mc,m,ord[m],1,pd)||take(tl,m,ord[m],0,pd)||take(mc,m,ord[m],0,pd);
+   if(!it&&sl.dang&&sl.dang.includes('dat_tinh')&&window.ctDatTinh){const z=ctDatTinh(lop,$('#d-ki').value);if(z){z.cd=(nd.find(x=>/phép|tính|cộng|trừ|nhân|chia|số/i.test(x.ten))||nd[0]).ten;it=z}}
+   if(!it)it=take(tl,m,ord[m],1,_CTL)||take(mc,m,ord[m],1,_CTL)||take(tl,m,ord[m],0,_CTL)||take(mc,m,ord[m],0,_CTL);
+   if(it){const w=ctTrongSo(mon,lop,it);if(w!=null)it._w=w;tlq.push(it)}});
+  const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}
+ else{[1,2,3].forEach(m=>{for(let i=0;i<tlN[m-1];i++){const P=_CTL||undefined;const it=take(tl,m,[m],1,P)||take(mc,m,[m],1,P)||take(tl,m,ord[m],1,P)||take(mc,m,ord[m],1,P)||take(tl,m,[m],0,P)||take(mc,m,[m],0,P)||take(tl,m,ord[m],0,P)||take(mc,m,ord[m],0,P)||(_CTL?null:(take(tl,m,ord[m])||take(mc,m,ord[m])));if(it)tlq.push(it)}});
+  if(window.ctThuTu){const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}}
  if(dhTL.length)tlq.unshift(...dhTL);
  /* v15.9.126: CẤU TRÚC CV 7991 (THCS): PHẦN II Đúng/Sai (mỗi câu 4 ý), PHẦN III Trả lời ngắn */
  const _79=+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991',nDS=_79?Math.max(0,+$('#d-ds').value||0):0,nTLN=_79?Math.max(0,+$('#d-tln').value||0):0;
@@ -5045,13 +5058,13 @@ $('#d-go').onclick=async()=>{
  const _pTHDS=thDS.length*1,_TONG=_TV?7:10;const ptTN=_79?(tn.length?(_ptTN79!=null?_ptTN79:3):0):tn.length*0.5,ptTL=_TONG-ptTN-_pDS-_pTLN-_pTHDS,eTN=tn.length?ptTN/tn.length:0;
  /* v15.9.126: điểm tự luận theo bước 0,5 – câu mức cao hơn nhận phần dư (không còn 1,75 điểm lẻ) */
  /* v15.9.308: điểm tự luận THEO MỨC (trọng số M1 = 1; M2 = 1,5; M3 = 2), bước 0,5 – câu dễ không được điểm cao hơn câu khó */
- const pts=(()=>{const n=tlq.length;if(!n)return [];const W={1:1,2:1.5,3:2},w=tlq.map(q=>W[q.m]||1.5),sw=w.reduce((a,b)=>a+b,0);const st=ptTL/n>=0.5?0.5:0.25;
-  const CAP0={1:1.5,2:2,3:3},ex=w.map(x=>ptTL*x/sw),p=ex.map((x,i)=>Math.max(st,Math.min(Math.max(CAP0[Math.min(3,tlq[i].m||2)],st),Math.round(x/st)*st)));let du=+(ptTL-p.reduce((a,b)=>a+b,0)).toFixed(2),k=0;
-  while(du>=st-1e-9&&k<400){/* phần dư ưu tiên câu mức cao nhất, rồi đến câu lệch nhiều nhất – câu cùng mức giữ điểm đều nhau */const CAP={1:1.5,2:2,3:3},cl=[...Array(n).keys()].filter(i=>p[i]+st<=CAP[Math.min(3,tlq[i].m||2)]+1e-9),pool=cl.length?cl:[...Array(n).keys()],mx=Math.max(...pool.map(i=>w[i])),gr=pool.filter(i=>w[i]===mx);let j=gr[0];for(const i of gr)if(p[i]<p[j])j=i;p[j]+=st;du=+(du-st).toFixed(2);k++}
+ const pts=(()=>{const n=tlq.length;if(!n)return [];const W={1:1,2:1.5,3:2},w=tlq.map(q=>q._w||W[q.m]||1.5),_cap=i=>tlq[i]._w?tlq[i]._w+0.5:null,sw=w.reduce((a,b)=>a+b,0);const st=ptTL/n>=0.5?0.5:0.25;
+  const CAP0={1:1.5,2:2,3:3},ex=w.map(x=>ptTL*x/sw),p=ex.map((x,i)=>Math.max(st,Math.min(Math.max(_cap(i)||CAP0[Math.min(3,tlq[i].m||2)],st),Math.round(x/st)*st)));let du=+(ptTL-p.reduce((a,b)=>a+b,0)).toFixed(2),k=0;
+  while(du>=st-1e-9&&k<400){/* phần dư ưu tiên câu mức cao nhất, rồi đến câu lệch nhiều nhất – câu cùng mức giữ điểm đều nhau */const CAP={1:1.5,2:2,3:3},cl=[...Array(n).keys()].filter(i=>p[i]+st<=(_cap(i)||CAP[Math.min(3,tlq[i].m||2)])+1e-9),pool=cl.length?cl:[...Array(n).keys()],mx=Math.max(...pool.map(i=>w[i])),gr=pool.filter(i=>w[i]===mx);let j=gr[0];for(const i of gr)if(p[i]<p[j])j=i;p[j]+=st;du=+(du-st).toFixed(2);k++}
   while(du<=-st+1e-9&&k<800){let j=-1;for(let i=0;i<n;i++)if(p[i]>st&&(j<0||ex[i]-p[i]<ex[j]-p[j]-1e-9||(Math.abs((ex[i]-p[i])-(ex[j]-p[j]))<1e-9&&w[i]<w[j])))j=i;if(j<0)break;p[j]-=st;du=+(du+st).toFixed(2);k++}
   if(Math.abs(du)>1e-9){let j=0;for(let i=1;i<n;i++)if(w[i]>w[j])j=i;p[j]=+(p[j]+du).toFixed(2)}
   /* bảo đảm thứ tự: câu mức thấp không quá câu mức cao */
-  for(let t=0;t<20;t++){let ok=true;for(let a=0;a<n;a++)for(let b=0;b<n;b++)if((tlq[a].m||2)<(tlq[b].m||2)&&p[a]>p[b]){const d=+(p[a]-p[b]).toFixed(2);p[a]-=d/2;p[b]+=d/2;ok=false}if(ok)break}
+  for(let t=0;t<20;t++){let ok=true;for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(!tlq[a]._w&&!tlq[b]._w&&(tlq[a].m||2)<(tlq[b].m||2)&&p[a]>p[b]){const d=+(p[a]-p[b]).toFixed(2);p[a]-=d/2;p[b]+=d/2;ok=false}if(ok)break}
   return p.map(x=>+(Math.round(x/0.25)*0.25).toFixed(2))})();
  const vn=x=>String(+(+x).toFixed(2)).replace('.',',');
  const mtx={};tn.forEach(q=>{const k=q.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][q.m][0]++;mtx[k][q.m][1]+=eTN});tlnq.forEach(q=>{const k=q.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][q.m][0]++;mtx[k][q.m][1]+=_pTLN/tlnq.length});dsq.forEach(d=>{const k=d.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][2][0]++;(d.y||[]).forEach((z,j)=>{const mm=Math.min(3,(z.it&&z.it.m)||[1,2,2,3][j]);mtx[k][mm][1]+=_pDS/dsq.length/(d.y.length||4)})});thDS.forEach(d=>{const k=d.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][2][0]++;mtx[k][2][1]+=1});tlq.forEach((q,i)=>{const k=q.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][q.m][0]++;mtx[k][q.m][1]+=pts[i]});
