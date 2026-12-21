@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.321">
+<head><meta name="tlgv-ver" content="15.9.322">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -5027,8 +5027,10 @@ $('#d-go').onclick=async()=>{
  if(_KH){const M=[];[3,2,1].forEach(m=>{for(let i=0;i<tlN[m-1];i++)M.push(m)});const _cuoi=ctCuoi(mon,lop);
   _KH.forEach(sl=>{let k=0,bd=9;M.forEach((m,i)=>{const d=Math.abs(m-sl.m);if(d<bd){bd=d;k=i}});const m=M.length?M.splice(k,1)[0]:sl.m;
    const pd=sl.dang?(x=>_CTL(x)&&sl.dang.includes(ctPhanLoai(mon,lop,x).m)&&(!(_cuoi&&sl.dang.includes(_cuoi))||String(x.q||'').length<=230)):_CTL;
-   let it=take(tl,m,ord[m],1,pd)||take(mc,m,ord[m],1,pd)||take(tl,m,ord[m],0,pd)||take(mc,m,ord[m],0,pd);
-   if(!it&&sl.dang&&sl.dang.includes('dat_tinh')&&window.ctDatTinh){const z=ctDatTinh(lop,$('#d-ki').value);if(z){z.cd=(nd.find(x=>/phép|tính|cộng|trừ|nhân|chia|số/i.test(x.ten))||nd[0]).ten;it=z}}
+   let it=null;
+   /* Đặt tính (Toán 2–5): đề thật luôn là 1 câu gồm 4 phép (a, b, c, d) đúng chương trình lớp và kì → sinh câu chuẩn khi nội dung đã chọn có phép tính */
+   if(sl.dang&&sl.dang.includes('dat_tinh')&&window.ctDatTinh&&mon==='Toán'&&+lop>=2&&+lop<=5){const ndPT=nd.find(x=>/phép (cộng|trừ|nhân|chia|tính)|cộng|trừ|nhân|chia|số thập phân|số có nhiều chữ số|phạm vi/i.test(x.ten));if(ndPT){const z=ctDatTinh(lop,$('#d-ki').value);if(z){z.cd=ndPT.ten;it=z}}}
+   if(!it)it=take(tl,m,ord[m],1,pd)||take(mc,m,ord[m],1,pd)||take(tl,m,ord[m],0,pd)||take(mc,m,ord[m],0,pd);
    if(!it)it=take(tl,m,ord[m],1,_CTL)||take(mc,m,ord[m],1,_CTL)||take(tl,m,ord[m],0,_CTL)||take(mc,m,ord[m],0,_CTL);
    if(it){const w=ctTrongSo(mon,lop,it);if(w!=null)it._w=w;tlq.push(it)}});
   const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}
