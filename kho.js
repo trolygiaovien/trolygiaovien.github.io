@@ -8,6 +8,8 @@
  const token=()=>(typeof AU!=='undefined'&&AU&&AU.nd&&AU.nd.khoToken)||'';
  window.khoCo=function(mon,lop){const L=(NH[mon]||{})[String(lop)];return !!(L&&L._full)};
  window.khoMau=()=>!URL_KHO;
+ /* v15.9.317: đọc phiên bản kho trên máy chủ → bản lưu tạm cũ hơn sẽ tự tải lại (đồng bộ mọi loại tài khoản) */
+ const verP=URL_KHO?Promise.race([fetch(URL_KHO+'/v',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.ver)window.KHO_VER=j.ver}).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]):Promise.resolve();
  function apDung(mon,lop,ds,ver){const M=NH[mon]=NH[mon]||{};const cu=Array.isArray(M[lop])?M[lop]:[];const them=cu.filter(t=>t._u);   // giữ chủ đề giáo viên tự thêm
   const moi=ds.map(t=>({cd:t.cd,q:t.q,...(t._nc?{_nc:true}:{}),...(t._bs?{_bs:true}:{}),...(t._tt?{_tt:t._tt}:{}),...(t._ngay?{_ngay:t._ngay}:{}),...(Array.isArray(t.x)?{x:t.x}:{})}));   /* v15.9.27: x = nhãn song song q: [mức 1–4, chủ đề con, dạng câu, lời giải] */   /* G-03 (v15.9.16): GIỮ _tt — thiếu trường này thì bộ lọc câu chưa rà soát (he_thong) ở Luyện tập/Trò chơi không chặn được */
   moi.forEach(t=>{if(Array.isArray(t.x)&&t.x.length===t.q.length)t.q.forEach((q,i)=>{try{if(Array.isArray(q))Object.defineProperty(q,'_x',{value:t.x[i],configurable:true})}catch(e){}})});
@@ -22,7 +24,7 @@
  window.khoDamBao=function(mon,lop){lop=String(lop);try{const kd=window.khoiDuocGV&&khoiDuocGV();if(kd&&!kd.includes(+lop))return Promise.resolve(false)}catch(e){}try{if(window.phChuaLop&&phChuaLop()){if(window.phCanLop)phCanLop();return Promise.resolve(false)}}catch(e){}if(!mon||!lop||lop==='0')return Promise.resolve(false);if(khoCo(mon,lop))return Promise.resolve(true);if(!URL_KHO)return Promise.resolve(false);
   const key='/kho/'+encodeURIComponent(mon)+'/'+lop;if(inflight[key])return inflight[key];
   inflight[key]=(async()=>{try{
-   const c=await tuCache(key);
+   await verP;const c=await tuCache(key);
    if(c&&!c.cu&&c.j&&c.j.ds&&(!window.KHO_VER||c.j.ver===window.KHO_VER)){apDung(mon,lop,c.j.ds,c.j.ver);return true}
    if(!laDangNhap()||!token()){if(c&&c.j&&c.j.ds){apDung(mon,lop,c.j.ds,c.j.ver);return true}window.KHO_LY_DO=(typeof AU!=='undefined'&&AU&&AU.nd&&AU.nd.khach)?'Đang ở chế độ khách dùng thử nên chỉ có kho mẫu. Đã có tài khoản (đã thanh toán)? Bấm "Đăng nhập" ở thanh trên cùng.':'Phiên đăng nhập trên máy đã hết – hãy tải lại trang hoặc đăng nhập lại để dùng kho đầy đủ (đang dùng kho mẫu).';return false}
    let r;try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),25000);r=await fetch(URL_KHO+'/kho?m='+encodeURIComponent(mon)+'&l='+lop+kcQ(),{headers:{'x-tlgv-token':token()},signal:ctl.signal});clearTimeout(to)}
@@ -57,7 +59,7 @@
  window.khoTrangThai=function(mon,lop){if(!URL_KHO)return 'Kho đầy đủ (cục bộ)';if(khoCo(mon,lop))return 'Kho đầy đủ';return laDangNhap()?'Đang tải kho…':'Kho mẫu — đăng nhập để dùng kho đầy đủ'};
  /* v15.9.40 – GIÁO ÁN SOẠN SẴN theo từng bài (đã thẩm định ngữ liệu SGK): khoá KV 'GA|<môn>|<lớp>', chỉ phát cho giáo viên/quản trị. Trả mảng giáo án hoặc [] */
  const GA={};window.gaLay=async function(mon,lop){lop=String(lop);try{const kd=window.khoiDuocGV&&khoiDuocGV();if(kd&&!kd.includes(+lop))return null}catch(e){}const k=mon+'|'+lop;if(GA[k])return GA[k];if(!URL_KHO||!laDangNhap()||!token())return [];
-  const key='/ga/'+encodeURIComponent(mon)+'/'+lop;const c=await tuCache(key);if(c&&!c.cu&&c.j&&Array.isArray(c.j.ds)&&(!window.KHO_VER||c.j.ver===window.KHO_VER))return GA[k]=c.j.ds;
+  const key='/ga/'+encodeURIComponent(mon)+'/'+lop;await verP;const c=await tuCache(key);if(c&&!c.cu&&c.j&&Array.isArray(c.j.ds)&&(!window.KHO_VER||c.j.ver===window.KHO_VER))return GA[k]=c.j.ds;
   try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);const r=await fetch(URL_KHO+'/ga?m='+encodeURIComponent(mon)+'&l='+lop+kcQ(),{headers:{'x-tlgv-token':token()},signal:ctl.signal});clearTimeout(to);
    const j=await r.json().catch(()=>null);if(j&&/^KHOA_/.test(j.loi||''))ccKhoa(j);if(r.ok&&j&&j.ok&&Array.isArray(j.ds)){ccBao(r);vaoCache(key,j);return GA[k]=j.ds}if(r.status===404)return GA[k]=[]}catch(e){}
   return (c&&c.j&&Array.isArray(c.j.ds))?c.j.ds:[]};

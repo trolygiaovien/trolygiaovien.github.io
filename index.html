@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.316">
+<head><meta name="tlgv-ver" content="15.9.317">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -1980,7 +1980,7 @@ setInterval(gui,30000);document.addEventListener('visibilitychange',function(){i
 <script src="sgkpdf.js?v=2fcee3fcde" defer></script><script src="baigiang.js?v=ede9945707" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=c8711320ff" defer></script><script src="gbtool.js?v=6f8792b617" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
 <script src="truong.js?v=f9c7772e7e" defer></script>
 <script src="thongke.js?v=c0ca909c04" defer></script>
-<script src="kho.js?v=575eba74e7" defer></script><script>
+<script src="kho.js?v=f33a59853d" defer></script><script>
 /* Khử trùng câu hỏi giữa các chủ đề trong cùng môn–lớp (ưu tiên giữ ở chủ đề "Bài …" cụ thể; chủ đề tổng hợp/bổ sung bỏ câu trùng), tránh một đề có 2 câu giống nhau. */
 (function(){try{if(typeof NH==='undefined')return;const nz=x=>String(x==null?'':x).replace(/\s+/g,' ').trim().toLowerCase();
 /* G-04 (v15.9.17): khóa trùng = thân câu + đáp án đúng + TẬP phương án (+ mã ảnh). Trước đây chỉ so thân câu → xóa nhầm các câu cùng thân nhưng khác phương án (vd "Tiếng nào có dấu sắc?" ở từng bài). */
@@ -4399,6 +4399,7 @@ function drawND(box,lop,mon,key,withN,fl,incBS){
   const dis=x.kind==='gen'?!hopMuc(fl,x.s.muc):!Object.keys(c).some(m=>hopMuc(fl,+m));
   const tag=x.kind==='gen'?`${MUCTXT[x.s.muc]} · tự sinh`:`${x.t.q.length} câu`+(c[4]?` · ${c[4]} nâng cao`:'');
   return `<label class="${dis?'dis':''}"><input type="checkbox" value="${x.id}" ${dis?'disabled':''}> <span>${esc(x.ten)}<span class="tag ${x.kind==='gen'&&x.s.muc===4?'nc':''}">${tag}</span></span>${withN?`<input type="number" class="ndn" data-id="${x.id}" min="1" max="10" value="${nsv[x.id]||def}" title="Số câu của nội dung này (cả phiếu tối đa 10 câu)" style="width:56px" ${dis?'disabled':''}>`:''}</label>`}).join(''):'<p class="note">'+((window.khoCo&&!khoCo(mon,lop)&&!(window.khoMau&&khoMau()))?'⏳ Đang tải kho câu hỏi '+esc(mon)+' lớp '+lop+'… (nếu chưa đăng nhập, hãy đăng nhập để dùng kho đầy đủ).':'Chưa có nội dung cho môn này.')+'</p>';
+ if(!list.length&&window.khoDamBao&&window.khoCo&&!khoCo(mon,lop)&&!(window.khoMau&&khoMau())){const _p=(box.id||'').replace('-skills',''),_L=$('#'+_p+'-lop'),_M=$('#'+_p+'-mon'),_cc=laCC(_p);khoDamBao(mon,lop).then(ok=>{if(!_L||!_M||+_L.value!==+lop||_M.value!==mon||laCC(_p)!==_cc)return;if(ok&&khoCo(mon,lop))drawND(box,lop,mon,key,withN,fl,incBS);else box.innerHTML='<p class="note">⚠️ '+esc(window.KHO_LY_DO||'Chưa tải được kho câu hỏi '+mon+' lớp '+lop+'.')+'</p>'}).catch(()=>{})}
  box.onchange=e=>{if(e&&e.target&&e.target.classList&&e.target.classList.contains('ndn')){const o=store.get(key+'n'+lop+mon,{});o[e.target.dataset.id]=+e.target.value;store.set(key+'n'+lop+mon,o);return}store.set(key+lop+mon,[...box.querySelectorAll('input:checked')].map(i=>i.value))};
  try{const _px=(box.id||'').replace('-skills','');if(_px&&laCC(_px)){box.querySelectorAll('input[type=checkbox]:not([disabled])').forEach(i=>i.checked=true)}if(_px&&typeof demND==='function')demND(_px);}catch(e){}
 }
