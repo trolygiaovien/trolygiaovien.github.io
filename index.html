@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.327">
+<head><meta name="tlgv-ver" content="15.9.328">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -4596,11 +4596,7 @@ let _dhNap=null;
 function napDH(){if(window.TLGV_DH)return Promise.resolve(window.TLGV_DH);if(_dhNap)return _dhNap;
  _dhNap=(async()=>{try{const tok=window.tlgvKhoTok?tlgvKhoTok():'',base=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');if(!tok||!base)return null;
   const r=await fetch(base+'/lab?f=bh%2Fdhtv',{headers:{'x-tlgv-token':tok}});if(!r.ok)return null;const t=await r.text();const sc=document.createElement('script');sc.textContent=t;document.head.appendChild(sc);return window.TLGV_DH||null}catch(e){return null}finally{if(!window.TLGV_DH)_dhNap=null}})();return _dhNap}
-let _dhnvNap=null;
-function napDHNV(){if(window.TLGV_DHNV)return Promise.resolve(window.TLGV_DHNV);if(_dhnvNap)return _dhnvNap;
- _dhnvNap=(async()=>{try{const tok=window.tlgvKhoTok?tlgvKhoTok():'',base=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');if(!tok||!base)return null;
-  const r=await fetch(base+'/lab?f=bh%2Fdhnv',{headers:{'x-tlgv-token':tok}});if(!r.ok)return null;const t=await r.text();const sc=document.createElement('script');sc.textContent=t;document.head.appendChild(sc);return window.TLGV_DHNV||null}catch(e){return null}finally{if(!window.TLGV_DHNV)_dhnvNap=null}})();return _dhnvNap}
-function chonDH(lop,ki,nv){const D=((nv?window.TLGV_DHNV:window.TLGV_DH)||{})[String(lop)];if(!D)return null;const k=/Giữa học kì I$/.test(ki)?'gk1':/Cuối học kì I$/.test(ki)?'ck1':/Giữa học kì II/.test(ki)?'gk2':/Cuối năm|Cuối học kì II/.test(ki)?'cn':'';const L=D.filter(b=>b.ki===k);return L.length?L[Math.floor(Math.random()*L.length)]:null}
+function chonDH(lop,ki){const D=(window.TLGV_DH||{})[String(lop)];if(!D)return null;const k=/Giữa học kì I$/.test(ki)?'gk1':/Cuối học kì I$/.test(ki)?'ck1':/Giữa học kì II/.test(ki)?'gk2':/Cuối năm|Cuối học kì II/.test(ki)?'cn':'';const L=D.filter(b=>b.ki===k);return L.length?L[Math.floor(Math.random()*L.length)]:null}
 /* Ảnh ô li độ phân giải in (300 dpi) dùng khi xuất Word: Word không giữ được nét chấm và chiều cao dòng 2–2,5 mm của bảng HTML */
 function oLiAnh(o,nDong){const P=300/25.4,W=160,H=nDong*10,c=document.createElement('canvas');c.width=Math.round(W*P);c.height=Math.round(H*P)+4;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#000';
  const ke=(x1,y1,x2,y2,dam)=>{g.lineWidth=dam?4:2;g.setLineDash(dam?[]:[3,5]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
@@ -4958,7 +4954,7 @@ function phanBoND(nd,lop,mon,ki){const K=kiChuDe(lop,mon),idxT=mon==='Toán'?toa
  const camNam=/Cuối năm/.test(ki||'')&&K;const w=c=>(camNam&&typeof c==='number')?(c>K.bd?2.3:1):1;
  return {fam:t=>hoND(t),ci:t=>C[t]!=null?C[t]:('?'+hoND(t)),w}}
 $('#d-go').onclick=async()=>{
- {const _l=+$('#d-lop').value;if(_l>=2&&_l<=5&&$('#d-mon').value==='Tiếng Việt'){try{await napDH()}catch(e){}}if(_l>=6&&_l<=9&&$('#d-mon').value==='Ngữ văn'){try{await napDHNV()}catch(e){}}}
+ {const _l=+$('#d-lop').value;if(_l>=2&&_l<=5&&$('#d-mon').value==='Tiếng Việt'){try{await napDH()}catch(e){}}}
  {const _l=+$('#d-lop').value;if(_l>=6&&_l<=9&&/^Ngữ văn$/i.test($('#d-mon').value)&&$('#d-ki').value){try{await napBH('dhnv','TLGV_DHNV')}catch(e){}if(deNguVan())return}}
  {const o=$('#d-out');if(o)o.classList.remove('md-khoa')}
  BAILOC=($('#d-locbai')&&$('#d-locbai').checked&&$('#d-bai')&&$('#d-bai').value&&$('#d-skills').dataset.phamvi!=='bai')?baiKW($('#d-bai').selectedOptions[0].text):null;setTimeout(()=>BAILOC=null,0);
@@ -4993,13 +4989,12 @@ $('#d-go').onclick=async()=>{
     if(D[+lop])vietQ={q:D[+lop],a:'',m:3}}
    else usedQ.add(vietQ.q)}}
  /* v15.9.309: ĐỌC HIỂU THEO VĂN BẢN – chọn 1 bài đọc theo lớp + kì; câu hỏi của bài đọc xếp trước, phần còn thiếu lấy từ ngân hàng */
- const _NVD=+lop>=6&&+lop<=9&&mon==='Ngữ văn'&&mauTB()!=='cu';   /* v15.9.326: Ngữ văn THCS – đề theo văn bản đọc hiểu + viết (không dùng 4 phần CV 7991 của môn khác) */
- const DH=_TV?chonDH(lop,$('#d-ki').value):_NVD?chonDH(lop,$('#d-ki').value,1):null,dhTN=[],dhTL=[];let _vNV=null;
- if(DH){const cd='Đọc hiểu: '+DH.ten;const _DQ=DH.q||[...(DH.tn||[]).map(x=>({...x,t:'tn'})),...(DH.tl||[]).map(x=>({...x,t:'tl'}))];const its=_DQ.map(x=>x.t==='tn'?{q:x.q,a:x.mc[0],m:x.m,cd,mc:shuffle(x.mc.slice()),right:x.mc[0],_dh:1,lt:!!x.lt}:{q:x.q,a:x.a,m:x.m,cd,_dh:1,_dong:x.d||2,lt:!!x.lt});
+ const DH=_TV?chonDH(lop,$('#d-ki').value):null,dhTN=[],dhTL=[];
+ if(DH){const cd='Đọc hiểu: '+DH.ten;const its=DH.q.map(x=>x.t==='tn'?{q:x.q,a:x.mc[0],m:x.m,cd,mc:shuffle(x.mc.slice()),right:x.mc[0],_dh:1,lt:!!x.lt}:{q:x.q,a:x.a,m:x.m,cd,_dh:1,_dong:x.d||2,lt:!!x.lt});
   const tnA=its.filter(x=>x.mc),tlA=its.filter(x=>!x.mc);const cTN=Math.min(nTN,tnA.length),cTL=Math.min(nTL,tlA.length);
   /* thiếu chỗ thì bỏ câu luyện từ và câu trước, giữ câu nội dung */
   const lay=(A,c)=>{const nd0=A.filter(x=>!x.lt),lt=A.filter(x=>x.lt);return [...nd0,...lt].slice(0,c).sort((x,y)=>A.indexOf(x)-A.indexOf(y))};
-  dhTN.push(...lay(tnA,cTN));dhTL.push(...lay(tlA,cTL));if(_NVD){dhTL.forEach(x=>{x._w=1});const vv=DH.viet;if(vv&&vv.q&&nTL>dhTL.length){_vNV={q:vv.q,a:vv.a||'',m:3,cd:'Viết',_w:4,_vNV:1,_dong:18};tlN[2]>0?tlN[2]--:(tlN[1]>0?tlN[1]--:(tlN[0]>0&&tlN[0]--))}}
+  dhTN.push(...lay(tnA,cTN));dhTL.push(...lay(tlA,cTL));
   const bot=(N,L)=>L.forEach(it=>{const i=it.m-1;if(N[i]>0)N[i]--;else{const j=N.findIndex(v=>v>0);if(j>=0)N[j]--}});bot(tnN,dhTN);bot(tlN,dhTL)}
  const thDS=[];
  if(_TH){const nD=Math.max(0,Math.min(3,+($('#d-thds')||{}).value||0)),tong=tnN[0]+tnN[1]+tnN[2];
@@ -5018,7 +5013,7 @@ $('#d-go').onclick=async()=>{
      ds=shuffle(ds).map(z=>({...z,txt:String(z.txt).replace(/^./,c=>c.toUpperCase()).replace(/([^.!?])$/,'$1.')}));if(ds.length===4)y={cd:a1.cd,m:Math.max(a1.m||2,a2?a2.m||2:1)>2?3:2,y:ds}}}
    }
    if(y){thDS.push(y);const i=tnN[1]>0?1:(tnN[0]>0?0:2);tnN[i]--}}}
- const tn=[],tlq=[];const _79pre=!(_NVD&&DH)&&+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991';
+ const tn=[],tlq=[];const _79pre=+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991';
  if(_TH){const nND=Math.max(0,+($('#d-thnd')||{}).value||0);let lay=0;for(let k=0;k<nND;k++){const m=tnN[1]>0?2:(tnN[0]>0?1:3);if(tnN[m-1]<=0)break;const it=take(mc,m,ord[m],0,x=>x.dang==='noi'&&!!thNoi(x))||take(mc,m,ord[m],0,x=>x.dang==='dienkhuyet'&&thDien(x))||take(mc,1,ord[1],0,x=>(x.dang==='noi'&&!!thNoi(x))||(x.dang==='dienkhuyet'&&thDien(x)));if(!it)break;tn.push(it);tnN[m-1]--;lay++}}
  /* v15.9.321: TRẮC NGHIỆM chỉ lấy câu thuộc dạng dành cho trắc nghiệm (cautruc.js); thiếu mới lấy câu khác */
  const _CTN=window.ctTN?ctTN(mon,lop):null,_CTL=window.ctTL?ctTL(mon,lop):null;
@@ -5042,9 +5037,9 @@ $('#d-go').onclick=async()=>{
   const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}
  else{[1,2,3].forEach(m=>{for(let i=0;i<tlN[m-1];i++){const P=_CTL||undefined;const it=take(tl,m,[m],1,P)||take(mc,m,[m],1,P)||take(tl,m,ord[m],1,P)||take(mc,m,ord[m],1,P)||take(tl,m,[m],0,P)||take(mc,m,[m],0,P)||take(tl,m,ord[m],0,P)||take(mc,m,ord[m],0,P)||(_CTL?null:(take(tl,m,ord[m])||take(mc,m,ord[m])));if(it)tlq.push(it)}});
   if(window.ctThuTu){const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}}
- if(dhTL.length)tlq.unshift(...dhTL);if(_vNV)tlq.push(_vNV);
+ if(dhTL.length)tlq.unshift(...dhTL);
  /* v15.9.126: CẤU TRÚC CV 7991 (THCS): PHẦN II Đúng/Sai (mỗi câu 4 ý), PHẦN III Trả lời ngắn */
- const _79=!(_NVD&&DH)&&+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991',nDS=_79?Math.max(0,+$('#d-ds').value||0):0,nTLN=_79?Math.max(0,+$('#d-tln').value||0):0;
+ const _79=+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991',nDS=_79?Math.max(0,+$('#d-ds').value||0):0,nTLN=_79?Math.max(0,+$('#d-tln').value||0):0;
  const dsq=[],tlnq=[];
  if(_79){const laSo=it=>{const a=String(it.right!=null?it.right:it.a).trim();return a.length<=14&&/^[−-]?\d[\d\s.,\/]*\s?[^\s\d]{0,6}$/.test(a)};
   for(let k=0;k<nTLN;k++){const m=k<Math.ceil(nTLN/2)?2:3;const it=take(tl,m,ord[m],0,x=>x.dang==='tln'&&!(window.ctTamLoai&&ctTamLoai(x)))||take(mc,m,ord[m],1,laSo)||take(tl,m,ord[m],1,laSo)||take(mc,m,ord[m],0,laSo)||take(tl,m,ord[m],0,laSo);if(it)tlnq.push({...it,mc:null})}
@@ -5104,8 +5099,8 @@ $('#d-go').onclick=async()=>{
    return `<div class="cau"><b>Câu ${i}.</b>${mT(q)} ${qHTML(q)}</div>`};
   const dsC=(d,i)=>`<div class="cau"><b>Câu ${i}.</b>${mT(d)}${d.bc?' '+mtTxt(d.bc):''} Đúng ghi <b>Đ</b>, sai ghi <b>S</b> vào ô trống:<table style="width:100%;border:0;margin-top:4px">${d.y.map((z,j)=>`<tr><td style="border:0;width:34px;vertical-align:top"><span style="display:inline-block;width:22px;height:20px;border:1px solid #000"></span></td><td style="border:0">${'abcd'[j]}) ${mtTxt(z.txt)}</td></tr>`).join('')}</table></div>`;
   const nTNall=tnv.length+thDS.length;
-  const tnPhan=(_nb=_tl.length,_tr=0)=>{const _tl=tlv.slice(0,_nb);let h='';if(nTNall){h+=`<p><b>${_tl.length?'PHẦN I. ':''}TRẮC NGHIỆM (${vn(ptTN+_pTHDS)} điểm)</b></p><p><i>${+lop>=6?'Chọn chữ cái đứng trước câu trả lời đúng.':'Khoanh vào chữ cái đặt trước câu trả lời đúng hoặc làm theo yêu cầu của từng câu.'}</i></p>`+tnv.map((q,i)=>tnC(q,i+1)).join('')+thDS.map((d,i)=>dsC(d,tnv.length+i+1)).join('')}
-   if(_tl.length){h+=`<p><b>${nTNall?'PHẦN II. ':''}TỰ LUẬN (${vn(ptTL-_tr)} điểm)</b></p>`+_tl.map((q,i)=>`<div class="cau"><b>Câu ${nTNall+i+1}.</b>${mT(q)} <i>(${d1(pts[i])} điểm)</i> ${qHTML(q.mc?{...q,mc:null}:q).replace(/(<div class="line"><\/div>)+$/,'')}${/Đặt tính/i.test(q.q)?'':dongKe(Math.max(2,soDong(q)))}</div>`).join('')}return h};
+  const tnPhan=()=>{let h='';if(nTNall){h+=`<p><b>${tlv.length?'PHẦN I. ':''}TRẮC NGHIỆM (${vn(ptTN+_pTHDS)} điểm)</b></p><p><i>${+lop>=6?'Chọn chữ cái đứng trước câu trả lời đúng.':'Khoanh vào chữ cái đặt trước câu trả lời đúng hoặc làm theo yêu cầu của từng câu.'}</i></p>`+tnv.map((q,i)=>tnC(q,i+1)).join('')+thDS.map((d,i)=>dsC(d,tnv.length+i+1)).join('')}
+   if(tlv.length){h+=`<p><b>${nTNall?'PHẦN II. ':''}TỰ LUẬN (${vn(ptTL)} điểm)</b></p>`+tlv.map((q,i)=>`<div class="cau"><b>Câu ${nTNall+i+1}.</b>${mT(q)} <i>(${d1(pts[i])} điểm)</i> ${qHTML(q.mc?{...q,mc:null}:q).replace(/(<div class="line"><\/div>)+$/,'')}${/Đặt tính/i.test(q.q)?'':dongKe(Math.max(2,soDong(q)))}</div>`).join('')}return h};
   if(_TV){const baiDoc=nd.map(x=>x.ten).filter(t=>/^Bài\s*\d+/.test(t)).slice(0,8),vb=(($('#d-tvvb')||{}).value||'').trim();
    html+=`<p><b>A. KIỂM TRA ĐỌC (10 điểm)</b></p><p><b>I. Đọc thành tiếng kết hợp kiểm tra nghe – nói (${_TV46?4:3} điểm)</b></p>`;
    html+=`<p><b>II. Đọc hiểu kết hợp kiểm tra kiến thức tiếng Việt (${_TV46?6:7} điểm)</b></p>`+(DH?`<p><b>Đọc thầm văn bản sau:</b></p><p style="text-align:center"><b>${esc(String(DH.ten).toUpperCase())}</b></p>${String(DH.vb).split(/\n+/).map(t=>`<p style="text-indent:1cm;text-align:justify;margin:0 0 3pt">${esc(t)}</p>`).join('')}`:'')+tnPhan().replace(/PHẦN I\. TRẮC NGHIỆM/,'Phần 1. Trắc nghiệm').replace(/PHẦN II\. TỰ LUẬN/,'Phần 2. Tự luận');
@@ -5113,9 +5108,6 @@ $('#d-go').onclick=async()=>{
    if(+lop<=3)html+=`<p><b>1. Nghe – viết (4 điểm)</b></p>${oLi(6,lop)}<p><b>2. Viết đoạn văn (6 điểm)</b></p><p>${vietQ?mtTxt(vietQ.q):'Giáo viên ra đề viết đoạn văn theo yêu cầu cần đạt của kì kiểm tra.'}</p>${oLi(10,lop)}`;
    else html+=`<p><b>Viết bài văn (10 điểm)</b></p><p>${vietQ?mtTxt(vietQ.q):'Giáo viên ra đề viết bài văn theo yêu cầu cần đạt của kì kiểm tra.'}</p>${oLi(18,lop)}`;
    }
-  else if(_NVD&&DH){const iv=tlv.findIndex(q=>q._vNV),vq=iv>=0?tlv[iv]:null,ptV=vq?pts[iv]:0,nTr=tnv.length+thDS.length+(vq?iv:tlv.length);
-   html+=`<p><b>PHẦN I. ĐỌC HIỂU (${vn(10-ptV)} điểm)</b></p><p><b>Đọc văn bản sau và thực hiện các yêu cầu:</b></p><p style="text-align:center"><b>${esc(String(DH.ten).toUpperCase())}</b></p>${String(DH.vb).split(/\n+/).map(t=>`<p style="text-indent:1cm;text-align:justify;margin:0 0 3pt">${esc(t)}</p>`).join('')}${DH.tac_gia?`<p style="text-align:right"><i>(${esc(DH.tac_gia)})</i></p>`:''}${DH.chu_thich?`<p style="font-size:.92em"><i>Chú thích:</i> ${esc(DH.chu_thich).replace(/\n/g,'; ')}</p>`:''}`+tnPhan(vq?iv:tlv.length,ptV).replace(/PHẦN I\. TRẮC NGHIỆM/,'1. Trắc nghiệm').replace(/PHẦN II\. TỰ LUẬN/,'2. Tự luận');
-   if(vq)html+=`<p style="margin-top:10px"><b>PHẦN II. VIẾT (${vn(ptV)} điểm)</b></p><div class="cau"><b>Câu ${nTr+1}.</b> ${mtTxt(vq.q)}</div>${dongKe(18)}`}
   else html+=tnPhan();
   }
   html+=`<div class="het">———— HẾT ————</div>${+lop>=6?'<p style="text-align:center"><i>Cán bộ coi kiểm tra không giải thích gì thêm.</i></p>':''}</div></div>`;
