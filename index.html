@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.314">
+<head><meta name="tlgv-ver" content="15.9.315">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -2790,6 +2790,7 @@ document.getElementById('dh-qa')&&document.getElementById('dh-qa').addEventListe
 document.getElementById('dh-qa')&&document.getElementById('dh-qa').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const b=document.querySelector('#nav button[data-t="'+q.dataset.go+'"]');if(b)b.click();});
 const lopOpts=sel=>{sel.innerHTML=[1,2,3,4,5,'5c',6,7,8,9,'9c'].map(l=>String(l).endsWith('c')?`<option value="${parseInt(l)}" data-cc="1">Cuối cấp ${l==='5c'?'5–6':'9–10'}</option>`:`<option value="${l}">Lớp ${l}</option>`).join('')};
 /* v15.9.314: mục "Cuối cấp 5–6" (sau Lớp 5) và "Cuối cấp 9–10" (sau Lớp 9) – ôn kiến thức chuyển cấp; dùng dữ liệu khối 5/9 nên tài khoản khối 5 xem được 5–6, khối 9 xem được 9–10 */
+window.tenLopIn=(px,lop)=>laCC(px)?('ÔN CUỐI CẤP '+(+lop===5?'5–6':'9–10')):('LỚP '+lop);
 window.laCC=px=>{try{const s=document.getElementById(px+'-lop'),o=s&&s.selectedOptions&&s.selectedOptions[0];return !!(o&&o.dataset&&o.dataset.cc)}catch(e){return false}};
 const CC_MON={5:['Toán','Tiếng Việt','Tiếng Anh','Khoa học'],9:['Toán','Ngữ văn','Tiếng Anh','Khoa học tự nhiên']};
 ['#p-lop','#d-lop','#n-lop'].forEach(s=>lopOpts($(s)));
@@ -4827,7 +4828,7 @@ $('#p-go').onclick=async()=>{
     key+=`<li value="${k}"><b>Bài ${k}:</b> ${items.map((it,j)=>chuCai(j)+') '+mtTxt(aText(it))).join(' · ')}${items.some(it=>it.g)?`<div class="note" style="margin:2px 0 4px">💡 Lời giải: ${items.map((it,j)=>it.g?chuCai(j)+') '+escG(it.g):'').filter(Boolean).join(' · ')}</div>`:''}</li>`});
    if(part)body+=(ten?`<h3>${ten}</h3>`:'')+`<ol>${part}</ol>`});
   if(!body)body='<p>Không có câu phù hợp với mức độ đã chọn. Hãy chọn mức khác hoặc nội dung khác.</p>';
-  html+=`<div class="${v?'pb':''}"><div class="sheet">${header(lop)}<h2>${esc($('#p-title').value)} – LỚP ${lop}${code}</h2>${fl==='4'?'<div class="sub">Phiếu bồi dưỡng nâng cao</div>':''}${body}</div></div>`;
+  html+=`<div class="${v?'pb':''}"><div class="sheet">${header(lop)}<h2>${esc($('#p-title').value)} – ${tenLopIn('p',lop)}${code}</h2>${fl==='4'?'<div class="sub">Phiếu bồi dưỡng nâng cao</div>':''}${body}</div></div>`;
   ans+=`<p><b>Đáp án${code}</b></p><ol>${key}</ol>`;
  }
  if($('#p-ans').checked)html+=`<div class="pb"><div class="sheet"><h2>ĐÁP ÁN</h2>${ans}</div></div>`;
@@ -4895,6 +4896,7 @@ function idTheoKi(lop,mon,ki,incBS){
 }
 function napKiVaoDe(){const lop=+$('#d-lop').value,mon=$('#d-mon').value,ki=$('#d-ki').value,incBS=$('#d-bs')?$('#d-bs').checked:true;_MTMON=mon;
  const ids=ki?idTheoKi(lop,mon,ki,incBS):[],box=$('#d-skills');if(!box)return;
+ if(laCC('d')){box.querySelectorAll('input[type=checkbox]').forEach(i=>{i.checked=!i.disabled});if(box.onchange)box.onchange();try{demND('d')}catch(e){}return}   /* cuối cấp: chọn sẵn mọi chủ đề ôn chuyển cấp */
  box.querySelectorAll('input[type=checkbox]').forEach(i=>{i.checked=!i.disabled&&ids.indexOf(i.value)>=0;});
  if(box.onchange)box.onchange();try{if(typeof demND==='function')demND('d');}catch(e){}}
 $('#d-ki').onchange=function(){this.dataset.gvki=this.value||'';try{sessionStorage.setItem('tlgv_deki',this.value||'')}catch(e){}napKiVaoDe.apply(this,arguments);try{dTTNote()}catch(e){}};function dTTNote(){const e=$('#d-ttnote');if(!e)return;const lop=+$('#d-lop').value,mon=$('#d-mon').value,ki=$('#d-ki').value||'';let t='';if(lop<=5){if(/Giữa/.test(ki)&&!((lop===4||lop===5)&&(mon==='Toán'||mon==='Tiếng Việt')))t='Lưu ý: theo TT27, bài kiểm tra định kì giữa học kì chỉ quy định cho lớp 4, 5 môn Tiếng Việt và Toán. Đề này có thể dùng để ôn tập, đánh giá thường xuyên.';else{const mk=lop<=2?['Tiếng Việt','Toán']:lop===3?['Tiếng Việt','Toán','Tiếng Anh','Tin học','Công nghệ']:['Tiếng Việt','Toán','Tiếng Anh','Tin học','Công nghệ','Lịch sử và Địa lí','Khoa học'];if(!mk.includes(mon))t='Lưu ý: theo TT27 (Điều 7), lớp '+lop+' môn này không có bài kiểm tra định kì cho điểm – hệ thống tạo phiếu đánh giá tham khảo.'}if(!t&&lop===5&&/Cuối/.test(ki))t='Lưu ý: theo Thông tư 89/2026 (hiệu lực 01/12/2026), Sở GDĐT có thể cung cấp đề kiểm tra chung lớp 5 cuối học kì I, cuối năm cho một số môn – đối chiếu thông báo của Sở trước khi dùng làm đề chính thức.'}else if(lop===9&&/Cuối/.test(ki))t='Lưu ý: theo Thông tư 89/2026, Sở GDĐT có thể cung cấp đề kiểm tra chung lớp 9 cuối học kì cho một số môn – đối chiếu thông báo của Sở.';e.textContent=t;e.classList.toggle('hide',!t)}
@@ -5051,7 +5053,7 @@ $('#d-go').onclick=async()=>{
  const vn=x=>String(+(+x).toFixed(2)).replace('.',',');
  const mtx={};tn.forEach(q=>{const k=q.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][q.m][0]++;mtx[k][q.m][1]+=eTN});tlnq.forEach(q=>{const k=q.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][q.m][0]++;mtx[k][q.m][1]+=_pTLN/tlnq.length});dsq.forEach(d=>{const k=d.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][2][0]++;(d.y||[]).forEach((z,j)=>{const mm=Math.min(3,(z.it&&z.it.m)||[1,2,2,3][j]);mtx[k][mm][1]+=_pDS/dsq.length/(d.y.length||4)})});thDS.forEach(d=>{const k=d.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][2][0]++;mtx[k][2][1]+=1});tlq.forEach((q,i)=>{const k=q.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][q.m][0]++;mtx[k][q.m][1]+=pts[i]});
  const diem=coDiem(mon,lop),nMa=+$('#d-ma').value,ptSheet=$('#d-pt').checked,tg=+$('#d-time').value||40;
- const title=`${diem?'BÀI KIỂM TRA':'PHIẾU ĐÁNH GIÁ'} ${esc($('#d-ki').value.toUpperCase())} – MÔN ${esc(mon.toUpperCase())} – LỚP ${lop}`;
+ const title=`${diem?'BÀI KIỂM TRA':'PHIẾU ĐÁNH GIÁ'} ${esc($('#d-ki').value.toUpperCase())} – MÔN ${esc(mon.toUpperCase())} – ${tenLopIn('d',lop)}`;
  const sig=`<table class="sig" style="margin-top:28px;border:0;width:100%"><tr><td style="border:0;vertical-align:top;text-align:center;width:33%"><b>Người ra đề</b><br><i>(Kí, ghi rõ họ tên)</i><br><br><br><br>${esc(S.gv||'')}</td><td style="border:0;vertical-align:top;text-align:center;width:33%"><b>Tổ trưởng chuyên môn</b><br><i>(Kí, ghi rõ họ tên)</i></td><td style="border:0;vertical-align:top;text-align:center;position:relative"><b>Hiệu trưởng</b><br><i>(Kí, đóng dấu)</i>${(()=>{try{const A=store.get('truongAnh',null);if(!A||(!A.chuKy&&!A.conDau&&!A.hieuTruong))return'<br><br><br><br>';return `<div style="position:relative;height:84px;margin-top:4px">${A.conDau?`<img src="${A.conDau}" style="position:absolute;left:50%;top:0;transform:translateX(-70%);height:84px;opacity:.9">`:''}${A.chuKy?`<img src="${A.chuKy}" style="position:absolute;left:50%;top:14px;transform:translateX(-25%);height:58px">`:''}</div><b>${esc(A.hieuTruong||'')}</b>`}catch(e){return'<br><br><br><br>'}})()}</td></tr></table>`;
  let html=thieu+_xm;const keys=[],tlKeys=[];
  for(let v=0;v<nMa;v++){
@@ -8572,7 +8574,7 @@ nhqLoaiSync();
   const lop=sel[0].lop,mon=sel[0].mon,tn=sel.filter(x=>x.loai==='tn'),tl=sel.filter(x=>x.loai==='tl');
   const vn=x=>String(x).replace('.',','),ptTN=tn.length*0.5,ptTL=10-ptTN,eachTL=tl.length?Math.floor(ptTL/tl.length*4)/4:0;
   const tnv=tn.map(q=>{const o=shuffle([q.dung,...q.sai]);return{q:q.cau,mc:o,dung:q.dung,m:q.muc}});
-  let html=`<div class="sheet">${typeof logoHTML==='function'?logoHTML():''}<div class="hd"><span>Trường: ${esc((store.get('cfg',{})||{}).truong||'……………')}</span><span>Lớp: ${esc((store.get('cfg',{})||{}).lop||lop+'…')}</span></div><div class="hd"><span>Họ và tên: ……………………………………</span><span>Điểm: ……</span></div><h2>ĐỀ KIỂM TRA – MÔN ${esc(String(mon).toUpperCase())} – LỚP ${lop}</h2><div class="sub">Chọn từ Ngân hàng câu hỏi của giáo viên · ${sel.length} câu</div>`;
+  let html=`<div class="sheet">${typeof logoHTML==='function'?logoHTML():''}<div class="hd"><span>Trường: ${esc((store.get('cfg',{})||{}).truong||'……………')}</span><span>Lớp: ${esc((store.get('cfg',{})||{}).lop||lop+'…')}</span></div><div class="hd"><span>Họ và tên: ……………………………………</span><span>Điểm: ……</span></div><h2>ĐỀ KIỂM TRA – MÔN ${esc(String(mon).toUpperCase())} – ${tenLopIn('nhq',lop)}</h2><div class="sub">Chọn từ Ngân hàng câu hỏi của giáo viên · ${sel.length} câu</div>`;
   if(tnv.length){html+=`<p><b>I. TRẮC NGHIỆM (${vn(ptTN)} điểm)</b> – Khoanh vào chữ đặt trước câu trả lời đúng.</p><ol>`+tnv.map(q=>`<li>${psTxt(q.q)}<div class="opts">${q.mc.map((o,j)=>`<span>${'ABCD'[j]}. ${psTxt(o)}</span>`).join('')}</div></li>`).join('')+'</ol>'}
   if(tl.length){html+=`<p><b>${tnv.length?'II':'I'}. TỰ LUẬN (${vn(ptTL)} điểm)</b></p><ol start="${tnv.length+1}">`+tl.map(q=>`<li>(${vn(eachTL)} điểm) ${esc(q.cau)}<div class="line"></div><div class="line"></div><div class="line"></div></li>`).join('')+'</ol>'}
   html+='</div>';
@@ -8612,7 +8614,7 @@ $('#pd-go').onclick=async()=>{if(!(await ccSk('tao_de',($('#pd-mon')||{}).value,
  const L2=['A','B','C','D'];
  const dapAn=it=>'<b>'+esc(it.a!=null?it.a:(it.right||''))+'</b>'+(it.g?'<div style="white-space:pre-wrap;margin:3px 0 6px;font-size:.95em">'+esc(it.g)+'</div>':'');   /* v15.9.314: phiếu phụ đạo có lời giải chi tiết */
  let html=`<div class="sheet">${logoHTML()}<div class="hd"><span>Họ và tên: ……………………………………</span><span>Lớp: ${lop}</span></div>`
-  +`<h2>PHIẾU PHỤ ĐẠO – MÔN ${esc(mon.toUpperCase())} – LỚP ${lop}</h2>`
+  +`<h2>PHIẾU PHỤ ĐẠO – MÔN ${esc(mon.toUpperCase())} – ${tenLopIn('pd',lop)}</h2>`
   +`<div class="sub">Củng cố kiến thức nền tảng để theo kịp chương trình</div>`
   +`<p class="note" style="border:1px solid #ccc;padding:6px;border-radius:6px">Em hãy làm từng câu theo thứ tự, viết rõ các bước. Câu nào chưa hiểu, đánh dấu (?) để hỏi thầy/cô. Cố gắng tự làm trước khi xem gợi ý nhé!</p>`
   +`<ol>`+chosen.map(it=>`<li>${qHTML(it)}</li>`).join('')+`</ol></div>`;
@@ -8684,7 +8686,7 @@ $('#bd-go').onclick=async()=>{if(!(await ccSk('tao_de',($('#bd-mon')||{}).value,
  if(!chosen.length){$('#bd-out').innerHTML='<p class="note">Chưa có câu nâng cao cho nội dung đã chọn. Hãy chọn thêm nội dung hoặc thêm câu ở "Ngân hàng câu hỏi".</p>';return;}
  const dapAn=it=>'<b>'+esc(it.a||it.right||'')+'</b>'+(it.g?'<div style="white-space:pre-wrap;margin:3px 0 6px;font-size:.95em">'+esc(it.g)+'</div>':'');
  let html=`<div class="sheet">${logoHTML()}<div class="hd"><span>Họ và tên: ……………………………………</span><span>Lớp: ${lop}</span></div>`
-  +`<h2>PHIẾU NÂNG CAO – BỒI DƯỠNG – MÔN ${esc(mon.toUpperCase())} – LỚP ${lop}</h2>`
+  +`<h2>PHIẾU NÂNG CAO – BỒI DƯỠNG – MÔN ${esc(mon.toUpperCase())} – ${tenLopIn('bd',lop)}</h2>`
   +`<div class="sub">Phát triển tư duy, mở rộng và nâng cao</div>`
   +`<p class="note" style="border:1px solid #ccc;padding:6px;border-radius:6px">Em hãy làm từng câu, trình bày rõ cách suy luận. Khuyến khích tìm nhiều cách giải và nêu nhận xét, mở rộng.</p>`
   +`<ol>`+chosen.map(it=>`<li>${qHTML(it)}</li>`).join('')+`</ol></div>`;
