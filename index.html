@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.328">
+<head><meta name="tlgv-ver" content="15.9.329">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -1671,7 +1671,7 @@ Có thể dán thẳng cột họ tên từ Excel vào đây."></textarea>
   </div>
   <div class="card" id="ctv-anh">
    <h2>🖼️ Ảnh đăng bài có mã QR của bạn</h2>
-   <p class="note">Bộ ảnh giới thiệu chức năng (chụp từ giao diện thật của phần mềm), tự gắn <b>mã QR</b>, <b>link giới thiệu</b> và <b>tên, số điện thoại</b> của bạn ở chân ảnh. Ảnh khổ dọc 1080×1350 hợp Facebook, Zalo. Mỗi cộng tác viên nhận bộ ảnh riêng (bố cục, thứ tự khác nhau) để bài đăng không bị trùng lặp.</p>
+   <p class="note"><b>Bộ 30 ảnh mới</b> (cập nhật 12/2026, chụp từ giao diện thật: mô phỏng 3D, phiếu có sơ đồ, đề kiểm tra, bài giảng điện tử, vở ô li…), tiêu đề đánh đúng nỗi lo của phụ huynh và thầy cô. Ảnh tự gắn <b>mã QR</b>, <b>link giới thiệu</b> và <b>tên, số điện thoại</b> của bạn ở chân ảnh. Ảnh khổ dọc 1080×1350 hợp Facebook, Zalo. Mỗi cộng tác viên nhận bộ ảnh riêng (bố cục, thứ tự khác nhau) để bài đăng không bị trùng lặp.</p>
    <div class="row" style="align-items:flex-end">
     <label>Số ảnh cần tải<input id="ctv-anh-n" type="number" min="1" max="90" value="30" style="max-width:120px"></label>
     <button class="btn" id="ctv-anh-tai">⬇ Tạo &amp; tải ảnh (.zip)</button><button class="btn sec" id="ctv-anh-xem">👁 Xem trước 6 ảnh</button>
@@ -1681,7 +1681,7 @@ Có thể dán thẳng cột họ tên từ Excel vào đây."></textarea>
   </div>
   <div class="card" id="ctv-bv">
    <h2>✍️ Tạo bài viết giới thiệu</h2>
-   <p class="note">Mỗi lần bấm tạo một bài viết khác nhau, đã gắn sẵn <b>link giới thiệu</b> và <b>liên hệ tư vấn</b> của bạn. Chọn chủ đề hoặc để ngẫu nhiên, chọn nền tảng để bài có độ dài phù hợp. Đăng kèm ảnh ở mục “Ảnh đăng bài” phía trên.</p>
+   <p class="note">Mỗi lần bấm tạo một bài viết khác nhau (13 chủ đề × 5 kiểu bài: liệt kê, câu chuyện, hỏi – đáp, trước/sau, checklist), đã gắn sẵn <b>link giới thiệu</b> và <b>liên hệ tư vấn</b> của bạn. Chọn chủ đề hoặc để ngẫu nhiên, chọn nền tảng để bài có độ dài phù hợp. Đăng kèm ảnh ở mục “Ảnh đăng bài” phía trên.</p>
    <div class="row" style="align-items:flex-end">
     <label>Chủ đề<select id="ctv-bv-cd"><option value="">🎲 Ngẫu nhiên</option></select></label>
     <label>Nền tảng<select id="ctv-bv-nt"><option value="fb">Facebook</option><option value="zalo">Zalo</option><option value="tiktok">TikTok (ngắn)</option></select></label>
@@ -8125,17 +8125,16 @@ document.querySelector('#nav button[data-t="qt"]').addEventListener('click',()=>
  const ANH_CTV_SO=30,ANH_CTV_BC=3;
  function hatGiong(s){let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0}
  function ngauNhien(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
- const _anhNen={};function napAnhNen(i){const k=String(i).padStart(2,'0');if(!_anhNen[k])_anhNen[k]=new Promise((ok,loi)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>{delete _anhNen[k];loi(new Error('Không tải được ảnh nền '+k))};im.src='anh-ctv/'+k+'.jpg?v=1'});return _anhNen[k]}
+ const _anhNen={};function napAnhNen(i){const k=String(i).padStart(2,'0');if(!_anhNen[k])_anhNen[k]=new Promise((ok,loi)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>{delete _anhNen[k];loi(new Error('Không tải được ảnh nền '+k))};im.src='anh-ctv/'+k+'.jpg?v=2'});return _anhNen[k]}
  function dsAnhCTV(ma,n){const R=ngauNhien(hatGiong('anh|'+ma)),ds=[],bc0=Math.floor(R()*ANH_CTV_BC);for(let vong=0;ds.length<n&&vong<ANH_CTV_BC;vong++){const th=[...Array(ANH_CTV_SO).keys()].map(x=>x+1);for(let i=th.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[th[i],th[j]]=[th[j],th[i]]}for(const nen of th){if(ds.length>=n)break;ds.push({nen,bc:(bc0+vong+nen)%ANH_CTV_BC,z:1+R()*.03,dx:R(),dy:R(),sao:R()})}}return ds}
  function veAnhBai(img,q,o,v){const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),F='Inter,"Segoe UI",Roboto,Arial,sans-serif';
   /* khung cắt nhẹ khác nhau → ảnh mỗi CTV không trùng điểm ảnh */
   const z=v.z,sw=W/z,sh=H/z,sx=(W-sw)*v.dx,sy=(H-sh)*v.dy*.35;g.drawImage(img,sx,sy,sw,sh,0,0,W,H);
   const px=(x,y)=>{const d=g.getImageData(x,y,1,1).data;return[d[0],d[1],d[2]]},band=px(20,1300),yel=px(70,74),rgb=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+(a==null?1:a)+')',dk=(c,k)=>c.map(x=>Math.round(x*k));
   /* góc phải trên: thay số thứ tự bằng nhãn */
-  g.fillStyle=rgb(px(1062,30));g.fillRect(880,38,200,74);
-  const nh='Đăng nhập để tải đề';g.font='700 24px '+F;const pw=g.measureText(nh).width+44;g.fillStyle=rgb(yel);rr(g,1040-pw,48,pw,52,26);g.fill();g.fillStyle='#3b2a00';g.textAlign='center';g.textBaseline='middle';g.fillText(nh,1040-pw/2,75);
+  const nh='🎁 Dùng thử 10 ngày';g.font='800 26px '+F;const pw0=g.measureText(nh).width+48;g.fillStyle=rgb(px(1062,30));g.fillRect(1040-pw0-24,30,W-(1040-pw0-24),90);const pw=pw0;g.fillStyle=rgb(yel);rr(g,1040-pw,48,pw,52,26);g.fill();g.fillStyle='#3b2a00';g.textAlign='center';g.textBaseline='middle';g.fillText(nh,1040-pw/2,75);
   /* chân ảnh: 3 bố cục */
-  const y0=1188,P=14,S=132,lk=o.link.replace(/^https?:\/\//,''),lh=[o.ten,o.sdt].filter(Boolean).join(' · '),td='Quét mã trải nghiệm 10 ngày';
+  const y0=1188,P=14,S=132,lk=o.link.replace(/^https?:\/\//,''),lh=[o.ten,o.sdt].filter(Boolean).join(' · '),td='Quét mã · Dùng thử miễn phí 10 ngày';
   const veQ=(qx,qy,nen)=>{g.fillStyle=nen||'#fff';rr(g,qx,qy,S+2*P,S+2*P,14);g.fill();const n=q.getModuleCount(),cs=S/n;g.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(qx+P+k*cs,qy+P+r*cs,Math.ceil(cs),Math.ceil(cs))};
   const vua=(t,w,fw,fz,mn)=>{do{g.font=fw+' '+fz+'px '+F;fz--}while(g.measureText(t).width>w&&fz>mn)};
   const chu=(L,mw,al,mau)=>{g.textAlign=al;g.textBaseline='alphabetic';g.fillStyle=mau?mau.a:rgb(yel);vua(td,mw,'800',34,22);g.fillText(td,L,y0+54);g.fillStyle=mau?mau.b:'#fff';vua(lk,mw,'700',30,18);g.fillText(lk,L,y0+100);if(lh){g.fillStyle=mau?mau.c:'rgba(255,255,255,.86)';vua('Tư vấn: '+lh,mw,'500',24,16);g.fillText('Tư vấn: '+lh,L,y0+140)}};
