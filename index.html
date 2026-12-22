@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.334">
+<head><meta name="tlgv-ver" content="15.9.335">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -9654,7 +9654,7 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
 #dd-bg table{width:100%;border-collapse:collapse}#dd-bg th,#dd-bg td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;font-size:14px}
 #dd-bg th{position:sticky;top:0;background:#f3f8f7;z-index:1}#dd-bg td select{width:100%;min-width:0;padding-right:26px}#dd-bg select.dd-k.tn{color:#0f766e;font-weight:700}#dd-bg select.dd-k.tl{color:#9a3412;font-weight:700}
 #dd-bg .tn{color:#0f766e;font-weight:700}#dd-bg .tl{color:#9a3412;font-weight:700}
-#dd-bg .chan{padding:12px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#dd-bg .chan{padding:12px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}#dd-loi:empty{display:none}@media (max-width:520px){#dd-xong{flex:1 1 100%}}@media (max-width:760px){#dd-bg table{min-width:660px}#dd-bg .than{overflow:auto}}
 </style>
 <script>(function(){
  window.D_DANG=null;
@@ -9678,7 +9678,7 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
    <div class="than"><table><thead><tr><th style="width:92px">Số câu</th><th style="width:165px">Loại đề</th><th style="width:128px">Mức</th><th>Dạng bài</th><th style="width:40px"></th></tr></thead><tbody id="dd-tb"></tbody></table>
    <button type="button" class="btn sec" id="dd-them" style="margin:8px 0">➕ Thêm câu</button> <span class="note" id="dd-dem"></span></div>
    <div class="chan"><label style="display:flex;gap:6px;align-items:center;margin:0;flex:1 1 100%"><input type="checkbox" id="dd-ok" style="width:auto"> Tôi đồng ý dùng các dạng bài đã chọn khi tạo đề (số câu trắc nghiệm / tự luận của đề sẽ cập nhật theo bảng)</label>
-   <button class="btn" id="dd-xong">OK</button><button class="btn sec" id="dd-xoa">Đặt lại tất cả về tự động</button><button class="btn sec" id="dd-huy">Huỷ</button><span class="note" id="dd-loi" style="color:#c0392b"></span></div></div>`;
+   <span class="note" id="dd-loi" style="color:#c0392b;flex:1 1 100%;margin:0"></span><button class="btn" id="dd-xong" style="min-width:200px;padding-left:28px;padding-right:28px;font-size:17px">✔ OK</button><button class="btn sec" id="dd-xoa" style="margin-left:auto">Đặt lại tất cả về tự động</button><button class="btn sec" id="dd-huy">Huỷ</button></div></div>`;
   document.body.appendChild(bg);
   const tb=bg.querySelector('#dd-tb'),E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const opt=(k,v)=>'<option value="">— Tự động (không chọn) —</option>'+OP[k].map(d=>`<option value="${d.m}"${d.m===v?' selected':''}>${E(d.n)}</option>`).join('');
