@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.330">
+<head><meta name="tlgv-ver" content="15.9.331">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -936,6 +936,7 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
    <label id="d-ctw">Cấu trúc đề<select id="d-ct"><option value="7991" selected>Theo CV 7991 – 4 phần (THCS)</option><option value="cu">Trắc nghiệm + tự luận</option></select></label>
    <label><span id="d-tnlb">Câu trắc nghiệm</span><input id="d-tn" type="number" min="0" max="60" value="6" list="d-tn-sg" inputmode="numeric"><datalist id="d-tn-sg"><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></datalist></label>
    <label>Câu tự luận<input id="d-tl" type="number" min="0" max="40" value="4" list="d-tl-sg" inputmode="numeric"><datalist id="d-tl-sg"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></datalist></label>
+   <label>Dạng bài từng câu<span class="row" style="gap:6px;align-items:center;flex-wrap:nowrap"><button type="button" class="btn sec" id="d-dang" style="white-space:nowrap">🎯 Chọn dạng bài cụ thể</button><span class="note" id="d-dang-st">Mặc định: tự động</span></span></label>
    <label class="d7991" title="Điểm các phần: Trắc nghiệm – Đúng/Sai – Trả lời ngắn (phần còn lại là Tự luận)">Phân bổ điểm<select id="d-79d"><option value="">Tự động theo số câu (CV 7991)</option><option value="3-2-2">CV 7991: TN 3 – Đ/S 2 – Trả lời ngắn 2 – Tự luận 3</option><option value="3-4-0">CV 7991 (môn không dùng trả lời ngắn): TN 3 – Đ/S 4 – Tự luận 3</option></select></label><label class="d7991">Câu Đúng/Sai (mỗi câu 4 ý)<input id="d-ds" type="number" min="0" max="8" value="2" inputmode="numeric"></label>
    <label class="d7991">Câu trả lời ngắn<input id="d-tln" type="number" min="0" max="12" value="4" inputmode="numeric"></label><label class="dth" title="Mỗi câu 4 ý a, b, c, d – học sinh ghi Đ hoặc S; tính trong số câu trắc nghiệm, 1 điểm/câu">Trong đó: câu Đúng/Sai (4 ý)<input id="d-thds" type="number" min="0" max="3" value="1" inputmode="numeric"></label><label class="dth" title="Câu nối cột A – B, điền từ vào chỗ chấm (có từ gợi ý) lấy từ ngân hàng; tính trong số câu trắc nghiệm">Câu nối / điền khuyết (ít nhất)<input id="d-thnd" type="number" min="0" max="4" value="1" inputmode="numeric"></label><label class="dth note chk" style="flex-direction:row;gap:6px;align-items:center;min-width:190px"><input type="checkbox" id="d-ghim" style="width:auto" checked> Ghi mức (M1, M2, M3) sau mỗi câu</label><label class="note chk" style="flex-direction:row;gap:6px;align-items:center;min-width:230px"><input type="checkbox" id="d-doiso" style="width:auto" checked> Các mã đề đổi số liệu (câu Toán tự sinh)</label><label class="dtv note chk hide" style="flex-direction:row;gap:6px;align-items:center;min-width:300px"><input type="checkbox" id="d-tvct" style="width:auto" checked> Tiếng Việt: cấu trúc Đọc (10 đ) + Viết (10 đ)</label><label class="dtv hide" style="min-width:170px">Giấy phần Viết<select id="d-oli"><option value="tu" title="Lớp 1: 5 ô li; lớp 2–5: 4 ô li">Theo lớp</option><option value="5">Vở 5 ô li</option><option value="4">Vở 4 ô li</option><option value="dong">Dòng kẻ chấm</option></select></label>
    <label title="Số phương án của câu trắc nghiệm nhiều lựa chọn">Phương án trắc nghiệm<select id="d-pa"><option value="">Tự động (lớp 1–2: A, B, C · lớp 3 trở lên: A, B, C, D)</option><option value="3">3 phương án: A, B, C</option><option value="4">4 phương án: A, B, C, D</option></select></label>
@@ -1982,7 +1983,7 @@ setInterval(gui,30000);document.addEventListener('visibilitychange',function(){i
 <script src="sgkpdf.js?v=2fcee3fcde" defer></script><script src="baigiang.js?v=ede9945707" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=ae3d661e4f" defer></script><script src="gbtool.js?v=6f8792b617" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
 <script src="truong.js?v=f9c7772e7e" defer></script>
 <script src="thongke.js?v=c0ca909c04" defer></script>
-<script src="kho.js?v=40a3b63314" defer></script><script src="cautruc.js?v=dca02395c5" defer></script><script>
+<script src="kho.js?v=40a3b63314" defer></script><script src="cautruc.js?v=707b01360b" defer></script><script>
 /* Khử trùng câu hỏi giữa các chủ đề trong cùng môn–lớp (ưu tiên giữ ở chủ đề "Bài …" cụ thể; chủ đề tổng hợp/bổ sung bỏ câu trùng), tránh một đề có 2 câu giống nhau. */
 (function(){try{if(typeof NH==='undefined')return;const nz=x=>String(x==null?'':x).replace(/\s+/g,' ').trim().toLowerCase();
 /* G-04 (v15.9.17): khóa trùng = thân câu + đáp án đúng + TẬP phương án (+ mã ảnh). Trước đây chỉ so thân câu → xóa nhầm các câu cùng thân nhưng khác phương án (vd "Tiếng nào có dấu sắc?" ở từng bài). */
@@ -5019,14 +5020,19 @@ $('#d-go').onclick=async()=>{
  if(_TH){const nND=Math.max(0,+($('#d-thnd')||{}).value||0);let lay=0;for(let k=0;k<nND;k++){const m=tnN[1]>0?2:(tnN[0]>0?1:3);if(tnN[m-1]<=0)break;const it=take(mc,m,ord[m],0,x=>x.dang==='noi'&&!!thNoi(x))||take(mc,m,ord[m],0,x=>x.dang==='dienkhuyet'&&thDien(x))||take(mc,1,ord[1],0,x=>(x.dang==='noi'&&!!thNoi(x))||(x.dang==='dienkhuyet'&&thDien(x)));if(!it)break;tn.push(it);tnN[m-1]--;lay++}}
  /* v15.9.321: TRẮC NGHIỆM chỉ lấy câu thuộc dạng dành cho trắc nghiệm (cautruc.js); thiếu mới lấy câu khác */
  const _CTN=window.ctTN?ctTN(mon,lop):null,_CTL=window.ctTL?ctTL(mon,lop):null;
+ /* v15.9.331: DẠNG BÀI CỤ THỂ cho từng câu – chỉ khi giáo viên đã chọn, tick đồng ý và bấm OK */
+ const _DD=(window.D_DANG&&D_DANG.khoa===lop+'|'+mon&&window.ctPhanLoai)?D_DANG:null,_tnChon=[],_ddThieu=[];
+ if(_DD)(_DD.tn||[]).slice(0,nTN).forEach((c,i)=>{if(!c)return;const mm=[2,1,3].filter(m=>tnN[m-1]>0);if(!mm.length)return;const P=x=>(!_CTN||_CTN(x))&&ctPhanLoai(mon,lop,x).m===c;let it=null,mu=mm[0];for(const m of mm){it=take(mc,m,[m],1,P)||take(mc,m,[m],0,P);if(it){mu=m;break}}if(!it)it=take(mc,mm[0],ord[mm[0]],0,P);if(it){tnN[mu-1]--;_tnChon.push([i,it])}else _ddThieu.push('Câu '+(i+1)+' (TN): '+ctTenDang(c))});
  [1,2,3].forEach(m=>{for(let i=0;i<tnN[m-1];i++){const it=(_CTN&&(take(mc,m,ord[m],1,_CTN)||take(mc,m,ord[m],0,_CTN)))||take(mc,m,ord[m],1)||take(mc,m,ord[m]);if(it)tn.push(it)}});
+ if(_tnChon.length)_tnChon.sort((x,y)=>x[0]-y[0]).forEach(([i,it])=>tn.splice(Math.min(i,tn.length),0,it));
  if(dhTN.length)tn.unshift(...dhTN);
  /* v15.9.310: Toán, Tiếng Việt… lớp 1–2: câu trắc nghiệm 3 phương án A, B, C (theo dạng đề phổ biến của lớp 1–2) */
  {const _pa=+(($('#d-pa')||{}).value||0)||(+lop<=2?3:4);if(_pa===3)tn.forEach((it,i)=>{if(it&&Array.isArray(it.mc)&&it.mc.length>3&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)&&it.right!=null){const sai=it.mc.filter(o=>String(o)!==String(it.right));tn[i]={...it,mc:shuffle([it.right,...sai.slice(0,2)])}}});
   /* chọn 4 phương án mà câu trong kho chỉ có 3 → bổ sung 1 phương án nhiễu tự động (câu có đáp số) */
   if(_pa===4)tn.forEach((it,i)=>{if(it&&Array.isArray(it.mc)&&it.mc.length===3&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)){let n=null;try{n=typeof nhieuTD==='function'?nhieuTD(it):null}catch(e){}const them=n&&n.list?n.list.find(o=>!it.mc.some(m=>String(m)===String(o))):null;if(them!=null)tn[i]={...it,mc:shuffle([...it.mc,them])}}})}
  /* v15.9.321: TỰ LUẬN theo KHUNG DẠNG của đề thật (cautruc.js): vd Toán tiểu học đặt tính → biểu thức/tìm thành phần → lời văn → câu nâng cao ngắn cuối đề */
- const _KH=window.ctKhung?ctKhung(mon,lop,tlN[0]+tlN[1]+tlN[2]):null;
+ let _KH=window.ctKhung?ctKhung(mon,lop,tlN[0]+tlN[1]+tlN[2]):null;const _tlTay=!!(_DD&&_KH&&(_DD.tl||[]).some(Boolean));
+ if(_tlTay)_KH=_KH.map((sl,j)=>{const c=(_DD.tl||[])[j];return c?{dang:[c],m:sl.m,_tay:c,_j:j}:sl});
  if(_KH){const M=[];[3,2,1].forEach(m=>{for(let i=0;i<tlN[m-1];i++)M.push(m)});const _cuoi=ctCuoi(mon,lop);
   _KH.forEach(sl=>{let k=0,bd=9;M.forEach((m,i)=>{const d=Math.abs(m-sl.m);if(d<bd){bd=d;k=i}});const m=M.length?M.splice(k,1)[0]:sl.m;
    const pd=sl.dang?(x=>_CTL(x)&&(!window.ctHopSlot||ctHopSlot(sl,x))&&sl.dang.includes(ctPhanLoai(mon,lop,x).m)&&(!(_cuoi&&sl.dang.includes(_cuoi))||String(x.q||'').length<=230)):_CTL;
@@ -5035,8 +5041,9 @@ $('#d-go').onclick=async()=>{
    if(sl.dang&&sl.dang.includes('dat_tinh')&&window.ctDatTinh&&mon==='Toán'&&+lop>=2&&+lop<=5){const ndPT=nd.find(x=>/phép (cộng|trừ|nhân|chia|tính)|cộng|trừ|nhân|chia|số thập phân|số có nhiều chữ số|phạm vi/i.test(x.ten));if(ndPT){const z=ctDatTinh(lop,$('#d-ki').value);if(z){z.cd=ndPT.ten;it=z}}}
    if(!it)it=take(tl,m,ord[m],1,pd)||take(mc,m,ord[m],1,pd)||take(tl,m,ord[m],0,pd)||take(mc,m,ord[m],0,pd);
    if(!it)it=take(tl,m,ord[m],1,_CTL)||take(mc,m,ord[m],1,_CTL)||take(tl,m,ord[m],0,_CTL)||take(mc,m,ord[m],0,_CTL);
+   if(it&&sl._tay&&ctPhanLoai(mon,lop,it).m!==sl._tay)_ddThieu.push('Câu '+(nTN+sl._j+1)+' (TL): '+ctTenDang(sl._tay));
    if(it){const w=ctTrongSo(mon,lop,it);if(w!=null)it._w=w;tlq.push(it)}});
-  const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}
+  if(!_tlTay){const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}}
  else{[1,2,3].forEach(m=>{for(let i=0;i<tlN[m-1];i++){const P=_CTL||undefined;const it=take(tl,m,[m],1,P)||take(mc,m,[m],1,P)||take(tl,m,ord[m],1,P)||take(mc,m,ord[m],1,P)||take(tl,m,[m],0,P)||take(mc,m,[m],0,P)||take(tl,m,ord[m],0,P)||take(mc,m,ord[m],0,P)||(_CTL?null:(take(tl,m,ord[m])||take(mc,m,ord[m])));if(it)tlq.push(it)}});
   if(window.ctThuTu){const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}}
  if(dhTL.length)tlq.unshift(...dhTL);
@@ -5056,7 +5063,7 @@ $('#d-go').onclick=async()=>{
  if(!tn.length&&!tlq.length&&!thDS.length){LAST.d=null;$('#d-out').innerHTML='<p class="note">Không đủ câu hỏi.</p>';return}
  const _VAR={};let _lan1=true;const _ve=()=>{_MDSUA=true;
  const _tong=tn.length+thDS.length+tlq.length,_yc=nTN+nTL;
- const _xm=banXM(nd);const _nTNc=tn.length+thDS.length,thieu=(_nTNc<nTN||tlq.length<nTL)?`<p class="note noprint" style="color:#c0392b;background:#fdecea;border:1px solid #f5c6cb;padding:10px 12px;border-radius:8px">⚠ <b>Kho câu hỏi của nội dung đã chọn chưa đủ:</b> đã đặt <b>${nTN} câu trắc nghiệm + ${nTL} câu tự luận</b>, đề hiện có <b>${_nTNc} câu trắc nghiệm + ${tlq.length} câu tự luận</b> (thiếu ${Math.max(0,nTN-_nTNc)} TN, ${Math.max(0,nTL-tlq.length)} TL). Hệ thống không tự lấy câu loại khác để bù. Hãy chọn thêm nội dung, giảm số câu, hoặc vào <b>Ngân hàng câu hỏi của GV</b> thêm câu.</p>`:'';
+ const _xm=banXM(nd);const _nTNc=tn.length+thDS.length,thieu=(_ddThieu.length?`<p class="note noprint" style="color:#8a5300;background:#fff6e0;border:1px solid #f3d38a;padding:10px 12px;border-radius:8px">🎯 <b>Dạng bài đã chọn nhưng kho chưa có câu phù hợp</b> (đã lấy câu khác cùng nội dung): ${_ddThieu.map(esc).join('; ')}.</p>`:'')+((_nTNc<nTN||tlq.length<nTL)?`<p class="note noprint" style="color:#c0392b;background:#fdecea;border:1px solid #f5c6cb;padding:10px 12px;border-radius:8px">⚠ <b>Kho câu hỏi của nội dung đã chọn chưa đủ:</b> đã đặt <b>${nTN} câu trắc nghiệm + ${nTL} câu tự luận</b>, đề hiện có <b>${_nTNc} câu trắc nghiệm + ${tlq.length} câu tự luận</b> (thiếu ${Math.max(0,nTN-_nTNc)} TN, ${Math.max(0,nTL-tlq.length)} TL). Hệ thống không tự lấy câu loại khác để bù. Hãy chọn thêm nội dung, giảm số câu, hoặc vào <b>Ngân hàng câu hỏi của GV</b> thêm câu.</p>`:'');
  let _pDS=_79?(tlnq.length?2:4)*(dsq.length?1:0):0,_pTLN=_79?(dsq.length?2:4)*(tlnq.length?1:0):0;
  /* v15.9.310: phân bổ điểm theo dạng đề phổ biến (giáo viên chọn): 3–2–2–3 (CV 7991), 3–4–0–3 (Tin, Công nghệ…), 4–3–0–3 (KHTN…) */
  const _pb79=_79&&$('#d-79d')?$('#d-79d').value:'';let _ptTN79=null;if(_pb79){const [a1,a2,a3]=_pb79.split('-').map(Number);if(tn.length)_ptTN79=a1;if(dsq.length)_pDS=a2;if(tlnq.length)_pTLN=a3}
@@ -9634,6 +9641,50 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
  let q=0;const lich=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;cap()})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dua);else dua();
  addEventListener('scroll',lich,{passive:true});addEventListener('resize',lich);setInterval(cap,800);cap();
+})();</script>
+<style>/* v15.9.331: bảng chọn dạng bài cho từng câu */
+#dd-bg{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px}
+#dd-bg .hop{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#dd-bg .dau{padding:14px 18px;border-bottom:1px solid var(--line)}#dd-bg .dau h3{margin:0 0 4px}
+#dd-bg .than{overflow:auto;padding:8px 18px}
+#dd-bg table{width:100%;border-collapse:collapse}#dd-bg th,#dd-bg td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;font-size:14px}
+#dd-bg th{position:sticky;top:0;background:#f3f8f7;z-index:1}#dd-bg td select{width:100%;min-width:0}
+#dd-bg .tn{color:#0f766e;font-weight:700}#dd-bg .tl{color:#9a3412;font-weight:700}
+#dd-bg .chan{padding:12px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+<script>(function(){
+ window.D_DANG=null;
+ const $=s=>document.querySelector(s);
+ const st=()=>{const e=$('#d-dang-st');if(!e)return;const D=window.D_DANG,k=($('#d-lop')||{}).value+'|'+($('#d-mon')||{}).value;
+  if(!D){e.textContent='Mặc định: tự động';e.style.color='';return}
+  const n=(D.tn||[]).filter(Boolean).length+(D.tl||[]).filter(Boolean).length;
+  if(D.khoa!==k){e.textContent='Đã chọn cho '+D.khoa.replace('|',' – ')+' (không áp dụng lớp/môn này)';e.style.color='#b45309';return}
+  e.innerHTML='✅ Đã chọn dạng cho <b>'+n+'</b> câu · <a href="#" id="d-dang-bo">Bỏ chọn</a>';e.style.color='#0f766e';const b=$('#d-dang-bo');if(b)b.onclick=ev=>{ev.preventDefault();window.D_DANG=null;st()}};
+ window.ddTrangThai=st;
+ function mo(){const lop=$('#d-lop').value,mon=$('#d-mon').value,nTN=Math.max(0,+$('#d-tn').value||0),nTL=Math.max(0,+$('#d-tl').value||0);
+  if(!window.ctDsDang)return alert('Đang tải dữ liệu cấu trúc đề, thầy/cô thử lại sau giây lát.');
+  const L=ctDsDang(mon,lop);if(!L.length)return alert('Môn '+mon+' chưa có danh mục dạng bài để chọn theo từng câu. Hệ thống sẽ tự chọn dạng phù hợp.');
+  if(!nTN&&!nTL)return alert('Hãy nhập số câu trắc nghiệm / tự luận trước.');
+  const OTN=L.filter(d=>d.t==='tn'||d.t==='ca_hai'),OTL=L.filter(d=>d.t==='tl'||d.t==='ca_hai');
+  const cu=(window.D_DANG&&D_DANG.khoa===lop+'|'+mon)?D_DANG:{tn:[],tl:[]};
+  const opt=(ds,v)=>'<option value="">— Tự động (không chọn) —</option>'+ds.map(d=>`<option value="${d.m}"${d.m===v?' selected':''}>${d.n}</option>`).join('');
+  let rows='';for(let i=0;i<nTN;i++)rows+=`<tr><td>Câu ${i+1}</td><td class="tn">Trắc nghiệm</td><td><select data-k="tn" data-i="${i}">${opt(OTN,cu.tn[i])}</select></td></tr>`;
+  for(let j=0;j<nTL;j++)rows+=`<tr><td>Câu ${nTN+j+1}</td><td class="tl">Tự luận</td><td><select data-k="tl" data-i="${j}">${opt(OTL,cu.tl[j])}</select></td></tr>`;
+  const bg=document.createElement('div');bg.id='dd-bg';
+  bg.innerHTML=`<div class="hop"><div class="dau"><h3>🎯 Chọn dạng bài cụ thể cho từng câu</h3><div class="note">${mon} – ${($('#d-lop').selectedOptions[0]||{}).text||'Lớp '+lop} · ${nTN} câu trắc nghiệm + ${nTL} câu tự luận. Dạng bài chỉ hiện các dạng phù hợp với môn, lớp đang chọn. Câu để “Tự động” do hệ thống chọn như bình thường.</div></div>
+   <div class="than"><table><tr><th style="width:80px">Số câu</th><th style="width:120px">Loại đề</th><th>Dạng bài</th></tr>${rows}</table></div>
+   <div class="chan"><label style="display:flex;gap:6px;align-items:center;margin:0;flex:1 1 100%"><input type="checkbox" id="dd-ok" style="width:auto"> Tôi đồng ý dùng các dạng bài đã chọn khi tạo đề</label>
+   <button class="btn" id="dd-xong">OK</button><button class="btn sec" id="dd-xoa">Đặt lại tất cả về tự động</button><button class="btn sec" id="dd-huy">Huỷ</button><span class="note" id="dd-loi" style="color:#c0392b"></span></div></div>`;
+  document.body.appendChild(bg);
+  const dong=()=>bg.remove();
+  bg.addEventListener('click',e=>{if(e.target===bg)dong()});
+  bg.querySelector('#dd-huy').onclick=dong;
+  bg.querySelector('#dd-xoa').onclick=()=>bg.querySelectorAll('select').forEach(s=>s.value='');
+  bg.querySelector('#dd-xong').onclick=()=>{if(!bg.querySelector('#dd-ok').checked){bg.querySelector('#dd-loi').textContent='Hãy tick “Tôi đồng ý…” rồi bấm OK. Nếu không muốn chọn, bấm Huỷ.';return}
+   const D={khoa:lop+'|'+mon,tn:Array(nTN).fill(''),tl:Array(nTL).fill('')};bg.querySelectorAll('select').forEach(s=>{D[s.dataset.k][+s.dataset.i]=s.value});
+   window.D_DANG=(D.tn.some(Boolean)||D.tl.some(Boolean))?D:null;dong();st()}}
+ const gan=()=>{const b=$('#d-dang');if(!b||b._g)return;b._g=1;b.onclick=mo;['#d-lop','#d-mon','#d-tn','#d-tl'].forEach(q=>{const e=$(q);if(e)e.addEventListener('change',st)});st()};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gan);else gan();
 })();</script>
 </body>
 </html>
