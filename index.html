@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.333">
+<head><meta name="tlgv-ver" content="15.9.334">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -5022,7 +5022,9 @@ $('#d-go').onclick=async()=>{
  const _CTN=window.ctTN?ctTN(mon,lop):null,_CTL=window.ctTL?ctTL(mon,lop):null;
  /* v15.9.331: DẠNG BÀI CỤ THỂ cho từng câu – chỉ khi giáo viên đã chọn, tick đồng ý và bấm OK */
  const _DD=(window.D_DANG&&D_DANG.khoa===lop+'|'+mon&&window.ctPhanLoai)?D_DANG:null,_tnChon=[],_ddThieu=[];
- if(_DD)(_DD.tn||[]).slice(0,nTN).forEach((c,i)=>{if(!c)return;const mm=[2,1,3].filter(m=>tnN[m-1]>0);if(!mm.length)return;const P=x=>(!_CTN||_CTN(x))&&ctPhanLoai(mon,lop,x).m===c;let it=null,mu=mm[0];for(const m of mm){it=take(mc,m,[m],1,P)||take(mc,m,[m],0,P);if(it){mu=m;break}}if(!it)it=take(mc,mm[0],ord[mm[0]],0,P);if(it){tnN[mu-1]--;_tnChon.push([i,it])}else _ddThieu.push('Câu '+(i+1)+' (TN): '+ctTenDang(c))});
+ if(_DD)(_DD.tn||[]).slice(0,nTN).forEach((c,i)=>{const mu0=+((_DD.tnM||[])[i]||0);if(!c&&!mu0)return;const con=[2,1,3].filter(m=>tnN[m-1]>0);if(!con.length)return;const mm=mu0?[mu0,...[1,2,3].filter(m=>m!==mu0)]:con;
+  const P=x=>(!_CTN||_CTN(x))&&(!c||ctPhanLoai(mon,lop,x).m===c);let it=null,mu=mm[0];for(const m of mm){it=take(mc,m,[m],1,P)||take(mc,m,[m],0,P);if(it){mu=m;break}}if(!it&&c)it=take(mc,mm[0],ord[mm[0]],0,P);
+  if(it){const d=tnN[mu-1]>0?mu:con[0];tnN[d-1]--;_tnChon.push([i,it]);if(mu0&&(+it.m||mu)!==mu0)_ddThieu.push('Câu '+(i+1)+' (TN): chưa có câu M'+mu0+(c?' dạng '+ctTenDang(c):''))}else _ddThieu.push('Câu '+(i+1)+' (TN): '+(c?ctTenDang(c):'')+(mu0?' M'+mu0:''))});
  [1,2,3].forEach(m=>{for(let i=0;i<tnN[m-1];i++){const it=(_CTN&&(take(mc,m,ord[m],1,_CTN)||take(mc,m,ord[m],0,_CTN)))||take(mc,m,ord[m],1)||take(mc,m,ord[m]);if(it)tn.push(it)}});
  if(_tnChon.length)_tnChon.sort((x,y)=>x[0]-y[0]).forEach(([i,it])=>tn.splice(Math.min(i,tn.length),0,it));
  if(dhTN.length)tn.unshift(...dhTN);
@@ -5031,10 +5033,10 @@ $('#d-go').onclick=async()=>{
   /* chọn 4 phương án mà câu trong kho chỉ có 3 → bổ sung 1 phương án nhiễu tự động (câu có đáp số) */
   if(_pa===4)tn.forEach((it,i)=>{if(it&&Array.isArray(it.mc)&&it.mc.length===3&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)){let n=null;try{n=typeof nhieuTD==='function'?nhieuTD(it):null}catch(e){}const them=n&&n.list?n.list.find(o=>!it.mc.some(m=>String(m)===String(o))):null;if(them!=null)tn[i]={...it,mc:shuffle([...it.mc,them])}}})}
  /* v15.9.321: TỰ LUẬN theo KHUNG DẠNG của đề thật (cautruc.js): vd Toán tiểu học đặt tính → biểu thức/tìm thành phần → lời văn → câu nâng cao ngắn cuối đề */
- let _KH=window.ctKhung?ctKhung(mon,lop,tlN[0]+tlN[1]+tlN[2]):null;const _tlTay=!!(_DD&&_KH&&(_DD.tl||[]).some(Boolean));
- if(_tlTay)_KH=_KH.map((sl,j)=>{const c=(_DD.tl||[])[j];return c?{dang:[c],m:sl.m,_tay:c,_j:j}:sl});
+ let _KH=window.ctKhung?ctKhung(mon,lop,tlN[0]+tlN[1]+tlN[2]):null;const _tlTay=!!(_DD&&_KH&&((_DD.tl||[]).some(Boolean)||(_DD.tlM||[]).some(Boolean)));
+ if(_tlTay)_KH=_KH.map((sl,j)=>{const c=(_DD.tl||[])[j],mu=+((_DD.tlM||[])[j]||0);return (c||mu)?{dang:c?[c]:sl.dang,m:mu||sl.m,_tay:c||'',_mu:mu,_j:j}:sl});
  if(_KH){const M=[];[3,2,1].forEach(m=>{for(let i=0;i<tlN[m-1];i++)M.push(m)});const _cuoi=ctCuoi(mon,lop);
-  _KH.forEach(sl=>{let k=0,bd=9;M.forEach((m,i)=>{const d=Math.abs(m-sl.m);if(d<bd){bd=d;k=i}});const m=M.length?M.splice(k,1)[0]:sl.m;
+  _KH.forEach(sl=>{let k=0,bd=9;M.forEach((m,i)=>{const d=Math.abs(m-sl.m);if(d<bd){bd=d;k=i}});let m=M.length?M.splice(k,1)[0]:sl.m;if(sl._mu)m=sl._mu;
    const pd=sl.dang?(x=>_CTL(x)&&(!window.ctHopSlot||ctHopSlot(sl,x))&&sl.dang.includes(ctPhanLoai(mon,lop,x).m)&&(!(_cuoi&&sl.dang.includes(_cuoi))||String(x.q||'').length<=230)):_CTL;
    let it=null;
    /* Đặt tính (Toán 2–5): đề thật luôn là 1 câu gồm 4 phép (a, b, c, d) đúng chương trình lớp và kì → sinh câu chuẩn khi nội dung đã chọn có phép tính */
@@ -5042,6 +5044,8 @@ $('#d-go').onclick=async()=>{
    if(!it)it=take(tl,m,ord[m],1,pd)||take(mc,m,ord[m],1,pd)||take(tl,m,ord[m],0,pd)||take(mc,m,ord[m],0,pd);
    if(!it)it=take(tl,m,ord[m],1,_CTL)||take(mc,m,ord[m],1,_CTL)||take(tl,m,ord[m],0,_CTL)||take(mc,m,ord[m],0,_CTL);
    if(it&&sl._tay&&ctPhanLoai(mon,lop,it).m!==sl._tay)_ddThieu.push('Câu '+(nTN+sl._j+1)+' (TL): '+ctTenDang(sl._tay));
+   if(it&&sl._mu&&(+it.m||m)!==sl._mu)_ddThieu.push('Câu '+(nTN+sl._j+1)+' (TL): chưa có câu M'+sl._mu);
+   if(it&&sl._mu)it={...it,m:+it.m||sl._mu};
    if(it){const w=ctTrongSo(mon,lop,it);if(w!=null)it._w=w;tlq.push(it)}});
   if(!_tlTay){const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}}
  else{[1,2,3].forEach(m=>{for(let i=0;i<tlN[m-1];i++){const P=_CTL||undefined;const it=take(tl,m,[m],1,P)||take(mc,m,[m],1,P)||take(tl,m,ord[m],1,P)||take(mc,m,ord[m],1,P)||take(tl,m,[m],0,P)||take(mc,m,[m],0,P)||take(tl,m,ord[m],0,P)||take(mc,m,ord[m],0,P)||(_CTL?null:(take(tl,m,ord[m])||take(mc,m,ord[m])));if(it)tlq.push(it)}});
@@ -9644,11 +9648,11 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
 })();</script>
 <style>/* v15.9.331: bảng chọn dạng bài cho từng câu */
 #dd-bg{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px}
-#dd-bg .hop{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#dd-bg .hop{background:#fff;border-radius:16px;max-width:920px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #dd-bg .dau{padding:14px 18px;border-bottom:1px solid var(--line)}#dd-bg .dau h3{margin:0 0 4px}
 #dd-bg .than{overflow:auto;padding:8px 18px}
 #dd-bg table{width:100%;border-collapse:collapse}#dd-bg th,#dd-bg td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;font-size:14px}
-#dd-bg th{position:sticky;top:0;background:#f3f8f7;z-index:1}#dd-bg td select{width:100%;min-width:0}#dd-bg select.dd-k.tn{color:#0f766e;font-weight:700}#dd-bg select.dd-k.tl{color:#9a3412;font-weight:700}
+#dd-bg th{position:sticky;top:0;background:#f3f8f7;z-index:1}#dd-bg td select{width:100%;min-width:0;padding-right:26px}#dd-bg select.dd-k.tn{color:#0f766e;font-weight:700}#dd-bg select.dd-k.tl{color:#9a3412;font-weight:700}
 #dd-bg .tn{color:#0f766e;font-weight:700}#dd-bg .tl{color:#9a3412;font-weight:700}
 #dd-bg .chan{padding:12px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 </style>
@@ -9657,9 +9661,9 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
  const $=s=>document.querySelector(s);
  const st=()=>{const e=$('#d-dang-st');if(!e)return;const D=window.D_DANG,k=($('#d-lop')||{}).value+'|'+($('#d-mon')||{}).value;
   if(!D){e.textContent='Mặc định: tự động';e.style.color='';return}
-  const n=(D.tn||[]).filter(Boolean).length+(D.tl||[]).filter(Boolean).length,tong=(D.rows||[]).length;
+  const n=(D.tn||[]).filter(Boolean).length+(D.tl||[]).filter(Boolean).length,tong=(D.rows||[]).length,nm=(D.tnM||[]).filter(Boolean).length+(D.tlM||[]).filter(Boolean).length;
   if(D.khoa!==k){e.textContent='Đã chọn cho '+D.khoa.replace('|',' – ')+' (không áp dụng lớp/môn này)';e.style.color='#b45309';return}
-  e.innerHTML='✅ '+tong+' câu · chọn dạng cho <b>'+n+'</b> câu · <a href="#" id="d-dang-bo">Bỏ chọn</a>';e.style.color='#0f766e';const b=$('#d-dang-bo');if(b)b.onclick=ev=>{ev.preventDefault();window.D_DANG=null;st()}};
+  e.innerHTML='✅ '+tong+' câu · chọn dạng <b>'+n+'</b> câu · chọn mức <b>'+nm+'</b> câu · <a href="#" id="d-dang-bo">Bỏ chọn</a>';e.style.color='#0f766e';const b=$('#d-dang-bo');if(b)b.onclick=ev=>{ev.preventDefault();window.D_DANG=null;st()}};
  window.ddTrangThai=st;
  function mo(){const lop=$('#d-lop').value,mon=$('#d-mon').value,nTN=Math.max(0,+$('#d-tn').value||0),nTL=Math.max(0,+$('#d-tl').value||0);
   if(!window.ctDsDang)return alert('Đang tải dữ liệu cấu trúc đề, thầy/cô thử lại sau giây lát.');
@@ -9668,36 +9672,37 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
   /* dòng ban đầu: lấy lại lựa chọn cũ (cùng lớp – môn) nếu có, không thì theo số câu TN/TL đang nhập */
   const cu=(window.D_DANG&&D_DANG.khoa===lop+'|'+mon&&D_DANG.rows)?D_DANG.rows:null;
   let R=cu?cu.map(r=>({...r})):[];
-  if(!R.length){for(let i=0;i<nTN;i++)R.push({ten:'Câu '+(i+1),k:'tn',m:''});for(let j=0;j<nTL;j++)R.push({ten:'Câu '+(nTN+j+1),k:'tl',m:''})}
+  if(!R.length){for(let i=0;i<nTN;i++)R.push({ten:'Câu '+(i+1),k:'tn',m:'',mu:''});for(let j=0;j<nTL;j++)R.push({ten:'Câu '+(nTN+j+1),k:'tl',m:'',mu:''})}
   const bg=document.createElement('div');bg.id='dd-bg';
-  bg.innerHTML=`<div class="hop"><div class="dau"><h3>🎯 Chọn dạng bài cụ thể cho từng câu</h3><div class="note">${mon} – ${($('#d-lop').selectedOptions[0]||{}).text||'Lớp '+lop}. Bảng lấy theo số câu trắc nghiệm / tự luận đã nhập; thầy cô sửa được tên câu, đổi loại đề, thêm hoặc xoá câu. Dạng bài chỉ hiện các dạng phù hợp với môn, lớp và loại đề. Câu để “Tự động” do hệ thống chọn như bình thường.</div></div>
-   <div class="than"><table><thead><tr><th style="width:110px">Số câu</th><th style="width:150px">Loại đề</th><th>Dạng bài</th><th style="width:40px"></th></tr></thead><tbody id="dd-tb"></tbody></table>
+  bg.innerHTML=`<div class="hop"><div class="dau"><h3>🎯 Chọn dạng bài cụ thể cho từng câu</h3><div class="note">${mon} – ${($('#d-lop').selectedOptions[0]||{}).text||'Lớp '+lop}. Bảng lấy theo số câu trắc nghiệm / tự luận đã nhập; thầy cô sửa được tên câu, đổi loại đề, thêm hoặc xoá câu. Mức: M1 nhận biết, M2 kết nối, M3 vận dụng. Dạng bài chỉ hiện các dạng phù hợp với môn, lớp và loại đề. Ô để “Tự động” do hệ thống chọn như bình thường.</div></div>
+   <div class="than"><table><thead><tr><th style="width:92px">Số câu</th><th style="width:165px">Loại đề</th><th style="width:128px">Mức</th><th>Dạng bài</th><th style="width:40px"></th></tr></thead><tbody id="dd-tb"></tbody></table>
    <button type="button" class="btn sec" id="dd-them" style="margin:8px 0">➕ Thêm câu</button> <span class="note" id="dd-dem"></span></div>
    <div class="chan"><label style="display:flex;gap:6px;align-items:center;margin:0;flex:1 1 100%"><input type="checkbox" id="dd-ok" style="width:auto"> Tôi đồng ý dùng các dạng bài đã chọn khi tạo đề (số câu trắc nghiệm / tự luận của đề sẽ cập nhật theo bảng)</label>
    <button class="btn" id="dd-xong">OK</button><button class="btn sec" id="dd-xoa">Đặt lại tất cả về tự động</button><button class="btn sec" id="dd-huy">Huỷ</button><span class="note" id="dd-loi" style="color:#c0392b"></span></div></div>`;
   document.body.appendChild(bg);
   const tb=bg.querySelector('#dd-tb'),E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const opt=(k,v)=>'<option value="">— Tự động (không chọn) —</option>'+OP[k].map(d=>`<option value="${d.m}"${d.m===v?' selected':''}>${E(d.n)}</option>`).join('');
-  const ve=()=>{tb.innerHTML=R.map((r,i)=>`<tr data-i="${i}"><td><input class="dd-ten" value="${E(r.ten)}" style="width:100%;min-width:0"></td><td><select class="dd-k ${r.k}"><option value="tn"${r.k==='tn'?' selected':''}>Trắc nghiệm</option><option value="tl"${r.k==='tl'?' selected':''}>Tự luận</option></select></td><td><select class="dd-m">${opt(r.k,r.m)}</select></td><td><button type="button" class="btn sec dd-xoa1" title="Xoá câu này" style="padding:4px 9px">✕</button></td></tr>`).join('');
+  const ve=()=>{tb.innerHTML=R.map((r,i)=>`<tr data-i="${i}"><td><input class="dd-ten" value="${E(r.ten)}" style="width:100%;min-width:0"></td><td><select class="dd-k ${r.k}"><option value="tn"${r.k==='tn'?' selected':''}>Trắc nghiệm</option><option value="tl"${r.k==='tl'?' selected':''}>Tự luận</option></select></td><td><select class="dd-mu"><option value="">Tự động</option>${[1,2,3].map(x=>`<option value="${x}"${+r.mu===x?' selected':''}>M${x}</option>`).join('')}</select></td><td><select class="dd-m">${opt(r.k,r.m)}</select></td><td><button type="button" class="btn sec dd-xoa1" title="Xoá câu này" style="padding:4px 9px">✕</button></td></tr>`).join('');
    const a=R.filter(r=>r.k==='tn').length,b=R.length-a;bg.querySelector('#dd-dem').textContent=`Tổng ${R.length} câu: ${a} trắc nghiệm + ${b} tự luận`};
   tb.addEventListener('input',e=>{const tr=e.target.closest('tr');if(tr&&e.target.classList.contains('dd-ten'))R[+tr.dataset.i].ten=e.target.value});
   tb.addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)return;const r=R[+tr.dataset.i];
    if(e.target.classList.contains('dd-k')){r.k=e.target.value;if(r.m&&!OP[r.k].some(d=>d.m===r.m))r.m='';ve()}
-   else if(e.target.classList.contains('dd-m'))r.m=e.target.value});
+   else if(e.target.classList.contains('dd-m'))r.m=e.target.value;
+   else if(e.target.classList.contains('dd-mu'))r.mu=e.target.value});
   tb.addEventListener('click',e=>{const b=e.target.closest('.dd-xoa1');if(!b)return;R.splice(+b.closest('tr').dataset.i,1);ve()});
-  bg.querySelector('#dd-them').onclick=()=>{const k=R.length?R[R.length-1].k:'tn';R.push({ten:'Câu '+(R.length+1),k,m:''});ve();const t=bg.querySelector('.than');t.scrollTop=t.scrollHeight};
+  bg.querySelector('#dd-them').onclick=()=>{const k=R.length?R[R.length-1].k:'tn';R.push({ten:'Câu '+(R.length+1),k,m:'',mu:''});ve();const t=bg.querySelector('.than');t.scrollTop=t.scrollHeight};
   ve();
   const dong=()=>bg.remove();
   bg.addEventListener('click',e=>{if(e.target===bg)dong()});
   bg.querySelector('#dd-huy').onclick=dong;
-  bg.querySelector('#dd-xoa').onclick=()=>{R.forEach(r=>r.m='');ve()};
+  bg.querySelector('#dd-xoa').onclick=()=>{R.forEach(r=>{r.m='';r.mu=''});ve()};
   bg.querySelector('#dd-xong').onclick=()=>{const lo=bg.querySelector('#dd-loi');if(!bg.querySelector('#dd-ok').checked){lo.textContent='Hãy tick “Tôi đồng ý…” rồi bấm OK. Nếu không muốn chọn, bấm Huỷ.';return}
    if(!R.length){lo.textContent='Bảng chưa có câu nào.';return}
    const TN=R.filter(r=>r.k==='tn'),TL=R.filter(r=>r.k==='tl');if(TN.length>60||TL.length>40){lo.textContent='Tối đa 60 câu trắc nghiệm và 40 câu tự luận.';return}
    /* cập nhật số câu của đề theo bảng */
    [['#d-tn',TN.length],['#d-tl',TL.length]].forEach(([q,v])=>{const e=$(q);if(e&&+e.value!==v){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
-   const D={khoa:lop+'|'+mon,rows:R.map(r=>({...r})),tn:TN.map(r=>r.m),tl:TL.map(r=>r.m)};
-   window.D_DANG=(D.tn.some(Boolean)||D.tl.some(Boolean)||TN.length!==nTN||TL.length!==nTL||R.some((r,i)=>r.ten!=='Câu '+(i+1)))?D:null;dong();st()}}
+   const D={khoa:lop+'|'+mon,rows:R.map(r=>({...r})),tn:TN.map(r=>r.m),tl:TL.map(r=>r.m),tnM:TN.map(r=>+r.mu||0),tlM:TL.map(r=>+r.mu||0)};
+   window.D_DANG=(D.tn.some(Boolean)||D.tl.some(Boolean)||D.tnM.some(Boolean)||D.tlM.some(Boolean)||TN.length!==nTN||TL.length!==nTL||R.some((r,i)=>r.ten!=='Câu '+(i+1)))?D:null;dong();st()}}
  const gan=()=>{const b=$('#d-dang');if(!b||b._g)return;b._g=1;b.onclick=mo;['#d-lop','#d-mon','#d-tn','#d-tl'].forEach(q=>{const e=$(q);if(e)e.addEventListener('change',st)});st()};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gan);else gan();
 })();</script>
