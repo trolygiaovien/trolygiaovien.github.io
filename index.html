@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.332">
+<head><meta name="tlgv-ver" content="15.9.333">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -952,7 +952,7 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
    <label class="note" style="flex-direction:row;gap:6px;align-items:center;min-width:200px"><input type="checkbox" id="d-pt" style="width:auto"> Kèm phiếu trả lời trắc nghiệm</label>
    <label class="note" style="flex-direction:row;gap:6px;align-items:center;min-width:220px"><input type="checkbox" id="d-nc" style="width:auto"> Có câu nâng cao (tính vào Mức 3)</label>
   </div>
-  <div class="row hide" id="d-baiwrap" style="margin-top:8px"><label style="flex:2">Theo bài SGK (chọn bài để tự đánh dấu nội dung)<select id="d-bai"></select></label><label class="note chk"><input type="checkbox" id="d-locbai"> Chỉ lấy câu đúng bài đã chọn</label></div>
+  <div class="row hide" id="d-baiwrap" data-an="1" style="margin-top:8px"><label style="flex:2">Theo bài SGK (chọn bài để tự đánh dấu nội dung)<select id="d-bai"></select></label><label class="note chk"><input type="checkbox" id="d-locbai"> Chỉ lấy câu đúng bài đã chọn</label></div>
   <div class="note" id="d-bainote" style="color:#c06a10;margin:2px 0 0"></div>
   <p class="note" id="d-note"></p>
   <h3>Nội dung đưa vào đề</h3>
@@ -9701,5 +9701,6 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
  const gan=()=>{const b=$('#d-dang');if(!b||b._g)return;b._g=1;b.onclick=mo;['#d-lop','#d-mon','#d-tn','#d-tl'].forEach(q=>{const e=$(q);if(e)e.addEventListener('change',st)});st()};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gan);else gan();
 })();</script>
+<style>/* v15.9.333: Đề kiểm tra định kì – ẩn mục chọn bài theo SGK (đề định kì lấy theo kì/nội dung) */#d-baiwrap{display:none!important}</style>
 </body>
 </html>
