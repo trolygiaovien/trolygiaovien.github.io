@@ -9726,19 +9726,21 @@ body.nav-an.nav-hien header,body.nav-an.nav-hien nav{z-index:40}body.nav-an #nav
  const dangFs=()=>{const e=document.fullscreenElement;return !!(e&&(e.id==='labm'||e.id==='mp-modal'))};
  function rong(doc,on,sau){if(!doc||sau>3)return;try{const h=doc.documentElement;if(!h)return;
    if(on&&!doc.getElementById('tlgv-fsr-css')){const st=doc.createElement('style');st.id='tlgv-fsr-css';st.textContent=CSS;(doc.head||h).appendChild(st)}
-   h.classList.toggle('tlgv-fsr',on);
+   const truoc=h.classList.contains('tlgv-fsr');h.classList.toggle('tlgv-fsr',on);let moi=truoc!==on?1:0;
    if(on&&doc.body){const W=h.clientWidth||0;
     const duyet=(el,d)=>{if(d>5)return;for(const c of el.children){if(/^(SCRIPT|STYLE|LINK|svg|SVG|CANVAS|IFRAME|IMG|VIDEO|P|LI|SPAN|BUTTON)$/.test(c.tagName))continue;const cs=doc.defaultView.getComputedStyle(c);const mw=parseFloat(cs.maxWidth);
-      if(mw>=600&&mw<W-40&&c.getBoundingClientRect().width>=mw-30)c.setAttribute('data-tlgv-rong','');
+      if(mw>=600&&mw<W-40&&c.getBoundingClientRect().width>=mw-30&&!c.hasAttribute('data-tlgv-rong')){c.setAttribute('data-tlgv-rong','');moi++}
       duyet(c,d+1)}};duyet(doc.body,0)}
    for(const f of doc.querySelectorAll('iframe')){try{if(on&&!f._tlgvFs){f._tlgvFs=1;f.addEventListener('load',()=>{if(dangFs())setTimeout(()=>rong(f.contentDocument,true,sau+1),400)})}const d2=f.contentDocument;if(d2)rong(d2,on,sau+1)}catch(_){}}
-   setTimeout(()=>{try{doc.defaultView.dispatchEvent(new Event('resize'))}catch(_){}},80)}catch(_){}}
+   if(moi)setTimeout(()=>{try{doc.defaultView.dispatchEvent(new Event('resize'))}catch(_){}},80)}catch(_){}}
  let cu=null;
  document.addEventListener('fullscreenchange',()=>{const e=document.fullscreenElement;
   if(cu&&cu!==e){try{cu.style.zoom='';cu.querySelectorAll('iframe').forEach(f=>{try{rong(f.contentDocument,false,1)}catch(_){}})}catch(_){}cu=null}
   if(e&&(e.id==='labm'||e.id==='mp-modal')){const z=ZR();if(Math.abs(z-1)>.01)e.style.zoom=String(1/z);cu=e;
    setTimeout(()=>{e.querySelectorAll('iframe').forEach(f=>{try{if(!f._tlgvFs){f._tlgvFs=1;f.addEventListener('load',()=>{if(dangFs())setTimeout(()=>rong(f.contentDocument,true,1),400)})}rong(f.contentDocument,true,1)}catch(_){}})},150)}
   setTimeout(()=>{try{dispatchEvent(new Event('resize'))}catch(_){}},200)});
+ /* khung con tạo sau (mô phỏng nạp trang bài bằng JS) → quét lại định kỳ khi đang trình chiếu */
+ setInterval(()=>{if(!dangFs())return;const e=document.fullscreenElement;e.querySelectorAll('iframe').forEach(f=>{try{rong(f.contentDocument,true,1)}catch(_){}})},1500);
 })();</script>
 </body>
 </html>
