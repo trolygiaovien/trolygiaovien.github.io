@@ -150,7 +150,7 @@ async function inPhieu(body,t){const ks=KEYS(),k=ks[cur];const w=window.open('',
  const kh=k?`<div style="page-break-before:always;font:15px 'Times New Roman',serif;text-align:center;padding-top:20mm"><h3>MÃ KHÓA CHẤM – ${E(k.t)}</h3><p>Chỉ giáo viên giữ trang này. Trên máy hoặc điện thoại khác, mở mục <b>Chấm phiếu trắc nghiệm</b> rồi đưa mã này vào camera để nạp đáp án.</p><img data-omrqr="${E(omrKhoaText(k))}" style="width:60mm;height:60mm"></div>`:'';
  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${E(t)}</title><style>@page{size:A4;margin:12mm}body{margin:0}</style></head><body>${body}${kh}</body></html>`);w.document.close();
  await window.omrDienQR(w.document);setTimeout(()=>{try{w.focus();w.print()}catch(_){}},400)}
-function veGiaoDien(root){root.innerHTML=`
+function veGiaoDien(root){root.innerHTML=`<style>.omr-hd{margin-top:8px;padding:10px 12px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;font-size:14.5px;line-height:1.55}.omr-hd ol{margin:6px 0 0 20px;padding:0}.omr-hd ul{margin:4px 0 2px 18px;padding:0}.omr-hd code{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:1px 6px;font-size:14px}</style>
 <div class="card"><h2>📷 Chấm phiếu tô trắc nghiệm bằng camera</h2>
 <p class="note">Chấm phần trắc nghiệm A–B–C–D trên <b>phiếu tô</b> do web in ra (tích <b>“Phiếu tô chấm bằng camera”</b> khi tạo đề, hoặc tạo phiếu cho đề giấy ở mục dưới). Ảnh chỉ xử lý ngay trên máy này, không gửi đi đâu; dùng được cả khi mất mạng sau khi đã mở trang.</p>
 <div class="row" style="flex-wrap:wrap;align-items:flex-end;gap:8px">
@@ -165,12 +165,25 @@ function veGiaoDien(root){root.innerHTML=`
 <p class="note" style="text-align:center">Giữ phiếu phẳng, đủ sáng, cả 4 ô vuông đen nằm trong khung. Khung chuyển xanh là đã thấy phiếu; nghe “bíp” là đã chấm xong một em.</p></div>
 <div id="omr-kq"></div></div>
 <div class="card"><details><summary><b>📝 Tạo phiếu tô cho đề giấy có sẵn (nhập đáp án tay)</b></summary>
-<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px"><label style="flex:1;min-width:220px">Tên bài<input id="omr-tt" placeholder="VD: Kiểm tra giữa kì I – Toán 6"></label><label>Lớp<input id="omr-lop" style="width:90px" placeholder="6A"></label><label>Điểm mỗi câu<input id="omr-td" style="width:90px" placeholder="0,25"></label><label>Số bản in mỗi mã đề<input id="omr-sl" type="number" min="1" max="60" value="1" style="width:80px"></label></div>
-<label style="display:block;margin-top:6px">Đáp án (mỗi dòng một mã đề)<textarea id="omr-da" rows="3" placeholder="101: ABCDA BCDAB CDABC&#10;102: BCDAB CDABC DABCD"></textarea></label>
-<button class="btn" id="omr-tao" style="margin-top:6px">🖨 Tạo khóa &amp; in phiếu tô</button></details>
+<div class="omr-hd"><b>Dùng khi thầy cô đã có đề in sẵn</b> (tự soạn hoặc đề của trường) và muốn học sinh tô đáp án lên phiếu để máy chấm. Làm 4 bước:
+<ol><li><b>Tên bài</b>: gõ tên để dễ tìm lại, ví dụ <i>Kiểm tra giữa kì I – Toán 6</i>. <b>Lớp</b>: ví dụ <i>6A</i> (in lên phiếu).</li>
+<li><b>Điểm mỗi câu</b>: số điểm của 1 câu trắc nghiệm, ví dụ đề 12 câu × 0,25 điểm thì gõ <i>0,25</i>. Để trống thì máy chỉ đếm số câu đúng.</li>
+<li><b>Đáp án</b>: gõ lần lượt chữ cái đáp án đúng của câu 1, câu 2, câu 3… (chỉ dùng A, B, C, D; có thể cách nhau bằng dấu cách cho dễ đọc, máy tự bỏ qua dấu cách).
+ <ul><li>Đề <b>chỉ có một mã đề</b>: gõ một dòng, ví dụ <code>ABCDA BCDAB CD</code> → 12 câu: câu 1 đáp án A, câu 2 đáp án B, câu 3 đáp án C…</li>
+ <li>Đề <b>có nhiều mã đề</b>: mỗi mã đề một dòng, đầu dòng ghi <b>số mã đề, dấu hai chấm</b>, rồi đến đáp án. Ví dụ:<br><code>101: ABCDA BCDAB CD</code><br><code>102: BADCC ABDAB DC</code></li></ul></li>
+<li><b>Số bản in mỗi mã đề</b>: bằng số học sinh làm mã đề đó (tối đa 60). Bấm <b>Tạo khóa &amp; in phiếu tô</b> → máy lưu đáp án và mở trang in phiếu (trang cuối là <b>mã khóa chấm</b>, thầy cô giữ lại).</li></ol></div>
+<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px"><label style="flex:2;min-width:220px">1. Tên bài<input id="omr-tt" placeholder="Ví dụ: Kiểm tra giữa kì I – Toán 6"></label><label style="flex:0 0 110px">Lớp<input id="omr-lop" placeholder="Ví dụ: 6A"></label><label style="flex:0 0 150px">2. Điểm mỗi câu<input id="omr-td" placeholder="Ví dụ: 0,25"></label><label style="flex:0 0 170px">4. Số bản in mỗi mã đề<input id="omr-sl" type="number" min="1" max="60" value="1"></label></div>
+<label style="display:block;margin-top:6px">3. Đáp án đúng (một mã đề: gõ một dòng · nhiều mã đề: mỗi dòng <b>số mã đề: đáp án</b>)<textarea id="omr-da" rows="4" placeholder="Một mã đề:   ABCDA BCDAB CD&#10;Nhiều mã đề: 101: ABCDA BCDAB CD&#10;             102: BADCC ABDAB DC"></textarea></label>
+<div id="omr-xemtruoc" class="note" style="margin:4px 0 6px"></div>
+<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="omr-tao">🖨 Tạo khóa &amp; in phiếu tô</button><button class="btn sec" id="omr-vd" type="button">✍ Điền thử ví dụ</button></div></details>
 <p class="note" style="margin-top:8px">Mẹo chấm nhanh: xếp phiếu thành chồng, đặt điện thoại cố định phía trên, lần lượt rút từng phiếu. Học sinh tô <b>số thứ tự trong danh sách lớp</b> để máy ghép đúng tên (danh sách lấy từ lớp đang chọn ở mục Quản lý lớp học).</p></div>`;
  $('#omr-khoa').onchange=e=>{cur=e.target.value||null;veKQ()};$('#omr-cam').onclick=batCam;$('#omr-file').onchange=e=>{chonAnh([...e.target.files]);e.target.value=''};
  $('#omr-csv').onclick=xuatCSV;$('#omr-tao').onclick=taoThuCong;
+ const xt=()=>{const o=$('#omr-xemtruoc');const dong=($('#omr-da').value||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!dong.length){o.innerHTML='';return}
+  o.innerHTML='Máy hiểu là: '+dong.map(s=>{const m=/^(\d+)\s*[:\-]\s*(.+)$/.exec(s);const ma=m?m[1]:'';const raw=(m?m[2]:s).toUpperCase();const a=raw.replace(/[^ABCD]/g,''),la=raw.replace(/[\sABCD,.;]/g,'');
+   return `<div>• ${ma?'<b>Mã đề '+E(ma)+'</b>':'<b>Một mã đề</b>'}: <b>${a.length}</b> câu${a.length?' – '+a.split('').map((c,i)=>(i+1)+c).slice(0,12).join(', ')+(a.length>12?', …':''):''}${la?` <span style="color:#c2410c">· bỏ qua kí tự không hợp lệ: ${E(la.slice(0,10))}</span>`:''}${a.length>G.MAX?' <span style="color:#c2410c">· quá '+G.MAX+' câu</span>':''}</div>`}).join('')};
+ $('#omr-da').addEventListener('input',xt);
+ $('#omr-vd').onclick=()=>{$('#omr-tt').value='Kiểm tra giữa kì I – Toán 6';$('#omr-lop').value='6A';$('#omr-td').value='0,25';$('#omr-da').value='101: ABCDA BCDAB CD\n102: BADCC ABDAB DC';$('#omr-sl').value='1';xt()};
  $('#omr-xoaht').onclick=()=>{if(!cur)return;if(confirm('Xóa toàn bộ kết quả đã chấm của khóa này trên máy? (Không ảnh hưởng đề và phiếu)')){luuKQ(cur,[]);veKQ()}};
  root.addEventListener('click',e=>{const x=e.target.closest('[data-omr-xoa]');if(x){const arr=KQ(cur).sort((a,b)=>(a.stt==null?999:a.stt)-(b.stt==null?999:b.stt));arr.splice(+x.dataset.omrXoa,1);luuKQ(cur,arr);veKQ();return}
   const v=e.target.closest('[data-omr-xem]');if(v){const src=anhKQ[v.dataset.omrXem];if(!src)return;const m=document.createElement('div');m.className='omr-xem';m.innerHTML=`<div><img src="${src}"><p class="note">Vòng xanh: đáp án đúng · dấu đỏ: ô em tô sai · vạch cam: tô nhiều ô.</p><button class="btn">Đóng</button></div>`;m.onclick=()=>m.remove();document.body.appendChild(m)}});
