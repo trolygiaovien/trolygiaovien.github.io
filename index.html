@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.338">
+<head><meta name="tlgv-ver" content="15.9.339">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -4385,13 +4385,14 @@ function metaKho(mon,lop,t){const bai=(String(t.cd).match(/^Bài\s*\d+/)||[''])[
  return {loai:'chu_de_kho',ma:'',sach:mon+' '+lop+' – Kết nối tri thức với cuộc sống',lop,mon,bai:bai,chuDe:t.cd,nguonMucLuc:ng.nguon||'',
   nguonKienThuc:t._u?'Giáo viên bổ sung':'Kho câu hỏi hệ thống (chưa rà soát nguồn từng câu)',nguoiSoan:t._u?'giao_vien':'he_thong',
   trangThai:t._u?'gv_bo_sung':(t._tt||'chua'),ngay:t._ngay||''}}
+function laCauSGK(q){try{const x=q&&q._x;return Array.isArray(x)&&/^(sbt|sgk)$/.test(String(x[4]||''))}catch(e){return false}}
 function noiDung(lop,mon,incBS,incNC,cc){incBS=incBS!==false;cc=!!cc;
  try{if(window.phChuaLop&&phChuaLop()){if(window.phCanLop)setTimeout(phCanLop,0);return []}}catch(e){}   /* v15.9.96: phụ huynh chưa đăng ký lớp cho con → chưa dùng kho */
  try{const kd=window.khoiDuocGV&&khoiDuocGV();if(kd&&!kd.includes(+lop))return []}catch(e){}   /* v15.9.79: giáo viên chỉ dùng tài liệu khối đã đăng ký / đã mua thêm / lớp của con */
- const out=[];
- if(!cc&&mon==='Toán'&&typeof TOAN!=='undefined'&&TOAN[lop])TOAN[lop].forEach(s=>out.push({id:'g_'+s.id,ten:s.ten,kind:'gen',s,tag:'Mức '+s.muc+' · tự sinh',meta:metaGen(lop,s)}));
- try{if(!cc&&window.TLGV_MD)mdGenCho(lop,mon).forEach(s=>out.push({id:'g_'+s.id,ten:s.ten,kind:'gen',s,tag:'Mức '+s.muc+' · mô phỏng',meta:{loai:'mau_dong',ma:'',sach:mon+' '+lop,lop,mon,bai:s._bai||'',nguonKienThuc:'Tự biên soạn theo CT GDPT 2018; số liệu sinh theo công thức, không trích nguyên văn SGK',nguoiSoan:'he_thong',trangThai:'he_thong'}}))}catch(e){}
- ((NH[mon]||{})[lop]||[]).forEach((t,i)=>{if(/^🎓/.test(t.cd||'')!==cc)return;const nc=!!t._nc;if(nc&&!incNC)return;const bs=!!(t._bs||t._u);if(!incBS&&bs)return;out.push({id:'b_'+i,ten:t.cd,kind:'bank',t,bs,meta:metaKho(mon,lop,t),tag:(t.n||t.q.length)+' câu'+(t._nc?' · nâng cao':t._bs?' · bổ sung':t._u?' · GV thêm':'')});});
+ const out=[];const _SGK=!!(window.tlgvSGK&&tlgvSGK());   /* v15.9.339: chế độ Chỉ dùng nội dung SGK – SBT */
+ if(!_SGK&&!cc&&mon==='Toán'&&typeof TOAN!=='undefined'&&TOAN[lop])TOAN[lop].forEach(s=>out.push({id:'g_'+s.id,ten:s.ten,kind:'gen',s,tag:'Mức '+s.muc+' · tự sinh',meta:metaGen(lop,s)}));
+ try{if(!_SGK&&!cc&&window.TLGV_MD)mdGenCho(lop,mon).forEach(s=>out.push({id:'g_'+s.id,ten:s.ten,kind:'gen',s,tag:'Mức '+s.muc+' · mô phỏng',meta:{loai:'mau_dong',ma:'',sach:mon+' '+lop,lop,mon,bai:s._bai||'',nguonKienThuc:'Tự biên soạn theo CT GDPT 2018; số liệu sinh theo công thức, không trích nguyên văn SGK',nguoiSoan:'he_thong',trangThai:'he_thong'}}))}catch(e){}
+ ((NH[mon]||{})[lop]||[]).forEach((t,i)=>{if(/^🎓/.test(t.cd||'')!==cc)return;if(_SGK){const qs=(t.q||[]).filter(laCauSGK);if(!qs.length)return;t=Object.assign({},t,{q:qs,_sgk:true})}const nc=!!t._nc;if(nc&&!incNC)return;const bs=!!(t._bs||t._u);if(!incBS&&bs)return;out.push({id:'b_'+i,ten:t.cd,kind:'bank',t,bs,meta:metaKho(mon,lop,t),tag:(t.n||t.q.length)+' câu'+(t._nc?' · nâng cao':t._bs?' · bổ sung':t._u?' · GV thêm':'')});});
  return out;
 }
 const MUCTXT={1:'Mức 1',2:'Mức 2',3:'Mức 3',4:'Nâng cao'};
@@ -4403,7 +4404,7 @@ function drawND(box,lop,mon,key,withN,fl,incBS){
  box.innerHTML=list.length?list.map(x=>{const c=demMuc(x);
   const dis=x.kind==='gen'?!hopMuc(fl,x.s.muc):!Object.keys(c).some(m=>hopMuc(fl,+m));
   const tag=x.kind==='gen'?`${MUCTXT[x.s.muc]} · tự sinh`:`${x.t.q.length} câu`+(c[4]?` · ${c[4]} nâng cao`:'');
-  return `<label class="${dis?'dis':''}"><input type="checkbox" value="${x.id}" ${dis?'disabled':''}> <span>${esc(x.ten)}<span class="tag ${x.kind==='gen'&&x.s.muc===4?'nc':''}">${tag}</span></span>${withN?`<input type="number" class="ndn" data-id="${x.id}" min="1" max="10" value="${nsv[x.id]||def}" title="Số câu của nội dung này (cả phiếu tối đa 10 câu)" style="width:56px" ${dis?'disabled':''}>`:''}</label>`}).join(''):'<p class="note">'+((window.khoCo&&!khoCo(mon,lop)&&!(window.khoMau&&khoMau()))?'⏳ Đang tải kho câu hỏi '+esc(mon)+' lớp '+lop+'… (nếu chưa đăng nhập, hãy đăng nhập để dùng kho đầy đủ).':'Chưa có nội dung cho môn này.')+'</p>';
+  return `<label class="${dis?'dis':''}"><input type="checkbox" value="${x.id}" ${dis?'disabled':''}> <span>${esc(x.ten)}<span class="tag ${x.kind==='gen'&&x.s.muc===4?'nc':''}">${tag}</span></span>${withN?`<input type="number" class="ndn" data-id="${x.id}" min="1" max="10" value="${nsv[x.id]||def}" title="Số câu của nội dung này (cả phiếu tối đa 10 câu)" style="width:56px" ${dis?'disabled':''}>`:''}</label>`}).join(''):'<p class="note">'+((window.tlgvSGK&&tlgvSGK()&&window.khoCo&&khoCo(mon,lop))?'📘 Đang bật chế độ <b>Chỉ dùng nội dung SGK – SBT</b>: '+esc(mon)+' lớp '+lop+' chưa có câu soạn theo sách giáo khoa, sách bài tập (đang được bổ sung dần). Bỏ chọn ô 📘 để dùng toàn bộ kho.':(window.khoCo&&!khoCo(mon,lop)&&!(window.khoMau&&khoMau()))?'⏳ Đang tải kho câu hỏi '+esc(mon)+' lớp '+lop+'… (nếu chưa đăng nhập, hãy đăng nhập để dùng kho đầy đủ).':'Chưa có nội dung cho môn này.')+'</p>';
  if(!list.length&&window.khoDamBao&&window.khoCo&&!khoCo(mon,lop)&&!(window.khoMau&&khoMau())){const _p=(box.id||'').replace('-skills',''),_L=$('#'+_p+'-lop'),_M=$('#'+_p+'-mon'),_cc=laCC(_p);khoDamBao(mon,lop).then(ok=>{if(!_L||!_M||+_L.value!==+lop||_M.value!==mon||laCC(_p)!==_cc)return;if(ok&&khoCo(mon,lop))drawND(box,lop,mon,key,withN,fl,incBS);else box.innerHTML='<p class="note">⚠️ '+esc(window.KHO_LY_DO||'Chưa tải được kho câu hỏi '+mon+' lớp '+lop+'.')+'</p>'}).catch(()=>{})}
  box.onchange=e=>{if(e&&e.target&&e.target.classList&&e.target.classList.contains('ndn')){const o=store.get(key+'n'+lop+mon,{});o[e.target.dataset.id]=+e.target.value;store.set(key+'n'+lop+mon,o);return}store.set(key+lop+mon,[...box.querySelectorAll('input:checked')].map(i=>i.value))};
  try{const _px=(box.id||'').replace('-skills','');if(_px&&laCC(_px)){box.querySelectorAll('input[type=checkbox]:not([disabled])').forEach(i=>i.checked=true)}if(_px&&typeof demND==='function')demND(_px);}catch(e){}
@@ -4561,7 +4562,7 @@ function oLi(nDong,lop){let k=(document.getElementById('d-oli')||{}).value||'tu'
 
 /* v15.9.310: ĐỀ NGỮ VĂN THCS (CV 7991 – dạng đề phổ biến): PHẦN I. ĐỌC HIỂU (4,0 đ) – văn bản tự soạn đúng thể loại đã học + 8 câu trắc nghiệm (0,25 đ) + 2 câu tự luận (1,0 đ);
    PHẦN II. VIẾT (6,0 đ) – Câu 1 đoạn văn (2,0 đ), Câu 2 bài văn đúng kiểu bài đã học (4,0 đ). Có đáp án – hướng dẫn chấm, ma trận, bản đặc tả. */
-function deNguVan(){const lop=+$('#d-lop').value,mon=$('#d-mon').value,ki=$('#d-ki').value,D=(window.TLGV_DHNV||{})[String(lop)];if(!D)return false;
+function deNguVan(){if(window.tlgvSGK&&tlgvSGK())return false;const lop=+$('#d-lop').value,mon=$('#d-mon').value,ki=$('#d-ki').value,D=(window.TLGV_DHNV||{})[String(lop)];if(!D)return false;
  const k=/Giữa học kì I$/.test(ki)?'gk1':/Cuối học kì I$/.test(ki)?'ck1':/Giữa học kì II/.test(ki)?'gk2':'cn';const L=D.filter(b=>b.ki===k);if(!L.length)return false;
  const B=L[Math.floor(Math.random()*L.length)],nMa=Math.max(1,+$('#d-ma').value||1),tg=+$('#d-time').value||90,L4='ABCD',tho=/thơ|lục bát|Đường luật|song thất/i.test(B.the_loai)&&!/truyện thơ/i.test(B.the_loai)||(/truyện thơ/i.test(B.the_loai));
  const vbHTML=()=>`<p><b>Đọc văn bản sau và thực hiện các yêu cầu:</b></p><p style="text-align:center"><b>${esc(B.ten.toUpperCase())}</b></p>`+(tho?`<div style="margin:0 0 4pt 3cm">${String(B.vb).split(/\n\n+/).map(k=>'<p style="margin:0 0 6pt">'+k.split('\n').map(esc).join('<br>')+'</p>').join('')}</div>`:String(B.vb).split(/\n+/).map(t=>`<p style="text-indent:1cm;text-align:justify;margin:0 0 3pt">${esc(t)}</p>`).join(''))+(B.chu_thich?`<p style="font-size:12pt;margin-top:4pt"><i>Chú thích:</i><br>${String(B.chu_thich).split('\n').map(x=>'<i>'+esc(x)+'</i>').join('<br>')}</p>`:'');
@@ -4599,7 +4600,7 @@ let _dhNap=null;
 function napDH(){if(window.TLGV_DH)return Promise.resolve(window.TLGV_DH);if(_dhNap)return _dhNap;
  _dhNap=(async()=>{try{const tok=window.tlgvKhoTok?tlgvKhoTok():'',base=String((window.TLGV_CFG||{}).KHO_URL||'').replace(/\/+$/,'');if(!tok||!base)return null;
   const r=await fetch(base+'/lab?f=bh%2Fdhtv',{headers:{'x-tlgv-token':tok}});if(!r.ok)return null;const t=await r.text();const sc=document.createElement('script');sc.textContent=t;document.head.appendChild(sc);return window.TLGV_DH||null}catch(e){return null}finally{if(!window.TLGV_DH)_dhNap=null}})();return _dhNap}
-function chonDH(lop,ki){const D=(window.TLGV_DH||{})[String(lop)];if(!D)return null;const k=/Giữa học kì I$/.test(ki)?'gk1':/Cuối học kì I$/.test(ki)?'ck1':/Giữa học kì II/.test(ki)?'gk2':/Cuối năm|Cuối học kì II/.test(ki)?'cn':'';const L=D.filter(b=>b.ki===k);return L.length?L[Math.floor(Math.random()*L.length)]:null}
+function chonDH(lop,ki){if(window.tlgvSGK&&tlgvSGK())return null;const D=(window.TLGV_DH||{})[String(lop)];if(!D)return null;const k=/Giữa học kì I$/.test(ki)?'gk1':/Cuối học kì I$/.test(ki)?'ck1':/Giữa học kì II/.test(ki)?'gk2':/Cuối năm|Cuối học kì II/.test(ki)?'cn':'';const L=D.filter(b=>b.ki===k);return L.length?L[Math.floor(Math.random()*L.length)]:null}
 /* Ảnh ô li độ phân giải in (300 dpi) dùng khi xuất Word: Word không giữ được nét chấm và chiều cao dòng 2–2,5 mm của bảng HTML */
 function oLiAnh(o,nDong){const P=300/25.4,W=160,H=nDong*10,c=document.createElement('canvas');c.width=Math.round(W*P);c.height=Math.round(H*P)+4;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#000';
  const ke=(x1,y1,x2,y2,dam)=>{g.lineWidth=dam?4:2;g.setLineDash(dam?[]:[3,5]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
@@ -5040,7 +5041,7 @@ $('#d-go').onclick=async()=>{
    const pd=sl.dang?(x=>_CTL(x)&&(!window.ctHopSlot||ctHopSlot(sl,x))&&sl.dang.includes(ctPhanLoai(mon,lop,x).m)&&(!(_cuoi&&sl.dang.includes(_cuoi))||String(x.q||'').length<=230)):_CTL;
    let it=null;
    /* Đặt tính (Toán 2–5): đề thật luôn là 1 câu gồm 4 phép (a, b, c, d) đúng chương trình lớp và kì → sinh câu chuẩn khi nội dung đã chọn có phép tính */
-   if(sl.dang&&sl.dang.includes('dat_tinh')&&window.ctDatTinh&&mon==='Toán'&&+lop>=2&&+lop<=5){const ndPT=nd.find(x=>/phép (cộng|trừ|nhân|chia|tính)|cộng|trừ|nhân|chia|số thập phân|số có nhiều chữ số|phạm vi/i.test(x.ten));if(ndPT){const z=ctDatTinh(lop,$('#d-ki').value);if(z){z.cd=ndPT.ten;it=z}}}
+   if(sl.dang&&sl.dang.includes('dat_tinh')&&window.ctDatTinh&&!(window.tlgvSGK&&tlgvSGK())&&mon==='Toán'&&+lop>=2&&+lop<=5){const ndPT=nd.find(x=>/phép (cộng|trừ|nhân|chia|tính)|cộng|trừ|nhân|chia|số thập phân|số có nhiều chữ số|phạm vi/i.test(x.ten));if(ndPT){const z=ctDatTinh(lop,$('#d-ki').value);if(z){z.cd=ndPT.ten;it=z}}}
    if(!it)it=take(tl,m,ord[m],1,pd)||take(mc,m,ord[m],1,pd)||take(tl,m,ord[m],0,pd)||take(mc,m,ord[m],0,pd);
    if(!it)it=take(tl,m,ord[m],1,_CTL)||take(mc,m,ord[m],1,_CTL)||take(tl,m,ord[m],0,_CTL)||take(mc,m,ord[m],0,_CTL);
    if(!it)it=take(tl,m,ord[m],1)||take(tl,m,ord[m],0);
@@ -9638,10 +9639,15 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
 .dinhbar>*{margin:0!important}
 @media (max-width:760px){.dinhbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:8px}.dinhbar>*{flex:0 0 auto;white-space:nowrap}}
 @media print{.dinhbar{display:none!important}}
+.sgk-tg{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1.5px solid #9ec5b8;border-radius:999px;background:#f2faf6;color:#0b5a46;font-weight:700;font-size:14px;cursor:pointer;margin-left:auto!important}.sgk-tg.on{background:#0b6b55;border-color:#0b6b55;color:#fff}.sgk-tg input{width:18px;height:18px;margin:0}
 </style>
 <script>(function(){
  const ids=['p-go','d-go','k-go','n-go','pd-go','bd-go'];
- const dua=()=>ids.forEach(id=>{const b=document.getElementById(id);if(!b)return;const row=b.closest('.btns,.row'),sec=b.closest('section');if(!row||!sec||row.classList.contains('dinhbar'))return;row.classList.add('dinhbar');sec.insertBefore(row,sec.firstChild)});
+ const dua=()=>{ids.forEach(id=>{const b=document.getElementById(id);if(!b)return;const row=b.closest('.btns,.row'),sec=b.closest('section');if(!row||!sec||row.classList.contains('dinhbar'))return;row.classList.add('dinhbar');sec.insertBefore(row,sec.firstChild)});sgkVe()};
+ /* v15.9.339: ô "📘 Chỉ dùng nội dung SGK – SBT" – một cài đặt chung cho phiếu, đề, soạn bài, luyện tập, trò chơi (mọi loại tài khoản trên máy này) */
+ window.tlgvSGK=()=>{try{return localStorage.getItem('tlgv_sgk')==='1'}catch(e){return false}};
+ function sgkVe(){const on=tlgvSGK();document.querySelectorAll('.dinhbar').forEach(b=>{let l=b.querySelector('.sgk-tg');if(!l){l=document.createElement('label');l.className='sgk-tg';l.title='Bật: phiếu, đề, câu hỏi chỉ lấy câu soạn theo sách giáo khoa và sách bài tập. Tắt: dùng toàn bộ kho.';l.innerHTML='<input type="checkbox"> 📘 Chỉ dùng nội dung SGK – SBT';b.appendChild(l);l.querySelector('input').addEventListener('change',e=>{try{localStorage.setItem('tlgv_sgk',e.target.checked?'1':'0')}catch(_){}sgkVe();['p','d','k','n','pd','bd','lt','g','dt'].forEach(px=>{const m=document.getElementById(px+'-mon');if(m)try{m.dispatchEvent(new Event('change'))}catch(_){}});try{if(window.toast)toast(e.target.checked?'📘 Đã bật: chỉ dùng nội dung SGK – SBT':'Đã tắt: dùng toàn bộ kho')}catch(_){}})}l.querySelector('input').checked=on;l.classList.toggle('on',on)})}
+ window.sgkVe=sgkVe;
  const cap=()=>{let t=0;['#nav-tg','#ub','#kh-bar'].forEach(s=>{const e=document.querySelector(s);if(!e||e.classList.contains('hide'))return;const st=getComputedStyle(e);if(st.display==='none'||st.visibility==='hidden'||+st.opacity===0)return;const r=e.getBoundingClientRect();if(r.height>4&&r.top<=2&&r.bottom>t&&r.bottom<170)t=r.bottom});document.documentElement.style.setProperty('--dinh',Math.round(t)+'px')};
  let q=0;const lich=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;cap()})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dua);else dua();
