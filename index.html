@@ -9722,15 +9722,16 @@ body.nav-an.nav-hien header,body.nav-an.nav-hien nav{z-index:40}body.nav-an #nav
  - Nới khung bố cục bên trong mô phỏng (các lớp iframe cùng nguồn) đang bị giới hạn bề rộng, để hình mô phỏng to ra theo màn hình; thoát toàn màn hình thì trả lại như cũ. */
 (function(){
  const ZR=()=>{try{return parseFloat(getComputedStyle(document.documentElement).zoom)||1}catch(_){return 1}};
- const CSS='html.tlgv-fsr [data-tlgv-rong]{max-width:none!important;margin-left:0!important;margin-right:0!important}';
+ const CSS='html.tlgv-fsr [data-tlgv-rong]{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}html.tlgv-fsr body[data-tlgv-rong]{margin:0!important}';
  const dangFs=()=>{const e=document.fullscreenElement;return !!(e&&(e.id==='labm'||e.id==='mp-modal'))};
  function rong(doc,on,sau){if(!doc||sau>3)return;try{const h=doc.documentElement;if(!h)return;
    if(on&&!doc.getElementById('tlgv-fsr-css')){const st=doc.createElement('style');st.id='tlgv-fsr-css';st.textContent=CSS;(doc.head||h).appendChild(st)}
    const truoc=h.classList.contains('tlgv-fsr');h.classList.toggle('tlgv-fsr',on);let moi=truoc!==on?1:0;
    if(on&&doc.body){const W=h.clientWidth||0;
     const duyet=(el,d)=>{if(d>5)return;for(const c of el.children){if(/^(SCRIPT|STYLE|LINK|svg|SVG|CANVAS|IFRAME|IMG|VIDEO|P|LI|SPAN|BUTTON)$/.test(c.tagName))continue;const cs=doc.defaultView.getComputedStyle(c);const mw=parseFloat(cs.maxWidth);
-      if(mw>=600&&mw<W-40&&c.getBoundingClientRect().width>=mw-30&&!c.hasAttribute('data-tlgv-rong')){c.setAttribute('data-tlgv-rong','');moi++}
-      duyet(c,d+1)}};duyet(doc.body,0)}
+      const r=c.getBoundingClientRect(),giua=r.width>=600&&r.width<W-80&&r.left>40&&Math.abs(r.left-(W-r.right))<30&&/^(DIV|MAIN|SECTION|ARTICLE|HEADER|FOOTER|FORM|BODY)$/.test(c.tagName)&&cs.position!=='fixed'&&cs.position!=='absolute';
+      if(((mw>=600&&mw<W-40&&r.width>=mw-30)||giua)&&!c.hasAttribute('data-tlgv-rong')){c.setAttribute('data-tlgv-rong','');moi++}
+      duyet(c,d+1)}};duyet({children:[doc.body]},-1)}
    for(const f of doc.querySelectorAll('iframe')){try{if(on&&!f._tlgvFs){f._tlgvFs=1;f.addEventListener('load',()=>{if(dangFs())setTimeout(()=>rong(f.contentDocument,true,sau+1),400)})}const d2=f.contentDocument;if(d2)rong(d2,on,sau+1)}catch(_){}}
    if(moi)setTimeout(()=>{try{doc.defaultView.dispatchEvent(new Event('resize'))}catch(_){}},80)}catch(_){}}
  let cu=null;
