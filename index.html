@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.349">
+<head><meta name="tlgv-ver" content="15.9.350">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -8311,9 +8311,18 @@ function sgkBookHtml(lop,mon){
  }).join('');
  return {html:`<div class="sgk-book"><h3>${esc(mon)} ${lop}</h3>${inner}</div>`,n};
 }
+/* trang SGK của một bài: ưu tiên đúng số bài; bài chưa có trong bảng trang thì ước lượng giữa hai bài liền kề cùng tập */
+function sgTrangBai(TR,l,m,ten){const L=(TR||{})[(+l)+'|'+m]||[];const so=t=>{const x=/^\s*(?:Bài|Unit|Tiết|Lesson)\s*(\d+)/i.exec(String(t||''));return x?+x[1]:null};const n=so(ten);
+ if(n==null||!L.length){try{return TLGV_SGK_TRANG.timTrang(l,m,ten,'')}catch(_){return null}}
+ const ds=L.map(e=>({n:so(e[0]),i:e[1],pt:e[2],uoc:!!e[3]})).filter(e=>e.n!=null&&e.pt);
+ const dung=ds.find(e=>e.n===n);if(dung)return dung;
+ const tr=ds.filter(e=>e.n<n).sort((a,b)=>b.n-a.n)[0],sa=ds.filter(e=>e.n>n).sort((a,b)=>a.n-b.n)[0];
+ if(tr&&sa&&tr.i===sa.i)return {i:tr.i,pt:Math.round(tr.pt+(n-tr.n)*(sa.pt-tr.pt)/(sa.n-tr.n)),uoc:true};
+ if(tr){const p2=ds.filter(e=>e.i===tr.i&&e.n<tr.n).sort((a,b)=>b.n-a.n)[0];const tb=p2?Math.max(2,(tr.pt-p2.pt)/(tr.n-p2.n)):4;return {i:tr.i,pt:Math.round(tr.pt+(n-tr.n)*tb),uoc:true}}
+ if(sa)return {i:sa.i,pt:Math.max(1,sa.pt-(sa.n-n)*4),uoc:true};return null}
 document.addEventListener('click',async e=>{const li=e.target.closest&&e.target.closest('#sg-out .sgk-mo');if(!li||!window.TLGV_SGK)return;const l=+li.dataset.l,m=li.dataset.m;
  if(!TLGV_SGK.ds(l,m).length){alert('Chưa có sách giáo khoa '+m+' lớp '+l+' trong thư viện.');return}
- let r=null;try{await TLGV_SGK_TRANG.napTR();r=TLGV_SGK_TRANG.timTrang(l,m,li.dataset.t,'')}catch(_){}
+ let r=null;try{const TR=await TLGV_SGK_TRANG.napTR();r=sgTrangBai(TR,l,m,li.dataset.t)}catch(_){}
  document.querySelectorAll('#sg-out .sgk-mo.on').forEach(x=>x.classList.remove('on'));li.classList.add('on');
  TLGV_SGK.mo(l,m,r?r.i:0,r?r.pt:0)});
 function sgRender(){
@@ -8322,7 +8331,7 @@ function sgRender(){
  let tot=0;const parts=mons.map(m=>{const r=sgkBookHtml(lop,m);tot+=r.n;return r.html;});
  $('#sg-out').innerHTML=parts.join('');
  /* v15.9.349: bấm từng bài → mở đúng trang SGK PDF, chia đôi màn hình (như khi sửa bài soạn) */
- try{if(window.TLGV_SGK_TRANG)TLGV_SGK_TRANG.napTR().then(()=>{document.querySelectorAll('#sg-out .sgk-mo').forEach(li=>{const r=TLGV_SGK_TRANG.timTrang(li.dataset.l,li.dataset.m,li.dataset.t,'');const sp=li.querySelector('.sgk-tr');if(sp)sp.textContent=r&&r.pt?' · 📖 tr. '+r.pt:(window.TLGV_SGK&&TLGV_SGK.ds(li.dataset.l,li.dataset.m).length?' · 📖':'')})})}catch(_){}
+ try{if(window.TLGV_SGK_TRANG)TLGV_SGK_TRANG.napTR().then(TR=>{document.querySelectorAll('#sg-out .sgk-mo').forEach(li=>{const r=sgTrangBai(TR,li.dataset.l,li.dataset.m,li.dataset.t);const sp=li.querySelector('.sgk-tr');if(sp)sp.textContent=r&&r.pt?' · 📖 tr. '+(r.uoc?'~':'')+r.pt:(window.TLGV_SGK&&TLGV_SGK.ds(li.dataset.l,li.dataset.m).length?' · 📖':'')})})}catch(_){}
  $('#sg-count').textContent=`${mons.length} môn · ${tot} bài`;
 }
 const sgSync=()=>{const lop=+$('#sg-lop').value;fillMonSel($('#sg-mon'),lop);$('#sg-mon').disabled=$('#sg-all').checked;sgRender();};
