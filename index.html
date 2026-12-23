@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.341">
+<head><meta name="tlgv-ver" content="15.9.342">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -9353,7 +9353,7 @@ setTimeout(()=>{try{dtNCau()}catch(e){}},1200);
  setTimeout(()=>{if(document.querySelector('#t-mp:not(.hide)'))nap()},2500);setTimeout(()=>{try{nap()}catch(e){}},3000);   /* v15.9.269: nạp sẵn danh sách mô phỏng để Học liệu số / Bài giảng điện tử / KHBD có bài học 3D */
 })();</script>
 <style>#labm{position:fixed;inset:0;z-index:10050;background:rgba(9,20,40,.7);display:flex;align-items:center;justify-content:center;padding:10px}#labm .labk{background:#fff;border-radius:16px;width:min(1180px,100%);height:min(94vh,900px);display:flex;flex-direction:column;overflow:hidden}
-#labm:fullscreen{padding:0}#labm:fullscreen .labk{width:100%;height:100vh;border-radius:0}
+#labm:fullscreen{padding:0}#labm:fullscreen .labk{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border-radius:0}#labm:fullscreen .labchu{padding:2px 14px;font-size:11px}#labm:fullscreen .labmuc{padding:4px 14px;font-size:13px}
 #labm .labd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:3px solid #4f46e5;background:linear-gradient(90deg,#eef2ff,#fff)}#labm .labmon{font-size:11px;font-weight:800;color:#4f46e5;letter-spacing:.05em}#labm h3{margin:0;font-size:17px;color:#1e1b4b}
 #labm .labd button{border:1.5px solid #c7d2fe;background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;margin-left:6px}#labm .labmuc{padding:6px 14px;background:#fefce8;font-weight:600;font-size:14px;color:#713f12}
 #labm iframe{flex:1;border:0;width:100%}#labm .labchu{font-size:12px;color:#64748b;padding:5px 14px;border-top:1px solid #e2e8f0}
@@ -9717,5 +9717,24 @@ body.nav-an.nav-hien header,body.nav-an.nav-hien nav{z-index:40}body.nav-an #nav
 })();</script>
 <style>/* v15.9.333: Đề kiểm tra định kì – ẩn mục chọn bài theo SGK (đề định kì lấy theo kì/nội dung) */#d-baiwrap{display:none!important}</style>
 <script>/* v15.9.337: ô Xưởng 3D trong Lối tắt nhanh → mở Xưởng lắp ghép 3D */document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('[data-x3d]');if(!q)return;e.preventDefault();try{window.moX3D&&window.moX3D()}catch(_){}});document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.closest&&e.target.closest('[data-x3d]');if(q){try{window.moX3D&&window.moX3D()}catch(_){}}});</script>
-</body>
-</html>
+<script>/* v15.9.342: TRÌNH CHIẾU MÔ PHỎNG dùng hết màn hình
+ - Web đang thu phóng (vd 80%) làm 100vh/100vw của khung toàn màn hình chỉ còn 80% → hở dải đen trên/dưới. Khi một khung vào toàn màn hình, bù lại để khung hiển thị đúng 100%.
+ - Nới khung bố cục bên trong mô phỏng (các lớp iframe cùng nguồn) đang bị giới hạn bề rộng, để hình mô phỏng to ra theo màn hình; thoát toàn màn hình thì trả lại như cũ. */
+(function(){
+ const ZR=()=>{try{return parseFloat(getComputedStyle(document.documentElement).zoom)||1}catch(_){return 1}};
+ const CSS='html.tlgv-fsr [data-tlgv-rong]{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}html.tlgv-fsr body{max-width:none!important}';
+ function rong(doc,on,sau){if(!doc||sau>3)return;try{const h=doc.documentElement;if(!h)return;
+   if(on&&!doc.getElementById('tlgv-fsr-css')){const st=doc.createElement('style');st.id='tlgv-fsr-css';st.textContent=CSS;(doc.head||h).appendChild(st)}
+   h.classList.toggle('tlgv-fsr',on);
+   if(on&&doc.body&&doc!==document){const W=doc.documentElement.clientWidth||0;
+    const duyet=(el,d)=>{if(d>4)return;for(const c of el.children){if(/^(SCRIPT|STYLE|LINK|SVG|CANVAS|IFRAME|IMG|VIDEO)$/.test(c.tagName))continue;const cs=doc.defaultView.getComputedStyle(c);const mw=parseFloat(cs.maxWidth);
+      if(mw>=600&&mw<W-40&&c.getBoundingClientRect().width>=mw-30)c.setAttribute('data-tlgv-rong','');
+      duyet(c,d+1)}};duyet(doc.body,0)}
+   for(const f of doc.querySelectorAll('iframe')){try{const d2=f.contentDocument;if(d2)rong(d2,on,sau+1);if(on&&!f._tlgvFs){f._tlgvFs=1;f.addEventListener('load',()=>{if(dangFs())setTimeout(()=>rong(f.contentDocument,true,sau+1),300)})}}catch(_){}}
+   if(doc.defaultView&&doc!==document)setTimeout(()=>{try{doc.defaultView.dispatchEvent(new Event('resize'))}catch(_){}},60)}catch(_){}}
+ const dangFs=()=>{const e=document.fullscreenElement;return !!(e&&(e.id==='labm'||e.id==='mp-modal'))};
+ let cu=null;
+ document.addEventListener('fullscreenchange',()=>{const e=document.fullscreenElement;
+  if(cu&&cu!==e){try{cu.style.zoom='';rong(cu.ownerDocument===document?cu:document,false,0);cu.querySelectorAll('iframe').forEach(f=>{try{rong(f.contentDocument,false,1)}catch(_){}})}catch(_){}cu=null}
+  if(e&&e!==document.documentElement){const z=ZR();if(Math.abs(z-1)>.01)e.style.zoom=String(1/z);cu=e;
+   if(e.id==='labm'||e.id==='mp-modal')setTimeout(()=>{e.querySelectorAll('iframe').for
