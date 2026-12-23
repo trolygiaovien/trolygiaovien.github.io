@@ -132,7 +132,7 @@ function flash(){const k=$('#omr-khung');if(!k)return;k.classList.add('xong');se
 function nhanKhoa(t){const k=parseKhoa(t);if(!k)return false;const ks=KEYS();const moi=!ks[k.id];window.omrLuuKhoa(k);cur=k.id;veKhoa();if(moi){thongBao(`🔑 Đã nhận khóa chấm <b>${E(k.t||k.id)}</b> (${Object.keys(k.k).length} mã đề). Giờ đưa từng phiếu của học sinh vào camera.`,'ok');bip(true);cho=Date.now()+1500}return true}
 async function chonAnh(files){let ok=0,loi=0;for(const f of files){const url=URL.createObjectURL(f);try{const im=await new Promise((a,b)=>{const i=new Image();i.onload=()=>a(i);i.onerror=b;i.src=url});const R=docAnh(im);
   if(R.qr&&/^TLGVK1\|/.test(R.qr)||R.qrTho&&/^TLGVK1\|/.test(R.qrTho)){nhanKhoa(R.qr||R.qrTho);continue}
-  if(R.ok&&themKQ(R))ok++;else{loi++;thongBao(`Ảnh “${E(f.name)}”: ${E(R.loi||'không chấm được')}`,'loi')}}catch(e){loi++}finally{URL.revokeObjectURL(url)}}
+  if(R.ok){if(themKQ(R))ok++;else loi++}else{loi++;thongBao(`Ảnh “${E(f.name)}”: ${E(R.loi||'không chấm được')}`,'loi')}}catch(e){loi++}finally{URL.revokeObjectURL(url)}}
  if(files.length>1)thongBao(`Đã chấm <b>${ok}</b>/${files.length} ảnh${loi?` · ${loi} ảnh cần chụp lại`:''}.`,loi?'loi':'ok')}
 function xuatCSV(){const ks=KEYS(),key=ks[cur];if(!key)return;const arr=KQ(cur).sort((a,b)=>(a.stt||999)-(b.stt||999));
  const rows=[['STT','Họ và tên','Mã đề','Số câu đúng','Tổng số câu','Điểm trắc nghiệm','Bài làm']].concat(arr.map(r=>[r.stt==null?'':r.stt,r.ten,r.ma,r.dung,r.tong,r.diem==null?'':String(r.diem).replace('.',','),r.ans]));
@@ -156,7 +156,7 @@ function veGiaoDien(root){root.innerHTML=`
 <div class="row" style="flex-wrap:wrap;align-items:flex-end;gap:8px">
  <label style="min-width:260px;flex:1">Khóa chấm (đề đã tạo)<select id="omr-khoa"></select></label>
  <button class="btn" id="omr-cam">📷 Mở camera chấm</button>
- <label class="btn sec" style="cursor:pointer">🖼 Chọn ảnh phiếu<input type="file" id="omr-file" accept="image/*" multiple style="display:none"></label>
+ <label class="btn sec" style="cursor:pointer;flex:0 0 auto;min-width:0">🖼 Chọn ảnh phiếu<input type="file" id="omr-file" accept="image/*" multiple style="display:none"></label>
  <button class="btn sec" id="omr-csv">📥 Xuất Excel (CSV)</button>
  <button class="btn sec" id="omr-xoaht">🗑 Xóa kết quả khóa này</button>
 </div>

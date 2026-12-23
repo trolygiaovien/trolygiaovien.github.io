@@ -9793,7 +9793,7 @@ window.omrSheetHTML=function(o){/* o:{id,ma,cnt:[số phương án từng câu],
  h+=ab(9,G.H-9.5,`width:128mm;text-align:center;font:2.5mm/1.2 Arial,sans-serif;color:#555`,`Mã phiếu ${e(o.id)}${o.ma?' · mã đề '+e(o.ma):''} · chấm bằng camera tại trolygiaovienonline.vn (mục Chấm phiếu trắc nghiệm)`);
  return `<div class="omr-phieu" style="position:relative;width:${mm(G.W)};height:${mm(G.H)};margin:0 auto;background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact">${h}</div>`};
 /* mã khóa chấm: TLGVK1|id|điểm mỗi câu|tiêu đề|ma:ĐÁPÁN:thứtựgốc;... (thứ tự gốc để thống kê từng câu theo đề gốc) */
-window.omrKhoaText=function(k){const t=String(k.t||'').replace(/[|;]/g,' ').slice(0,60);return `TLGVK1|${k.id}|${k.d||''}|${t}|`+Object.entries(k.k).map(([ma,v])=>`${ma}:${v.a}:${(v.o||[]).join('.')}`).join(';')};
+window.omrKhoaText=function(k){const t=String(k.t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\x20-\x7e]/g,'').replace(/[|;]/g,' ').slice(0,60);return `TLGVK1|${k.id}|${k.d||''}|${t}|`+Object.entries(k.k).map(([ma,v])=>`${ma}:${v.a}:${(v.o||[]).join('.')}`).join(';')};
 window.omrLuuKhoa=function(k){try{const all=JSON.parse(localStorage.getItem('tlgv_omrKeys')||'{}');all[k.id]=Object.assign(all[k.id]||{},k,{ts:all[k.id]&&all[k.id].ts||Date.now()});localStorage.setItem('tlgv_omrKeys',JSON.stringify(all))}catch(_){}};
 /* điền ảnh QR vào các ô <img data-omrqr> sau khi vẽ đề / phiếu */
 window.omrDienQR=async function(root){const ims=[...(root||document).querySelectorAll('img[data-omrqr]')].filter(x=>!x.src);if(!ims.length)return;
