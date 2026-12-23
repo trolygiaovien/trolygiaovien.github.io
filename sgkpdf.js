@@ -99,7 +99,7 @@ function ltBar(){const w=$('#lt-wrap'),q=$('#lt-quiz');if(!w||!q)return;let b=$(
 
 /* ---------- v15.9.211: mở ĐÚNG TRANG bài học (mục lục SGK đã đối chiếu) ---------- */
 let TR=null,trNap=null;
-function napTR(){if(TR)return Promise.resolve(TR);if(trNap)return trNap;trNap=fetch('sgktrang.json?v=2').then(r=>r.json()).then(j=>TR=j).catch(()=>TR={});return trNap}
+function napTR(){if(TR)return Promise.resolve(TR);if(trNap)return trNap;trNap=fetch('sgktrang.json?v=3').then(r=>r.json()).then(j=>TR=j).catch(()=>TR={});return trNap}
 const bo=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 const loi=t=>bo(String(t).replace(/^(Bài|Unit|Chủ đề|Tiết|Lesson)\s*\d+\s*[.:]?\s*/i,''));
 function timTrang(l,m,cd,q){const L=(TR||{})[(+l)+'|'+m];if(!L||!L.length)return null;const C=bo(cd),Q=bo(q);let best=null,bs=0;

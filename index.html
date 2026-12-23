@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.351">
+<head><meta name="tlgv-ver" content="15.9.352">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -1984,7 +1984,7 @@ setInterval(gui,30000);document.addEventListener('visibilitychange',function(){i
 
 <script src="hinhvat.js?v=f0f8fde612" defer></script><script src="hinhanh.js?v=fa0b0d9ca2"></script><script src="hinhsgk6.js?v=18e0578cd9"></script><script src="hgtoan.js?v=cfc83f2af3" defer></script><script src="hinhth.js?v=5a55dfc4d5" defer></script><script src="sinhth.js?v=9eb7fa7d8c" defer></script><script src="bttoan79.js?v=875ea8e004" defer></script><script src="vatoan.js?v=8be0bf0dfe" defer></script><script src="cttoan.js?v=cd3a1951b7" defer></script><script src="chuanhoa.js?v=38daadb972" defer></script><script src="vatoan2.js?v=cb0a948f1b" defer></script><script src="hotrott.js?v=cf190df4fa" defer></script><script src="baocao.js?v=72c6821b83" defer></script><script src="mophong_thcs.js?v=556a506147" defer></script><script src="mophong_tuongtac.js?v=98681316ee" defer></script><script src="sua_sim.js?v=bcf2305563" defer></script><script src="sim_moi_toan.js?v=6b67da199e" defer></script><script src="sim_moi_kh.js?v=d64856eb12" defer></script><script src="sim_moi_khtn.js?v=9a6caf5c05" defer></script><script src="sua_sim2.js?v=ffcebbd5a3" defer></script><script src="baove.js?v=d3bc9186f6" defer></script><script src="mophong_plus.js?v=fa1ff71592" defer></script><script src="loa.js?v=410fa9e7c3" defer></script><script src="maymp.js?v=ba868b5902" defer></script><script src="maymp2.js?v=fc1e7dcd23" defer></script><script>window.dtxG=function(){try{return G}catch(e){return null}};</script><script src="dautruong.js?v=44567854a8" defer></script><script src="rungchuong.js?v=43348a4e2b" defer></script><script src="luyenviet.js?v=468c83360b" defer></script><script src="hoclieu.js?v=e2d7557ec4" defer></script><script src="thidiem_ps.js?v=ebda521e7f" defer></script>
 <script src="goiy.js?v=d737f35f85" defer></script><script src="bgtt.js?v=809c68daf5" defer></script><script src="tichhop.js?v=ff03ed5584" defer></script>
-<script src="sgkpdf.js?v=2fcee3fcde" defer></script><script src="baigiang.js?v=b8e21951ca" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=ae3d661e4f" defer></script><script src="gbtool.js?v=2886ad4510" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
+<script src="sgkpdf.js?v=d5b59002ff" defer></script><script src="baigiang.js?v=b8e21951ca" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=ae3d661e4f" defer></script><script src="gbtool.js?v=2886ad4510" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
 <script src="truong.js?v=f9c7772e7e" defer></script>
 <script src="thongke.js?v=c0ca909c04" defer></script>
 <script src="kho.js?v=40a3b63314" defer></script><script src="cautruc.js?v=e381e04e01" defer></script><script>
@@ -8315,6 +8315,7 @@ function sgkBookHtml(lop,mon){
 function sgTrangBai(TR,l,m,ten){const L=(TR||{})[(+l)+'|'+m]||[];const so=t=>{const x=/^\s*(?:Bài|Unit|Tiết|Lesson)\s*(\d+)/i.exec(String(t||''));return x?+x[1]:null};const n=so(ten);
  if(n==null||!L.length){try{return TLGV_SGK_TRANG.timTrang(l,m,ten,'')}catch(_){return null}}
  const ds=L.map(e=>({n:so(e[0]),i:e[1],pt:e[2],uoc:!!e[3]})).filter(e=>e.n!=null&&e.pt);
+ const bo2=t=>String(t||'').toLowerCase().normalize('NFC').replace(/\s+/g,' ').trim();const tenD=L.find(e=>bo2(e[0])===bo2(ten));if(tenD)return {i:tenD[1],pt:tenD[2],uoc:!!tenD[3]};
  const dung=ds.find(e=>e.n===n);if(dung)return dung;
  const tr=ds.filter(e=>e.n<n).sort((a,b)=>b.n-a.n)[0],sa=ds.filter(e=>e.n>n).sort((a,b)=>a.n-b.n)[0];
  if(tr&&sa&&tr.i===sa.i)return {i:tr.i,pt:Math.round(tr.pt+(n-tr.n)*(sa.pt-tr.pt)/(sa.n-tr.n)),uoc:true};
