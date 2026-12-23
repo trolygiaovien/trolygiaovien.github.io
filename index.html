@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.340">
+<head><meta name="tlgv-ver" content="15.9.341">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -9635,6 +9635,8 @@ addEventListener('load',()=>{ve();setTimeout(ve,1500);setTimeout(ve,4000);try{co
 @keyframes stDo{0%,100%{box-shadow:0 6px 18px rgba(213,0,0,.35)}50%{box-shadow:0 0 0 6px rgba(255,82,82,.25),0 6px 22px rgba(213,0,0,.5)}}
 @media (prefers-reduced-motion:reduce){#dh-stats .st.st-do{animation:none}}
 </style><style>/* v15.9.330: thanh nút thao tác cố định đầu trang (phiếu, đề, soạn bài, nhận xét, phụ đạo, bồi dưỡng) */
+/* v15.9.341: menu trái / menu điện thoại luôn nằm trên thanh nút Tạo đề – Giao bài (hết chồng đè khi bấm Quay lại hoặc rê chuột hiện menu) */
+body.nav-an.nav-hien header,body.nav-an.nav-hien nav{z-index:40}body.nav-an #nav-mep{z-index:36}#nav-tg{z-index:34}#nav-mat.mo{z-index:41}#nav.mo{z-index:42}
 .dinhbar{position:sticky;top:var(--dinh,0px);z-index:30;margin:0 0 12px!important;padding:10px 12px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.08);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dinhbar>*{margin:0!important}
 @media (max-width:760px){.dinhbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:8px}.dinhbar>*{flex:0 0 auto;white-space:nowrap}}
