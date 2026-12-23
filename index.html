@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.337">
+<head><meta name="tlgv-ver" content="15.9.338">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -9323,7 +9323,7 @@ setTimeout(()=>{try{dtNCau()}catch(e){}},1200);
  const _okL0=x=>!_LABDUYET.has('-'+x.id)&&(!!x.kd||_LABDUYET.has(x.id));const _thayOK=()=>{const L=window._LAB||[],k=L.length+'|'+[..._LABDUYET].join(',');if(_thayOK.k!==k||_thayOK.L!==L){_thayOK.k=k;_thayOK.L=L;_thayOK.s=new Set(L.filter(z=>z.thay&&_okL0(z)).map(z=>z.thay))}return _thayOK.s};const okL=x=>_okL0(x)&&!(x&&x.id&&_thayOK().has(x.id));window.labOk=okL;
  const KHO=()=>String(((window.TLGV_CFG||{}).KHO_URL)||'').replace(/\/+$/,'');
  async function nap(ep){if(!ep&&_LAB&&Date.now()-_napLuc<120000)return;_napLuc=Date.now();
-  try{if(!_LAB){const [a,b]=await Promise.all([fetch('lab22/ds.json?v=4').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('labx/ds.json?v=09b4d4f576').then(r=>r.ok?r.json():[]).catch(()=>[])]);const ids=new Set(a.map(z=>z.id));window._LAB=a.concat(b.filter(z=>!ids.has(z.id)))}}catch(e){}   /* v15.9.262: thêm kho Xưởng khám phá (labx) */
+  try{if(!_LAB){const [a,b]=await Promise.all([fetch('lab22/ds.json?v=4').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('labx/ds.json?v=05a7910585').then(r=>r.ok?r.json():[]).catch(()=>[])]);const ids=new Set(a.map(z=>z.id));window._LAB=a.concat(b.filter(z=>!ids.has(z.id)))}}catch(e){}   /* v15.9.262: thêm kho Xưởng khám phá (labx) */
   try{const r=await fetch(KHO()+'/labduyet',{cache:'no-store'});const j=await r.json();if(j&&j.ok)window._LABDUYET=new Set(j.ds||[])}catch(e){}
   monThem();try{window.mpVe2&&mpVe2()}catch(e){}}
  window.labNap=nap;
