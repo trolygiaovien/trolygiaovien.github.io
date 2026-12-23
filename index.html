@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.348">
+<head><meta name="tlgv-ver" content="15.9.349">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -8306,16 +8306,23 @@ function sgkBookHtml(lop,mon){
  if(!B){inner='<div class="sgk-cd"><span class="sgk-empty">Chưa có dữ liệu mục lục cho môn này.</span></div>';}
  else inner=B.map(c=>{
    const bais=c[1]||[];n+=bais.length;
-   const li=bais.length?('<ol>'+bais.map(b=>`<li>${esc(b[0])}</li>`).join('')+'</ol>'):'<div class="sgk-empty">(theo chủ đề)</div>';
+   const li=bais.length?('<ol>'+bais.map(b=>`<li class="sgk-mo" data-l="${+lop}" data-m="${esc(mon)}" data-t="${esc(b[0])}" title="Bấm để mở trang sách giáo khoa của bài này (chia đôi màn hình)">${esc(b[0])}<span class="sgk-tr"></span></li>`).join('')+'</ol>'):'<div class="sgk-empty">(theo chủ đề)</div>';
    return `<div class="sgk-cd"><b>${esc(c[0])}</b>${li}</div>`;
  }).join('');
  return {html:`<div class="sgk-book"><h3>${esc(mon)} ${lop}</h3>${inner}</div>`,n};
 }
+document.addEventListener('click',async e=>{const li=e.target.closest&&e.target.closest('#sg-out .sgk-mo');if(!li||!window.TLGV_SGK)return;const l=+li.dataset.l,m=li.dataset.m;
+ if(!TLGV_SGK.ds(l,m).length){alert('Chưa có sách giáo khoa '+m+' lớp '+l+' trong thư viện.');return}
+ let r=null;try{await TLGV_SGK_TRANG.napTR();r=TLGV_SGK_TRANG.timTrang(l,m,li.dataset.t,'')}catch(_){}
+ document.querySelectorAll('#sg-out .sgk-mo.on').forEach(x=>x.classList.remove('on'));li.classList.add('on');
+ TLGV_SGK.mo(l,m,r?r.i:0,r?r.pt:0)});
 function sgRender(){
  const lop=+$('#sg-lop').value, all=$('#sg-all').checked;
  const mons=all?monTheoLop(lop):[$('#sg-mon').value];
  let tot=0;const parts=mons.map(m=>{const r=sgkBookHtml(lop,m);tot+=r.n;return r.html;});
  $('#sg-out').innerHTML=parts.join('');
+ /* v15.9.349: bấm từng bài → mở đúng trang SGK PDF, chia đôi màn hình (như khi sửa bài soạn) */
+ try{if(window.TLGV_SGK_TRANG)TLGV_SGK_TRANG.napTR().then(()=>{document.querySelectorAll('#sg-out .sgk-mo').forEach(li=>{const r=TLGV_SGK_TRANG.timTrang(li.dataset.l,li.dataset.m,li.dataset.t,'');const sp=li.querySelector('.sgk-tr');if(sp)sp.textContent=r&&r.pt?' · 📖 tr. '+r.pt:(window.TLGV_SGK&&TLGV_SGK.ds(li.dataset.l,li.dataset.m).length?' · 📖':'')})})}catch(_){}
  $('#sg-count').textContent=`${mons.length} môn · ${tot} bài`;
 }
 const sgSync=()=>{const lop=+$('#sg-lop').value;fillMonSel($('#sg-mon'),lop);$('#sg-mon').disabled=$('#sg-all').checked;sgRender();};
@@ -9362,7 +9369,7 @@ setTimeout(()=>{try{dtNCau()}catch(e){}},1200);
  setTimeout(()=>{if(document.querySelector('#t-mp:not(.hide)'))nap()},2500);setTimeout(()=>{try{nap()}catch(e){}},3000);   /* v15.9.269: nạp sẵn danh sách mô phỏng để Học liệu số / Bài giảng điện tử / KHBD có bài học 3D */
 })();</script>
 <style>#labm{position:fixed;inset:0;z-index:10050;background:rgba(9,20,40,.7);display:flex;align-items:center;justify-content:center;padding:10px}#labm .labk{background:#fff;border-radius:16px;width:min(1180px,100%);height:min(94vh,900px);display:flex;flex-direction:column;overflow:hidden}
-#labm:fullscreen{padding:0}#labm:fullscreen .labk{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border-radius:0}#labm:fullscreen .labchu{padding:2px 14px;font-size:11px}#labm:fullscreen .labmuc{padding:4px 14px;font-size:13px}
+#sg-out .sgk-mo{cursor:pointer;border-radius:6px;padding:1px 4px}#sg-out .sgk-mo:hover{background:#e0f2f1;color:#0f766e;text-decoration:underline}#sg-out .sgk-mo.on{background:#ccfbf1;font-weight:700}#sg-out .sgk-tr{color:#0f766e;font-size:.85em;font-weight:600}#labm:fullscreen{padding:0}#labm:fullscreen .labk{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border-radius:0}#labm:fullscreen .labchu{padding:2px 14px;font-size:11px}#labm:fullscreen .labmuc{padding:4px 14px;font-size:13px}
 #labm .labd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:3px solid #4f46e5;background:linear-gradient(90deg,#eef2ff,#fff)}#labm .labmon{font-size:11px;font-weight:800;color:#4f46e5;letter-spacing:.05em}#labm h3{margin:0;font-size:17px;color:#1e1b4b}
 #labm .labd button{border:1.5px solid #c7d2fe;background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;margin-left:6px}#labm .labmuc{padding:6px 14px;background:#fefce8;font-weight:600;font-size:14px;color:#713f12}
 #labm iframe{flex:1;border:0;width:100%}#labm .labchu{font-size:12px;color:#64748b;padding:5px 14px;border-top:1px solid #e2e8f0}
