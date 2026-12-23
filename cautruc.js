@@ -29,7 +29,8 @@ const TAM_LOAI=['Tam giác ABC trong hình vuông tại A có AB = 9 cm, AC = 12
 const tamLoai=it=>{const q=String(it&&it.q||'');return TAM_LOAI.some(s=>q.startsWith(s))};window.ctTamLoai=tamLoai;
 window.ctTN=(mon,lop)=>it=>{if(tamLoai(it)||it.dang==='ds4'||it.dang==='tln')return false;const r=ctPhanLoai(mon,lop,it);return !loai(r.t)&&r.t!=='tl'};
 /* câu dành cho TỰ LUẬN: không thuộc dạng chỉ-trắc-nghiệm; câu trắc nghiệm chỉ dùng làm tự luận khi đề không phụ thuộc phương án */
-window.ctTL=(mon,lop)=>it=>{if(tamLoai(it)||it.dang==='ds4')return false;const r=ctPhanLoai(mon,lop,it);if(loai(r.t)||r.t==='tn')return false;if(it.mc&&KHONG_TL.test(String(it.q||'')))return false;return true};
+window.ctTL=(mon,lop)=>it=>{if(tamLoai(it)||it.dang==='ds4')return false;const r=ctPhanLoai(mon,lop,it);if(loai(r.t))return false;if(r.t==='tn'&&it.mc)return false;   /* v15.9.336: câu ngân hàng KHÔNG có phương án là câu tự luận theo cấu trúc – không loại chỉ vì quy tắc dạng ghi TN */
+ if(it.mc&&KHONG_TL.test(String(it.q||'')))return false;return true};
 /* KHUNG TỰ LUẬN: n câu → danh sách vị trí [{dang:[…], m}] theo thứ tự ưu tiên của đề thật */
 const NAT={dat_tinh:1,tinh_nham:1,doi_don_vi:1,dien_so:1,so_sanh_dien_dau:1,viet_phep_tinh_tranh:2,tinh_bieu_thuc:2,tim_thanh_phan:2,loi_van:2,nang_cao:3,nang_cao_cuc_tri:3,hinh_chung_minh:3,dat_cau:3,dh_lien_he:3,dh_noi_dung:3,viet_lai_cau:2,word_form:1,chia_dong_tu:1};
 window.ctKhung=function(mon,lop,n){const g=nhom(mon,lop);if(!g||!n)return null;const C=G[g];let P=(g==='toan_th'&&+lop===1&&C.pri1)?C.pri1:C.pri;if(!P||!P.length)return null;

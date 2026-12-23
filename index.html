@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.335">
+<head><meta name="tlgv-ver" content="15.9.336">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -1983,7 +1983,7 @@ setInterval(gui,30000);document.addEventListener('visibilitychange',function(){i
 <script src="sgkpdf.js?v=2fcee3fcde" defer></script><script src="baigiang.js?v=ede9945707" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=ae3d661e4f" defer></script><script src="gbtool.js?v=6f8792b617" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
 <script src="truong.js?v=f9c7772e7e" defer></script>
 <script src="thongke.js?v=c0ca909c04" defer></script>
-<script src="kho.js?v=40a3b63314" defer></script><script src="cautruc.js?v=707b01360b" defer></script><script>
+<script src="kho.js?v=40a3b63314" defer></script><script src="cautruc.js?v=e381e04e01" defer></script><script>
 /* Khử trùng câu hỏi giữa các chủ đề trong cùng môn–lớp (ưu tiên giữ ở chủ đề "Bài …" cụ thể; chủ đề tổng hợp/bổ sung bỏ câu trùng), tránh một đề có 2 câu giống nhau. */
 (function(){try{if(typeof NH==='undefined')return;const nz=x=>String(x==null?'':x).replace(/\s+/g,' ').trim().toLowerCase();
 /* G-04 (v15.9.17): khóa trùng = thân câu + đáp án đúng + TẬP phương án (+ mã ảnh). Trước đây chỉ so thân câu → xóa nhầm các câu cùng thân nhưng khác phương án (vd "Tiếng nào có dấu sắc?" ở từng bài). */
@@ -5043,13 +5043,14 @@ $('#d-go').onclick=async()=>{
    if(sl.dang&&sl.dang.includes('dat_tinh')&&window.ctDatTinh&&mon==='Toán'&&+lop>=2&&+lop<=5){const ndPT=nd.find(x=>/phép (cộng|trừ|nhân|chia|tính)|cộng|trừ|nhân|chia|số thập phân|số có nhiều chữ số|phạm vi/i.test(x.ten));if(ndPT){const z=ctDatTinh(lop,$('#d-ki').value);if(z){z.cd=ndPT.ten;it=z}}}
    if(!it)it=take(tl,m,ord[m],1,pd)||take(mc,m,ord[m],1,pd)||take(tl,m,ord[m],0,pd)||take(mc,m,ord[m],0,pd);
    if(!it)it=take(tl,m,ord[m],1,_CTL)||take(mc,m,ord[m],1,_CTL)||take(tl,m,ord[m],0,_CTL)||take(mc,m,ord[m],0,_CTL);
+   if(!it)it=take(tl,m,ord[m],1)||take(tl,m,ord[m],0);
    if(it&&sl._tay&&ctPhanLoai(mon,lop,it).m!==sl._tay)_ddThieu.push('Câu '+(nTN+sl._j+1)+' (TL): '+ctTenDang(sl._tay));
    if(it&&sl._mu&&(+it.m||m)!==sl._mu)_ddThieu.push('Câu '+(nTN+sl._j+1)+' (TL): chưa có câu M'+sl._mu);
    if(it&&sl._mu)it={...it,m:+it.m||sl._mu};
    if(it){const w=ctTrongSo(mon,lop,it);if(w!=null)it._w=w;tlq.push(it)}});
-  if(!_tlTay){const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}}
- else{[1,2,3].forEach(m=>{for(let i=0;i<tlN[m-1];i++){const P=_CTL||undefined;const it=take(tl,m,[m],1,P)||take(mc,m,[m],1,P)||take(tl,m,ord[m],1,P)||take(mc,m,ord[m],1,P)||take(tl,m,[m],0,P)||take(mc,m,[m],0,P)||take(tl,m,ord[m],0,P)||take(mc,m,ord[m],0,P)||(_CTL?null:(take(tl,m,ord[m])||take(mc,m,ord[m])));if(it)tlq.push(it)}});
-  if(window.ctThuTu){const _so=ctThuTu(mon,lop,tlq);tlq.length=0;tlq.push(..._so)}}
+  if(!_tlTay){const _so=ctThuTu(mon,lop,tlq).slice();tlq.length=0;tlq.push(..._so)}}
+ else{[1,2,3].forEach(m=>{for(let i=0;i<tlN[m-1];i++){const P=_CTL||undefined;const it=take(tl,m,[m],1,P)||take(mc,m,[m],1,P)||take(tl,m,ord[m],1,P)||take(mc,m,ord[m],1,P)||take(tl,m,[m],0,P)||take(mc,m,[m],0,P)||take(tl,m,ord[m],0,P)||take(mc,m,ord[m],0,P)||(_CTL?(take(tl,m,ord[m],1)||take(tl,m,ord[m])):(take(tl,m,ord[m])||take(mc,m,ord[m])));if(it)tlq.push(it)}});   /* v15.9.336: thiếu câu đúng dạng → vẫn lấy câu TỰ LUẬN (không phương án) cùng nội dung */
+  if(window.ctThuTu){const _so=ctThuTu(mon,lop,tlq).slice();tlq.length=0;tlq.push(..._so)}}
  if(dhTL.length)tlq.unshift(...dhTL);
  /* v15.9.126: CẤU TRÚC CV 7991 (THCS): PHẦN II Đúng/Sai (mỗi câu 4 ý), PHẦN III Trả lời ngắn */
  const _79=+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991',nDS=_79?Math.max(0,+$('#d-ds').value||0):0,nTLN=_79?Math.max(0,+$('#d-tln').value||0):0;
