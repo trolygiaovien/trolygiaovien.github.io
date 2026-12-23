@@ -34,10 +34,10 @@
   const n=soBai(ten),t=String(ten).toLowerCase().trim();return ds.find(g=>String(g.bai||'').toLowerCase().trim()===t)||(n!=null?ds.find(g=>soBai(g.bai)===n):null)||null}
  /* ===== v15.9.304: TÀI NGUYÊN SỐ CỦA ĐÚNG BÀI – một nguồn chung cho Bài giảng điện tử, KHBD (tichhop.js), Soạn theo tuần =====
     Gom: bài học 3D (bh_*) + mô phỏng ds.json (đã duyệt; mục chờ duyệt kd:0 chỉ quản trị thấy, gắn cờ cho) + mô phỏng tương tác (TLGV_SIM)
-    + hình học kéo–thả (TLGV_MP) + bài giảng tương tác (TLGV_BGTT) + Xưởng lắp ghép 3D (labx/95/bai.json).
+    + hình học kéo–thả (TLGV_MP) + bài giảng tương tác (TLGV_BGTT) + Xưởng thực hành 3D (labx/95/bai.json).
     Khớp bài: đúng tên (bỏ dấu) → đúng phần tên sau "Bài N." → cùng số "Bài N" ở ĐẦU tên (+ trùng ≥ 50% từ khoá nếu cả hai có tên),
     nên "Luyện tập chung (… sau Bài 2)" hay Bài 1 phần Lịch sử / Bài 1 phần Địa lí không bị lẫn.
-    Gán hoạt động: bài học 3D, bài giảng tương tác, mô phỏng → Hình thành kiến thức mới (Khám phá); Xưởng lắp ghép 3D (+ mô phỏng thứ 5, 6) → Luyện tập/Thực hành. */
+    Gán hoạt động: bài học 3D, bài giảng tương tác, mô phỏng → Hình thành kiến thức mới (Khám phá); Xưởng thực hành 3D (+ mô phỏng thứ 5, 6) → Luyện tập/Thực hành. */
  const bo=t=>String(t==null?'':t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const soDau=t=>{const x=String(t||'').match(/^\s*bài\s*(\d+)/i);return x?+x[1]:null};
  const than=t=>bo(String(t||'').replace(/^\s*bài\s*\d+\s*[.:\-–]?\s*/i,''));
@@ -52,7 +52,7 @@
   const kw=th.split(' ').filter(w=>w.length>1);return c.map(x=>[kw.filter(w=>(' '+than(x[0])+' ').includes(' '+w+' ')).length,x]).sort((a,b)=>b[0]-a[0])[0][1]}
  const sanSang=()=>!!window._LAB&&!!_X3;
  function napTN(){return Promise.all([window._LAB||!window.labNap?null:Promise.resolve().then(()=>labNap()).catch(()=>{}),napX3()]).then(()=>sanSang())}
- const NHAN={'3d':'Bài học 3D','mp':'Mô phỏng','bgtt':'Bài giảng tương tác','x3':'Xưởng lắp ghép 3D'};
+ const NHAN={'3d':'Bài học 3D','mp':'Mô phỏng','bgtt':'Bài giảng tương tác','x3':'Xưởng thực hành 3D'};
  function taiNguyen(l,m,ten){const kp3=[],kpB=[],mp=[],x3=[],bc=[];const HDB={khoi_dong:'kd',kham_pha:'kp',luyen_tap:'lt',van_dung:'vd'};if(!ten||!m)return [];const qt=laQT();
   try{(window._LAB||[]).forEach(x=>{if(!(x.bai||x.bai_lq)||!(x.g||[]).some(([mm,ll])=>mm===m&&+ll===+l)||!(cungBai(x.bai,ten)||(x.bai_lq||[]).some(b=>cungBai(b,ten))))return;const duyet=!window.labOk||labOk(x);if(!duyet&&!qt)return;
    const la3=String(x.id).indexOf('bh_')===0;
@@ -64,7 +64,7 @@
   try{if(window.TLGV_SIM)TLGV_SIM.DS.forEach(x=>{if(x.mon===m&&[].concat(x.lop).map(Number).includes(+l)&&cungBai(x.bai,ten))mp.unshift({k:'s',i:x.id,loai:'mp',ten:x.ten,mota:x.mota||''})})}catch(e){}
   try{if(m==='Toán'&&window.TLGV_MP)TLGV_MP.thuVien.forEach((x,i)=>{if(String(x[2])===String(l)&&cungBai(x[3],ten))mp.push({k:'h',i,loai:'mp',ten:x[0],mota:x[4]||''})})}catch(e){}
   try{const x=x3Bai(l,m,ten);if(x)x3.push({k:'x3',i:[m,+l,x[0],1].join('|'),loai:'x3',ten:x[0],muc:x[1]||[],mota:(x[1]||[]).length?'Nhiệm vụ lắp ghép: '+x[1].map((t,j)=>(j+1)+') '+t).join('; ')+'. Máy tự kiểm tra “đã lắp đúng”.':'Lắp ghép mô hình 3D theo bài, máy tự kiểm tra.'})}catch(e){}
-  /* thứ tự & giới hạn: Khám phá ≤ 4 (3D trước), Luyện tập: Xưởng 3D + tối đa 2 mô phỏng tiếp theo */
+  /* thứ tự & giới hạn: Khám phá ≤ 4 (3D trước), Luyện tập: Xưởng thực hành 3D + tối đa 2 mô phỏng tiếp theo */
   const kp=kp3.concat(kpB,mp).slice(0,4).map(x=>Object.assign(x,{hd:'kp'}));const du=kp3.concat(kpB,mp).slice(4,6).map(x=>Object.assign(x,{hd:'lt'}));
   return kp.concat(x3.map(x=>Object.assign(x,{hd:'lt'})),du,bc.slice(0,6))}
  /* tương thích cũ (soantuan.js…): trả cùng danh sách */
@@ -74,7 +74,7 @@
  function moTN(k,i,z){i=String(i);try{if(k==='x3')return moX3(i,z);if(k==='b'&&window.TLGV_BGTT){TLGV_BGTT.mo(i);if(z){const b=document.getElementById('bgtt');if(b)b.style.zIndex=z}return}
   if(k==='g'&&window.labMo){labMo(i);if(z){const b=document.getElementById('labm');if(b)b.style.zIndex=z}return}if(k==='s'&&window.TLGV_SIM)return TLGV_SIM.mo(i);if(k==='h'&&window.TLGV_MP){const x=TLGV_MP.thuVien[+i];if(x)TLGV_MP.mo(x[1],x[0],x[4])}}catch(e){console.warn(e)}}
  document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.mpcard[data-k="x3"],.mpcard[data-k="b"],[data-tn-k]');if(!c)return;e.preventDefault();e.stopImmediatePropagation();moTN(c.dataset.k||c.dataset.tnK,c.dataset.i||c.dataset.tnI)},true);
- /* bài giảng (iframe trình chiếu) xin mở Xưởng 3D / bài giảng tương tác – mô phỏng g/s/h do baove.js xử lí */
+ /* bài giảng (iframe trình chiếu) xin mở Xưởng thực hành 3D / bài giảng tương tác – mô phỏng g/s/h do baove.js xử lí */
  window.addEventListener('message',e=>{const d=e.data;if(!d||d.t!=='tlgv-mp'||(d.k!=='x3'&&d.k!=='b'))return;const f=document.querySelector('#bv-xem iframe');if(!f||e.source!==f.contentWindow)return;
   try{if(document.fullscreenElement)document.exitFullscreen()}catch(_){}moTN(d.k,String(d.i),'10080')});
  setTimeout(()=>{napX3()},4000);
@@ -310,7 +310,7 @@
     else if(x.k==='mp'||x.k==='tn'){const _a=x.ds.find(y=>y._h);const lt=x.sec==='lt';
      const nut=y=>y.k==='x3'?`<div class="mpi x3"><b class="nh3">🧩 ${HX(NHAN.x3)}</b> <span>${tt(y.ten)}</span><div class="x3m">${(y.muc&&y.muc.length?y.muc:['Lắp ghép theo bài']).map((t,j)=>`<button class="mpmo" data-mp="x3:${HX(String(y.i).replace(/\|\d+$/,'|'+(j+1)))}">▶ ${j+1}. ${tt(t)}</button>`).join('')}</div></div>`
       :`<div class="mpi"><button class="mpmo" data-mp="${y.k}:${HX(String(y.i))}">▶ ${HX(NHAN[y.loai]||'Mô phỏng')}: ${tt(y.ten)}${y.cho?' <i class="cho">(chờ duyệt – chỉ quản trị thấy)</i>':''}</button><div>${tt(y.mota)}</div></div>`;
-     h=`${nenCo}<div class="tag" style="background:${x.vt==='vd'?'#00838F':lt?'#2E7D32':'#7B1FA2'}">${HX((D.K[x.vt||x.sec]||D.K.kp)[1])}</div><div class="khung"><h2 style="color:#2E7D32">${lt?'🧩 Thực hành với học liệu số':'🧪 Khám phá với mô phỏng, bài học 3D'}</h2>${_a&&!lt?`<img class="anhmp" src="${_a._h.d}" alt="">`:''}${x.ds.map(nut).join('')}<div class="chot xanh"><b>Cách dùng:</b> ${lt?'bấm nhiệm vụ để mở Xưởng lắp ghép 3D đúng bài ngay trên bài giảng → mời HS lên lắp → máy tự kiểm tra “đã lắp đúng” → cả lớp nhận xét.':'bấm tên học liệu để mở ngay trên bài giảng → HS dự đoán → thay đổi dữ liệu → quan sát → rút ra kết luận.'}</div></div>`}
+     h=`${nenCo}<div class="tag" style="background:${x.vt==='vd'?'#00838F':lt?'#2E7D32':'#7B1FA2'}">${HX((D.K[x.vt||x.sec]||D.K.kp)[1])}</div><div class="khung"><h2 style="color:#2E7D32">${lt?'🧩 Thực hành với học liệu số':'🧪 Khám phá với mô phỏng, bài học 3D'}</h2>${_a&&!lt?`<img class="anhmp" src="${_a._h.d}" alt="">`:''}${x.ds.map(nut).join('')}<div class="chot xanh"><b>Cách dùng:</b> ${lt?'bấm nhiệm vụ để mở Xưởng thực hành 3D đúng bài ngay trên bài giảng → mời HS lên lắp → máy tự kiểm tra “đã lắp đúng” → cả lớp nhận xét.':'bấm tên học liệu để mở ngay trên bài giảng → HS dự đoán → thay đổi dữ liệu → quan sát → rút ra kết luận.'}</div></div>`}
     else if(x.k==='quiz'){const it=x.it;const cl=['#E53935','#1E88E5','#43A047','#FB8C00'];
      h=`${x.tag===D.K.lt[0]?'<div class="tg"><i></i></div><div class="het">⏰ Hết giờ!</div>':''}<div class="tag" style="background:${x.kd?'#EF6C00':x.tag===D.K.vd[0]?'#00838F':'#2E7D32'}">${HX(x.tag)} · Câu ${x.n}</div><div class="qbox${it._h?'':' rong'}"><div class="qq">${tt(it.q)}</div>${it._h?`<img src="${it._h.d}" alt="">`:''}</div>
       <div class="opts">${it.mc.map((op,j)=>`<button class="op" data-ok="${op===it.right?1:0}"><i style="background:${cl[j]}">${'ABCD'[j]}</i><span>${tt(op)}</span></button>`).join('')}</div>
@@ -328,7 +328,7 @@
      if(x.k==='hd'){const g=gvb(x.h);return (x.h.muc_tieu&&!D.thcs?'Mục tiêu hoạt động: '+x.h.muc_tieu+'. ':'')+(g.length?(D.thcs?'d) Tổ chức thực hiện: ':'Giáo viên: ')+g.join(' → '):'Hướng dẫn học sinh làm việc cá nhân/cặp đôi, quan sát và hỗ trợ.')+(x.h.chot?' Chốt: '+x.h.chot:'')}
      if(x.k==='chot')return 'Cho học sinh đọc to phần ghi nhớ; kiểm tra nhanh bằng 1 câu hỏi miệng.';
      if(x.k==='lg'){const it=x.it;return 'Tích hợp/lồng ghép '+it.ten+' (khoảng 2–4 phút, nằm trong thời lượng hoạt động): '+[it.d,it.v&&('Giao nhiệm vụ: '+it.v),it.q&&('Hỏi: '+it.q+(it.tl?' – Dự kiến: '+it.tl:'')),it.c&&('Chốt: '+it.c)].filter(Boolean).join(' ')}
-     if(x.k==='tn'&&x.sec==='lt')return 'Mở Xưởng lắp ghép 3D/mô phỏng đúng bài: mời 1–2 HS lên bảng tương tác thực hiện nhiệm vụ, cả lớp quan sát, góp ý; máy tự kiểm tra kết quả; GV chốt kiến thức vận dụng.';
+     if(x.k==='tn'&&x.sec==='lt')return 'Mở Xưởng thực hành 3D/mô phỏng đúng bài: mời 1–2 HS lên bảng tương tác thực hiện nhiệm vụ, cả lớp quan sát, góp ý; máy tự kiểm tra kết quả; GV chốt kiến thức vận dụng.';
      if(x.k==='mp'||x.k==='tn')return 'Trình chiếu mô phỏng: yêu cầu học sinh DỰ ĐOÁN trước, sau đó thay đổi thông số để kiểm chứng; hỏi “Điều gì thay đổi? Điều gì giữ nguyên? Vì sao?”; chốt kiến thức từ quan sát.';
      if(x.k==='quiz'){const it=x.it;return 'Đọc câu hỏi, cho học sinh suy nghĩ'+(x.tag==='Luyện tập'?' 20 giây':'')+'. Đáp án: '+it.right+'.'+(it.g?' Giải thích: '+it.g:'')}
      if(x.k==='tl'){const it=x.it;return (x.tag?x.tag+': ':'')+'Cho học sinh làm vào vở/bảng con, gọi 1 em trình bày. Đáp án: '+(it.a||it.right||'')+(it.g?'. Hướng dẫn: '+it.g:'')}
@@ -383,7 +383,7 @@
      if(b.id==='truoc')show(i-1);if(b.id==='sau')sau()});
     document.addEventListener('keydown',function(e){var k=e.key;if(k==='n'||k==='N'){document.body.classList.toggle('gn');return}if((e.ctrlKey||e.metaKey)&&/^[spu]$/i.test(k)){e.preventDefault();return}if(k==='ArrowRight'||k==='PageDown'||k===' ')sau();else if(k==='ArrowLeft'||k==='PageUp')show(i-1);else if(k==='Home')show(0);else if(k==='End')show(S.length-1)});
     document.addEventListener('contextmenu',function(e){e.preventDefault()});document.addEventListener('dragstart',function(e){e.preventDefault()});show(0)})();`;
-   const doc=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div class="deck">${sl.join('')}</div><div class="so" id="so"></div>${laPH()?'':`<button class="gnut" id="gnut" onclick="document.body.classList.toggle('gn')" title="Bật/tắt lời giảng gợi ý (phím N) – chỉ giáo viên xem, nên tắt khi chiếu cho học sinh">🗣 Lời giảng</button>`}${D.tn.length?`<div class="mpdd"><button id="mpnut" title="Học liệu số của bài: mô phỏng, bài học 3D, Xưởng lắp ghép 3D">🧪 Học liệu số (${D.tn.length})</button><div class="mpds">${D.tn.map(y=>`<button class="mpmo" data-mp="${y.k}:${HX(String(y.i))}">▶ ${HX(NHAN[y.loai]||'Mô phỏng')}: ${tt(y.ten)}</button>`).join('')}</div></div>`:''}<div class="nav"><button id="truoc">‹</button><button id="sau">›</button></div><script>${js}<\/script></body></html>`;
+   const doc=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div class="deck">${sl.join('')}</div><div class="so" id="so"></div>${laPH()?'':`<button class="gnut" id="gnut" onclick="document.body.classList.toggle('gn')" title="Bật/tắt lời giảng gợi ý (phím N) – chỉ giáo viên xem, nên tắt khi chiếu cho học sinh">🗣 Lời giảng</button>`}${D.tn.length?`<div class="mpdd"><button id="mpnut" title="Học liệu số của bài: mô phỏng, bài học 3D, Xưởng thực hành 3D">🧪 Học liệu số (${D.tn.length})</button><div class="mpds">${D.tn.map(y=>`<button class="mpmo" data-mp="${y.k}:${HX(String(y.i))}">▶ ${HX(NHAN[y.loai]||'Mô phỏng')}: ${tt(y.ten)}</button>`).join('')}</div></div>`:''}<div class="nav"><button id="truoc">‹</button><button id="sau">›</button></div><script>${js}<\/script></body></html>`;
    TLGV_BV.xemHTML(doc,'Bài giảng điện tử – '+cat(ten,60));
    const _ng=D.tt?(D.tt.nguon==='ga'?'đồng bộ với giáo án soạn sẵn vừa mở':'đồng bộ với kế hoạch bài dạy vừa soạn (cùng hoạt động, cùng câu hỏi)'):D.g?'theo giáo án soạn sẵn của bài':'theo ngân hàng câu hỏi của bài';
    st.textContent=`▶ Đang trình chiếu bài giảng điện tử (${sl.length} trang, ${_ng}${D.tn.length?'; '+D.tn.length+' học liệu số: '+[...new Set(D.tn.map(y=>NHAN[y.loai]))].join(', '):''}) ngay trên ứng dụng. Dùng phím ← → hoặc nút ‹ › để chuyển trang; bấm đáp án để học sinh nghe âm thanh Đúng/Chưa đúng.`;return true}
