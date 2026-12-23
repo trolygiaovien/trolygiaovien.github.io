@@ -1,0 +1,3295 @@
+{
+ "models": {
+  "apple": {
+   "title": "Red Apple 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/red-apple",
+   "source": "https://mint.gg/free-3d-models/download/red-apple.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Single red apple with soft pink highlights, a short brown stem and one bright green leaf. The skin has a smooth, slightly matte finish and a natural rounded shape. Handy as a food prop for kitchen scenes, still-life renders, educational content",
+   "bytes": 1226060,
+   "sha256": "3017b39664593a2ded10c436a177c0e750dc15ca102fbb77ac2465ada5a6b217",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "apple",
+   "slug": "red-apple",
+   "vertices": 11141,
+   "triangles": 19520,
+   "packed": 389658,
+   "packed_sha": "ec33009733ca77855d309bba091f8b5e88e0032812c09cafefadba961ecefdb2"
+  },
+  "ball": {
+   "title": "Classic Soccer Ball 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/classic-soccer-ball",
+   "source": "https://mint.gg/free-3d-models/download/classic-soccer-ball.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A traditional soccer ball with white hexagonal panels and black pentagons separated by recessed seams. The surface has a soft, slightly worn leather look with light shading along the seams. Works for sports games, stadium and playground scenes,",
+   "bytes": 1461728,
+   "sha256": "c3b98ceb397772fac8a8ad66a6f7bded7bb45d0160d2b6fd3fcee41dffda7622",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "ball",
+   "slug": "classic-soccer-ball",
+   "vertices": 12453,
+   "triangles": 19732,
+   "packed": 435584,
+   "packed_sha": "0d5dff92ca4573aa684f75d071b38ef4a356cf9d19e122280184f4d49414dcb8"
+  },
+  "bed": {
+   "title": "King Size Bed 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/king-size-bed",
+   "source": "https://mint.gg/free-3d-models/download/king-size-bed.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A wide platform bed with a low walnut-toned wooden base and a tall light gray upholstered headboard with channel tufting and side wings. White sheets, four plump white pillows and a cream throw draped across the foot complete the made-up look. ",
+   "bytes": 1544264,
+   "sha256": "52aa4a021073bfee2e8673e90433497c8f01941e24aaeebcffd1bf8fb33d0294",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "bed",
+   "slug": "king-size-bed",
+   "vertices": 13790,
+   "triangles": 18572,
+   "packed": 454173,
+   "packed_sha": "8ec988e80e8872fcfa4e9339aa175509f65c1715c97ed4b9694afb2f057fb28d"
+  },
+  "bike": {
+   "title": "Mountain Bike 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/mountain-bike",
+   "source": "https://mint.gg/free-3d-models/download/mountain-bike.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A realistic mountain bike with a dark charcoal frame, orange accents on the fork and top tube, and wide knobby-looking black tires. The front suspension fork has pale stanchions, and the model includes flat handlebars with brake levers, a black",
+   "bytes": 1921160,
+   "sha256": "87a12caafe56565bdb60eeb8ae92c426eb05759dbf5552d75770c7b2a4f3433c",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "bike",
+   "slug": "mountain-bike",
+   "vertices": 17707,
+   "triangles": 18508,
+   "packed": 571886,
+   "packed_sha": "b6410cdb1c73da9ea746b6966137719d6c7c7f7e805e354373088b2098704b27"
+  },
+  "bin": {
+   "title": "Wheeled Trash Bin 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/wheeled-trash-bin",
+   "source": "https://mint.gg/free-3d-models/download/wheeled-trash-bin.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Dark green plastic wheelie bin with a hinged lid, two black wheels at the back and an embossed recycling symbol on the front. The body tapers toward the base and has a molded recess near the bottom. A practical street prop for city scenes, alle",
+   "bytes": 1179448,
+   "sha256": "b26781e0a053fee664da3fe03acb50e30979dde99f43623ba96a80e4bb88d839",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "bin",
+   "slug": "wheeled-trash-bin",
+   "vertices": 14553,
+   "triangles": 19186,
+   "packed": 447321,
+   "packed_sha": "ff6ce2dc060f8f8a74aca770503ab863951e407ccc29ff67f8ecb1d146b70000"
+  },
+  "blanket": {
+   "title": "Folded Patchwork Quilt 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/folded-patchwork-quilt",
+   "source": "https://mint.gg/free-3d-models/download/folded-patchwork-quilt.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Thick folded quilt with a soft patchwork pattern of blue, red, yellow and cream squares. The edges are rounded and padded, with a blue border trim visible at one end and a cream stitched section at the bottom fold. Fits bedroom scenes, cozy int",
+   "bytes": 2603320,
+   "sha256": "8181801bed1cf1fbf0f5c93f404ab61b4ce47c178a023ee7b0bb0f4fd3556ba1",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "blanket",
+   "slug": "folded-patchwork-quilt",
+   "vertices": 13077,
+   "triangles": 19684,
+   "packed": 531424,
+   "packed_sha": "b40b8c3d8867273fcf1995ac78cafabda71c6347b3ae6e3511943343b5f3c070"
+  },
+  "boat": {
+   "title": "White Sailboat 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/white-sailboat",
+   "source": "https://mint.gg/free-3d-models/download/white-sailboat.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " This sleek sailboat has a white hull, a tan deck with cabin hatches, and a tall dark mast carrying a white mainsail and jib. Thin rigging lines, a boom and deck railings add realistic detail. Suited to harbor and coastal scenes, sailing games, ",
+   "bytes": 2050204,
+   "sha256": "e9ac6f7c9262945a182d17ae709eaf4bf18298346692ebfa8ab680fac126f664",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "boat",
+   "slug": "white-sailboat",
+   "vertices": 20171,
+   "triangles": 19780,
+   "packed": 616773,
+   "packed_sha": "a6cd816a31f79e4621856336e583fef4d463e118895f544cccce1f175d4302ac"
+  },
+  "book": {
+   "title": "Blank White Book 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/blank-white-book",
+   "source": "https://mint.gg/free-3d-models/download/blank-white-book.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A closed hardcover book with a plain white cover and a slightly cream spine and page edges. The cover is completely blank, with subtle rounded ridges along the spine hinge, and the book stands upright. Ideal for book cover mockups, bookshelf sc",
+   "bytes": 1120368,
+   "sha256": "c1a5b2db020114f7196069ea36ee27f281e47fbf9f65e07351d966d1a39f1956",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "book",
+   "slug": "blank-white-book",
+   "vertices": 13061,
+   "triangles": 19446,
+   "packed": 417363,
+   "packed_sha": "5e67620aa302cddffb8aa7db0de1e02369ddfb225734fe45d07fbdb6db786b73"
+  },
+  "bottle": {
+   "title": "Plastic Water Bottle 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/plastic-water-bottle",
+   "source": "https://mint.gg/free-3d-models/download/plastic-water-bottle.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Light blue plastic water bottle with a ridged body, a petaloid footed base and a darker blue screw cap. A wide blank white label wraps around the middle, leaving room for custom artwork. Useful for product packaging mockups, gym and office desk",
+   "bytes": 1587156,
+   "sha256": "3aa29aad0f2212837e4f285c7de549928dbef372a55c97656866ed603006905b",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "bottle",
+   "slug": "plastic-water-bottle",
+   "vertices": 14654,
+   "triangles": 19248,
+   "packed": 472635,
+   "packed_sha": "4cde482d50678539906d7be1dba4db0b260bcee6fd948e3d4e1fb4dd15e335e5"
+  },
+  "bowl": {
+   "title": "Ceramic Cereal Bowl 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/ceramic-cereal-bowl",
+   "source": "https://mint.gg/free-3d-models/download/ceramic-cereal-bowl.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A deep round bowl with a matte cobalt blue exterior, a cream glazed interior and a short foot ring at the base. The rounded profile and thin rim give it a clean, everyday tableware look. Good for kitchen and dining scenes, breakfast still lifes",
+   "bytes": 1044948,
+   "sha256": "ef453863460d6080ec80191e3cfccd2919f1c7ce05f828dc41700528b376fe1c",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "bowl",
+   "slug": "ceramic-cereal-bowl",
+   "vertices": 10419,
+   "triangles": 18928,
+   "packed": 370538,
+   "packed_sha": "a6e6a8479248eb8e12254bbcd2263ba21f991b49dfc135d64247354e4a3a99fd"
+  },
+  "box": {
+   "title": "Plain Cardboard Box 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/plain-cardboard-box",
+   "source": "https://mint.gg/free-3d-models/download/plain-cardboard-box.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Closed brown corrugated cardboard box with a nearly cubic shape and a strip of lighter packing tape running across the top seam. Corners show slight scuffs and wear, while the sides stay plain and unprinted. Commonly used for warehouse shelves,",
+   "bytes": 958808,
+   "sha256": "474ddfd85579058cc9c4767a35c35c02db85ee8d35cd4c696cb52b6f3956ff09",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "box",
+   "slug": "plain-cardboard-box",
+   "vertices": 10896,
+   "triangles": 19612,
+   "packed": 370411,
+   "packed_sha": "833cd161aa081679c628d32d2f2183bc51b3a7f99a92adc87cf2cb2e6f25dd81"
+  },
+  "boy": {
+   "title": "Realistic Boy 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/realistic-boy",
+   "source": "https://mint.gg/free-3d-models/download/realistic-boy.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Realistic young boy with short auburn hair, standing relaxed with arms at his sides. He wears an orange crewneck sweater, dark gray cargo pants with side pockets, and blue canvas sneakers with white soles. A good fit for family scenes, street o",
+   "bytes": 1468884,
+   "sha256": "13cfadfcd88c36b3fee8b9b7a631f76b14c269a19c28f21b782c4a3ea7187b39",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "boy",
+   "slug": "realistic-boy",
+   "vertices": 14244,
+   "triangles": 19554,
+   "packed": 482637,
+   "packed_sha": "ece438b93ace5d3c87e3d243641f9832efe8997489e3adf5998bee6253c7f4f5"
+  },
+  "bridge": {
+   "title": "Tower Bridge 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/tower-bridge",
+   "source": "https://mint.gg/free-3d-models/download/tower-bridge.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Model of the London landmark with two gray Gothic stone towers topped by green pyramidal roofs, corner turrets and gold finials, set on rounded river piers. Light blue high-level walkways link the towers, while the road deck and suspension chai",
+   "bytes": 3594400,
+   "sha256": "ff7666732033dcae95aae206a3d62cd51dab7ad3bffad07f46c9f326878f9cfb",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "bridge",
+   "slug": "tower-bridge",
+   "vertices": 22857,
+   "triangles": 19476,
+   "packed": 817536,
+   "packed_sha": "59ff4212871f1408a331e72ffc37a5b6e094ec03d2361b59fb18f6a4ebbe8818"
+  },
+  "bus": {
+   "title": "Blue City Bus 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/blue-city-bus",
+   "source": "https://mint.gg/free-3d-models/download/blue-city-bus.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Modeled as a single-deck low-floor city bus, this vehicle has a white body with a deep blue lower band, dark tinted windows and a large front windscreen. Rooftop equipment pods, a central passenger door and alloy wheels add detail to its realis",
+   "bytes": 1616464,
+   "sha256": "e1d3edad453ec3a34b1675040b4784bd462e9b3d68e8bfb9dcaa64add71627d1",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "bus",
+   "slug": "blue-city-bus",
+   "vertices": 13746,
+   "triangles": 18828,
+   "packed": 477631,
+   "packed_sha": "b05031ce7554f264f71e9a53e9521f096d5165b44c16fc36172d72992229b7c0"
+  },
+  "cake": {
+   "title": "Birthday Cake with Candles 3D Model – Free GLB Download | Mint",
+   "page": "https://mint.gg/free-3d-models/birthday-cake-with-candles",
+   "source": "https://mint.gg/free-3d-models/download/birthday-cake-with-candles.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Two-tier birthday cake with white frosted sides and bright pink piped rosettes along the base, the tier edge and the top. About a dozen thin candles in pastel stripes of purple, green, pink and yellow stand on top, each with a small lit flame. ",
+   "bytes": 1724080,
+   "sha256": "2f4a000e6c7b963ff435e9c6f5a2f9a592607794cf4f6eff6349eb10f271a405",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "cake",
+   "slug": "birthday-cake-with-candles",
+   "vertices": 15712,
+   "triangles": 19472,
+   "packed": 534712,
+   "packed_sha": "dd5e0772049fb8456ac6c37c36c10696ea326031e4001dd311218d83fea78964"
+  },
+  "calendar": {
+   "title": "Desktop Calendar 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/desktop-calendar",
+   "source": "https://mint.gg/free-3d-models/download/desktop-calendar.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Spiral-bound desktop calendar standing in a brushed metallic stand with a flat base and curved upright frame. The top page shows a large number 1 and the folded-up lower page is marked with a column of small day numbers, with metal rings along ",
+   "bytes": 1647800,
+   "sha256": "f544c0ca7145409621ba2b1bc2238aba2ed07b275ff6085f574442718cf4ac6d",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "calendar",
+   "slug": "desktop-calendar",
+   "vertices": 16066,
+   "triangles": 18852,
+   "packed": 511951,
+   "packed_sha": "d3e3281f7162bc6c96bc240099dc3e90001b6d93209155da8149fc95b182d8ee"
+  },
+  "camera": {
+   "title": "DSLR Camera 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/dslr-camera",
+   "source": "https://mint.gg/free-3d-models/download/dslr-camera.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Black DSLR camera with a large zoom lens, ribbed focus and zoom rings, and a reflective front glass element. The matte body shows a hand grip, shutter button, mode dial, raised viewfinder housing and small side buttons. Suitable for photography",
+   "bytes": 1308916,
+   "sha256": "c758743829ff8fe0c9a81de307abc2df712ccec920bb49baa568657427559a2c",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "camera",
+   "slug": "dslr-camera",
+   "vertices": 16339,
+   "triangles": 18788,
+   "packed": 480786,
+   "packed_sha": "8820df3b1fcd0de5967afbb589cbc92b0a11eb523de2636d361ab4a4d370c0b4"
+  },
+  "car": {
+   "title": "Red Car 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/red-car",
+   "source": "https://mint.gg/free-3d-models/download/red-car.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A red two-door hatchback with a glossy metallic paint finish, tinted windows, slim headlights and a dark lower grille. Silver multi-spoke alloy wheels with red brake calipers sit under smooth body panels, and gray side mirrors are attached. Sui",
+   "bytes": 1873600,
+   "sha256": "550a9e29c9eae19c677c0e1f3031ad9ea244818cb8df3a6916f2bb20f2a5c4df",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "car",
+   "slug": "red-car",
+   "vertices": 16663,
+   "triangles": 18550,
+   "packed": 568414,
+   "packed_sha": "bf4d1058f8713cf996066e5e06dce1800a92720e5eb8df3d9f2dc3d66542d210"
+  },
+  "cat": {
+   "title": "Tabby House Cat 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/tabby-house-cat",
+   "source": "https://mint.gg/free-3d-models/download/tabby-house-cat.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " An orange tabby cat sits upright with its tail curled around its front paws, looking to one side with bright green eyes. Darker ginger stripes run across its head, legs, and tail over a cream chest and muzzle, with pink inner ears and nose. Goo",
+   "bytes": 2109400,
+   "sha256": "c462f71d7d2aa1acfa92ca14bbd96930de1f620e584288983f7f212409a0dba0",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "cat",
+   "slug": "tabby-house-cat",
+   "vertices": 11895,
+   "triangles": 19540,
+   "packed": 716571,
+   "packed_sha": "7a5f10965d978e249382cbe13b4c39236838275383ff3557cf396706b17ff4b1"
+  },
+  "chair": {
+   "title": "Wooden Dining Chair 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/wooden-dining-chair",
+   "source": "https://mint.gg/free-3d-models/download/wooden-dining-chair.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Built from light, natural-toned wood, this dining chair has a slightly curved backrest with six vertical spindles under a flat top rail. The seat is smooth and gently contoured, resting on four tapered legs joined by a plain apron. Useful for k",
+   "bytes": 1637580,
+   "sha256": "79af664c80830dc35872abc23714249f066f582c798a9a3033643ae9af9a5a32",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "chair",
+   "slug": "wooden-dining-chair",
+   "vertices": 15200,
+   "triangles": 19084,
+   "packed": 459071,
+   "packed_sha": "569c11158040a9b8d4adfa5414699a3eeef1c777a7aea2f990dc4bcc9c07ef7d"
+  },
+  "cinema": {
+   "title": "Modern Multiplex Cinema 3D Model: GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/modern-multiplex-cinema",
+   "source": "https://mint.gg/free-3d-models/download/modern-multiplex-cinema.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Blocky modern building with a dark gray rectangular upper volume sitting over a large glazed front lit in reddish pink, set on a flat gray base slab with small supports underneath. The shapes are simple and the surfaces fairly flat. It works as",
+   "bytes": 1288648,
+   "sha256": "29b57797727bc4d51e86cf0d2bc7fed9a547aed4878ea3615845aecbd5074ec4",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "cinema",
+   "slug": "modern-multiplex-cinema",
+   "vertices": 14856,
+   "triangles": 19994,
+   "packed": 469841,
+   "packed_sha": "23971d7d9e871bf3bbc6bba925f10a6d87b487a977cec23fbe3c998978604c8e"
+  },
+  "clock": {
+   "title": "Classroom Wall Clock 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/round-classroom-wall-clock",
+   "source": "https://mint.gg/free-3d-models/download/round-classroom-wall-clock.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Simple and readable, this round wall clock has a thick dark gray frame around a white face with black numerals from 1 to 12 and minute tick marks. Black hour and minute hands are joined by a thin red second hand. Ideal for classroom, office or ",
+   "bytes": 1211588,
+   "sha256": "e2aba3b7be5f0d3213184b6aa0e0c1c5249fb0e574c87b914601199a3b757b5d",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "clock",
+   "slug": "round-classroom-wall-clock",
+   "vertices": 11715,
+   "triangles": 19778,
+   "packed": 412664,
+   "packed_sha": "598a9b77d5930df02e71906dc0a0cb7597463c125d29025f629ae8f581ba8be3"
+  },
+  "cloud": {
+   "title": "Cumulus Cloud 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/cumulus-cloud",
+   "source": "https://mint.gg/free-3d-models/download/cumulus-cloud.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Puffy white cloud shape built from bulging, lumpy mounds that rise to a rounded peak over a flat underside. The soft matte surface is covered in small bumps that suggest billowing vapor. Handy for sky dressing in games, stylized weather display",
+   "bytes": 1266372,
+   "sha256": "80a0d474e850ab484ec0d2812b86274e2335ed1d17e80f51a3cba9abe63e9d28",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "cloud",
+   "slug": "cumulus-cloud",
+   "vertices": 11686,
+   "triangles": 19596,
+   "packed": 394458,
+   "packed_sha": "00300d79046c1368daee257101ce93159ad8a024a8aebed171c01650f5b200c7"
+  },
+  "cook": {
+   "title": "Chef in White Uniform 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/chef-in-white-uniform",
+   "source": "https://mint.gg/free-3d-models/download/chef-in-white-uniform.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Realistic chef figure standing with arms crossed, dressed in a white double-breasted jacket, a long white apron tied at the waist and a tall pleated toque. Black trousers and black clogs complete the uniform. Works well for restaurant and kitch",
+   "bytes": 1321156,
+   "sha256": "7c7a50b3e1d17c23ccdf67a518c3f04a9be370ea5df22a7559e55aa6df01563f",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "cook",
+   "slug": "chef-in-white-uniform",
+   "vertices": 12377,
+   "triangles": 18716,
+   "packed": 418907,
+   "packed_sha": "c3f8a619db8eef6bf2d699f5cd97c1202fc517a96300f5a0205a3a4beb7807cc"
+  },
+  "deer": {
+   "title": "Deer 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/deer",
+   "source": "https://mint.gg/free-3d-models/download/deer.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Young deer standing with its head turned to the side, brown coat, white chest and belly, large pale-lined ears, dark nose and black hooves, plus a small white tail. Unusual blue patches mark the forehead and shoulder area. Realistic proportions",
+   "bytes": 2143616,
+   "sha256": "d4033a67cbabaa71f03e87f6881a95996a939ce2210e7f268fce7e0673a8bef6",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "deer",
+   "slug": "deer",
+   "vertices": 12842,
+   "triangles": 19704,
+   "packed": 817691,
+   "packed_sha": "84624954428a6ead2a02d05c3caeb8bfed79ac400931bda273ac9e33e421f141"
+  },
+  "desk": {
+   "title": "School Desk 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/school-desk",
+   "source": "https://mint.gg/free-3d-models/download/school-desk.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A classroom desk and chair set with green tubular metal frames, pale maple-toned wooden tops, and black rubber feet. The desk has an open storage tray under the top and a green wire basket below, and the chair has a curved wooden backrest and s",
+   "bytes": 1604124,
+   "sha256": "efd459dec1da08a27d11d22a1bd60bd49734815bbbd8981804e6273188a402f8",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "desk",
+   "slug": "school-desk",
+   "vertices": 19736,
+   "triangles": 19862,
+   "packed": 582921,
+   "packed_sha": "e0bb9b02c2ce80bec514832c5f58b50fc3f505fbcf829e4820a750dc3b16084f"
+  },
+  "doctor": {
+   "title": "Female Surgeon in Scrubs 3D Model: GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/female-surgeon-in-scrubs",
+   "source": "https://mint.gg/free-3d-models/download/female-surgeon-in-scrubs.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A realistic standing figure of a female surgeon dressed in green scrubs with a matching scrub cap, a pale blue surgical mask, blue gloves and blue shoe covers. Her gloved hands are clasped in front of her waist in a calm, ready pose. Suited to ",
+   "bytes": 1149340,
+   "sha256": "41894c2b90ec0fda9bc630c4160062f01e1e13e422a75e7549b1e108363b36ed",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "doctor",
+   "slug": "female-surgeon-in-scrubs",
+   "vertices": 12209,
+   "triangles": 19086,
+   "packed": 417183,
+   "packed_sha": "021835b7a3d7a1e818edfb7b976a694ee789cb882dff4e9d9f03d7bd842502a0"
+  },
+  "dog": {
+   "title": "Beagle Dog 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/beagle-dog",
+   "source": "https://mint.gg/free-3d-models/download/beagle-dog.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Realistic beagle standing on all fours with its white-tipped tail held straight up. The coat is the familiar tricolor pattern: a black saddle, tan head and shoulders, and white muzzle, chest and legs, with long drooping tan ears. Suitable as a ",
+   "bytes": 1670432,
+   "sha256": "eef311094e3db110c6f2dfae757e042ab1e96f3c138b716019f0d7f074f2387e",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "dog",
+   "slug": "beagle-dog",
+   "vertices": 12242,
+   "triangles": 19776,
+   "packed": 590003,
+   "packed_sha": "8fec01988045a4735e3f8b911f27f21018a7c5f99e784c206e353d00be974bea"
+  },
+  "domed-bird-cage": {
+   "title": "Domed Bird Cage 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/domed-bird-cage",
+   "source": "https://mint.gg/free-3d-models/download/domed-bird-cage.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A round bird cage with a domed top, built from thin white wire bars joined by horizontal rings and a small cap at the crown. Inside sits a light wooden perch between two white feeder cups, and the base is a dark gray tray raised on short white ",
+   "bytes": 2734516,
+   "sha256": "1495913fdea79a42c29557a5a1f9c2d4dee08abf583a3152831af8ade297f5e7",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "domed-bird-cage",
+   "slug": "domed-bird-cage",
+   "vertices": 24432,
+   "triangles": 19924,
+   "packed": 676797,
+   "packed_sha": "722d97c756344891f2af6ba781c838bd2615f7ae3fd93034aac4bbaa2c3216ff"
+  },
+  "elephant": {
+   "title": "Asian Elephant 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/asian-elephant",
+   "source": "https://mint.gg/free-3d-models/download/asian-elephant.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A realistic adult Asian elephant stands with its trunk curled down toward the ground and two short ivory tusks pointing forward. The gray skin has fine wrinkle texture, with pinkish patches on the trunk and ears, smaller rounded ears, and pale ",
+   "bytes": 2257244,
+   "sha256": "27183ff03f15a115af4e182b3d3b240b176b3ceca41bdd38f93d56d8e55d49e0",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "elephant",
+   "slug": "asian-elephant",
+   "vertices": 12653,
+   "triangles": 18418,
+   "packed": 857704,
+   "packed_sha": "9573287fa21432a9cf40ffdd0b09daff976e03654538213264a39b113cd6301f"
+  },
+  "farmer": {
+   "title": "Rice Farmer in Conical Hat 3D Model: GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/rice-farmer-in-conical-hat",
+   "source": "https://mint.gg/free-3d-models/download/rice-farmer-in-conical-hat.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A realistic standing farmer in a woven conical straw hat, a loose brown shirt and dark rolled-up trousers, barefoot, holding a bright green bundle of rice seedlings against his chest. The pose is calm and the clothing is simple and rural. Suite",
+   "bytes": 1726136,
+   "sha256": "006a18075ef7dda644eb6497572a03c94dff3088226c65ffd87ab515d2f26871",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "farmer",
+   "slug": "rice-farmer-in-conical-hat",
+   "vertices": 13176,
+   "triangles": 18982,
+   "packed": 457242,
+   "packed_sha": "04b6af2ac276d6f46a8576bd50b120dccc271500112184f4d412a383e319a356"
+  },
+  "flat-slate-rock": {
+   "title": "Flat Slate Rock 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/flat-slate-rock",
+   "source": "https://mint.gg/free-3d-models/download/flat-slate-rock.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Layered edges and a stepped top give this flat slab of slate a natural, stratified look. The stone is a cool blue-gray with faint lighter streaks, and its sides show rough, chipped strata lines. Good for garden paths, stepping stones, riverbank",
+   "bytes": 1864116,
+   "sha256": "3c495307ff6dcccf6d00f46b3e1299c22e049355a0ee8abfc6341a6281fd1198",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "flat-slate-rock",
+   "slug": "flat-slate-rock",
+   "vertices": 13598,
+   "triangles": 19748,
+   "packed": 467816,
+   "packed_sha": "13c9b39c629d1b3c13c4c834e0855e52614858324240896a4c2fbbaf584342b3"
+  },
+  "fox": {
+   "title": "Red Fox 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/red-fox",
+   "source": "https://mint.gg/free-3d-models/download/red-fox.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A realistic red fox in a standing pose, with a bright orange coat, white chest and muzzle, and black legs and paws. Pointed ears with dark backs and a short bushy tail complete the familiar silhouette. Useful for forest and woodland scenes, wil",
+   "bytes": 1714496,
+   "sha256": "e8f2ba85d8eab8d468e0c2e0adad13c6845276c60f52c43c887041303ba870ab",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "fox",
+   "slug": "red-fox",
+   "vertices": 12583,
+   "triangles": 19718,
+   "packed": 659243,
+   "packed_sha": "12350e85e050dc13ed4c03f05c21224c674683d22244da7e37053797b2882e08"
+  },
+  "gift": {
+   "title": "Blue Gift Box 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/blue-gift-box",
+   "source": "https://mint.gg/free-3d-models/download/blue-gift-box.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Deep blue gift box with a flat lid and a white satin ribbon running across the top and down the sides, finished with a layered white loop bow. The box has a matte finish while the ribbon is glossier, with light creasing at the knot. Fits holida",
+   "bytes": 1625188,
+   "sha256": "dd1a6cf3ec83df87db1f587a796f58afb5e0c87b42ccb53fecee7df0e0f516f9",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "gift",
+   "slug": "blue-gift-box",
+   "vertices": 17819,
+   "triangles": 19576,
+   "packed": 558069,
+   "packed_sha": "a4afa2de8fce946052742701a41096b2f5f2b25339a5d1fe6832a869061af6c3"
+  },
+  "girl": {
+   "title": "Realistic Girl 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/realistic-girl",
+   "source": "https://mint.gg/free-3d-models/download/realistic-girl.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A young woman figure with long blonde hair in a side braid, wearing a coral knit sweater, light blue skinny jeans and white slip-on sneakers. The proportions and soft cloth shading are realistic, and she stands in a relaxed walking pose. Suitab",
+   "bytes": 1787376,
+   "sha256": "91b02670df2bc1566821cc5e09e8599e4c9638c4b960b02a31e0033d0a1323aa",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "girl",
+   "slug": "realistic-girl",
+   "vertices": 13556,
+   "triangles": 19110,
+   "packed": 482845,
+   "packed_sha": "f00afbb51c192646681dfb3f4d930e7b8eddccc5825b6e49f9c18af3caa803a6"
+  },
+  "globe": {
+   "title": "Desk Globe 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/desk-globe",
+   "source": "https://mint.gg/free-3d-models/download/desk-globe.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " This classic desk globe has a blue ocean sphere with cream-colored continents, showing Africa and Europe, held in a polished gold half-meridian ring. It rests on a turned reddish-brown wooden stand with a round stepped base. Useful for study an",
+   "bytes": 1802660,
+   "sha256": "6136eda5aeef2b4b044e6fcbd75ed5d84fe1235d0c9169cff06b7c1fb4ad598e",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "globe",
+   "slug": "desk-globe",
+   "vertices": 12423,
+   "triangles": 18726,
+   "packed": 453306,
+   "packed_sha": "33ace3b6a942825a0b0072d7b60f9d270a5dc9807cb944e668516f565ad155d0"
+  },
+  "grapes": {
+   "title": "Bunch of Green Grapes 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/bunch-of-green-grapes",
+   "source": "https://mint.gg/free-3d-models/download/bunch-of-green-grapes.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Dozens of pale green, smooth round grapes are packed into a tapering cluster that hangs from a short brown woody stem. The fruit has a soft matte finish and a slightly stylized, uniform look. Useful for fruit bowl and kitchen scenes, food illus",
+   "bytes": 1775488,
+   "sha256": "3c1be56498ff2d1859ba19703db41e2fdd4312885826eaee9ab35c8f21b5ea74",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "grapes",
+   "slug": "bunch-of-green-grapes",
+   "vertices": 15814,
+   "triangles": 19978,
+   "packed": 532403,
+   "packed_sha": "549b53d51d4d181c5d590a4d9bfe499f4eef25ff98cf1ef037b0c88f158cda70"
+  },
+  "guitar": {
+   "title": "Acoustic Guitar 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/acoustic-guitar",
+   "source": "https://mint.gg/free-3d-models/download/acoustic-guitar.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A cutaway acoustic guitar with a natural spruce top that darkens to a brown sunburst at the edges. Details include a dark pickguard, decorative rosette around the soundhole, a rosewood fretboard, a bridge with pins, and six tuners on the headst",
+   "bytes": 2010912,
+   "sha256": "50cd981a3fec4fa032f0c086b1988196421a02848c8740ca47ed9717facb466e",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "guitar",
+   "slug": "acoustic-guitar",
+   "vertices": 15516,
+   "triangles": 19396,
+   "packed": 567185,
+   "packed_sha": "8b4974b1cf728290bc58feb0dc1abea77add968af8b754db7ed9409bdc2436e0"
+  },
+  "handheld-stage-microphone": {
+   "title": "Handheld Stage Microphone 3D Model: GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/handheld-stage-microphone",
+   "source": "https://mint.gg/free-3d-models/download/handheld-stage-microphone.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A handheld dynamic-style microphone with a silver mesh ball grille and a smooth light-gray band around its middle. The tapered black body has a small slide switch on the side and ends in a narrow connector base. Suitable for concert, karaoke, a",
+   "bytes": 2326368,
+   "sha256": "48c04a919d892682ba8cda62589640a30846878ce43a2f54c7839c76a952dffe",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "handheld-stage-microphone",
+   "slug": "handheld-stage-microphone",
+   "vertices": 16044,
+   "triangles": 19632,
+   "packed": 617699,
+   "packed_sha": "6958f604e58b2ee19219b51f5625e531358872b58e4c320a597ecc3288c5f9d7"
+  },
+  "handshake-hands": {
+   "title": "Handshake Hands 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/handshake-hands",
+   "source": "https://mint.gg/free-3d-models/download/handshake-hands.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Two hands clasped in a handshake, each coming out of a plain white shirt cuff with a boxy angular shape. The skin has a smooth natural tone with soft wrinkles around the wrist. Suited to business and partnership illustrations, presentation visu",
+   "bytes": 1260692,
+   "sha256": "a31e6cf584002aa34d2a92f00cf52b69ec68483c01e94da26e53303065671895",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "handshake-hands",
+   "slug": "handshake-hands",
+   "vertices": 13133,
+   "triangles": 19378,
+   "packed": 435235,
+   "packed_sha": "747a04687bb97d1ab5f6f0de521bd359236c3b0aac833ef4a29cc179a91bbd50"
+  },
+  "horse": {
+   "title": "Mustang Horse 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/mustang-horse",
+   "source": "https://mint.gg/free-3d-models/download/mustang-horse.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Realistic standing horse with a buckskin coat, black mane, black lower legs and a dark tail, a classic dun-like coloring often seen in wild horses. The body is stocky with defined muscles, the head turned slightly forward and the hooves pale gr",
+   "bytes": 1351300,
+   "sha256": "4af57ef3da64dc15b56c68c30631522eefbeb5ac10dae2a45c3e83464dad04f8",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "horse",
+   "slug": "mustang-horse",
+   "vertices": 12170,
+   "triangles": 19480,
+   "packed": 512785,
+   "packed_sha": "6567edc56d241296a9d4af2e3c0154912bbb520f230c5cf257fa736da46e4d29"
+  },
+  "hospital": {
+   "title": "Hospital Building 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/hospital-building",
+   "source": "https://mint.gg/free-3d-models/download/hospital-building.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A white multi-story hospital with horizontal bands of blue windows, a central tower marked with a raised cross and a covered entrance canopy. The flat roof has a red and white helipad, vents and two tall stacks. Use it for city maps, emergency ",
+   "bytes": 2323812,
+   "sha256": "18577cfbef0aa8e697d4583e03708eb5ed9aa5c8338363a3500545db293ddb72",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "hospital",
+   "slug": "hospital-building",
+   "vertices": 20517,
+   "triangles": 19690,
+   "packed": 683447,
+   "packed_sha": "0f4f8baffb542cf86086ff92832ffb9e2530cbe12e0b5c804aa327abd889c5a5"
+  },
+  "hotel": {
+   "title": "Hotel Building 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/hotel-building",
+   "source": "https://mint.gg/free-3d-models/download/hotel-building.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Eight storeys tall, this hotel building has a cream stone facade with rows of dark-framed rectangular windows and a projecting cornice at the roofline. A red curved awning covers a glazed revolving entrance at street level, flanked by large gri",
+   "bytes": 3529196,
+   "sha256": "9f3e3ad53ba414f66d2a262a2132b89c52a310c8900f738b41123dd657aebf3f",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "hotel",
+   "slug": "hotel-building",
+   "vertices": 23175,
+   "triangles": 19330,
+   "packed": 744583,
+   "packed_sha": "9dd522d6abfaa85d4c2bc36f3f5139aae9590d0ccb2f5067058e779b407defb0"
+  },
+  "house": {
+   "title": "Brick Bungalow House 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/brick-bungalow-house",
+   "source": "https://mint.gg/free-3d-models/download/brick-bungalow-house.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A single-story bungalow with red brick walls, white-framed windows and a broad gray shingled hip roof topped by a brick chimney. Square brick columns hold up the roof over a covered front porch with a pale stone floor that wraps one corner. Wor",
+   "bytes": 2659916,
+   "sha256": "6813cdd9489d82ff9303e460f88123d3f3c7c58363e4cf710ca093b49abad922",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "house",
+   "slug": "brick-bungalow-house",
+   "vertices": 18355,
+   "triangles": 19726,
+   "packed": 652585,
+   "packed_sha": "768d82ba419497dcd4803eec238952f9f29e6ecd0d2d960bae92106851066d3f"
+  },
+  "jam": {
+   "title": "Jar of Strawberry Jam 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/jar-of-strawberry-jam",
+   "source": "https://mint.gg/free-3d-models/download/jar-of-strawberry-jam.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A glass jar filled with dark red strawberry jam, with visible fruit pieces inside. The lid is covered by a pink gingham cloth that drapes over the rim and is tied with a thin natural twine bow. The finish is soft and realistic. Suited to kitche",
+   "bytes": 2378760,
+   "sha256": "1ae0c1b8a865d08aa34dfe29537dc25a3f5eb4bae3cefb0dc5429fae412e08ff",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "jam",
+   "slug": "jar-of-strawberry-jam",
+   "vertices": 13221,
+   "triangles": 19068,
+   "packed": 548587,
+   "packed_sha": "af2dec1caf5d93d53b01e4eb01003a525bb5a03a9b4a78f87473081abd4448c5"
+  },
+  "jelly": {
+   "author": "Nhóm học liệu",
+   "method": "Hình học tham số, mô hình minh hoạ"
+  },
+  "juice": {
+   "title": "Orange Juice Glass 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/orange-juice-glass",
+   "source": "https://mint.gg/free-3d-models/download/orange-juice-glass.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A tall tapered glass is filled almost to the top with opaque orange juice, leaving a clear rim of frosted glass above the liquid. A thin orange wheel slice is perched on the rim as a garnish. Suited to breakfast tables, cafe and bar scenes, dri",
+   "bytes": 1306820,
+   "sha256": "fa0c7c54fd4967420611694762bc566317757efb033953a646bb33a247c7b570",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "juice",
+   "slug": "orange-juice-glass",
+   "vertices": 11258,
+   "triangles": 19530,
+   "packed": 398233,
+   "packed_sha": "63fd6eb693ba3067bb671fa10debc3c4580f9c5969938f2bfe15ea1287970989"
+  },
+  "kettle": {
+   "title": "Ceramic Teapot 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/ceramic-teapot",
+   "source": "https://mint.gg/free-3d-models/download/ceramic-teapot.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A round-bellied teapot finished in glossy pale mint-green glaze, with a short curved spout, a loop handle and a domed lid topped by a small knob. Its simple, smooth form reads as glazed ceramic. Works well for kitchen and cafe scenes, tea time ",
+   "bytes": 1252496,
+   "sha256": "42f3cf165c11d8e37024c6095bfd99dca526245ebdf9fa371aacbd3090d19236",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "kettle",
+   "slug": "ceramic-teapot",
+   "vertices": 11764,
+   "triangles": 19484,
+   "packed": 393218,
+   "packed_sha": "a3fd86ac3a02db32016e779efc31aff950b0a2da15d9bdaf6fa273128f96bb5c"
+  },
+  "kite": {
+   "title": "Diamond Kite 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/diamond-kite",
+   "source": "https://mint.gg/free-3d-models/download/diamond-kite.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A diamond-shaped kite with blue and tan fabric panels stretched over a light wooden frame, shown tilted as if in flight. A red bow and ribbon tail with colorful knots hang below, and a thin line runs down to a small wooden spool held at the bot",
+   "bytes": 2326940,
+   "sha256": "0f7d5e1ffcf2bf3139eefc5e4c9a019cbf1547aeebedf363e47f6d3b875be141",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "kite",
+   "slug": "diamond-kite",
+   "vertices": 15755,
+   "triangles": 18914,
+   "packed": 574178,
+   "packed_sha": "2a895a3900833d99692ab670d5d601f12df6ac0704dfbef3c021ac6d142f5848"
+  },
+  "lamp": {
+   "title": "Desk Lamp 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/desk-lamp",
+   "source": "https://mint.gg/free-3d-models/download/desk-lamp.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " White glossy finish covers this adjustable desk lamp, which has a conical shade with a vented top, a two-section jointed arm with black cords at the hinges, and a round weighted base. Suitable for office and study interiors, product mockups, de",
+   "bytes": 1515128,
+   "sha256": "e51d7ee20c740b46a9a2f52fdac492119e9cce5daf38e23227d952b91b6fe4e3",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "lamp",
+   "slug": "desk-lamp",
+   "vertices": 14942,
+   "triangles": 19094,
+   "packed": 473755,
+   "packed_sha": "7069d826c6e6e4ac5a236899df5d5570ff06d6834cc05243fffd2ab890404258"
+  },
+  "laptop": {
+   "title": "Open Laptop Computer 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/open-laptop-computer",
+   "source": "https://mint.gg/free-3d-models/download/open-laptop-computer.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Shown open at a comfortable angle, this thin laptop has a silver aluminum body, a black keyboard, a wide trackpad and a dark screen with slim bezels. Side ports are visible along the base edge. Fits office and home desk scenes, product mockups ",
+   "bytes": 1337956,
+   "sha256": "5f07871be1149aa284a532fe18c1516257b4396fc1d878bc9d7d966e22dc7e33",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "laptop",
+   "slug": "open-laptop-computer",
+   "vertices": 14438,
+   "triangles": 18510,
+   "packed": 467156,
+   "packed_sha": "4d9b7064f09dfd0435b94a20484e5dc8ef0a323362e084b04539ae9cade3d3e4"
+  },
+  "leaf": {
+   "title": "Red Maple Leaf 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/red-maple-leaf",
+   "source": "https://mint.gg/free-3d-models/download/red-maple-leaf.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A single maple leaf in shades of red and orange, with five pointed lobes, serrated edges and a thin brown stem. Subtle color gradients and vein shading give it a natural autumn look. Useful for fall scene dressing, seasonal decoration, nature t",
+   "bytes": 1510156,
+   "sha256": "73455ff2733be87113ce62215f02e661fac6e0629fb0ffc8b118990f31d49f89",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "leaf",
+   "slug": "red-maple-leaf",
+   "vertices": 12811,
+   "triangles": 19306,
+   "packed": 429740,
+   "packed_sha": "564f41aece3ce5b41c3fd92d3f04cc290bc3280503ed00d8aa3e567f56e0c0f7"
+  },
+  "letter": {
+   "title": "Paper Envelope 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/paper-envelope",
+   "source": "https://mint.gg/free-3d-models/download/paper-envelope.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A plain white paper envelope standing upright with its pointed flap open and folded back. The surface is smooth and clean with crisp folded edges and a slight thickness that suggests a filled or padded envelope. Handy for office and mailroom sc",
+   "bytes": 1180404,
+   "sha256": "447c020b68061e7e7c5993e8ec63a435e338a4c9cb94a5f5baff05d64c994713",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "letter",
+   "slug": "paper-envelope",
+   "vertices": 11997,
+   "triangles": 19464,
+   "packed": 395485,
+   "packed_sha": "f0fbcdd8b293ddfa6ce69dc91a01e6c73903958283348c42328cc9a38a0e1615"
+  },
+  "library": {
+   "title": "Public Library Building 3D Model: GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/public-library-building",
+   "source": "https://mint.gg/free-3d-models/download/public-library-building.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A neoclassical public library in pale grey stone, fronted by four tall columns, a triangular pediment and a broad flight of steps leading to a wooden door. Arched multi-pane windows line the walls, and the hipped roof has a green patina finish ",
+   "bytes": 3112012,
+   "sha256": "e6ef185c5d0016811d90f6a60abc5800835ed4c75ac86073ba7b038be21f17b8",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "library",
+   "slug": "public-library-building",
+   "vertices": 22905,
+   "triangles": 18874,
+   "packed": 686140,
+   "packed_sha": "fbb8d3e197d06ac42246c75794c777910fa175a519a0bf1ae443f0c36a02dcd9"
+  },
+  "man": {
+   "title": "Man in Jeans 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/man-in-jeans",
+   "source": "https://mint.gg/free-3d-models/download/man-in-jeans.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Standing young man with swept brown hair, a plain white t-shirt, blue denim jeans and white sneakers, one hand in his pocket. The proportions and skin shading are realistic with a relaxed pose. Useful as a crowd member, architectural scale figu",
+   "bytes": 1569360,
+   "sha256": "f5677fa6330620acbe04247788d3c54db991c866ed9330a68ce2d1ef54261e03",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "man",
+   "slug": "man-in-jeans",
+   "vertices": 12779,
+   "triangles": 19938,
+   "packed": 459915,
+   "packed_sha": "e7c693dca3c32126714e93ee851210df7c68cb711c44c4dad0cdb1f41ca613b1"
+  },
+  "medal": {
+   "title": "Gold Medal Ribbon 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/gold-medal-ribbon",
+   "source": "https://mint.gg/free-3d-models/download/gold-medal-ribbon.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A round gold medal with a raised rim and a small hanging loop, suspended from a V-shaped ribbon striped red, white and blue. The metal has a smooth, glossy finish with a blank recessed center. It suits award-ceremony scenes, sports game props, ",
+   "bytes": 1389680,
+   "sha256": "57f2e2fd0aa734d0fe74b9316d37812e66917b243c9fa18d17c45d1c1307d2fa",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "medal",
+   "slug": "gold-medal-ribbon",
+   "vertices": 10773,
+   "triangles": 18810,
+   "packed": 400894,
+   "packed_sha": "9ba64e3c56da9910c2d28937170a71d65d068c35417c62d835cea24cc6e1a6bd"
+  },
+  "milk": {
+   "title": "Glass of Milk 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/glass-of-milk",
+   "source": "https://mint.gg/free-3d-models/download/glass-of-milk.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Tapered drinking glass filled with creamy white milk, with a clear glass rim and a thin band of glass at the base. The liquid is opaque and smooth, and the glass has a soft glossy highlight. The look is realistic. Use it as a table prop in kitc",
+   "bytes": 1182352,
+   "sha256": "fc483a8bce2d405f53134a3d072280bc4c8fb9459138a5abb5c69467c59fa2a6",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "milk",
+   "slug": "glass-of-milk",
+   "vertices": 10852,
+   "triangles": 19374,
+   "packed": 372088,
+   "packed_sha": "241f2825b9d5e60b8cc36a42038e9fcab59ad331fd3e2e0d21a269e7c5efe9af"
+  },
+  "monkey": {
+   "title": "Barbary Macaque 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/barbary-macaque",
+   "source": "https://mint.gg/free-3d-models/download/barbary-macaque.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A seated macaque with tan-golden fur, a pink face and ears, and hands folded in front of its chest. The fur has a soft brushed texture, with a few pale, flaky patches near the shoulder and back. Suited to wildlife scenes, zoo or nature educatio",
+   "bytes": 2332632,
+   "sha256": "c3f4b12fda5a604cf01f30a20f3aae4e759aa4881dcb642e05b005167aa989b1",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "monkey",
+   "slug": "barbary-macaque",
+   "vertices": 13644,
+   "triangles": 18568,
+   "packed": 829335,
+   "packed_sha": "db3d21c20ca30caf19816028e81e4746f6b313d5386ecb6561935ce2f6b237cf"
+  },
+  "moon": {
+   "title": "The Moon 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/the-moon",
+   "source": "https://mint.gg/free-3d-models/download/the-moon.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " This charcoal-gray Moon model has a simple spherical outline and broad, softly mottled patches across its face. Lighter gray areas along the lower half break up the dark surface, with little visible relief. Use it as a distant lunar body in a n",
+   "bytes": 1035552,
+   "sha256": "477f272d3ddaf17a5a04b71b546f27a74c0a5ba4427e5eb59a69954647fc9612",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "moon",
+   "slug": "the-moon",
+   "vertices": 10574,
+   "triangles": 19892,
+   "packed": 366244,
+   "packed_sha": "badae9edc564d95512ee50f733089abff59fda97ad637c68235cb2fb35448643"
+  },
+  "mountain": {
+   "title": "Snowy Mountain Peak 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/snowy-mountain-peak",
+   "source": "https://mint.gg/free-3d-models/download/snowy-mountain-peak.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Square terrain tile with a tall mountain of jagged, snow-white peaks rising from a green grassy base. The sides of the block show a pale cutaway edge. Soft, smooth stylized surfaces with many sharp ridges around the central summit. Good for dio",
+   "bytes": 2375876,
+   "sha256": "82b91599b5120f64b4697d04e09e93e93d26bfec75e58dd6e4f3afb7de715bb7",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "mountain",
+   "slug": "snowy-mountain-peak",
+   "vertices": 12950,
+   "triangles": 18618,
+   "packed": 494568,
+   "packed_sha": "942350eace464d6339c8cbb694f92e69c446ea2ea1d38863262ad81819d6b145"
+  },
+  "museum": {
+   "title": "Natural History Museum 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/natural-history-museum",
+   "source": "https://mint.gg/free-3d-models/download/natural-history-museum.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Neoclassical museum building in cream stone with a columned portico, carved pediment and a wide front staircase. Brown pitched roofs meet at a central ribbed copper-brown dome with an ornamental finial, while arched windows and molded trim line",
+   "bytes": 2942660,
+   "sha256": "07185f4c82f5b169975844a2fcf32e3d2f40c814485b8398c8f0d543c9339277",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "museum",
+   "slug": "natural-history-museum",
+   "vertices": 22530,
+   "triangles": 19308,
+   "packed": 675591,
+   "packed_sha": "755e4230b298431ee2debfc08c2b2bab60f2bf65d65f9b699ec5fb840d5634c1"
+  },
+  "n11": {
+   "author": "Nhóm học liệu",
+   "method": "Hình học tham số, mô hình minh hoạ"
+  },
+  "n13": {
+   "author": "Nhóm học liệu",
+   "method": "Hình học tham số, mô hình minh hoạ"
+  },
+  "n15": {
+   "author": "Nhóm học liệu",
+   "method": "Hình học tham số, mô hình minh hoạ"
+  },
+  "n8": {
+   "author": "Nhóm học liệu",
+   "method": "Hình học tham số, mô hình minh hoạ"
+  },
+  "notebook": {
+   "title": "Spiral Notebook 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/spiral-notebook",
+   "source": "https://mint.gg/free-3d-models/download/spiral-notebook.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A standing spiral notebook with plain matte burgundy covers and a thick block of cream-colored pages. Silver wire coils run down the bound edge, and the cover has no printing. It suits office and classroom scenes, desk clutter, and stationery m",
+   "bytes": 1823636,
+   "sha256": "c8aa66ac5998d1055edd066219435df4bbdaf4baf02d7c28a4dd512c741aea81",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "notebook",
+   "slug": "spiral-notebook",
+   "vertices": 18813,
+   "triangles": 19012,
+   "packed": 590733,
+   "packed_sha": "1a52dd3dc60e461685e7e35b98fea9c497ebd8544f5eef539fc66bf66da1154f"
+  },
+  "paint": {
+   "title": "Colored Pencils Set 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/colored-pencils-set",
+   "source": "https://mint.gg/free-3d-models/download/colored-pencils-set.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Eight colored pencils stand upright in a plain silver metal cup with a rolled rim and a raised band near the top. The sharpened tips show bare wood cones capped in red, purple, yellow, white, green, black, and blue, with matching painted barrel",
+   "bytes": 1401964,
+   "sha256": "650c4f1113db0357261d79f718d95b8dc528364900bd79a01dd69dfe79a9bef1",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "paint",
+   "slug": "colored-pencils-set",
+   "vertices": 13031,
+   "triangles": 19260,
+   "packed": 461034,
+   "packed_sha": "a3b02a9fafe1e19211d0de00481fa09e0b0ff73c39b594b29d033a45d2df36b1"
+  },
+  "pasta": {
+   "title": "Bowl of Spaghetti 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/bowl-of-spaghetti",
+   "source": "https://mint.gg/free-3d-models/download/bowl-of-spaghetti.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Spaghetti and meatballs served in a round white bowl, with coiled orange noodles topped by bright red tomato sauce, four brown meatballs and a small green basil sprig. The look is clean and slightly stylized, with smooth glossy surfaces. Good f",
+   "bytes": 1614416,
+   "sha256": "c7e12bf9167165c18f708952171b51582d3540afb8f7bcfbd33c3ca96ecaa281",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "pasta",
+   "slug": "bowl-of-spaghetti",
+   "vertices": 14653,
+   "triangles": 19226,
+   "packed": 511305,
+   "packed_sha": "cd77c488d8a22bbf5a1449a2cca48f62da84cf7ceff883fb9b10e6a7c272dbde"
+  },
+  "peacock": {
+   "title": "Peacock 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/peacock",
+   "source": "https://mint.gg/free-3d-models/download/peacock.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A peacock stands on thin dark legs in front of a fully spread, semicircular tail fan. Its neck and chest are bright iridescent blue, the back is green, and the fan is pale white dotted with rows of soft dark eyespots. Usable as a garden or zoo ",
+   "bytes": 3690296,
+   "sha256": "f480a1346fcc1f6638c9f0aa92ea11b0a76af0a113140a57d3a692de5852cc49",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "peacock",
+   "slug": "peacock",
+   "vertices": 12120,
+   "triangles": 19224,
+   "packed": 1351571,
+   "packed_sha": "73f1353aedfd56978268434280b8cfa7c3eb2183e0e910f95f8ea248c38b8a78",
+   "processing": "Giữ phần thân từ mô hình gốc, tái dựng bộ lông bao đuôi theo lớp bằng hình học và vật liệu thủ tục. Số lượng lông chỉ để minh họa."
+  },
+  "pencil": {
+   "author": "Nhóm học liệu",
+   "method": "Hình học tham số, mô hình minh hoạ"
+  },
+  "phone": {
+   "title": "Mobile Phone 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/mobile-phone",
+   "source": "https://mint.gg/free-3d-models/download/mobile-phone.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A modern smartphone shown from the back, with a brushed silver metal frame and a glossy gray rear panel. A vertical camera module holds three lenses and a flash, and a glowing blue padlock graphic with cracked lines sits in the center. Works we",
+   "bytes": 1732844,
+   "sha256": "a917a513f18b22e1d567e106f715e24edecb5baf4556718ea963e8205605cf9e",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "phone",
+   "slug": "mobile-phone",
+   "vertices": 12140,
+   "triangles": 19280,
+   "packed": 464472,
+   "packed_sha": "0411016dd3ce2e4f6f810619e01365f2486519f5c71c3a89bad4e46d8a49a429"
+  },
+  "pizza": {
+   "title": "Margherita Pizza 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/margherita-pizza",
+   "source": "https://mint.gg/free-3d-models/download/margherita-pizza.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A round Margherita pizza with a puffy, golden crust marked by dark charred spots, a red tomato sauce layer, white mozzarella patches and green basil leaves scattered across the top. The finish is soft and realistic. Useful as a food prop in res",
+   "bytes": 2212176,
+   "sha256": "6a1cf08a335e453405f4dafdb66a2d554d2e058779a76c811d449da0defb2c7a",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "pizza",
+   "slug": "margherita-pizza",
+   "vertices": 12516,
+   "triangles": 19822,
+   "packed": 475493,
+   "packed_sha": "21bdcef55ba457e0bc781a477fb64a0270173bd8c47fdf4a2d318b2a8402fce9"
+  },
+  "planet": {
+   "title": "Planet Saturn 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/planet-saturn",
+   "source": "https://mint.gg/free-3d-models/download/planet-saturn.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A pale golden globe with softly blended horizontal bands sits inside a broad set of tilted rings. Cream outer bands surround a darker gray inner ring, with narrow breaks and mottled edges visible around the planet. Use Saturn in a solar system ",
+   "bytes": 1953988,
+   "sha256": "a20583dd41fc4eb75148894143169dff34a6063dc41b3bd9ae0b2c73e370293f",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "planet",
+   "slug": "planet-saturn",
+   "vertices": 27458,
+   "triangles": 18958,
+   "packed": 749143,
+   "packed_sha": "26ad54f367f9a70b6e20c9cdfb4592cf48d09ae1b35d645810448fe70c61c6b3"
+  },
+  "popcorn": {
+   "title": "Striped Popcorn Bucket 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/striped-popcorn-bucket",
+   "source": "https://mint.gg/free-3d-models/download/striped-popcorn-bucket.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Tapered paper popcorn bucket in soft pink with a rolled white rim, overflowing with a heaped dome of buttery yellow popcorn. The sides appear as a plain sheen rather than distinct stripes, and the overall style is smooth and slightly stylized. ",
+   "bytes": 1401472,
+   "sha256": "ddee5ae79cd8c7e600fa242b39bc7800643bdc85b2c55014af85f65c4c84ed25",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "popcorn",
+   "slug": "striped-popcorn-bucket",
+   "vertices": 11685,
+   "triangles": 18676,
+   "packed": 407859,
+   "packed_sha": "0a88362da1a3390b6e4bbf523e58a47f5051bf09346845e9583d427e51d4ccd2"
+  },
+  "rabbit": {
+   "title": "Domestic Rabbit 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/rabbit",
+   "source": "https://mint.gg/free-3d-models/download/domestic-rabbit.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A white domestic rabbit sits upright on its haunches with tall ears showing pink inner skin. Its smooth, clean fur, dark eyes and pink nose give it a soft, slightly stylized realistic look. Works well for farm and pet scenes, Easter or spring d",
+   "bytes": 1720100,
+   "sha256": "e2f9adeda9fef986854847d84eb5724480ba5438218fb974af6858f6ba45dbe8",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "rabbit",
+   "slug": "rabbit",
+   "vertices": 12227,
+   "triangles": 19256,
+   "packed": 497365,
+   "packed_sha": "9170073fc44fc88a668bb2fb0a66c8a08ba8bbd9132233116cafc54c043025f6"
+  },
+  "rainbow": {
+   "title": "Rainbow with Clouds 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/rainbow-with-clouds",
+   "source": "https://mint.gg/free-3d-models/download/rainbow-with-clouds.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A stylized rainbow arch with thick glossy bands of red, orange, yellow, green, blue and purple, resting on two puffy white clouds. The soft rounded forms give it a clay-like, friendly look. Good for children's games, UI and app decoration, weat",
+   "bytes": 1206860,
+   "sha256": "c0e7ea959333c4f64121757ceab1b10274b347d3f6b53643ce4e417d736d47ee",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "rainbow",
+   "slug": "rainbow-with-clouds",
+   "vertices": 11990,
+   "triangles": 18842,
+   "packed": 430634,
+   "packed_sha": "1d95536ec33675294246ebbe03e3188b30db8b6047bf0ce58e4aba7ca931cf65"
+  },
+  "red-berry-branch": {
+   "title": "Red Berry Branch 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/red-berry-branch",
+   "source": "https://mint.gg/free-3d-models/download/red-berry-branch.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Short brown branch with several side twigs carrying glossy dark green holly-style leaves with pointed edges and clusters of shiny red berries. The stylized, smooth finish gives the leaves and berries a slightly waxy look. Works as winter and Ch",
+   "bytes": 1910148,
+   "sha256": "743f1e3262f84914374c2fa5eaec42fc67d7160fc4cf91a64b029af87e844550",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "red-berry-branch",
+   "slug": "red-berry-branch",
+   "vertices": 15401,
+   "triangles": 19686,
+   "packed": 536049,
+   "packed_sha": "7cc3ade9d1c6b6f0fe0669a4fd4e33923dc1030746488854c25901dff581704a"
+  },
+  "rice": {
+   "title": "Bowl of White Rice 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/bowl-of-white-rice",
+   "source": "https://mint.gg/free-3d-models/download/bowl-of-white-rice.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A shallow off-white ceramic bowl heaped with a conical mound of white steamed rice, with a pair of light wooden chopsticks resting on the rim. The rice has a lumpy, dotted texture and the bowl has a soft glazed finish with a bare base. Works fo",
+   "bytes": 1307624,
+   "sha256": "8599184e5ca60f16f5df07dcc46c24deb7e13a3fbfe5711f00ea29b9dbab6700",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "rice",
+   "slug": "bowl-of-white-rice",
+   "vertices": 12632,
+   "triangles": 19656,
+   "packed": 431779,
+   "packed_sha": "151a14092be67cfeac6652e4788b0e1335e775684d522d8977ecfae278c68def"
+  },
+  "river": {
+   "title": "River Meander Model 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/river-meander-model",
+   "source": "https://mint.gg/free-3d-models/download/river-meander-model.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A sinuous blue river bends back and forth across a flat green tile, leaving narrow strips of land between adjacent loops. Simple trees with round green crowns and short trunks stand along the banks, and a pale base frames the terrain. Use it to",
+   "bytes": 1587900,
+   "sha256": "a38497857173e48be1688cc692f9cf22c42e4246b8e9ca90519f765f3ea49361",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "river",
+   "slug": "river-meander-model",
+   "vertices": 14342,
+   "triangles": 19310,
+   "packed": 477513,
+   "packed_sha": "ab2d9f91739e2abfe43404ff7ca49fcf8ca24dbdfee018c97faa91fe3256567b"
+  },
+  "robot": {
+   "title": "Silver Humanoid Robot 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/silver-humanoid-robot",
+   "source": "https://mint.gg/free-3d-models/download/silver-humanoid-robot.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Standing humanoid robot with a glossy silver-white body, dark visor on a rounded helmet head, broad shoulders and black joint panels at the elbows, waist, hips and knees. The arms hang relaxed at its sides in a neutral pose. Fits sci-fi game ch",
+   "bytes": 1965020,
+   "sha256": "b4d1fa821f92c0f6e29827014510daddf616b972f644d0a6de6da0276adeb149",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "robot",
+   "slug": "silver-humanoid-robot",
+   "vertices": 14673,
+   "triangles": 18882,
+   "packed": 526069,
+   "packed_sha": "ad5cdfe1bf74d20200251b62c34c75cf385f386abf42434b22ec11d8766bf304"
+  },
+  "rose": {
+   "title": "Red Rose Bouquet 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/red-rose-bouquet",
+   "source": "https://mint.gg/free-3d-models/download/red-rose-bouquet.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Large bouquet of red roses with layered petals set into a dome of dark green foliage, wrapped in cream paper and tied with a loose burlap-style bow. Short green stems show at the narrow bottom. The realistic, softly shaded look fits romantic sc",
+   "bytes": 2077040,
+   "sha256": "9adf8dfde5ac037aed697e4712291ad480e5b181a30204f3a6cc529f98f334a8",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "rose",
+   "slug": "red-rose-bouquet",
+   "vertices": 18415,
+   "triangles": 19378,
+   "packed": 592446,
+   "packed_sha": "fbac1444c135be940ec3c93076626816ed9ca91f3fa4fdbc677c297f8987c0c6"
+  },
+  "sand": {
+   "title": "Desert Sand Dune 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/desert-sand-dune",
+   "source": "https://mint.gg/free-3d-models/download/desert-sand-dune.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A single golden dune curves into a crescent with a broad, high middle and two tapering tips. A subtle ridge follows the outer curve, separating the gently shaded slopes, while the inner edge forms a smooth arc. The dune could illustrate wind-sh",
+   "bytes": 1202432,
+   "sha256": "60ca4ec78529d5377588af39355c65523b7df428ab276f5aaa362a8943d5110d",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "sand",
+   "slug": "desert-sand-dune",
+   "vertices": 11365,
+   "triangles": 19364,
+   "packed": 385323,
+   "packed_sha": "18e5e13aedd15e5e04e2399fba882bc314b77942225b86db041ac16ab9a74397"
+  },
+  "school": {
+   "title": "Modern School Building 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/modern-school-building",
+   "source": "https://mint.gg/free-3d-models/download/modern-school-building.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Two-storey modern school block with a wide flat gray roof and pale beige brick walls. Continuous bands of blue-tinted windows in dark frames wrap around both floors, and a flat canopy on two posts marks the entrance. It can serve as a backgroun",
+   "bytes": 2458164,
+   "sha256": "ed78b238b35f3c59679942ca91a821f16edb1af6609f02ee2f18cb3021fc1496",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "school",
+   "slug": "modern-school-building",
+   "vertices": 20708,
+   "triangles": 18934,
+   "packed": 636773,
+   "packed_sha": "1fbfd07ffa42b895df094409b60084401cd16c228e82ee782396b84f2d8628ce"
+  },
+  "shell": {
+   "title": "Scallop Shell 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/scallop-shell",
+   "source": "https://mint.gg/free-3d-models/download/scallop-shell.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A single scallop shell in soft coral pink, with deep radiating ribs fanning out from the hinge to a gently scalloped lower edge. The fluted ridges catch light and shadow in a smooth, slightly matte finish, and a small flared ear sits at the top",
+   "bytes": 1148312,
+   "sha256": "c78df256dbd6c08712ce1872554a19899e1df2e67627b8e89f0a3d2b56ab5afa",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "shell",
+   "slug": "scallop-shell",
+   "vertices": 11496,
+   "triangles": 19890,
+   "packed": 410108,
+   "packed_sha": "0ffbcd2852e6141f78332aa3a18367f528940ebd41b4f86cd9275be416d8828a"
+  },
+  "shirt": {
+   "title": "White Polo Shirt 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/white-polo-shirt",
+   "source": "https://mint.gg/free-3d-models/download/white-polo-shirt.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A short-sleeved white polo shirt with a folded collar, a short button placket with buttons, and soft fabric folds along the sleeves and hem. The shape looks like it is worn on an invisible body, so the chest and shoulders are filled out. It is ",
+   "bytes": 1414200,
+   "sha256": "90c425d27a92249bc6792cc7b111738f4d1f412d46195f50dc8a3f8b7a8766ee",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "shirt",
+   "slug": "white-polo-shirt",
+   "vertices": 12407,
+   "triangles": 18778,
+   "packed": 407545,
+   "packed_sha": "d6b218cf3085b91dc10ecf4c0980f5a2becb9bdecbb88c90a650f81912cd2572"
+  },
+  "shoe": {
+   "title": "Blue Running Shoe 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/blue-running-shoe",
+   "source": "https://mint.gg/free-3d-models/download/blue-running-shoe.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A low-top running shoe with a light blue knit upper, white laces, and sweeping white overlay stripes along the side. The thick white midsole has sculpted cutouts and a blue outer rim. It works for sportswear product mockups, fitness app visuals",
+   "bytes": 2520056,
+   "sha256": "c6787204805f29b3777b56f4d2e759fe5c8e4cc298e33782f23168d522d0e31c",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "shoe",
+   "slug": "blue-running-shoe",
+   "vertices": 13252,
+   "triangles": 19128,
+   "packed": 589424,
+   "packed_sha": "d4cc8bf83afa74ebfeb1df558626dec9ae133e7be6743c9c9ecaac7798218d47"
+  },
+  "shop": {
+   "title": "Brick Bakery Shop 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/brick-bakery-shop",
+   "source": "https://mint.gg/free-3d-models/download/brick-bakery-shop.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A green and white striped awning spans the ground floor of this narrow red brick shop. Pale display windows frame the brown entrance, and two upper windows sit beneath a gray shingled roof with a brick chimney. Use the building as a neighborhoo",
+   "bytes": 2560152,
+   "sha256": "ef4b7e019fada7c6a61c706d6763fcc4f15ca7a169b4d58a197f4141b365ba14",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "shop",
+   "slug": "brick-bakery-shop",
+   "vertices": 19043,
+   "triangles": 18788,
+   "packed": 672904,
+   "packed_sha": "be6c410ccb20c3342df2886e1674ce70bbcc292aba7a5cc0db2511609d67e3b0"
+  },
+  "shorts": {
+   "title": "Denim Shorts 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/denim-shorts",
+   "source": "https://mint.gg/free-3d-models/download/denim-shorts.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Medium-wash blue denim shorts with faded areas, a button waistband, belt loops, and curved front pockets with orange contrast stitching and a small copper rivet. The leg hems are rolled into light cuffs. Fits apparel mockups, summer fashion cat",
+   "bytes": 2400280,
+   "sha256": "29e845f69a86afa9859a07cd6ca57cb0483fec4f1e66ace58f3118eb21696ad9",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "shorts",
+   "slug": "denim-shorts",
+   "vertices": 14375,
+   "triangles": 19280,
+   "packed": 525287,
+   "packed_sha": "93234665828f0d8c9210e814046dd1f13702d9987f73f50b84d8e4972e194541"
+  },
+  "square": {
+   "author": "Nhóm học liệu",
+   "method": "Hình học tham số, mô hình minh hoạ"
+  },
+  "sun": {
+   "title": "Glowing Sun Star 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/glowing-sun-star",
+   "source": "https://mint.gg/free-3d-models/download/glowing-sun-star.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Sun model shaped as a smooth sphere with a warm orange surface and subtle darker mottling. A few red-orange flame-like prominences curl off the edges, mainly on one side. The finish is matte rather than emissive, so it suits scenes where a glow",
+   "bytes": 1824812,
+   "sha256": "7cf8a2b88d6f7bf3500a03e6225ed0e46b0150efe1c0e354b473a0e3eca499f5",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "sun",
+   "slug": "glowing-sun-star",
+   "vertices": 13169,
+   "triangles": 18736,
+   "packed": 443199,
+   "packed_sha": "3e79fca11a174e58f781e13aca320175826fd6592a082fd0ce40504b841fa755"
+  },
+  "table": {
+   "title": "Round Pedestal Dining Table 3D Model: GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/round-pedestal-dining-table",
+   "source": "https://mint.gg/free-3d-models/download/round-pedestal-dining-table.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A white round dining table with a thin circular top on a single tulip-style pedestal that flares into a wide disc base. The whole piece has a smooth, slightly glossy finish with no visible seams. It suits modern dining rooms, cafes, interior vi",
+   "bytes": 1120880,
+   "sha256": "0b2718838db8fc7320a41a29b4f6196fa567c2c5ebfc736b41365cb95febb221",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "table",
+   "slug": "round-pedestal-dining-table",
+   "vertices": 11411,
+   "triangles": 19146,
+   "packed": 376496,
+   "packed_sha": "6849c27df5319527a6abf820615c3032c64108e3229769b9ba114e160ab786ec"
+  },
+  "teacher": {
+   "title": "Male School Teacher 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/male-school-teacher",
+   "source": "https://mint.gg/free-3d-models/download/male-school-teacher.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Standing with a red hardcover book tucked under one arm, this male teacher wears glasses, a white collared shirt and a brown argyle sweater vest. Khaki trousers and brown leather lace-up shoes finish the realistic outfit, and his short brown ha",
+   "bytes": 1608356,
+   "sha256": "5c21c70fbb9bde54ee4839c11f669f93cfb99fad57be6e709aea5fe8208d609c",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "teacher",
+   "slug": "male-school-teacher",
+   "vertices": 13800,
+   "triangles": 19698,
+   "packed": 501692,
+   "packed_sha": "417af0128780507e901c38814b16569c7a0ca4753472ba3efafb6fc9eaa0c135"
+  },
+  "tent": {
+   "title": "Dome Camping Tent 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/dome-camping-tent",
+   "source": "https://mint.gg/free-3d-models/download/dome-camping-tent.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A green dome tent with light gray poles, black pole clips, a gray floor edge, and an open front door showing a dark interior. A hiking boot and orange rope coils lie in front, along with a single guy line. It works as campsite scene dressing, a",
+   "bytes": 1546032,
+   "sha256": "9ff13f9dca16cb4199ed47f8763ce70f56e0aa6fd713898e1e825dcf00e7b7c5",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "tent",
+   "slug": "dome-camping-tent",
+   "vertices": 17443,
+   "triangles": 19900,
+   "packed": 549216,
+   "packed_sha": "8e2fa3120765a520ca9ec72e5d3deab6a3f4efb1aaf480dcc8472d29d8566939"
+  },
+  "tiger": {
+   "title": "Walking Tiger 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/walking-tiger",
+   "source": "https://mint.gg/free-3d-models/download/walking-tiger.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Adult tiger caught mid-stride with its head lowered, showing orange fur with bold black stripes, a white chest and belly, and pale paws. The texture gives a realistic coat and the legs are placed in a walking pose. Suited to wildlife scenes, zo",
+   "bytes": 2753392,
+   "sha256": "04f4d2d647d3f3a935285dc894ad93dc5ef85e743878fafa4e2f50e66b4a8f3b",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "tiger",
+   "slug": "walking-tiger",
+   "vertices": 12439,
+   "triangles": 18944,
+   "packed": 1149637,
+   "packed_sha": "adc95aa55b353eda8160c3a602dc20a1f136d75c78f7736deda3c29ef519c616"
+  },
+  "tiger-cub": {
+   "title": "Tiger Cub 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/tiger-cub",
+   "source": "https://mint.gg/free-3d-models/download/tiger-cub.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Sitting tiger cub with bright orange fur, black stripes and a white chest, muzzle and paws. Its large dark eyes, rounded ears and curled dark-tipped tail give it a young, gentle look while keeping realistic markings. Great for zoo and jungle sc",
+   "bytes": 2196892,
+   "sha256": "7b45f36d66c9bb0f84e5f069dd7947e5e5cb94136be204373a4083ca8e5026ef",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "tiger-cub",
+   "slug": "tiger-cub",
+   "vertices": 12032,
+   "triangles": 19766,
+   "packed": 807121,
+   "packed_sha": "c18f2b3137eb23b99bdb82b36b850bae2f0434a7d3733cd4232a53691736ac76"
+  },
+  "train": {
+   "title": "Passenger Train 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/passenger-train",
+   "source": "https://mint.gg/free-3d-models/download/passenger-train.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Electric passenger locomotive with a red front section and a white and blue striped carriage behind it. The cab has dark windows, headlights and a front bumper, and red pantographs stand on the gray roof. Black bogies sit beneath. The rear half",
+   "bytes": 2537872,
+   "sha256": "e6659a1871c0e83fcbe6ecc77f4d710581d16b38b7a4de94f09cabc3e57809e9",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "train",
+   "slug": "passenger-train",
+   "vertices": 22780,
+   "triangles": 19684,
+   "packed": 724789,
+   "packed_sha": "6d46befb16c886913fa29e58205595d9ba78dc6c2d168cf6f0f9940376d588b6"
+  },
+  "tree": {
+   "title": "Coconut Palm Tree 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/coconut-palm-tree",
+   "source": "https://mint.gg/free-3d-models/download/coconut-palm-tree.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A tall coconut palm with a thin, straight tan trunk and a crown of drooping green fronds with ragged, browned edges. A few orange-brown coconuts hang beneath the fronds. Works for beach scenes, tropical islands, resort visualizations and open-w",
+   "bytes": 3628664,
+   "sha256": "0d7ec0e181c5c94b5de2893368f6c65402f02a2c7dc919ca8ea80a3ad265006c",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "tree",
+   "slug": "coconut-palm-tree",
+   "vertices": 35236,
+   "triangles": 19584,
+   "packed": 965140,
+   "packed_sha": "080d498a5c6a8c5bb1b53732a9a2ac4647f1811bfd5c00917d7c9b6d826ef676"
+  },
+  "tv": {
+   "title": "Flat Screen TV 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/flat-screen-tv",
+   "source": "https://mint.gg/free-3d-models/download/flat-screen-tv.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Seen mostly from behind, this slim flat screen television has a dark gray back panel with a small rectangular mount plate. It rests on a light silver stand with a central post and wide splayed feet. Use it for living room interiors, office scen",
+   "bytes": 1223476,
+   "sha256": "d3c4340cbe90a44ef7a94d10d5104dd574519198f2996f7bfcce9c9e4731ee0a",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "tv",
+   "slug": "flat-screen-tv",
+   "vertices": 12635,
+   "triangles": 19570,
+   "packed": 415857,
+   "packed_sha": "6b6f4710da2ea1ec1711618588fc2c1d4c352b72cf8dbd95336d6a1226023653"
+  },
+  "umbrella": {
+   "title": "Open Black Umbrella 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/open-black-umbrella",
+   "source": "https://mint.gg/free-3d-models/download/open-black-umbrella.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A fully open black umbrella with eight visible ribs, a thin metal tip and shaft, and a curved reddish-brown handle. The canopy is a matte dark gray fabric with a smooth dome shape. Realistic and simple. Works as a weather prop in street scenes,",
+   "bytes": 1333936,
+   "sha256": "d8b4e0a3108b8f4b9908e8c6c4e5ae89709acf020825f8492b8e16322831892c",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "umbrella",
+   "slug": "open-black-umbrella",
+   "vertices": 13918,
+   "triangles": 18606,
+   "packed": 471587,
+   "packed_sha": "f72eb75af3bd2508129b7cbf432c702a9559c62a953b752f3fa7f05013bc0b16"
+  },
+  "van": {
+   "title": "White Delivery Van 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/white-delivery-van",
+   "source": "https://mint.gg/free-3d-models/download/white-delivery-van.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A white high-roof delivery van with black bumpers, tall mirrors and an outlined sliding side door. For a curbside delivery scene, set its length to 5 m with uniform scaling. The van will be about 2.11 m wide and 2.28 m tall. Its 19,724 triangle",
+   "bytes": 1778440,
+   "sha256": "c3ee05226957ba82ae948b67933f40a586e00145b873397116b0ccf344b3828e",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "van",
+   "slug": "white-delivery-van",
+   "vertices": 15992,
+   "triangles": 19724,
+   "packed": 541544,
+   "packed_sha": "da189bfd7a68a5e479426fbd5fa7c80e892f5a04abd41e5bc465ab9a2ff997ce"
+  },
+  "vase": {
+   "title": "Ceramic Flower Vase 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/ceramic-flower-vase",
+   "source": "https://mint.gg/free-3d-models/download/ceramic-flower-vase.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A slender white ceramic vase with a flared rim, a long narrow neck and a rounded lower body. A band of soft blue floral decoration with thin blue lines circles the widest part, and the glaze looks smooth and glossy. Use it as interior dressing,",
+   "bytes": 1426780,
+   "sha256": "56776c046a2e1aee46e6ebcd9038921823385d15b9fe034e963ef49bd9f643db",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "vase",
+   "slug": "ceramic-flower-vase",
+   "vertices": 10877,
+   "triangles": 19526,
+   "packed": 379517,
+   "packed_sha": "3b21b49d27af51c277ccf66b377296816ff222e57522341add2eb81962c60333"
+  },
+  "water": {
+   "title": "Water Splash 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/water-splash",
+   "source": "https://mint.gg/free-3d-models/download/water-splash.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A frozen water splash in translucent pale blue, with a wide flat base ring, a crown of tall thin spikes tipped with round droplets, and a few curved loops of liquid arching around them. The glossy surface looks smooth and glassy. Use it for vis",
+   "bytes": 1281840,
+   "sha256": "317cdb39d17b8211dd17e737648eb66c804ee027b1fd62613f1e931ad1cc0840",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "water",
+   "slug": "water-splash",
+   "vertices": 13852,
+   "triangles": 19334,
+   "packed": 452707,
+   "packed_sha": "49271026271d0a7b69e8f90aeb08ae08e90d4f241a68fe84f10161eec238adf8"
+  },
+  "white-dove": {
+   "title": "White Dove 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/white-dove",
+   "source": "https://mint.gg/free-3d-models/download/white-dove.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Pure white dove with a smooth, rounded body, folded wings, and a short tail. Its pink beak and pink feet contrast with the clean plumage, and a small dark eye gives the clean, slightly simplified bird a gentle expression. Suitable for wedding a",
+   "bytes": 1459644,
+   "sha256": "d6e74df95775a71df88a37d2a0059bebe57339a56f27092ee4c5fbd8f6118b7f",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "white-dove",
+   "slug": "white-dove",
+   "vertices": 12857,
+   "triangles": 19144,
+   "packed": 426874,
+   "packed_sha": "d26bb9e9e94dcf4c09772ee14fa583bbfab3a240434b62c97b8c60cbf529f0b4"
+  },
+  "woman": {
+   "title": "Realistic Young Woman 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/realistic-young-woman",
+   "source": "https://mint.gg/free-3d-models/download/realistic-young-woman.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Realistic young woman with long dark brown hair, dressed in a loose white V-neck blouse with rolled sleeves, black tapered trousers and black flat shoes. She stands relaxed with one hand in her pocket. Good for populating office and architectur",
+   "bytes": 1329952,
+   "sha256": "7fd4da6a2b80e3fc5419450d8f53cf16f0d0c35c702729a73526fc60314b0a5e",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "woman",
+   "slug": "realistic-young-woman",
+   "vertices": 13209,
+   "triangles": 19840,
+   "packed": 453922,
+   "packed_sha": "48dc498a7a344e28193f11509161628c666aa2a3de4b70c2a35b8ef77c466a23"
+  },
+  "yam": {
+   "title": "Yam Root 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/yam-root",
+   "source": "https://mint.gg/free-3d-models/download/yam-root.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Elongated tapered yam root with a rough brown skin, pointed ends, and horizontal ridges running around its length. Small pale rootlets stick out in places, and the surface shows a fine woven-looking texture with warm tan highlights. Suited to f",
+   "bytes": 2674152,
+   "sha256": "47a305e37e5f36a64bc280e6f8048878b5892d307d50c75c2f6281899bbbbd07",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "yam",
+   "slug": "yam-root",
+   "vertices": 15283,
+   "triangles": 19916,
+   "packed": 631517,
+   "packed_sha": "181f7f92144ca0f4d0143a8ac52e06ac7beda84220b32ee7f834b2e16152f1e5"
+  },
+  "yogurt": {
+   "author": "Nhóm học liệu",
+   "method": "Hình học tham số, mô hình minh hoạ"
+  },
+  "yoyo": {
+   "title": "Red Plastic Yo-Yo 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/red-plastic-yo-yo",
+   "source": "https://mint.gg/free-3d-models/download/red-plastic-yo-yo.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A red plastic yo-yo with two rounded, flared halves joined at a narrow center gap. Glossy translucent-looking red surfaces surround a silver metal axle cap on the face. Good for toy store displays, children's room scene dressing, retro game pro",
+   "bytes": 1033228,
+   "sha256": "e4b8fd6dee8bf6ba028214fedbda9e7fcfdf56ab46dda4d3bbe17aa1bb806ba0",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "yoyo",
+   "slug": "red-plastic-yo-yo",
+   "vertices": 11417,
+   "triangles": 19882,
+   "packed": 405106,
+   "packed_sha": "32d124c38bec60c7eb8b46f3fea558a6db762dc1b67ccd56ad1e7a3d83e2dc6d"
+  },
+  "zebra": {
+   "title": "Plains Zebra 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/plains-zebra",
+   "source": "https://mint.gg/free-3d-models/download/plains-zebra.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A standing plains zebra with bold black and white stripes covering its body, legs, and short upright mane. Its dark muzzle, gray hooves, and alert ears complete a realistic, natural pose. Suitable for safari and savanna scenes, zoo environments",
+   "bytes": 2561608,
+   "sha256": "9ebea7144349cb4337ce23ead963ed6f2dc7d1290dfe405923afb7c50c7cb4b9",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "zebra",
+   "slug": "plains-zebra",
+   "vertices": 13828,
+   "triangles": 19396,
+   "packed": 1025278,
+   "packed_sha": "9e43cc6011b3ddb71da68a75928b65ddb37220efe63d673f761836742426c2d3"
+  },
+  "ant": {
+   "title": "Black Garden Ant 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/black-garden-ant",
+   "source": "https://mint.gg/free-3d-models/download/black-garden-ant.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Glossy black ant shown in a detailed, realistic style with a segmented head, thorax, and rounded abdomen. Long jointed legs and curved antennae extend outward, and the shiny surface catches strong highlights. Works well as a macro-scale prop in",
+   "bytes": 1533964,
+   "sha256": "22ade9d304ee2e4c9394c93ba9b8a9de3d8a00fc99fa11c742c1aae64efce4d7",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "ant",
+   "slug": "black-garden-ant",
+   "vertices": 15507,
+   "triangles": 19508,
+   "packed": 552111,
+   "packed_sha": "34be334edcf8e325fd3409412762918b14ff49ae974a48643707dd62dc4c9550"
+  },
+  "bamboo": {
+   "title": "Bamboo Grove Cluster 3D Model: Free GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/bamboo-grove-cluster",
+   "source": "https://mint.gg/free-3d-models/download/bamboo-grove-cluster.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Tall, thin bamboo stalks rise in a tight bunch from a round mound of dark brown soil. The bright green culms show joint rings, small leaf nubs, and slightly angled cut tops, with a smooth, simplified finish. Works as a vertical accent in Asian ",
+   "bytes": 1811800,
+   "sha256": "bfaa29757a11e94706de664fd49afc1f944ee62f0fb0632f21173001e5573038",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "bamboo",
+   "slug": "bamboo-grove-cluster",
+   "vertices": 16226,
+   "triangles": 19632,
+   "packed": 687758,
+   "packed_sha": "79c0f8f9039d951cd75cc97543ab9a2b67db86fb9d4c554c0d250a973a3ad590"
+  },
+  "bee": {
+   "title": "Honey Bee 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/honey-bee",
+   "source": "https://mint.gg/free-3d-models/download/honey-bee.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A realistic honey bee in mid-flight pose with two raised, translucent amber wings. The fuzzy golden-brown body shows dark abdominal bands, a black head with large eyes and curved antennae, and glossy black segmented legs. Works well for nature ",
+   "bytes": 2448612,
+   "sha256": "0a6d71f03f1be76876a9a1d844eef3f1a23d2938f3708344bebcc108b0cc578e",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "bee",
+   "slug": "honey-bee",
+   "vertices": 15402,
+   "triangles": 19914,
+   "packed": 918731,
+   "packed_sha": "acd10ab2feba5a8c2d7da2102ff0dfc4ff5a335af8cf9d690a5bf4964f1d6a49"
+  },
+  "broom": {
+   "title": "Wooden Straw Broom 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/wooden-straw-broom",
+   "source": "https://mint.gg/free-3d-models/download/wooden-straw-broom.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Traditional broom with a straight dark brown wooden handle and a rounded head of golden straw bristles, bound by two red bands. The bristle ends are uneven and slightly pointed. It works in cottages, kitchens, barns, witch-themed Halloween scen",
+   "bytes": 2497164,
+   "sha256": "f0bc26c516432d76b099f4236214fc2c803b90cdd3fd85e481d832b6c9d0373f",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "broom",
+   "slug": "wooden-straw-broom",
+   "vertices": 20152,
+   "triangles": 18886,
+   "packed": 905905,
+   "packed_sha": "04ff3bbdb441457a090dbfbfc4dc5a3e9f68a1e28d2c93e919e5f2db0bc1a1bd"
+  },
+  "dragonfly": {
+   "title": "Blue Dragonfly 3D Model – Free GLB Download (CC0) | Mint",
+   "page": "https://mint.gg/free-3d-models/blue-dragonfly",
+   "source": "https://mint.gg/free-3d-models/download/blue-dragonfly.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A dragonfly with a slender, segmented bright blue body, green compound eyes and thin jointed legs. Its four wide wings are translucent with a teal-to-yellow tint and fine vein detail, spread as if in flight. Suits pond and garden scenes, nature",
+   "bytes": 2414724,
+   "sha256": "a76c48cb5a6ead99d7405f3e13beef07c08b5b1ae5bfc2eb39f270f8e59b4761",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "dragonfly",
+   "slug": "blue-dragonfly",
+   "vertices": 14196,
+   "triangles": 19648,
+   "packed": 725573,
+   "packed_sha": "1336104832579f27e66eb674ba6d57b936f7a695ebf6dc66728d8be98bd31593"
+  },
+  "duck": {
+   "title": "Mallard Duck 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/mallard-duck",
+   "source": "https://mint.gg/free-3d-models/download/mallard-duck.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A standing male mallard with a glossy green head, white neck ring, chestnut breast, and pale gray body with a small blue wing patch. Bright orange webbed feet and a yellow bill finish the realistic coloring. Use it for pond and park scenes, far",
+   "bytes": 1492700,
+   "sha256": "0415b1a016a9198413c677dcc372fa276d8d12dac2bb37dd7147d0d50acbd989",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "duck",
+   "slug": "mallard-duck",
+   "vertices": 13292,
+   "triangles": 19524,
+   "packed": 598048,
+   "packed_sha": "ed87788f2c3713aa8ae93090ad440c3809a452f956a59c1d2ba4e1a124f2126b"
+  },
+  "fish": {
+   "title": "Goldfish 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/goldfish",
+   "source": "https://mint.gg/free-3d-models/download/goldfish.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Rounded and soft-looking, this stylized goldfish has a chubby orange body, big glossy black eyes and a small pouting mouth. Translucent-looking fins, including a broad forked tail and a tall dorsal fin, fade to lighter orange at the edges. It w",
+   "bytes": 1250996,
+   "sha256": "060fda2a28162a8b9c4e62ed25dcf52e5e08236eb46c734db4af730360a0d662",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "fish",
+   "slug": "goldfish",
+   "vertices": 12978,
+   "triangles": 19968,
+   "packed": 546332,
+   "packed_sha": "56b1c5943f76d07b921b43454f303896d0bab41b6b7ea6d0f62ec76f15090c3e"
+  },
+  "flower": {
+   "title": "Hibiscus Flower 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/hibiscus-flower",
+   "source": "https://mint.gg/free-3d-models/download/hibiscus-flower.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Hibiscus flower with five broad, soft red petals and a long central column tipped with yellow and red stamens. Below the bloom are three dark green leaves with serrated edges on a short green stem; the shading is smooth and slightly stylized. G",
+   "bytes": 1342652,
+   "sha256": "c2bb941f1e13dd6b24761f664af4ff75e07b2c85e98c84cc6010fb338391a66e",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "flower",
+   "slug": "hibiscus-flower",
+   "vertices": 15012,
+   "triangles": 19410,
+   "packed": 598994,
+   "packed_sha": "f646c8fda3248d72a1b88f3edf7ffb2efa25908738d8da97d7ff17d040889ead"
+  },
+  "kingfisher": {
+   "title": "Kingfisher 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/common-kingfisher",
+   "source": "https://mint.gg/free-3d-models/download/common-kingfisher.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Compact and round-bodied, this kingfisher has a bright turquoise-blue head, back and wings over a rusty orange chest and belly. A long, pointed black bill, white throat patch and small red feet complete its realistic look. Use it for riverside ",
+   "bytes": 1838756,
+   "sha256": "f9f6af1d387cc7eb893a4e2f8b997570fffd85fbc12416efaab37af220e9efbf",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "kingfisher",
+   "slug": "common-kingfisher",
+   "vertices": 11970,
+   "triangles": 19356,
+   "packed": 623965,
+   "packed_sha": "01d21d79ebc7842a9b57ae522cf171b1a26e313b92fafed1ba6ec8b1925354fa"
+  },
+  "pigeon": {
+   "title": "City Pigeon 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/city-pigeon",
+   "source": "https://mint.gg/free-3d-models/download/city-pigeon.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Realistic rock pigeon standing on bright pink feet, with blue-gray plumage, dark wing bars and an iridescent green and purple neck. Details include an orange eye, a pale cere above the dark beak and small dark claws. Fits city park and street s",
+   "bytes": 1708712,
+   "sha256": "ff78202f081544e9cdef495c6abb71f2f9942e5cf2f017c50ae665633a6feff1",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "pigeon",
+   "slug": "city-pigeon",
+   "vertices": 14522,
+   "triangles": 19914,
+   "packed": 651246,
+   "packed_sha": "3169cb64f92b7f5d10b3b21b16bc6af909170955ba855d64dd5b0fbc99fe5759"
+  },
+  "pondFrog": {
+   "title": "American Bullfrog 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/american-bullfrog",
+   "source": "https://mint.gg/free-3d-models/download/american-bullfrog.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A squat, realistic bullfrog in olive and moss green with darker mottling on the back and legs, a pale cream throat and belly, and large gold eyes with black pupils. The skin shows soft blotchy texture and the splayed toes rest low to the ground",
+   "bytes": 1543108,
+   "sha256": "2ce11f1736c5d5e5c87ae2fbaa9c198c542a8620762b39a5378ac3c1c1921043",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "pondFrog",
+   "slug": "american-bullfrog",
+   "vertices": 12659,
+   "triangles": 19746,
+   "packed": 579950,
+   "packed_sha": "9b5d337487b8fbd92b3ac5a8aba48f7cbb7303ed0ef76084f6e5b38a693cd494"
+  },
+  "pumpkin": {
+   "title": "Orange Pumpkin 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/orange-pumpkin",
+   "source": "https://mint.gg/free-3d-models/download/orange-pumpkin.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " Round pumpkin in deep orange with pronounced vertical ribs and a matte, slightly mottled skin. A dark green-brown stem curves from the top and ends in a small curled tendril. Use it for autumn and harvest displays, Halloween scenes, farm stalls",
+   "bytes": 1523080,
+   "sha256": "259e7a6ac6b853dd16ef8e5fdd64e988a5827d08b5c1e8cae8868879beef715f",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "pumpkin",
+   "slug": "orange-pumpkin",
+   "vertices": 11858,
+   "triangles": 19996,
+   "packed": 520678,
+   "packed_sha": "33717ea36a87dd49dc93fb6473ca603f04ff89be2f4a5a4d7c85eaa87fe0c943"
+  },
+  "riverTurtle": {
+   "title": "Red-Eared Slider Turtle 3D Model: GLB/FBX/OBJ/STL/USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/red-eared-slider-turtle",
+   "source": "https://mint.gg/free-3d-models/download/red-eared-slider-turtle.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " A red-eared slider turtle with a dark green domed shell, yellow stripes on the head and legs, a red patch behind the eye, and a pale yellow underside. Clawed feet are planted as the head lifts upward. Good for pond or aquarium scenes, nature ga",
+   "bytes": 1861624,
+   "sha256": "b07e275599549fc73d4c449361cbc09ce16680aec2e513f6582860b18b5052e9",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "riverTurtle",
+   "slug": "red-eared-slider-turtle",
+   "vertices": 13920,
+   "triangles": 19738,
+   "packed": 726463,
+   "packed_sha": "8eeed9adc1fcb85f57b3ce47c37c3f28ed3c0b9e4c1acf5b291b1b913d30c9c6"
+  },
+  "saddle": {
+   "title": "Horse Saddle 3D Model: Free GLB, FBX, OBJ, STL, USDZ | Mint",
+   "page": "https://mint.gg/free-3d-models/horse-saddle",
+   "source": "https://mint.gg/free-3d-models/download/horse-saddle.glb",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "desc": " An English-style riding saddle in smooth reddish-brown leather, shown resting on a simple white display stand with a square base. Large rounded side flaps, a deep seat, two hanging girth straps and a pair of white metal stirrups with dark tread",
+   "bytes": 1420248,
+   "sha256": "2b836f29c8a0948b45f5eb1140dd72fd3795dd9346afd9c4c2d47fd6613f2c4a",
+   "meshes": 1,
+   "extensions": null,
+   "images": [
+    "image/jpeg",
+    "image/jpeg",
+    "image/jpeg"
+   ],
+   "key": "saddle",
+   "slug": "horse-saddle",
+   "vertices": 14436,
+   "triangles": 19970,
+   "packed": 587414,
+   "packed_sha": "0bc4c744117c2b26f855e3bafac4bae5a11fc693c1dd2cf0e8a6ff7c16a7a68b"
+  }
+ },
+ "photo": {
+  "tiger": {
+   "id": "tiger",
+   "species": "tiger",
+   "vi": "Hổ",
+   "scientific_name": "Panthera tigris",
+   "filename": "Bengal tiger walking on the grass.jpg",
+   "author": "Joselodos",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_walking_on_the_grass.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bengal_tiger_walking_on_the_grass.jpg",
+   "size_px": [
+    12000,
+    8000
+   ],
+   "use": "Bộ lông sọc và tư thế bước trên cỏ. Ảnh chụp tại vườn thú, không mô tả là cảnh hoang dã.",
+   "author_credit": "Joselodos · Bengal tiger walking on the grass.jpg · Wikimedia Commons · CC0 1.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem ảnh rộng 1.280 px, không thấy chữ hay dấu chìm. Toàn thân hổ đang đi trên cỏ, vằn, chân và đuôi rõ. Phù hợp thay tranh cách điệu.",
+   "rights": "CC0, nên giữ nguồn và tên tác giả trong danh mục.",
+   "local_preview": "tiger.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Vằn trên thân": [
+     42,
+     25
+    ],
+    "Đuôi": [
+     16,
+     47
+    ],
+    "Mũi": [
+     78,
+     43
+    ]
+   },
+   "file": "photo/tiger.jpg",
+   "sha256": "1ac7553c857b2a87cbd6538d1a673cb88d1384fec1732945725ebbe1a9906ac1",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Bengal_tiger_walking_on_the_grass.jpg/1280px-Bengal_tiger_walking_on_the_grass.jpg"
+  },
+  "elephant": {
+   "id": "elephant-zoo",
+   "species": "elephant",
+   "vi": "Voi châu Á",
+   "scientific_name": "Elephas maximus",
+   "filename": "Elephant-Melbourne-Zoo-20070224-066.jpg",
+   "author": "Gary Houston",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Elephant-Melbourne-Zoo-20070224-066.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elephant-Melbourne-Zoo-20070224-066.jpg",
+   "size_px": [
+    3039,
+    2014
+   ],
+   "use": "Voi châu Á tại vườn thú Melbourne. Dùng khi quan sát hình dáng.",
+   "author_credit": "Gary Houston · Elephant-Melbourne-Zoo-20070224-066.jpg · Wikimedia Commons · CC0 1.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "rights": "CC0, nên giữ nguồn và tên tác giả trong danh mục.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Voi nghiêng mình, thấy rõ tai và vòi thả xuống đầu khúc gỗ.",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Vòi": [
+     62,
+     57
+    ],
+    "Tai": [
+     44,
+     29
+    ],
+    "Chân trước": [
+     48,
+     69
+    ]
+   },
+   "local_preview": "elephant-zoo.jpg",
+   "file": "photo/elephant.jpg",
+   "sha256": "026b5650887c6b2fe17e1ddc5af54ea799349bc9ba1168dc0b7195abdb997487",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Elephant-Melbourne-Zoo-20070224-066.jpg/1280px-Elephant-Melbourne-Zoo-20070224-066.jpg"
+  },
+  "monkey": {
+   "id": "monkey-forest",
+   "species": "monkey",
+   "vi": "Khỉ đuôi dài",
+   "scientific_name": "Macaca fascicularis",
+   "filename": "Philippine Long-tailed Macaque.jpg",
+   "author": "Herbertkikoy",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Philippine_Long-tailed_Macaque.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Philippine_Long-tailed_Macaque.jpg",
+   "size_px": [
+    1365,
+    2048
+   ],
+   "use": "Khỉ đuôi dài ở Philippines.",
+   "author_credit": "Herbertkikoy · Philippine Long-tailed Macaque.jpg · Wikimedia Commons · CC BY-SA 4.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "rights": "Ghi tên tác giả, nguồn, liên kết giấy phép và nêu các chỉnh sửa. Bản phái sinh khi chia sẻ phải dùng cùng giấy phép hoặc giấy phép tương thích.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Cận cảnh khỉ dùng tay cầm thức ăn trên cành, không thấy đuôi.",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Bàn tay": [
+     82,
+     40
+    ],
+    "Mắt": [
+     51,
+     31
+    ],
+    "Quả": [
+     70,
+     38
+    ]
+   },
+   "local_preview": "monkey-forest.jpg",
+   "file": "photo/monkey.jpg",
+   "sha256": "7ad4f7f2854a5a06559a9c5effd70bb8d140cd14166fa2eaadb324daded43f62",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Philippine_Long-tailed_Macaque.jpg/1280px-Philippine_Long-tailed_Macaque.jpg"
+  },
+  "peacock": {
+   "id": "peacock",
+   "species": "peacock",
+   "vi": "Công Ấn Độ trống",
+   "scientific_name": "Pavo cristatus",
+   "filename": "Peacock on display.jpg",
+   "author": "Peter_Glyn",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Peacock_on_display.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Peacock_on_display.jpg",
+   "size_px": [
+    4000,
+    2248
+   ],
+   "use": "Quan sát công trống xòe bộ lông bao đuôi.",
+   "author_credit": "Peter_Glyn · Peacock on display.jpg · Wikimedia Commons · CC0 1.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Công trống xòe lông, toàn thân và hoa văn tròn rõ.",
+   "rights": "CC0, nên giữ nguồn và tên tác giả trong danh mục.",
+   "local_preview": "peacock.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Lông bao đuôi": [
+     36,
+     45
+    ],
+    "Cổ": [
+     49,
+     73
+    ],
+    "Chân": [
+     53,
+     91
+    ]
+   },
+   "file": "photo/peacock.jpg",
+   "sha256": "cb8b90f12337227035a06261235375710ff131d6b416e3dcacc7ec82e2fd43ff",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Peacock_on_display.jpg/1280px-Peacock_on_display.jpg"
+  },
+  "horse": {
+   "id": "horse-trot",
+   "species": "horse",
+   "vi": "Ngựa nhà",
+   "scientific_name": "Equus caballus",
+   "filename": "Chestnut IMG 5377.jpg",
+   "author": "Betty Wills",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Chestnut_IMG_5377.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chestnut_IMG_5377.jpg",
+   "size_px": [
+    2640,
+    2401
+   ],
+   "use": "Ngựa lông nâu đang chạy nước kiệu trên đồng cỏ.",
+   "author_credit": "Betty Wills · Chestnut IMG 5377.jpg · Wikimedia Commons · CC BY-SA 4.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "rights": "Ghi tên tác giả, nguồn, liên kết giấy phép và nêu các chỉnh sửa. Bản phái sinh khi chia sẻ phải dùng cùng giấy phép hoặc giấy phép tương thích.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Ngựa đang chạy nước kiệu nhìn nghiêng, thấy đủ bốn chân, móng, bờm, đuôi.",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Bờm": [
+     63,
+     33
+    ],
+    "Đuôi": [
+     9,
+     58
+    ],
+    "Móng": [
+     51,
+     85
+    ]
+   },
+   "local_preview": "horse-trot.jpg",
+   "file": "photo/horse.jpg",
+   "sha256": "f455eb10b08139d483f467d68254ec1fb6a426d64873c9c7389f368ada56c619",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Chestnut_IMG_5377.jpg/1280px-Chestnut_IMG_5377.jpg"
+  },
+  "zebra": {
+   "id": "zebra-profile",
+   "species": "zebra",
+   "vi": "Ngựa vằn đồng bằng",
+   "scientific_name": "Equus quagga",
+   "filename": "A plains zebra 3.jpg",
+   "author": "Jozef020",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:A_plains_zebra_3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/A_plains_zebra_3.jpg",
+   "size_px": [
+    4594,
+    3303
+   ],
+   "use": "Ngựa vằn nhìn ngang đang đi ở Vườn quốc gia Lake Mburo, Uganda.",
+   "author_credit": "Jozef020 · A plains zebra 3.jpg · Wikimedia Commons · CC BY-SA 4.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Ngựa vằn nhìn ngang, rõ đầu, đuôi, bốn chân. Ưu tiên bài quan sát hình dáng và vận động.",
+   "rights": "Ghi tên tác giả, nguồn, liên kết giấy phép và nêu các chỉnh sửa. Bản phái sinh khi chia sẻ phải dùng cùng giấy phép hoặc giấy phép tương thích.",
+   "local_preview": "zebra-profile.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Vằn lông": [
+     44,
+     40
+    ],
+    "Bờm": [
+     68,
+     20
+    ],
+    "Đuôi": [
+     13,
+     60
+    ]
+   },
+   "file": "photo/zebra.jpg",
+   "sha256": "893d89600f2c1b97fa6f752e89fa57dd774b15ae331d805b5a3739850911f949",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/A_plains_zebra_3.jpg/1280px-A_plains_zebra_3.jpg"
+  },
+  "fox": {
+   "id": "fox-tail",
+   "species": "fox",
+   "vi": "Cáo đỏ",
+   "scientific_name": "Vulpes vulpes",
+   "filename": "Red Fox (Vulpes vulpes) on a High-Altitude Road in India.jpg",
+   "author": "DiluteOxygen",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Red_Fox_(Vulpes_vulpes)_on_a_High-Altitude_Road_in_India.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Fox_(Vulpes_vulpes)_on_a_High-Altitude_Road_in_India.jpg",
+   "size_px": [
+    3024,
+    4032
+   ],
+   "use": "Một cá thể cáo đỏ có đuôi xù chóp trắng. Tiếng Anh 2, chọn ảnh này khi học a fox hoặc yêu cầu quan sát chiếc đuôi.",
+   "author_credit": "DiluteOxygen · Red Fox (Vulpes vulpes) on a High-Altitude Road in India.jpg · Wikimedia Commons · CC BY-SA 4.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "rights": "Ghi tên tác giả, nguồn, liên kết giấy phép và nêu các chỉnh sửa. Bản phái sinh khi chia sẻ phải dùng cùng giấy phép hoặc giấy phép tương thích.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Một con cáo nhìn thẳng, đuôi xù và chóp đuôi trắng bên trái ảnh, thích hợp cho Tiếng Anh 2.",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Đuôi xù": [
+     19,
+     63
+    ],
+    "Chóp đuôi trắng": [
+     12,
+     65
+    ],
+    "Tai": [
+     48,
+     56
+    ],
+    "Mũi": [
+     40,
+     67
+    ]
+   },
+   "local_preview": "fox-tail.jpg",
+   "file": "photo/fox.jpg",
+   "sha256": "3f966a00ef6d43e65d0c18911fa2b024ec5152c027c9648f76e69a6a10d5fc9e",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Red_Fox_%28Vulpes_vulpes%29_on_a_High-Altitude_Road_in_India.jpg/1280px-Red_Fox_%28Vulpes_vulpes%29_on_a_High-Altitude_Road_in_India.jpg"
+  },
+  "rabbit": {
+   "id": "rabbit",
+   "species": "rabbit",
+   "vi": "Thỏ nhà",
+   "scientific_name": "Oryctolagus cuniculus",
+   "filename": "Agouti domestic rabbit.jpg",
+   "author": "Eulersidentity",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Agouti_domestic_rabbit.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Agouti_domestic_rabbit.jpg",
+   "size_px": [
+    3024,
+    4032
+   ],
+   "use": "Thỏ nhà có bộ lông màu agouti. Quan sát tai và mắt.",
+   "author_credit": "Eulersidentity · Agouti domestic rabbit.jpg · Wikimedia Commons · CC0 1.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Thỏ nhà trong vườn quây lưới, đôi tai dài và bộ lông rõ. Chân bị che.",
+   "rights": "CC0, nên giữ nguồn và tên tác giả trong danh mục.",
+   "local_preview": "rabbit.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Tai dài": [
+     35,
+     26
+    ],
+    "Mắt": [
+     41,
+     41
+    ],
+    "Mũi": [
+     54,
+     48
+    ]
+   },
+   "file": "photo/rabbit.jpg",
+   "sha256": "c36bfb7ce170310039f24431f50d7a04244866ecfd42ca95a49835307527e0d0",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Agouti_domestic_rabbit.jpg/1280px-Agouti_domestic_rabbit.jpg"
+  },
+  "cat": {
+   "id": "cat",
+   "species": "cat",
+   "vi": "Mèo nhà",
+   "scientific_name": "Felis catus",
+   "filename": "Felis Catus1.jpg",
+   "author": "Aldrina A Manashe",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Felis_Catus1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Felis_Catus1.jpg",
+   "size_px": [
+    3024,
+    4032
+   ],
+   "use": "Quan sát các đặc điểm của mèo nhà.",
+   "author_credit": "Aldrina A Manashe · Felis Catus1.jpg · Wikimedia Commons · CC0 1.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Mèo nằm trên bờ tường. Nhìn rõ mắt, tai và râu. Chân và đuôi không hiện hết.",
+   "rights": "CC0, nên giữ nguồn và tên tác giả trong danh mục.",
+   "local_preview": "cat.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Mắt": [
+     44,
+     53
+    ],
+    "Tai": [
+     41,
+     47
+    ],
+    "Mũi": [
+     49,
+     56
+    ]
+   },
+   "file": "photo/cat.jpg",
+   "sha256": "75c8e797cdd00a2e52d23111ac5c5c0250e9e27f61982758cdd19c83f8025ea2",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Felis_Catus1.jpg/1280px-Felis_Catus1.jpg"
+  },
+  "bulbul": {
+   "id": "bulbul-crest",
+   "species": "red-whiskered bulbul",
+   "vi": "Chào mào",
+   "scientific_name": "Pycnonotus jocosus",
+   "filename": "Red-whiskered Bulbul CB.jpg",
+   "author": "CHINMOY79",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Red-whiskered_Bulbul_CB.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Red-whiskered_Bulbul_CB.jpg",
+   "size_px": [
+    2561,
+    2902
+   ],
+   "use": "Quan sát mào đen nhọn và mảng đỏ sau mắt.",
+   "author_credit": "CHINMOY79 · Red-whiskered Bulbul CB.jpg · Wikimedia Commons · CC BY-SA 4.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem ảnh rộng 1.280 px, không thấy chữ hay dấu chìm. Ảnh đề xuất cho Ngữ văn 6. Chào mào trên cành, mào đen và mảng đỏ sau mắt rõ. Hiển thị toàn ảnh dọc, giữ đủ đầu và đuôi.",
+   "rights": "Ghi tên tác giả, nguồn, liên kết giấy phép và nêu các chỉnh sửa. Bản phái sinh khi chia sẻ phải dùng cùng giấy phép hoặc giấy phép tương thích.",
+   "local_preview": "bulbul1.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Mào đen": [
+     37,
+     14
+    ],
+    "Mảng đỏ sau mắt": [
+     38,
+     23
+    ],
+    "Mỏ": [
+     27,
+     19
+    ],
+    "Lông ngực trắng": [
+     42,
+     35
+    ],
+    "Lông đỏ dưới gốc đuôi": [
+     57,
+     63
+    ]
+   },
+   "file": "photo/bulbul.jpg",
+   "sha256": "40ae746396f0bce8fb06d625f294fb0cbec96527809f5b165abc11ee5d4aca34",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Red-whiskered_Bulbul_CB.jpg/1280px-Red-whiskered_Bulbul_CB.jpg"
+  },
+  "pondFrog": {
+   "id": "frog",
+   "species": "frog",
+   "vi": "Ếch cây xám",
+   "scientific_name": "Anura",
+   "filename": "Gray Tree Frog on Leaf 28.JPG",
+   "author": "gunthercox",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Gray_Tree_Frog_on_Leaf_28.JPG",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray_Tree_Frog_on_Leaf_28.JPG",
+   "size_px": [
+    2248,
+    4000
+   ],
+   "use": "Ếch cây xám trên lá. Chỉ ghi đến bộ vì ảnh chưa đủ căn cứ định danh tới loài.",
+   "author_credit": "gunthercox · Gray Tree Frog on Leaf 28.JPG · Wikimedia Commons · CC0 1.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Ảnh cận cảnh ếch cây xám bám trên lá, rõ mắt và da. Ngón chân bị che khuất.",
+   "rights": "CC0, nên giữ nguồn và tên tác giả trong danh mục.",
+   "local_preview": "frog.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Mắt": [
+     55,
+     20
+    ],
+    "Màng nhĩ": [
+     55,
+     33
+    ]
+   },
+   "file": "photo/pondFrog.jpg",
+   "sha256": "ad0aeaddce0976bc6dcef80524f4a8541069513bce4347bdc2cd20073919a66f",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Gray_Tree_Frog_on_Leaf_28.JPG/1280px-Gray_Tree_Frog_on_Leaf_28.JPG"
+  },
+  "riverTurtle": {
+   "id": "turtle",
+   "species": "turtle",
+   "vi": "Rùa tai đỏ",
+   "scientific_name": "Trachemys scripta elegans",
+   "filename": "Trachemys scripta elegans IMG 7336-5.jpg",
+   "author": "S.G.S.",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Trachemys_scripta_elegans_IMG_7336-5.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Trachemys_scripta_elegans_IMG_7336-5.jpg",
+   "size_px": [
+    4522,
+    3768
+   ],
+   "use": "Minh hoạ đúng loài rùa tai đỏ, không dùng thay hình loài rùa bản địa.",
+   "author_credit": "S.G.S. · Trachemys scripta elegans IMG 7336-5.jpg · Wikimedia Commons · CC0 1.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Rùa nổi trên nước, rõ mai, chân và vệt đỏ sau mắt.",
+   "rights": "CC0, nên giữ nguồn và tên tác giả trong danh mục.",
+   "local_preview": "turtle.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Mai": [
+     64,
+     64
+    ],
+    "Vệt đỏ sau mắt": [
+     41,
+     54
+    ],
+    "Chân trước": [
+     42,
+     70
+    ]
+   },
+   "file": "photo/riverTurtle.jpg",
+   "sha256": "feb78ebaa19429c279d08f19d06ad55ea3c0a929525f6b87b0a1d27f6a58fa4c",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Trachemys_scripta_elegans_IMG_7336-5.jpg/1280px-Trachemys_scripta_elegans_IMG_7336-5.jpg"
+  },
+  "bee": {
+   "id": "honeybee",
+   "species": "honeybee",
+   "vi": "Ong mật",
+   "scientific_name": "Apis mellifera",
+   "filename": "Honey Bee(Ápis melliféra) on a flower.jpg",
+   "author": "Plaksin Alexander",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Honey_Bee(%C3%81pis_mellif%C3%A9ra)_on_a_flower.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Honey_Bee(%C3%81pis_mellif%C3%A9ra)_on_a_flower.jpg",
+   "size_px": [
+    2854,
+    3995
+   ],
+   "use": "Quan sát các bộ phận của ong mật trên hoa.",
+   "author_credit": "Plaksin Alexander · Honey Bee(Ápis melliféra) on a flower.jpg · Wikimedia Commons · CC BY 4.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Ảnh chụp cận cảnh ong trên hoa, rõ cánh, mắt và chân mang phấn hoa. Hợp bài về thụ phấn.",
+   "rights": "Ghi tên tác giả, nguồn, liên kết giấy phép và nêu các chỉnh sửa.",
+   "local_preview": "honeybee.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Cánh": [
+     32,
+     20
+    ],
+    "Mắt": [
+     70,
+     30
+    ],
+    "Chân mang phấn": [
+     45,
+     26
+    ],
+    "Bụng": [
+     29,
+     32
+    ]
+   },
+   "file": "photo/bee.jpg",
+   "sha256": "9d08b5434f648c347bcf731807b5842e59293c8c94d6d1efbf134930086bd4f5",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Honey_Bee%28%C3%81pis_mellif%C3%A9ra%29_on_a_flower.jpg/1280px-Honey_Bee%28%C3%81pis_mellif%C3%A9ra%29_on_a_flower.jpg"
+  },
+  "pigeon": {
+   "id": "pigeon",
+   "species": "pigeon",
+   "vi": "Bồ câu",
+   "scientific_name": "Columba livia",
+   "filename": "Feral pigeon walking on cobblestone or paved surface.jpg",
+   "author": "Salwa Farwaneh Dameh",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Feral_pigeon_walking_on_cobblestone_or_paved_surface.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Feral_pigeon_walking_on_cobblestone_or_paved_surface.jpg",
+   "size_px": [
+    2048,
+    1536
+   ],
+   "use": "Ảnh toàn thân bồ câu trên nền lát đá.",
+   "author_credit": "Salwa Farwaneh Dameh · Feral pigeon walking on cobblestone or paved surface.jpg · Wikimedia Commons · CC0 1.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Bồ câu nhìn chính diện, rõ chân, ảnh hơi nhiễu.",
+   "rights": "CC0, nên giữ nguồn và tên tác giả trong danh mục.",
+   "local_preview": "pigeon.jpg",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Mỏ": [
+     62,
+     22
+    ],
+    "Chân": [
+     38,
+     86
+    ],
+    "Lông cổ": [
+     51,
+     35
+    ]
+   },
+   "file": "photo/pigeon.jpg",
+   "sha256": "f9d3cb19d9382a0ee35a618e230c075deb261e8dfdbc552258f748ab25204094",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Feral_pigeon_walking_on_cobblestone_or_paved_surface.jpg/1280px-Feral_pigeon_walking_on_cobblestone_or_paved_surface.jpg"
+  },
+  "duck": {
+   "id": "duck-bank",
+   "species": "duck",
+   "vi": "Vịt cổ xanh",
+   "scientific_name": "Anas platyrhynchos",
+   "filename": "Male mallard on the stone edge of a pond, Montreal 1.jpg",
+   "author": "Wilfredor",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Male_mallard_on_the_stone_edge_of_a_pond,_Montreal_1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Male_mallard_on_the_stone_edge_of_a_pond,_Montreal_1.jpg",
+   "size_px": [
+    5536,
+    3844
+   ],
+   "use": "Vịt cổ xanh trống trên bờ đá của một hồ nước ở Montréal.",
+   "author_credit": "Wilfredor · Male mallard on the stone edge of a pond, Montreal 1.jpg · Wikimedia Commons · CC0 1.0",
+   "metadata_status": "Đã đối chiếu tên tệp, tác giả và giấy phép trên trang Commons.",
+   "rights": "CC0, nên giữ nguồn và tên tác giả trong danh mục.",
+   "visual_status": "Đã xem, không thấy chữ hay dấu chìm. Vịt cổ xanh nhìn nghiêng, thấy rõ hai chân và mỏ, màu đầu nổi bật.",
+   "recommended": true,
+   "hotspots_pct_xy": {
+    "Mỏ": [
+     71,
+     41
+    ],
+    "Chân": [
+     45,
+     79
+    ],
+    "Cánh": [
+     44,
+     43
+    ]
+   },
+   "local_preview": "duck-bank.jpg",
+   "file": "photo/duck.jpg",
+   "sha256": "b463f6317806aba922fe8ba75e046965012a9ec1a3492baf77a6abcc92c13492",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Male_mallard_on_the_stone_edge_of_a_pond%2C_Montreal_1.jpg/1280px-Male_mallard_on_the_stone_edge_of_a_pond%2C_Montreal_1.jpg"
+  }
+ },
+ "landscape": [
+  {
+   "id": "nature_reserve_forest",
+   "license": "CC0",
+   "url": "https://polyhaven.com/a/nature_reserve_forest"
+  },
+  {
+   "id": "meadow_2",
+   "license": "CC0",
+   "url": "https://polyhaven.com/a/meadow_2"
+  },
+  {
+   "id": "mpumalanga_veld",
+   "license": "CC0",
+   "url": "https://polyhaven.com/a/mpumalanga_veld"
+  },
+  {
+   "id": "grass_path_2",
+   "license": "CC0",
+   "url": "https://polyhaven.com/a/grass_path_2"
+  }
+ ]
+}
