@@ -1,0 +1,11 @@
+{
+ "moon": {
+  "name": "2k_moon.jpg",
+  "source": "https://www.solarsystemscope.com/textures/",
+  "artist": "Solar System Scope",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "usage": "Kết cấu bề mặt thiên thể trong mô hình 3D. Phối sáng và tỉ lệ minh hoạ do xưởng dựng.",
+  "sha256": "2764ba6535ea0481a062846ee033cc7a909dae05b31a8fd13f3e98f3a7fd92bd"
+ }
+}

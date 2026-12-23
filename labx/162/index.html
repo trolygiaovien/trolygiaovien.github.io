@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><script src="../nhung2.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tự nhiên và Xã hội 1 · Khám phá 3D</title><link rel="stylesheet" href="lab.css"></head>
+<body><main id="main">
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19.9 2 37 11.5 20 21 3 11.5Z" fill="#efbe67"/><path d="M3 15 18.4 24v14L3 29Z" fill="#4bc0a6"/><path d="M21.6 24 37 15v14l-15.4 9Z" fill="#15146a"/></svg><div><div id="meta"></div><h1 id="title"></h1></div></div><div class="switch"><select id="book" aria-label="Chọn bài Tự nhiên và Xã hội"></select><button id="full" aria-label="Trình chiếu toàn màn hình" title="Trình chiếu toàn màn hình">⛶</button></div></header>
+<nav id="nav" aria-label="Các bước của bài"></nav>
+<div id="work"><article>
+<div class="tools"><button id="home">↺ Làm lại</button><button id="top">Nhìn trên</button><button id="angle">Góc chéo</button><button id="defaultV">Góc đầu</button><button id="less" aria-label="Thu nhỏ">−</button><button id="more" aria-label="Phóng to">+</button><button id="fold">Xem hình</button></div>
+<div id="findCue" role="status" hidden></div><div id="stage"></div>
+<div id="marks" aria-label="Chi tiết mô hình"></div><div class="panel"><div id="deck"><button id="play" class="green">▶ Chạy mẫu</button><button id="back" aria-label="Lùi một lượt">‹</button><input type="range" id="range" step="0.01" min="0" value="0" aria-label="Lượt quan sát"><button id="forward" aria-label="Tiến một lượt">›</button><strong id="count"></strong></div>
+<div id="note" aria-live="polite"></div><div id="tip" role="status"></div></div>
+</article>
+<aside><div class="over"><b id="now"></b><span id="mins"></span></div><h2 id="prompt"></h2>
+<div id="actions"></div><div id="result" role="status" hidden></div>
+<div id="donearea"><button id="done" class="green">Xong bước</button></div>
+<div class="foot"><button id="prev">← Trước</button><button id="next">Tiếp →</button></div>
+<details id="teacher"><summary>Giáo viên · Chỉnh hoạt động</summary>
+<label for="word">Câu hỏi trên màn hình</label><textarea id="word" rows="3" maxlength="450"></textarea>
+<div id="instruct"><div class="controls162"><label for="pacing">Nhịp trình chiếu</label><select id="pacing"><option value="1">Chạy liên tục</option><option value="2">Chạy chậm</option><option value="0">Dừng ở từng mốc</option></select></div><label for="line">Lời dẫn của lượt đang xem</label><textarea id="line" maxlength="440" rows="3"></textarea></div>
+<div id="modelanswer"><label for="sol">Diễn giải</label><textarea id="sol" maxlength="800" rows="4"></textarea></div>
+<small>Chỉ giữ thay đổi trong phiên này. Khi sửa câu hỏi, giữ đúng dữ kiện, chi tiết và đáp án.</small>
+<button id="save">Áp dụng</button><button id="restore">Khôi phục</button><button id="peek">Xem trước</button></details>
+</aside></div>
+<dialog id="compare" aria-labelledby="compareTitle">
+<header><strong id="compareTitle">So sánh hai mốc</strong><button id="closePair">Đóng ×</button></header>
+<div id="two"></div><p id="pairTask"></p><label><input type="checkbox" id="hints" checked> Hiện lời dẫn</label>
+</dialog><dialog id="real"><div><strong>Quan sát ảnh thật</strong><button id="dismiss">Đóng ×</button></div><img alt=""><p id="ask"></p><small id="credit"></small></dialog><footer><span id="source"></span><span id="status">Kéo để xoay · Chọn một chi tiết để đọc chú thích</span></footer></main>
+<script src="/labx/c108/three.min.js"></script><script src="atlas.js"></script><script src="lessons.js"></script><script src="boards.js"></script><script src="studio.js"></script><script src="lab.js"></script></body></html>

@@ -1,0 +1,16 @@
+{
+ "tn164-l3-b20": {
+  "file": "heart.mp3",
+  "title": "nhịp tim",
+  "note": "Bản ghi đã xử lí của một người, khoảng 61 nhịp mỗi phút. Cảnh đã làm chậm để học đường đi của máu. Không dùng làm chuẩn cho học sinh.",
+  "artist": "Benboncan",
+  "source": "https://commons.wikimedia.org/wiki/File:Human_heart_beating_at_61_bpm_(Cc-by-3.0).ogg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "original_name": "Human_heart_beating_at_61_bpm_(Cc-by-3.0).ogg",
+  "changes": "Trích đoạn, làm dịu đầu và cuối, điều chỉnh mức âm, chuyển mono MP3 40 kbps, giữ tốc độ.",
+  "start_s": 0.1,
+  "duration_s": 6.9,
+  "sha256": "76cb098def39b081e42e9e4d0a294c3474581c658d69bf5687117bc81a689096"
+ }
+}

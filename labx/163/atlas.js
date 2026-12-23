@@ -1,0 +1,1 @@
+window.atlasReady="loading";window.astro={};(()=>{const files={};Promise.all(Object.entries(files).map(([k,base])=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve();im.onerror=()=>reject(Error(k));im.src="data:image/jpeg;base64,"+base;window.astro[k]=im}))).then(()=>{window.atlasReady=true;window.refreshAtlas?.()})})();

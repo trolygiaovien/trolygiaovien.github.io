@@ -1,0 +1,30 @@
+{
+ "tn162-l1-b21": {
+  "file": "bell.mp3",
+  "title": "chuông trường",
+  "note": "Bản ghi tiếng chuông trường để nhận biết bằng tai. Hình chuông nhỏ chỉ là ví dụ.",
+  "artist": "ezwa",
+  "source": "https://commons.wikimedia.org/wiki/File:Old_school_bell_1.ogg",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Old_school_bell_1.ogg",
+  "original_name": "Old_school_bell_1.ogg",
+  "changes": "Trích đoạn, làm dịu đầu và cuối, điều chỉnh mức âm, chuyển mono MP3 40 kbps, giữ tốc độ.",
+  "start_s": 0.1,
+  "duration_s": 4.6000625,
+  "sha256": "73124a08ea5c296ee7555f8752c0338c4d17f5d04188435c32fb93fa8a931a4b"
+ },
+ "tn162-l1-b27": {
+  "file": "rain.mp3",
+  "title": "tiếng mưa",
+  "note": "Lắng nghe tiếng hạt mưa. Không suy ra mức mưa từ âm lượng phát lại.",
+  "artist": "ジダネ",
+  "source": "https://commons.wikimedia.org/wiki/File:Rain.ogg",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Rain.ogg",
+  "original_name": "Rain.ogg",
+  "changes": "Trích đoạn, làm dịu đầu và cuối, điều chỉnh mức âm, chuyển mono MP3 40 kbps, giữ tốc độ.",
+  "start_s": 0.1,
+  "duration_s": 5.55,
+  "sha256": "1afa8f80a22686704390a39004c9871912b8f2b7f1c5898f2a523129564c9224"
+ }
+}

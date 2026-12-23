@@ -1,0 +1,16 @@
+{
+ "tn163-l2-b30": {
+  "file": "storm.mp3",
+  "title": "mưa và sấm",
+  "note": "Đây là bản ghi mưa và sấm, không có cảnh báo thời tiết trực tiếp.",
+  "artist": "ezwa",
+  "source": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg",
+  "original_name": "Rain_and_thunder_(1).ogg",
+  "changes": "Trích đoạn, làm dịu đầu và cuối, điều chỉnh mức âm, chuyển mono MP3 40 kbps, giữ tốc độ.",
+  "start_s": 2,
+  "duration_s": 9.4,
+  "sha256": "9e46db44b2fd18292c31c93c20aef978e6feb386ea1a78c2de38b741d2e11a80"
+ }
+}
