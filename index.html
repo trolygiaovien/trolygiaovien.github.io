@@ -9718,23 +9718,27 @@ body.nav-an.nav-hien header,body.nav-an.nav-hien nav{z-index:40}body.nav-an #nav
 <style>/* v15.9.333: Đề kiểm tra định kì – ẩn mục chọn bài theo SGK (đề định kì lấy theo kì/nội dung) */#d-baiwrap{display:none!important}</style>
 <script>/* v15.9.337: ô Xưởng 3D trong Lối tắt nhanh → mở Xưởng lắp ghép 3D */document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('[data-x3d]');if(!q)return;e.preventDefault();try{window.moX3D&&window.moX3D()}catch(_){}});document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.closest&&e.target.closest('[data-x3d]');if(q){try{window.moX3D&&window.moX3D()}catch(_){}}});</script>
 <script>/* v15.9.342: TRÌNH CHIẾU MÔ PHỎNG dùng hết màn hình
- - Web đang thu phóng (vd 80%) làm 100vh/100vw của khung toàn màn hình chỉ còn 80% → hở dải đen trên/dưới. Khi một khung vào toàn màn hình, bù lại để khung hiển thị đúng 100%.
+ - Web đang thu phóng (vd 80%) làm khung toàn màn hình chỉ còn 80% → hở dải đen trên/dưới. Khi khung mô phỏng vào toàn màn hình, bù lại để hiển thị đúng 100% màn hình.
  - Nới khung bố cục bên trong mô phỏng (các lớp iframe cùng nguồn) đang bị giới hạn bề rộng, để hình mô phỏng to ra theo màn hình; thoát toàn màn hình thì trả lại như cũ. */
 (function(){
  const ZR=()=>{try{return parseFloat(getComputedStyle(document.documentElement).zoom)||1}catch(_){return 1}};
- const CSS='html.tlgv-fsr [data-tlgv-rong]{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}html.tlgv-fsr body{max-width:none!important}';
+ const CSS='html.tlgv-fsr [data-tlgv-rong]{max-width:none!important;margin-left:0!important;margin-right:0!important}';
+ const dangFs=()=>{const e=document.fullscreenElement;return !!(e&&(e.id==='labm'||e.id==='mp-modal'))};
  function rong(doc,on,sau){if(!doc||sau>3)return;try{const h=doc.documentElement;if(!h)return;
    if(on&&!doc.getElementById('tlgv-fsr-css')){const st=doc.createElement('style');st.id='tlgv-fsr-css';st.textContent=CSS;(doc.head||h).appendChild(st)}
    h.classList.toggle('tlgv-fsr',on);
-   if(on&&doc.body&&doc!==document){const W=doc.documentElement.clientWidth||0;
-    const duyet=(el,d)=>{if(d>4)return;for(const c of el.children){if(/^(SCRIPT|STYLE|LINK|SVG|CANVAS|IFRAME|IMG|VIDEO)$/.test(c.tagName))continue;const cs=doc.defaultView.getComputedStyle(c);const mw=parseFloat(cs.maxWidth);
+   if(on&&doc.body){const W=h.clientWidth||0;
+    const duyet=(el,d)=>{if(d>5)return;for(const c of el.children){if(/^(SCRIPT|STYLE|LINK|svg|SVG|CANVAS|IFRAME|IMG|VIDEO|P|LI|SPAN|BUTTON)$/.test(c.tagName))continue;const cs=doc.defaultView.getComputedStyle(c);const mw=parseFloat(cs.maxWidth);
       if(mw>=600&&mw<W-40&&c.getBoundingClientRect().width>=mw-30)c.setAttribute('data-tlgv-rong','');
       duyet(c,d+1)}};duyet(doc.body,0)}
-   for(const f of doc.querySelectorAll('iframe')){try{const d2=f.contentDocument;if(d2)rong(d2,on,sau+1);if(on&&!f._tlgvFs){f._tlgvFs=1;f.addEventListener('load',()=>{if(dangFs())setTimeout(()=>rong(f.contentDocument,true,sau+1),300)})}}catch(_){}}
-   if(doc.defaultView&&doc!==document)setTimeout(()=>{try{doc.defaultView.dispatchEvent(new Event('resize'))}catch(_){}},60)}catch(_){}}
- const dangFs=()=>{const e=document.fullscreenElement;return !!(e&&(e.id==='labm'||e.id==='mp-modal'))};
+   for(const f of doc.querySelectorAll('iframe')){try{if(on&&!f._tlgvFs){f._tlgvFs=1;f.addEventListener('load',()=>{if(dangFs())setTimeout(()=>rong(f.contentDocument,true,sau+1),400)})}const d2=f.contentDocument;if(d2)rong(d2,on,sau+1)}catch(_){}}
+   setTimeout(()=>{try{doc.defaultView.dispatchEvent(new Event('resize'))}catch(_){}},80)}catch(_){}}
  let cu=null;
  document.addEventListener('fullscreenchange',()=>{const e=document.fullscreenElement;
-  if(cu&&cu!==e){try{cu.style.zoom='';rong(cu.ownerDocument===document?cu:document,false,0);cu.querySelectorAll('iframe').forEach(f=>{try{rong(f.contentDocument,false,1)}catch(_){}})}catch(_){}cu=null}
-  if(e&&e!==document.documentElement){const z=ZR();if(Math.abs(z-1)>.01)e.style.zoom=String(1/z);cu=e;
-   if(e.id==='labm'||e.id==='mp-modal')setTimeout(()=>{e.querySelectorAll('iframe').for
+  if(cu&&cu!==e){try{cu.style.zoom='';cu.querySelectorAll('iframe').forEach(f=>{try{rong(f.contentDocument,false,1)}catch(_){}})}catch(_){}cu=null}
+  if(e&&(e.id==='labm'||e.id==='mp-modal')){const z=ZR();if(Math.abs(z-1)>.01)e.style.zoom=String(1/z);cu=e;
+   setTimeout(()=>{e.querySelectorAll('iframe').forEach(f=>{try{if(!f._tlgvFs){f._tlgvFs=1;f.addEventListener('load',()=>{if(dangFs())setTimeout(()=>rong(f.contentDocument,true,1),400)})}rong(f.contentDocument,true,1)}catch(_){}})},150)}
+  setTimeout(()=>{try{dispatchEvent(new Event('resize'))}catch(_){}},200)});
+})();</script>
+</body>
+</html>
