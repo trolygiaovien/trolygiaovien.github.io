@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.342">
+<head><meta name="tlgv-ver" content="15.9.343">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -590,6 +590,7 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
  <button data-t="kq">📈 Kết quả</button>
  <button data-t="tb">📬 Thông báo</button>
  <button data-t="kqkt">📊 Kết quả kiểm tra HS</button>
+ <button data-t="omr">📷 Chấm phiếu trắc nghiệm</button>
  <button data-t="tk">📉 Thống kê lớp</button>
  <button data-t="dd">📋 Điểm danh</button>
  <button data-t="nhq">Ngân hàng câu hỏi của GV</button>
@@ -824,6 +825,7 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
   <div id="pt-out"></div>
  </div>
 </section>
+<section id="t-omr" class="hide"><div id="omr-root"><div class="card"><p class="note">Đang mở bộ chấm phiếu…</p></div></div></section>
 
 <!-- modal xem & chấm bài làm -->
 <div id="bl-modal" class="hide" style="position:fixed;inset:0;background:rgba(10,20,15,.55);z-index:60;overflow:auto;padding:18px">
@@ -949,7 +951,7 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
      <span class="note" id="d-tcsum" style="white-space:nowrap">= 100%</span>
     </span></label>
    <label>Số mã đề (trộn câu)<select id="d-ma"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>    <label>Mẫu trình bày<select id="d-mau" class="mau-tb"><option value="chuan">Mẫu chuẩn (tiêu đề 2 cột, Câu 1, Câu 2…)</option><option value="cu">Mẫu cũ (như trước)</option></select></label>
-   <label class="note" style="flex-direction:row;gap:6px;align-items:center;min-width:200px"><input type="checkbox" id="d-pt" style="width:auto"> Kèm phiếu trả lời trắc nghiệm</label>
+   <label class="note" style="flex-direction:row;gap:6px;align-items:center;min-width:200px"><input type="checkbox" id="d-pt" style="width:auto"> Kèm phiếu trả lời trắc nghiệm</label><label class="note" style="flex-direction:row;gap:6px;align-items:center;min-width:220px" title="In bằng nút In / Lưu PDF (không dùng file Word) để giữ đúng vị trí ô tô"><input type="checkbox" id="d-ptc" style="width:auto"> 📷 Phiếu tô chấm bằng camera</label>
    <label class="note" style="flex-direction:row;gap:6px;align-items:center;min-width:220px"><input type="checkbox" id="d-nc" style="width:auto"> Có câu nâng cao (tính vào Mức 3)</label>
   </div>
   <div class="row hide" id="d-baiwrap" data-an="1" style="margin-top:8px"><label style="flex:2">Theo bài SGK (chọn bài để tự đánh dấu nội dung)<select id="d-bai"></select></label><label class="note chk"><input type="checkbox" id="d-locbai"> Chỉ lấy câu đúng bài đã chọn</label></div>
@@ -962,7 +964,7 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
 <div class="row ktrow" style="margin-top:8px"><label style="max-width:420px">Chống trùng nội dung với giáo viên khác<select id="d-kt"><option value="">Không áp dụng</option><option value="truong">Không trùng với giáo viên cùng trường</option><option value="tatca">Không trùng với mọi giáo viên dùng phần mềm</option></select></label><span class="note" style="flex:2;min-width:200px">Máy ưu tiên câu chưa giáo viên khác nào dùng. Câu chỉ được tính “đã dùng” khi giáo viên tải Word hoặc in.</span></div>
   <div class="btns">
    <button class="btn" id="d-go">Tạo đề + ma trận</button>
-   <button class="btn giaogv" id="d-giaogv" style="background:#1f6f5c;display:none">📢 Giao cho lớp (online)</button><button class="btn giaogv" id="d-giaooff" style="background:#8e44ad;display:none">📷 Giao bài offline (làm trên giấy, nộp ảnh)</button><button class="btn giaobtn" id="d-giao" style="background:#c0392b">📨 Giao bài cho con (online)</button>
+   <button class="btn giaogv" id="d-giaogv" style="background:#1f6f5c;display:none">📢 Giao cho lớp (online)</button><button class="btn giaogv" id="d-giaooff" style="background:#8e44ad;display:none">📷 Giao bài offline (làm trên giấy, nộp ảnh)</button><button class="btn giaobtn" id="d-giao" style="background:#c0392b">📨 Giao bài cho con (online)</button><button class="btn sec omr-nut" id="d-omr" type="button" title="Chấm phiếu tô trắc nghiệm bằng camera">📷 Chấm phiếu</button>
    <button class="btn sec" id="d-word">Tải file Word</button><button class="btn sec" id="d-zalo">📤 Chia sẻ Zalo</button><button class="btn sec" id="d-img">🖼️ Tải ảnh</button>
    <button class="btn sec" onclick="inAn()">In / Lưu PDF</button>
   </div>
@@ -2661,9 +2663,9 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
 /* Sắp xếp menu theo NHÓM (có tiêu đề nhóm); nhóm không còn nút nào hiện thì ẩn tiêu đề */
 (function(){const nav=document.getElementById('nav');if(!nav)return;
  /* v15.9.184: menu xếp theo trình tự công việc từng vai trò; ô tìm chức năng; thu gọn nhóm */
- const GV=[['',['home']],['Chuẩn bị bài dạy',['ai','gio','kh','ct','sgk','hl','cth','mp','mv']],['Bài tập & đề kiểm tra',['pbt','de','lv','kd','nhq']],['Dạy học phân hóa',['pd','bd']],['Theo dõi & đánh giá',['kqkt','tk','so','nx']],['Lớp của tôi',['qll','dd','tkb','lop','tr']],['Góc học sinh',['lt','kq','tc','dt','tb','nbo']],['Cài đặt & hỗ trợ',['cd','giong','hd','ctv','qt']]];
+ const GV=[['',['home']],['Chuẩn bị bài dạy',['ai','gio','kh','ct','sgk','hl','cth','mp','mv']],['Bài tập & đề kiểm tra',['pbt','de','lv','kd','nhq']],['Dạy học phân hóa',['pd','bd']],['Theo dõi & đánh giá',['kqkt','omr','tk','so','nx']],['Lớp của tôi',['qll','dd','tkb','lop','tr']],['Góc học sinh',['lt','kq','tc','dt','tb','nbo']],['Cài đặt & hỗ trợ',['cd','giong','hd','ctv','qt']]];
  const PH=[['',['home']],['Con học hôm nay',['lt','tc','dt','tb','nbo','kq']],['Ôn luyện thêm',['pbt','de','lv','kd','pd','bd','gio']],['Học liệu',['sgk','hl','cth','mp','mv','ai']],['Cài đặt & hỗ trợ',['cd','giong','hd','ctv','qt']]];
- const TEN={home:'🏠 Tổng quan',qll:'🏫 Quản lý lớp học',dd:'📋 Điểm danh',tkb:'🗓️ Thời khóa biểu',lop:'🧰 Công cụ lớp học',tr:'🏛️ Trường của tôi',ct:'🗺️ Chương trình dạy',kh:'📅 Kế hoạch dạy học',ai:'📝 Soạn bài',sgk:'📖 Nội dung SGK',cth:'📐 Công thức cần nhớ',mp:'🧪 Mô phỏng',tc:'🔔 Rung Chuông Vàng',dt:'⚔️ Đấu trường',pbt:'📄 Phiếu bài tập',de:'🧾 Đề kiểm tra',kd:'🗂️ Kho đề tham khảo',nhq:'🏦 Ngân hàng câu hỏi của tôi',pd:'🌱 Hỗ trợ HS yếu',bd:'🏆 Bồi dưỡng HS giỏi',kqkt:'📊 Kết quả kiểm tra HS',tk:'📉 Thống kê lớp',so:'📒 Sổ đánh giá',nx:'💬 Nhận xét',lt:'✏️ Luyện tập & làm bài được giao',kq:'📈 Kết quả luyện tập',tb:'📬 Thông báo',nbo:'📷 Nộp bài offline',cd:'⚙️ Cài đặt',giong:'🔊 Cài giọng đọc',hd:'❓ Hướng dẫn',hl:'📚 Học liệu số',gio:'🧺 Giỏ bài của tôi',ctv:'💼 Cộng tác viên',qt:'🔐 Quản trị'};
+ const TEN={home:'🏠 Tổng quan',qll:'🏫 Quản lý lớp học',dd:'📋 Điểm danh',tkb:'🗓️ Thời khóa biểu',lop:'🧰 Công cụ lớp học',tr:'🏛️ Trường của tôi',ct:'🗺️ Chương trình dạy',kh:'📅 Kế hoạch dạy học',ai:'📝 Soạn bài',sgk:'📖 Nội dung SGK',cth:'📐 Công thức cần nhớ',mp:'🧪 Mô phỏng',tc:'🔔 Rung Chuông Vàng',dt:'⚔️ Đấu trường',pbt:'📄 Phiếu bài tập',de:'🧾 Đề kiểm tra',kd:'🗂️ Kho đề tham khảo',nhq:'🏦 Ngân hàng câu hỏi của tôi',pd:'🌱 Hỗ trợ HS yếu',bd:'🏆 Bồi dưỡng HS giỏi',kqkt:'📊 Kết quả kiểm tra HS',omr:'📷 Chấm phiếu trắc nghiệm',tk:'📉 Thống kê lớp',so:'📒 Sổ đánh giá',nx:'💬 Nhận xét',lt:'✏️ Luyện tập & làm bài được giao',kq:'📈 Kết quả luyện tập',tb:'📬 Thông báo',nbo:'📷 Nộp bài offline',cd:'⚙️ Cài đặt',giong:'🔊 Cài giọng đọc',hd:'❓ Hướng dẫn',hl:'📚 Học liệu số',gio:'🧺 Giỏ bài của tôi',ctv:'💼 Cộng tác viên',qt:'🔐 Quản trị'};
  const TEN_PH={gio:'🧺 Bài đã lưu',lt:'✏️ Luyện tập & bài được giao',kq:'📈 Kết quả của con',ai:'🖥️ Slide giảng bài',pbt:'📄 Phiếu bài tập cho con',de:'🧾 Đề kiểm tra thử'};
  const KW={home:'trang chu',dt:'thi dau xep hang doi khang',hl:'hoc lieu video tranh anh',lv:'luyen viet chu o li tap viet net co ban',mv:'may ve mo phong do thi ham so hinh hoc bang thong minh',gio:'luu lich su da tao ban sua',qll:'hoc sinh danh sach lop ma lop',dd:'vang mat co mat',tkb:'lich hoc tiet',lop:'goi ten chia nhom dong ho vong quay boc tham',tr:'nha truong to chuyen mon',ct:'ppct phan phoi chuong trinh muc luc',kh:'giao an ke hoach bai day tuan',ai:'giao an ke hoach bai day slide tich hop',sgk:'sach giao khoa bai doc',cth:'cong thuc',mp:'thi nghiem 3d',tc:'game',pbt:'bai tap phieu in',de:'kiem tra de thi ma tran dac ta giua ky cuoi ky',kd:'de thi tham khao',nhq:'cau hoi rieng',pd:'phu dao yeu kem mat goc',bd:'hoc sinh gioi nang cao',kqkt:'bai nop cham diem',tk:'thong ke diem',so:'danh gia diem tt27',nx:'nhan xet hoc ba',lt:'lam bai on luyen giao bai',kq:'diem ket qua tien bo',tb:'thong bao tin',nbo:'chup anh nop bai',cd:'thong tin logo truong lop',giong:'doc doc to giong',hd:'huong dan su dung',ctv:'hoa hong gioi thieu',qt:'quan tri admin'};
  const bo=x=>(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
@@ -2775,7 +2777,7 @@ function homeDraw(){try{
    ['📝 Chuẩn bị bài dạy',['ai','gio','ctw','ct','sgk','hl','cth','mp','mv','x3d']],
    ['📄 Bài tập & đề kiểm tra',['pbt','de','lv','kd','nhq']],
    ['🌱 Dạy học phân hóa',['pd','bd']],
-   ['📊 Theo dõi & đánh giá',['kqkt','tk','so','nx']],
+   ['📊 Theo dõi & đánh giá',['kqkt','omr','tk','so','nx']],
    ['🏫 Lớp của tôi',['qll','dd','tkb','lop','tr']],
    ['✏️ Góc học sinh',['lt','kq','tc','dt','tb','nbo']],
    ['⚙️ Cài đặt & hỗ trợ',['cd','giong','hd','ctv','qt']]
@@ -5087,7 +5089,7 @@ $('#d-go').onclick=async()=>{
   return p.map(x=>+(Math.round(x/0.25)*0.25).toFixed(2))})();
  const vn=x=>String(+(+x).toFixed(2)).replace('.',',');
  const mtx={};tn.forEach(q=>{const k=q.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][q.m][0]++;mtx[k][q.m][1]+=eTN});tlnq.forEach(q=>{const k=q.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][q.m][0]++;mtx[k][q.m][1]+=_pTLN/tlnq.length});dsq.forEach(d=>{const k=d.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][2][0]++;(d.y||[]).forEach((z,j)=>{const mm=Math.min(3,(z.it&&z.it.m)||[1,2,2,3][j]);mtx[k][mm][1]+=_pDS/dsq.length/(d.y.length||4)})});thDS.forEach(d=>{const k=d.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][2][0]++;mtx[k][2][1]+=1});tlq.forEach((q,i)=>{const k=q.cd;mtx[k]=mtx[k]||{1:[0,0],2:[0,0],3:[0,0]};mtx[k][q.m][0]++;mtx[k][q.m][1]+=pts[i]});
- const diem=coDiem(mon,lop),nMa=+$('#d-ma').value,ptSheet=$('#d-pt').checked,tg=+$('#d-time').value||40;
+ const diem=coDiem(mon,lop),nMa=+$('#d-ma').value,ptSheet=$('#d-pt').checked,ptCam=!!($('#d-ptc')&&$('#d-ptc').checked),_omrK={},_omrId=(LAST.d&&(LAST.d._omrId||(LAST.d._omrId='D'+Math.random().toString(36).slice(2,8).toUpperCase())))||'D000000',tg=+$('#d-time').value||40;
  const title=`${diem?'BÀI KIỂM TRA':'PHIẾU ĐÁNH GIÁ'} ${esc($('#d-ki').value.toUpperCase())} – MÔN ${esc(mon.toUpperCase())} – ${tenLopIn('d',lop)}`;
  const sig=`<table class="sig" style="margin-top:28px;border:0;width:100%"><tr><td style="border:0;vertical-align:top;text-align:center;width:33%"><b>Người ra đề</b><br><i>(Kí, ghi rõ họ tên)</i><br><br><br><br>${esc(S.gv||'')}</td><td style="border:0;vertical-align:top;text-align:center;width:33%"><b>Tổ trưởng chuyên môn</b><br><i>(Kí, ghi rõ họ tên)</i></td><td style="border:0;vertical-align:top;text-align:center;position:relative"><b>Hiệu trưởng</b><br><i>(Kí, đóng dấu)</i>${(()=>{try{const A=store.get('truongAnh',null);if(!A||(!A.chuKy&&!A.conDau&&!A.hieuTruong))return'<br><br><br><br>';return `<div style="position:relative;height:84px;margin-top:4px">${A.conDau?`<img src="${A.conDau}" style="position:absolute;left:50%;top:0;transform:translateX(-70%);height:84px;opacity:.9">`:''}${A.chuKy?`<img src="${A.chuKy}" style="position:absolute;left:50%;top:14px;transform:translateX(-25%);height:58px">`:''}</div><b>${esc(A.hieuTruong||'')}</b>`}catch(e){return'<br><br><br><br>'}})()}</td></tr></table>`;
  let html=thieu+_xm;const keys=[],tlKeys=[];
@@ -5128,6 +5130,9 @@ $('#d-go').onclick=async()=>{
   html+=`<div class="het">———— HẾT ————</div>${+lop>=6?'<p style="text-align:center"><i>Cán bộ coi kiểm tra không giải thích gì thêm.</i></p>':''}</div></div>`;
   }
   keys.push({ma,k:tnv.map((q,i)=>(_TH&&((q.dang==='noi'&&thNoi(q))||(q.dang==='dienkhuyet'&&thDien(q))))?`${i+1}–(${esc(String(q.right))})`:`${i+1}–${L[q.mc.indexOf(q.right)]}`)});
+  if(ptCam&&tnv.length&&window.omrSheetHTML){const _thx=q=>_TH&&((q.dang==='noi'&&thNoi(q))||(q.dang==='dienkhuyet'&&thDien(q)));const cnt=tnv.map(q=>(!_thx(q)&&Array.isArray(q.mc)&&q.mc.length>=2&&q.mc.length<=4&&q.mc.indexOf(q.right)>=0)?q.mc.length:0);
+   if(tnv.length<=OMR_G.MAX){_omrK[ma]={a:tnv.map((q,i)=>cnt[i]?L[q.mc.indexOf(q.right)]:'-').join(''),o:v===0?tnv.map((_,i)=>i):_VAR[v].o.slice()};
+    html+=`<div class="pb"><div class="sheet" style="padding:4mm">${omrSheetHTML({id:_omrId,ma,cnt,tieuDe:$('#d-ki').value+' – '+mon+' – '+tenLopIn('d',lop).replace(/<[^>]*>/g,''),lop:lopHD(lop),truong:$('#d-truong').value})}</div></div>`}}
   if(ptSheet&&tnv.length)html+=`<div class="pb"><div class="sheet"><div class="hd"><span>Họ và tên: ……………………………………</span><span>Lớp: ${esc(lopHD(lop))}</span>${ma?`<span>Mã đề: <b>${ma}</b></span>`:''}</div><h2>PHIẾU TRẢ LỜI TRẮC NGHIỆM</h2><div class="sub">${title}</div><p>Em hãy khoanh tròn vào chữ cái của đáp án đúng.</p><table><tr><th style="width:20%">Câu</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>${tnv.map((q,i)=>`<tr><td>Câu ${i+1}</td>${[0,1,2,3].map(j=>`<td style="text-align:center">${j<q.mc.length?'○ '+L[j]:''}</td>`).join('')}</tr>`).join('')}</table></div></div>`;
  }
  _MAUCU=false;
@@ -5140,8 +5145,10 @@ $('#d-go').onclick=async()=>{
  html+=`<div class="pb"><div class="sheet"><h2>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM</h2><div class="sub">${title}</div>${tn.length?`<p><b>${_79?'PHẦN I. Trắc nghiệm nhiều phương án lựa chọn':'Trắc nghiệm'}</b> (mỗi câu ${vn(eTN)} điểm):</p>${keys.map(k=>`<p>${k.ma?'<b>Mã đề '+k.ma+':</b> ':''}${k.k.join('; ')}</p>`).join('')}`:''}${dsq.length?`<p><b>PHẦN II. Đúng/Sai</b> (mỗi câu ${vn(_pDS/dsq.length)} điểm; chấm theo CV 7991: đúng 1 ý được 10%, 2 ý 25%, 3 ý 50%, 4 ý 100% số điểm của câu):</p>`+dsq.map((d,i)=>`<p>Câu ${i+1}: ${d.y.map((z,j)=>'abcd'[j]+') '+(z.dung?'Đ':'S')).join('; ')}</p>`).join(''):''}${tlnq.length?`<p><b>PHẦN III. Trả lời ngắn</b> (mỗi câu ${vn(_pTLN/tlnq.length)} điểm):</p>`+tlnq.map((q,i)=>`<p>Câu ${i+1}: ${mtTxt(aText(q))}</p>`).join(''):''}${thDS.length?`<p><b>Câu Đúng/Sai</b> (mỗi câu 1 điểm, mỗi ý đúng 0,25 điểm):</p>`+thDS.map((d,i)=>`<p>Câu ${tn.length+i+1}: ${d.y.map((z,j)=>'abcd'[j]+') '+(z.dung?'Đ':'S')).join('; ')}</p>`).join(''):''}${tlq.length?`<p><b>${_79?'PHẦN IV. Tự luận':'Tự luận'}</b></p>${(()=>{const khac=tlKeys.some(t=>t.l!==tlq);return (khac?tlKeys:[{ma:0,l:tlq}]).map(t=>`${khac&&t.ma?'<p><b>Mã đề '+t.ma+':</b></p>':''}<ol start="${_79?1:tn.length+thDS.length+1}">${t.l.map((q,i)=>`<li>${esc(q.mc?q.right:q.a)} <i>(${vn(pts[i])} điểm)</i>${q.g?`<div class="note">💡 Lời giải: ${escG(q.g)}</div>`:''}</li>`).join('')}</ol>`).join('')})()}`:''}${_TV?`<p><b>A. I. Đọc thành tiếng (${_TV46?4:3} điểm)</b> – cách tổ chức: giáo viên kiểm tra từng học sinh trong các tiết ôn tập; học sinh bốc thăm, đọc một đoạn (khoảng 1 phút) trong các bài đọc đã học${(()=>{const b=nd.map(x=>x.ten).filter(t=>/^Bài\s*\d+/.test(t)).slice(0,8);return b.length?' ('+b.map(esc).join('; ')+')':''})()} và trả lời 1 câu hỏi về nội dung đoạn đọc. Gợi ý chấm: đọc vừa đủ nghe, rõ ràng, tốc độ đạt yêu cầu (1 điểm); đọc đúng tiếng, từ, ngắt nghỉ hơi đúng ở dấu câu, cụm từ (1 điểm); trả lời đúng câu hỏi về nội dung đoạn đọc (1 điểm).</p><p><b>B. Kiểm tra viết</b> – gợi ý chấm (nhà trường điều chỉnh theo yêu cầu cần đạt): ${+lop<=3?'Nghe – viết: giáo viên đọc cho học sinh viết một đoạn văn/đoạn thơ ngắn trong bài đọc đã học (hoặc văn bản có độ dài tương đương). Nghe – viết 4 điểm (tốc độ, chữ viết đúng mẫu, đúng chính tả, trình bày sạch); Viết đoạn văn 6 điểm (đúng yêu cầu đề, đủ ý, câu đúng ngữ pháp, dùng từ phù hợp, có sáng tạo).':'Bài văn 10 điểm: bố cục đủ 3 phần (mở bài, thân bài, kết bài); nội dung đúng yêu cầu, đủ ý, có trình tự; diễn đạt: câu đúng ngữ pháp, dùng từ đúng, có hình ảnh, cảm xúc; chữ viết, chính tả, trình bày.'}${vietQ&&vietQ.a?' Ý cần đạt: '+esc(vietQ.a):''}</p><p>Điểm môn Tiếng Việt tổng hợp từ bài Đọc và bài Viết theo hướng dẫn của nhà trường/Sở; điểm bài kiểm tra ghi số nguyên theo TT27.</p>`:''}
  <h2 style="margin-top:20px">MA TRẬN ĐỀ</h2><table><tr><th>Nội dung</th><th>Mức 1</th><th>Mức 2</th><th>Mức 3</th><th>Tổng</th></tr>${Object.entries(mtx).map(([k,v])=>{const sc=v[1][0]+v[2][0]+v[3][0],sp=v[1][1]+v[2][1]+v[3][1];return`<tr><td>${esc(k)}</td>${[1,2,3].map(m=>`<td>${v[m][0]?v[m][0]+' câu – '+vn(v[m][1])+' đ':''}</td>`).join('')}<td>${sc} câu – ${vn(sp)} đ</td></tr>`}).join('')}
  <tr><th>Tổng</th>${[1,2,3].map(m=>{let c=0,p=0;Object.values(mtx).forEach(v=>{c+=v[m][0];p+=v[m][1]});return`<th>${c} câu – ${vn(p)} đ</th>`}).join('')}<th>${tn.length+tlq.length+tlnq.length+dsq.length+thDS.length} câu – ${vn(_TONG)} đ</th></tr></table>${(()=>{const P=[1,2,3].map(m=>{let p=0;Object.values(mtx).forEach(v=>{p+=v[m][1]});return p}),T=P[0]+P[1]+P[2]||1,pc=P.map(x=>Math.round(x/T*100)),rr=tileR(),mt=rr.map(x=>Math.round(x*10)),lech=pc.some((x,i)=>Math.abs(x-mt[i])>10),nh=+lop<=5?['Mức 1','Mức 2','Mức 3']:['Biết','Hiểu','Vận dụng'];return `<p class="note" style="${lech?'color:#c0392b':''}">Tỉ trọng điểm theo mức (mẫu nhà trường): ${nh.map((n,i)=>n+' '+pc[i]+'%').join(' – ')} (mục tiêu ${mt.join(' – ')}%).${lech?' ⚠ Lệch hơn 10% so với tỉ lệ đã chọn – nên tạo lại đề hoặc chọn thêm nội dung.':' ✔ Phù hợp tỉ lệ đã chọn.'} Điểm câu tự luận tăng dần theo mức (M1 ≤ M2 ≤ M3).</p>`})()}${_TV?`<p class="note">Ma trận trên là phần Đọc hiểu kết hợp kiến thức tiếng Việt (${_TV46?6:7} điểm); Đọc thành tiếng ${_TV46?4:3} điểm, Viết 10 điểm.</p>`:''}</div></div>`+bdt;
+ if(ptCam&&Object.keys(_omrK).length&&window.omrKhoaText){const _bo=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\x20-\x7e]/g,'');const K={id:_omrId,d:Math.round((eTN||0)*1000)/1000,t:_bo($('#d-ki').value+' '+mon+' '+lopHD(lop)),k:_omrK};omrLuuKhoa(Object.assign({},K,{t:$('#d-ki').value+' – '+mon+' – '+lopHD(lop)}));
+  html+=`<div class="pb"><div class="sheet" style="text-align:center"><h2>MÃ KHÓA CHẤM BẰNG CAMERA</h2><div class="sub">${title}</div><p><b>Chỉ giáo viên giữ trang này – không phát cho học sinh.</b></p><p>Máy đang dùng đã tự lưu khóa chấm. Muốn chấm bằng điện thoại hoặc máy khác: mở mục <b>📷 Chấm phiếu trắc nghiệm</b> rồi đưa mã dưới đây vào camera để nạp đáp án.</p><img data-omrqr="${esc(omrKhoaText(K))}" alt="" style="width:62mm;height:62mm;image-rendering:pixelated"><p style="font-size:13px">Mã phiếu ${_omrId} · ${Object.keys(_omrK).length} mã đề · mỗi câu ${vn(eTN)} điểm</p></div></div>`}
  if(LAST.d&&LAST.d.qdKeys){if(_lan1)qdInc(LAST.d.qdKeys,'tao');html=qdNote(LAST.d.qdKeys)+html;}
- _MDSUA=false;$('#d-out').innerHTML=html;_lan1=false};
+ _MDSUA=false;$('#d-out').innerHTML=html;_lan1=false;try{window.omrDienQR&&omrDienQR($('#d-out'))}catch(_){}};
  if(LAST.d)LAST.d._ve=_ve;_ve();
 };
 
@@ -7593,7 +7600,7 @@ function apDungVaiTro(){const ph=laPhuHuynh();document.body.classList.toggle('pf
  try{const showGv=(!ph&&typeof AU!=='undefined'&&AU&&typeof API!=='undefined'&&API);document.querySelectorAll('.giaogv').forEach(b=>b.style.display=showGv?'inline-block':'none')}catch(_){}
  {const g=$('#s-gv-lb'),l=$('#s-lop-lb'),li=$('#s-lop');if(g)g.textContent=ph?'Tên học sinh':'Tên giáo viên';if(l)l.textContent=ph?'Lớp con đang học':'Lớp chủ nhiệm';if(li)li.placeholder=ph?'VD: 4A hoặc chỉ A':'VD: 4A';}
  /* Các thẻ chỉ dành cho giáo viên — ẩn với phụ huynh */
- ['nhq','nx','lop','qll','ct','kh','so','tkb','kqkt','tr','tk','dd'].forEach(t=>{const b=document.querySelector(`#nav button[data-t="${t}"]`);if(b)b.classList.toggle('hide',ph)});
+ ['nhq','nx','lop','qll','ct','kh','so','tkb','kqkt','omr','tr','tk','dd'].forEach(t=>{const b=document.querySelector(`#nav button[data-t="${t}"]`);if(b)b.classList.toggle('hide',ph)});
  {const btb=document.querySelector('#nav button[data-t="tb"]');if(btb)btb.classList.toggle('hide',!ph)}
  {const bn=document.querySelector('#nav button[data-t="nbo"]');if(bn)bn.classList.toggle('hide',!ph)}
  /* v15.9.195: dùng thử chưa đăng ký – ẩn mục cần tài khoản thật */
@@ -9745,6 +9752,60 @@ body.nav-an.nav-hien header,body.nav-an.nav-hien nav{z-index:40}body.nav-an #nav
   setTimeout(()=>{try{dispatchEvent(new Event('resize'))}catch(_){}},200)});
  /* khung con tạo sau (mô phỏng nạp trang bài bằng JS) → quét lại định kỳ khi đang trình chiếu */
  setInterval(()=>{if(!dangFs())return;const e=document.fullscreenElement;e.querySelectorAll('iframe').forEach(f=>{try{rong(f.contentDocument,true,1)}catch(_){}})},1500);
+})();</script>
+<style>/* v15.9.343: chấm phiếu bằng camera */
+.omr-tb{margin:10px 0;padding:9px 12px;border-radius:10px;background:#f1f5f9;border:1px solid #e2e8f0;font-size:15px}.omr-tb.ok{background:#ecfdf5;border-color:#86efac}.omr-tb.loi{background:#fff7ed;border-color:#fdba74}
+#omr-khung{position:relative;max-width:520px;margin:6px auto;border-radius:14px;overflow:hidden;border:4px solid #94a3b8;background:#000;aspect-ratio:3/4}#omr-khung video{width:100%;height:100%;object-fit:cover;display:block}
+#omr-khung.thay{border-color:#16a34a}#omr-khung.xong{box-shadow:0 0 0 6px #22c55e}.omr-g{position:absolute;width:34px;height:34px;border:4px solid rgba(255,255,255,.85)}.omr-g.g1{left:8%;top:6%;border-right:0;border-bottom:0}.omr-g.g2{right:8%;top:6%;border-left:0;border-bottom:0}.omr-g.g3{left:8%;bottom:6%;border-right:0;border-top:0}.omr-g.g4{right:8%;bottom:6%;border-left:0;border-top:0}
+.omr-bang{border-collapse:collapse;width:100%;font-size:14px}.omr-bang th,.omr-bang td{border:1px solid #e2e8f0;padding:4px 6px;text-align:left}.omr-bang th{background:#f8fafc}
+.omr-tk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 14px}.omr-tk div{display:grid;grid-template-columns:62px 1fr 42px;align-items:center;gap:6px;font-size:13px}.omr-tk i{display:block;height:10px;border-radius:6px;min-width:2px}
+.omr-xem{position:fixed;inset:0;z-index:10060;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:10px}.omr-xem>div{background:#fff;border-radius:12px;padding:10px;max-height:96vh;overflow:auto;text-align:center}.omr-xem img{max-width:min(92vw,460px);height:auto}
+@media print{.omr-phieu{break-inside:avoid}}</style>
+<script>/* v15.9.343: PHIẾU TÔ TRẮC NGHIỆM CHẤM BẰNG CAMERA (tự viết cho Trợ lý Giáo viên)
+   Hình học phiếu tính bằng mm. 4 ô vuông đen ở 4 góc để máy định vị; mã QR ghi mã phiếu + mã đề + số phương án từng câu (KHÔNG chứa đáp án).
+   Đáp án nằm trong "mã khóa chấm" in ở trang Đáp án (chỉ giáo viên giữ) và lưu sẵn trên máy đã tạo đề. */
+window.OMR_G={W:146,H:236,MK:6,C:[[3,3],[143,3],[3,233],[143,233]],QR:[114,9,24],
+ STT:{x:[14,23],y0:58,dy:5.6},A:{bx:[33,60,87,114],x1:9.5,dx:5.2,hy:50,y0:56,dy:6,band:64},R:2,MAX:80};
+window.omrPos=function(i,j){const A=OMR_G.A,b=Math.floor(i/40),k=i%40,c=Math.floor(k/10),r=k%10;return {x:A.bx[c]+A.x1+j*A.dx,y:A.y0+r*A.dy+b*A.band}};
+window.omrSheetHTML=function(o){/* o:{id,ma,cnt:[số phương án từng câu],tieuDe,lop,truong} */
+ const G=OMR_G,mm=v=>(+v).toFixed(2)+'mm',n=Math.min(G.MAX,o.cnt.length),L='ABCD',e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const ab=(x,y,st,inner)=>`<div style="position:absolute;left:${mm(x)};top:${mm(y)};${st||''}">${inner||''}</div>`;
+ const vong=(cx,cy,ch)=>ab(cx-G.R,cy-G.R,`width:${mm(2*G.R)};height:${mm(2*G.R)};border:0.3mm solid #000;border-radius:50%;box-sizing:border-box;font:bold 2.3mm/1 Arial,sans-serif;color:#9a9a9a;display:flex;align-items:center;justify-content:center`,ch);
+ let h='';
+ G.C.forEach(([x,y])=>{h+=ab(x-G.MK/2,y-G.MK/2,`width:${mm(G.MK)};height:${mm(G.MK)};background:#000`)});
+ h+=ab(10,1.2,`width:${mm(G.W-20)};text-align:center;font:bold 4.2mm/1.2 'Times New Roman',serif`,'PHIẾU TÔ TRẮC NGHIỆM');
+ const dong=(y,t)=>ab(9,y,`width:104mm;font:3.3mm/1.25 'Times New Roman',serif;white-space:nowrap;overflow:hidden`,t);
+ h+=dong(10,'Họ và tên: ……………………………………………………');
+ h+=dong(16,`Lớp: <b>${e(o.lop||'…………')}</b>&nbsp;&nbsp;&nbsp; Mã đề: <b>${o.ma?e(o.ma):'—'}</b>&nbsp;&nbsp;&nbsp; Số câu: <b>${n}</b>`);
+ h+=dong(22,`<span style="font-size:2.9mm">${e(o.tieuDe||'')}</span>`);
+ h+=dong(27.5,`<span style="font-size:2.9mm">${e(o.truong||'')}</span>`);
+ h+=ab(G.QR[0],G.QR[1],`width:${mm(G.QR[2])};height:${mm(G.QR[2])}`,`<img data-omrqr="${e(`TLGV1|${o.id}|${o.ma||0}|${o.cnt.slice(0,n).join('')}`)}" alt="" style="width:100%;height:100%;display:block;image-rendering:pixelated">`);
+ h+=ab(9,34.5,`width:128mm;font:italic 2.8mm/1.3 'Times New Roman',serif`,'Dùng bút chì hoặc bút mực đen <b>tô kín</b> một ô tròn cho mỗi câu. Muốn sửa thì tẩy sạch. Ghi và tô <b>số thứ tự</b> của em trong danh sách lớp. Không gấp phiếu, không làm bẩn 4 ô vuông đen ở góc.');
+ /* số thứ tự */
+ h+=ab(6,44,'width:24mm;text-align:center;font:bold 2.8mm/1 Arial,sans-serif','SỐ THỨ TỰ');
+ G.STT.x.forEach(x=>{h+=ab(x-3,47.5,'width:6mm;height:6mm;border:0.3mm solid #000;box-sizing:border-box')});
+ for(let d=0;d<10;d++){const y=G.STT.y0+d*G.STT.dy;h+=ab(5.6,y-1.4,'width:4mm;font:bold 2.8mm/1 Arial,sans-serif;text-align:center',String(d));G.STT.x.forEach(x=>{h+=vong(x,y,String(d))})}
+ /* đáp án */
+ for(let b=0;b*40<n;b++)for(let c=0;c<4;c++){const i0=b*40+c*10;if(i0>=n)break;const bx=G.A.bx[c];
+  for(let j=0;j<4;j++)h+=ab(bx+G.A.x1+j*G.A.dx-2,G.A.hy+b*G.A.band-1.6,'width:4mm;text-align:center;font:bold 2.8mm/1 Arial,sans-serif',L[j]);}
+ for(let i=0;i<n;i++){const p=omrPos(i,0);h+=ab(p.x-G.A.x1-1,p.y-1.5,'width:7mm;text-align:right;font:bold 2.9mm/1 Arial,sans-serif',String(i+1));
+  for(let j=0;j<Math.min(4,o.cnt[i]||0);j++){const q=omrPos(i,j);h+=vong(q.x,q.y,L[j])}}
+ h+=ab(9,G.H-9.5,`width:128mm;text-align:center;font:2.5mm/1.2 Arial,sans-serif;color:#555`,`Mã phiếu ${e(o.id)}${o.ma?' · mã đề '+e(o.ma):''} · chấm bằng camera tại trolygiaovienonline.vn (mục Chấm phiếu trắc nghiệm)`);
+ return `<div class="omr-phieu" style="position:relative;width:${mm(G.W)};height:${mm(G.H)};margin:0 auto;background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact">${h}</div>`};
+/* mã khóa chấm: TLGVK1|id|điểm mỗi câu|tiêu đề|ma:ĐÁPÁN:thứtựgốc;... (thứ tự gốc để thống kê từng câu theo đề gốc) */
+window.omrKhoaText=function(k){const t=String(k.t||'').replace(/[|;]/g,' ').slice(0,60);return `TLGVK1|${k.id}|${k.d||''}|${t}|`+Object.entries(k.k).map(([ma,v])=>`${ma}:${v.a}:${(v.o||[]).join('.')}`).join(';')};
+window.omrLuuKhoa=function(k){try{const all=JSON.parse(localStorage.getItem('tlgv_omrKeys')||'{}');all[k.id]=Object.assign(all[k.id]||{},k,{ts:all[k.id]&&all[k.id].ts||Date.now()});localStorage.setItem('tlgv_omrKeys',JSON.stringify(all))}catch(_){}};
+/* điền ảnh QR vào các ô <img data-omrqr> sau khi vẽ đề / phiếu */
+window.omrDienQR=async function(root){const ims=[...(root||document).querySelectorAll('img[data-omrqr]')].filter(x=>!x.src);if(!ims.length)return;
+ try{await (typeof napQR==='function'?napQR():Promise.reject())}catch(_){try{await new Promise((ok,no)=>{if(window.qrcode)return ok();const s=document.createElement('script');s.src='qr.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}catch(e){return}}
+ ims.forEach(im=>{try{const q=qrcode(0,'M');q.addData(im.dataset.omrqr);q.make();im.src=q.createDataURL(6,2)}catch(_){}})};
+
+/* mở mục Chấm phiếu: nạp bộ đọc QR + bộ chấm khi cần */
+(function(){let p=null;const nap=()=>p||(p=new Promise((ok,no)=>{const v=(typeof APP_V!=='undefined'?APP_V:'1');const a=document.createElement('script');a.src='omr_jsqr.js?v='+v;a.onload=()=>{const b=document.createElement('script');b.src='omr.js?v='+v;b.onload=ok;b.onerror=()=>{p=null;no()};document.head.appendChild(b)};a.onerror=()=>{p=null;no()};document.head.appendChild(a)}));
+ const mo=async()=>{const r=document.getElementById('omr-root');if(!r)return;try{await nap();OMR_UI.mo(r)}catch(_){r.innerHTML='<div class="card"><p class="note">Không tải được bộ chấm phiếu – kiểm tra mạng rồi mở lại mục này.</p></div>'}};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nav button[data-t]');if(b){if(b.dataset.t==='omr')setTimeout(mo,30);else{try{window.OMR_UI&&OMR_UI.dung()}catch(_){}}}
+  if(e.target.closest&&e.target.closest('#d-omr')){const n=document.querySelector('#nav button[data-t="omr"]');if(n)n.click()}},true);
+ addEventListener('load',()=>{try{const s=document.getElementById('t-omr');if(s&&!s.classList.contains('hide'))mo()}catch(_){}});
 })();</script>
 </body>
 </html>
