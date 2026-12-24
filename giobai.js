@@ -167,11 +167,27 @@ let doi=false;b.querySelectorAll('input[type=checkbox]').forEach(i=>{const c=o[k
   m.innerHTML=`<div><div class="tb"><b>${L[0]} ${E(x.ten)}${sua?' – <span style="color:#ef6c00">đang sửa bản riêng</span>':''}</b>
    ${sua?`<button class="btn sec" data-m="b"><b>B</b></button><button class="btn sec" data-m="i"><i>I</i></button><button class="btn sec" data-m="u"><u>U</u></button><button class="btn sec" data-m="giua">≡ Giữa</button><button class="btn sec" data-m="hoan">↶</button><label class="btn sec" style="cursor:pointer;margin:0">🖼 Chèn ảnh<input type="file" accept="image/*" multiple hidden data-m="anh"></label><button class="btn" data-m="luu">💾 Lưu bản riêng</button>`:`${laGV()?'<button class="btn sec" data-m="word">⬇ Word</button>':''}<button class="btn sec" data-m="in">🖨 In</button>`}
    ${(window.TLGV_SGK&&TLGV_SGK.duoc()&&x.lop&&x.mon&&TLGV_SGK.ds(x.lop,x.mon).length)?TLGV_SGK.ds(x.lop,x.mon).map((y,i)=>`<button class="btn sec" data-sgkpdf data-l="${+x.lop}" data-m="${E(x.mon)}" data-i="${i}">📖 SGK${y[0]?' '+E(y[0]):''}</button>`).join(''):''}
+   ${(!sua&&laGV()&&x.lop&&x.mon)?`<span class="gio-day" style="display:flex;gap:5px;flex-wrap:wrap;width:100%;order:9"><button class="btn" data-m="slide" style="background:#7a3cff" title="Mở slide trình chiếu nhanh của bài này">🖥️ Slide trình chiếu nhanh</button><button class="btn" data-m="bgdt" style="background:#c43e1c" title="Mở bài giảng điện tử tương tác của bài này">📊 Bài giảng điện tử (tương tác)</button><button class="btn sec" data-m="mp" title="Mô phỏng, thí nghiệm tương tác theo bài">🧪 Mô phỏng</button><button class="btn sec" data-m="mv" title="Bảng thông minh, vẽ đề">📐 Máy vẽ mô phỏng</button><button class="btn sec" data-m="x3d" title="Lắp ghép khối hình, mạch điện theo bài">🧊 Xưởng thực hành 3D</button></span>`:''}
    <button class="btn sec" data-m="dong" style="color:#c62828">✕ Đóng</button></div>
    ${sua?'<div class="note" style="padding:4px 12px;background:#fff8e1">✏️ Đây là BẢN RIÊNG của thầy/cô – sửa trực tiếp nội dung, chèn ảnh (có thể dán ảnh bằng Ctrl+V). Bài soạn gốc của hệ thống không bị thay đổi. Muốn chèn ảnh vào ô “📷 Chèn ảnh”: bấm chọn ô đó rồi nhấn Ctrl+V để dán ảnh chụp màn hình/ảnh đã copy.</div>':''}
    <div class="nd sheet-gio"${sua?' contenteditable="true"':''}></div></div>`;
   document.body.appendChild(m);const nd=m.querySelector('.nd');nd.innerHTML=html;nd.querySelectorAll('[data-gio-kp],[data-th-goc]').forEach(z=>{if(z.hasAttribute('data-gio-kp'))z.remove()});
   const dong=()=>{if(sua&&m._doi&&!confirm('Chưa lưu thay đổi. Đóng?'))return;m.remove();vtGhi({moBai:null})};
+  /* v15.9.367: nút dạy học trên cùng của bài trong Giỏ bài – mở slide, bài giảng điện tử, mô phỏng, máy vẽ, xưởng 3D đúng lớp/môn/bài; thu nhỏ bài soạn thành nút nổi để mở lại */
+  const tenBai=()=>{let t=String(x.ten||'');const pre=(L[1]||'')+' – ';if(pre.length>3&&t.indexOf(pre)===0)t=t.slice(pre.length);t=t.replace(/^(Kế hoạch bài dạy|Phiếu bài tập|Đề kiểm tra|Bài luyện tập)\s*[–-]\s*/i,'');const i=t.lastIndexOf(' · ');if(i>0&&/\d\s*$/.test(t.slice(i)))t=t.slice(0,i);return t.trim()};
+  const thuNho=()=>{m.style.display='none';let p=document.getElementById('gio-molai');if(p)p.remove();p=document.createElement('button');p.id='gio-molai';p.className='btn noprint';p.textContent='📘 Mở lại bài: '+tenBai().slice(0,40);p.style.cssText='position:fixed;left:12px;bottom:14px;z-index:10035;box-shadow:0 3px 12px rgba(0,0,0,.3);border-radius:22px;padding:8px 14px;max-width:70vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';p.onclick=()=>{p.remove();if(document.body.contains(m))m.style.display='flex'};document.body.appendChild(p);const ob=new MutationObserver(()=>{if(!document.body.contains(m)){p.remove();ob.disconnect()}});ob.observe(document.body,{childList:true})};
+  const datV=(id,v)=>{const e=document.getElementById(id);if(!e)return false;if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===String(v)))return false;e.value=String(v);e.dispatchEvent(new Event('change',{bubbles:true}));return true};
+  const dayBai=k=>{const tb=tenBai();
+   if(k==='x3d'){if(window.moX3D)moX3D({mon:x.mon,lop:+x.lop,bai:tb});return}
+   thuNho();
+   if(k==='mv'){const b=document.querySelector('#nav button[data-t="mv"]');if(b)b.click();return}
+   if(k==='mp'){const b=document.querySelector('#nav button[data-t="mp"]');if(b)b.click();const dat=()=>{try{const sl=document.getElementById('mp-lop'),sm=document.getElementById('mp-mon'),ti=document.getElementById('mp-tim');if(sl){if(![...sl.options].some(o=>o.value===String(x.lop))&&typeof mpLop==='function')mpLop();sl.value=String(x.lop)}if(sm)sm.dataset.muon=x.mon;if(typeof mpLop==='function')mpLop();if(ti)ti.value=tb.replace(/^(Bài|Unit|Chủ đề)\s*\d+[.:]?\s*/i,'').slice(0,40);if(window.mpVe2)mpVe2()}catch(e){}};setTimeout(dat,250);setTimeout(dat,900);return}
+   const b=document.querySelector('#nav button[data-t="ai"]');if(b)b.click();
+   setTimeout(()=>{datV('k-lop',x.lop);setTimeout(()=>{datV('k-mon',x.mon);setTimeout(()=>{
+    const s2=document.getElementById('k-baisgk'),bo=t=>String(t||'').toLowerCase().normalize('NFC').replace(/\s+/g,' ').trim();let ok=false;
+    if(s2){const o=[...s2.options].find(o=>o.value&&bo(o.textContent)===bo(tb))||[...s2.options].find(o=>o.value&&bo(o.textContent).includes(bo(tb)));if(o){s2.value=o.value;s2.dispatchEvent(new Event('change',{bubbles:true}));ok=true}}
+    if(!ok){const ib=document.getElementById('k-bai');if(ib){ib.value=tb;ib.dispatchEvent(new Event('input',{bubbles:true}))}}
+    setTimeout(()=>{const nut=document.getElementById(k==='slide'?'k-slide':'k-gadt');if(nut)nut.click()},350)},300)},300)},300)};
   nd.addEventListener('input',()=>m._doi=1);
   nd.addEventListener('click',e=>{if(!sua)return;const t=e.target.closest&&e.target.closest('[data-th-anh]');nd.querySelectorAll('.th-anh.dang-chon').forEach(z=>{if(z!==t)z.classList.remove('dang-chon')});nd._anh=null;if(!t)return;e.preventDefault();t.classList.add('dang-chon');nd._anh=t;try{const r=document.createRange();r.setStartAfter(t);r.collapse(true);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}catch(_){}nd.focus()});/* v15.9.178: bấm chọn ô "📷 Chèn ảnh" rồi Ctrl+V dán ảnh chụp màn hình/ảnh đã copy – ảnh thay đúng vào ô đó */
   nd.addEventListener('paste',async e=>{if(!sua)return;const cd=e.clipboardData||{};let fs=[...(cd.files||[])].filter(f=>/^image\//.test(f.type));if(!fs.length&&cd.items)fs=[...cd.items].filter(it=>it.kind==='file'&&/^image\//.test(it.type)).map(it=>it.getAsFile()).filter(Boolean);
@@ -181,6 +197,7 @@ let doi=false;b.querySelectorAll('input[type=checkbox]').forEach(i=>{const c=o[k
   m.addEventListener('change',async e=>{if(e.target.dataset.m!=='anh')return;for(const f of [...e.target.files]){const s=await nenAnh(f);if(s)chenAnh(nd,s)}e.target.value='';m._doi=1});
   m.addEventListener('click',async e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m==='anh')return;const k=b.dataset.m;
    if(k==='dong')return dong();
+   if(['slide','bgdt','mp','mv','x3d'].includes(k)){dayBai(k);return}   /* v15.9.367: dạy ngay từ Giỏ bài */
    if(k==='b'||k==='i'||k==='u'){document.execCommand({b:'bold',i:'italic',u:'underline'}[k]);return}
    if(k==='giua'){document.execCommand('justifyCenter');return}if(k==='hoan'){document.execCommand('undo');return}
    if((k==='word'||k==='in')&&typeof ccSk==='function'&&!(await ccSk('xuat',x.mon,x.lop,x.ten)))return;
@@ -209,6 +226,6 @@ let doi=false;b.querySelectorAll('input[type=checkbox]').forEach(i=>{const c=o[k
  /* ---------- khởi động ---------- */
  function batDau(){dung();nutNoi();theoDoi();ganForm();giuViTri();setTimeout(()=>{khoiPhuc().catch(()=>{})},1600);
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-gio-mo]');if(!a)return;e.preventDefault();const b=$('#nav button[data-t="gio"]');if(b)b.click()})}
- window.TLGV_GIO={luuBai,tai,nen,giai};
+ window.TLGV_GIO={luuBai,tai,nen,giai,moModal};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',batDau);else batDau();
 })();
