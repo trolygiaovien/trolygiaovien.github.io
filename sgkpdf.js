@@ -22,7 +22,12 @@ function nut(l,m,kv,kieu){const d=ds(l,m);if(!d.length)return '';const g=tapBai(
 const LS='tlgv_sgk_trang';
 const trGet=id=>{try{return +(JSON.parse(localStorage.getItem(LS)||'{}')[id]||0)}catch(e){return 0}};
 const trSet=(id,p)=>{try{const o=JSON.parse(localStorage.getItem(LS)||'{}');o[id]=p;localStorage.setItem(LS,JSON.stringify(o))}catch(e){}};
-const LECH=1; /* trang in trên sách ≈ trang PDF − 1 (bìa) */
+/* v15.9.364: độ lệch trang in ↔ trang PDF của TỪNG cuốn, đã đối chiếu số trang in trên ảnh quét (mặc định lệch 1 = bìa).
+   Số: trang PDF = trang in + lệch. Mảng [[trangPDF_bắt_đầu, lệch],…]: sách có trang lặp/thiếu (lệch đổi giữa chừng). */
+const LT={"1A6wjHs4nLrVstQR72jMV4dBW5z9jnkeS":2,"1TJjbnGFWDzLXJQ6UxlYq9rju95Y86_-b":2,"1RFnfU2rmS7m7hWDqW89sDE2_-Npafz4I":2,"1nj_wGPbYAL3knAuLXvvIrwbYzicX8CEQ":2,"1XNrfQyE1y2Q2A7LYRKr7JxOOI8AGOpY-":2,"14k3Si1a8zQu3euaAB-GVa4UNyWy3-KPr":2,"10hKIVnxPPrFsbPJKyTUJZDzlS5sbZTCR":2,"1frdj_CtZypa9jAYbQndA2fmS9ajgvCFC":2,"1jZgaghU421Dxk05IUL1XQWuBLsZs_KAJ":2,"1AK--dsZytwtSsxArfzQlwSHo73Y6cIzX":[[1,3],[12,2],[15,-18],[21,-23],[29,-29]],"14_VFsDhEdwFVEJ2pOFpaQsIO80_q1Lq_":0,"1tjqmezqH9WO1cSN65DtI6ksokJQrOf19":2,"1fM7uosO8upL0P_1Xi7oiSjBIL3-VTndL":2,"11G85Kwyc1O63BiVspNP-UzfJfI9K4ney":2,"1lHc4dMxzW4_nZgUdWgyhO6A1xdkMnBPx":2,"1hAyG8a1Zy0Mge0Ll-oIM2yoJWN7zgOnJ":2,"1m-FREoHErey1Pu9xoglm0uDPv3Nfd-E7":2,"1_C6fp5CvKvIUs0BW4KGUr_vVtghbJ2UO":2,"120FI7Ue17gsC5tqOZ_yvolcBnrCxu2e5":[[1,2],[45,3]],"18mdzO55zQBGXLnsnOgK0p2pjkV11St9z":2,"1QYHqE_66bhpOuoipISDMG4ZfYlQ2-jNI":2,"1E1NvBN6VBkbFIXSdAh432QvGuvmUNi6Q":[[1,2],[22,3]],"1ia0yVWlsgB0awpahqLSfsFPNryFfH72K":2,"1B9btNnax0FlLJqEKOBJryvjBZR1USLeG":2,"1o9Sjmzc1l630YzfDeOn7koXMU3UuOZhb":2,"1pp_yK3odEJUwVL-HpCeFRw467xvjn4cv":2,"1EMcTEnDdUn7OA_YeSPgqAK4HjvTz6q7t":2,"1A0dH0NBmD0gFDU5_c52iKdNgfpwV_Rv1":2,"1ULzN5JIWaPRMwBG7xfFXePqinKg2XlYm":2,"1U6d2TuE7ycagFxi_WBZSaIzFS0L4rGln":2,"1tEaJzWOcFsAmiWLnBkAPAX5NQZJ4L7mB":2,"1dBXaWNc_AKWs3VCtq1fe06dO8RwZwMNG":2,"1pBfQvIeTKwOn0UUbuTTX8Zx4IQScKI56":2};
+const lechCua=(id,p)=>{const k=LT[id];if(k==null)return 1;if(typeof k==='number')return k;let r=k[0][1];for(const x of k)if(x[0]<=p)r=x[1];return r};
+function toPdf(id,pt){const k=LT[id];if(k==null||typeof k==='number')return (+pt)+(k==null?1:k);for(let j=0;j<k.length;j++){const p=(+pt)+k[j][1],en=j+1<k.length?k[j+1][0]:1e9;if(p>=k[j][0]&&p<en)return p}return (+pt)+k[0][1]}
+const toIn=(id,p)=>p-lechCua(id,p);
 /* ---------- PDF.js ---------- */
 let PJ=null;function napPJ(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(PJ)return PJ;PJ=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{PJ=null;no(new Error('Không tải được trình đọc PDF'))};document.head.appendChild(s)});return PJ}
 function css(){if($('#sgk-css'))return;const c=document.createElement('style');c.id='sgk-css';c.textContent=`
@@ -44,25 +49,25 @@ function dong(){if(V){try{V.io&&V.io.disconnect();V.pdf&&V.pdf.destroy()}catch(e
 async function mo(l,m,i,pt){if(!duoc()){alert('Đang làm bài kiểm tra có tính giờ – không mở sách giáo khoa trong lúc làm bài.');return}
  const d=ds(l,m);if(!d.length){alert('Chưa có sách giáo khoa '+m+' lớp '+l+' trong thư viện.');return}
  i=Math.min(+i||0,d.length-1);css();
- if(V&&V.id===d[i][1]&&$('#sgk-p')){if(pt)den((+pt)+LECH);return}
+ if(V&&V.id===d[i][1]&&$('#sgk-p')){if(pt)den(toPdf(V.id,pt));return}
  let p=$('#sgk-p');if(!p){p=document.createElement('div');p.id='sgk-p';document.body.appendChild(p)}
  document.body.classList.add('sgk-chia');
- p.innerHTML=`<div class="dau"><b title="${E(nhan(l,m,d[i]))}">📖 ${E(nhan(l,m,d[i]))}</b>${d.length>1?d.map((x,k)=>`<button data-a="tap" data-k="${k}" class="${k===i?'on':''}">${E(x[0]||('Cuốn '+(k+1)))}</button>`).join(''):''}<button data-a="lui" title="Trang trước">◀</button><span>Tr. <input type="number" min="1" data-a="tr"> <span data-tong></span></span><button data-a="toi" title="Trang sau">▶</button><button data-a="nho" title="Thu nhỏ">−</button><button data-a="to" title="Phóng to">+</button><button data-a="dong" title="Đóng sách" style="background:#ffcdd2;color:#b71c1c">✕</button></div><div class="than"></div><div class="tb">Đang mở sách…</div>`;
+ p.innerHTML=`<div class="dau"><b title="${E(nhan(l,m,d[i]))}">📖 ${E(nhan(l,m,d[i]))}</b>${d.length>1?d.map((x,k)=>`<button data-a="tap" data-k="${k}" class="${k===i?'on':''}">${E(x[0]||('Cuốn '+(k+1)))}</button>`).join(''):''}<button data-a="lui" title="Trang trước">◀</button><span title="Số trang in trên sách">Tr. sách <input type="number" min="1" data-a="tr"> <span data-tong></span></span><button data-a="toi" title="Trang sau">▶</button><button data-a="nho" title="Thu nhỏ">−</button><button data-a="to" title="Phóng to">+</button><button data-a="dong" title="Đóng sách" style="background:#ffcdd2;color:#b71c1c">✕</button></div><div class="than"></div><div class="tb">Đang mở sách…</div>`;
  p.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='dong')return dong();if(a==='tap')return mo(l,m,+b.dataset.k);if(!V)return;
   if(a==='lui')den(V.cur-1);if(a==='toi')den(V.cur+1);if(a==='to'){V.z=Math.min(3,V.z*1.2);ve()}if(a==='nho'){V.z=Math.max(.5,V.z/1.2);ve()}};
- p.querySelector('[data-a=tr]').onchange=e=>{const n=+e.target.value;if(n)den(n)};
+ p.querySelector('[data-a=tr]').onchange=e=>{const n=+e.target.value;if(n&&V)den(toPdf(V.id,n))};
  p.addEventListener('contextmenu',e=>e.preventDefault());
  const id=d[i][1],than=p.querySelector('.than'),tb=p.querySelector('.tb');
  dongPdf();
  V={id,l,m,z:1,cur:1,pg:[],pdf:null};const me=V;
  try{const pj=await napPJ();const t=pj.getDocument({url:KHO+'/sgk/'+id,rangeChunkSize:524288,disableAutoFetch:true,disableStream:true});const pdf=await t.promise;if(V!==me){pdf.destroy();return}
-  me.pdf=pdf;me.n=pdf.numPages;p.querySelector('[data-tong]').textContent='/ '+pdf.numPages;
+  me.pdf=pdf;me.n=pdf.numPages;
   const p1=await pdf.getPage(1);me.r=p1.getViewport({scale:1});
-  for(let k=1;k<=me.n;k++){const dv=document.createElement('div');dv.className='tr';dv.dataset.p=k;dv.innerHTML=`<i>${k}</i>`;than.appendChild(dv);me.pg.push(dv)}
+  for(let k=1;k<=me.n;k++){const dv=document.createElement('div');dv.className='tr';dv.dataset.p=k;dv.innerHTML=`<i>${toIn(id,k)>=1?'tr. '+toIn(id,k)+' · ':''}PDF ${k}</i>`;than.appendChild(dv);me.pg.push(dv)}
   co();me.io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)veTrang(+en.target.dataset.p)}),{root:than,rootMargin:'800px 0px'});me.pg.forEach(x=>me.io.observe(x));
   let tm=0;than.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(theoDoi,180)});
-  const nho=trGet(id),dich=pt?Math.min(me.n,(+pt)+LECH):(nho||1);den(dich,true);
+  const nho=trGet(id),dich=pt?Math.min(me.n,toPdf(id,pt)):(nho||1);den(dich,true);
   tb.textContent=pt?`Mở đúng trang sách ${pt} theo nội dung bài.`:(nho>1?`Mở lại trang ${nho} – trang thầy/cô (em) xem lần trước.`:'Kéo để lật trang. Ứng dụng tự nhớ trang đang xem cho lần sau.');
  }catch(e){tb.textContent='Không mở được bằng trình đọc trong ứng dụng – chuyển sang bản xem của Google Drive (chưa nhớ được trang).';than.innerHTML=`<iframe style="width:100%;height:100%;border:0;background:#fff" src="https://drive.google.com/file/d/${id}/preview"></iframe>`}}
 function dongPdf(){if(V){try{V.io&&V.io.disconnect();V.pdf&&V.pdf.destroy()}catch(e){}}V=null}
@@ -74,7 +79,7 @@ async function veTrang(k){const me=V;if(!me||!me.pdf)return;const x=me.pg[k-1];i
  me.pg.forEach((y,j)=>{if(Math.abs(j+1-k)>6&&y._ok){const c=y.querySelector('canvas');if(c)c.remove();y._ok=0}})}
 function den(k,ngay){if(!V||!V.n)return;k=Math.max(1,Math.min(V.n,k|0));const than=$('#sgk-p .than');const x=V.pg[k-1];if(x)than.scrollTop=x.offsetTop-8;V.cur=k;capNhat()}
 function theoDoi(){if(!V)return;const than=$('#sgk-p .than');const y=than.scrollTop+than.clientHeight*0.3;let k=1;for(const x of V.pg){if(x.offsetTop<=y)k=+x.dataset.p;else break}V.cur=k;capNhat()}
-function capNhat(){if(!V)return;const ip=$('#sgk-p [data-a=tr]');if(ip&&document.activeElement!==ip)ip.value=V.cur;trSet(V.id,V.cur)}
+function capNhat(){if(!V)return;const ip=$('#sgk-p [data-a=tr]'),ti=toIn(V.id,V.cur);if(ip&&document.activeElement!==ip)ip.value=ti>=1?ti:'';const tg=$('#sgk-p [data-tong]');if(tg)tg.textContent='(PDF '+V.cur+'/'+V.n+')';trSet(V.id,V.cur)}
 window.addEventListener('resize',()=>{if(V&&V.pdf){clearTimeout(V._rz);V._rz=setTimeout(ve,250)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sgk-p')&&!e.target.closest('input,textarea,[contenteditable=true]'))dong()});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-sgkpdf]');if(!t)return;e.preventDefault();e.stopPropagation();mo(t.dataset.l,t.dataset.m,t.dataset.i,t.dataset.pt)},true);
@@ -99,7 +104,7 @@ function ltBar(){const w=$('#lt-wrap'),q=$('#lt-quiz');if(!w||!q)return;let b=$(
 
 /* ---------- v15.9.211: mở ĐÚNG TRANG bài học (mục lục SGK đã đối chiếu) ---------- */
 let TR=null,trNap=null;
-function napTR(){if(TR)return Promise.resolve(TR);if(trNap)return trNap;trNap=fetch('sgktrang.json?v=4').then(r=>r.json()).then(j=>TR=j).catch(()=>TR={});return trNap}
+function napTR(){if(TR)return Promise.resolve(TR);if(trNap)return trNap;trNap=fetch('sgktrang.json?v=5').then(r=>r.json()).then(j=>TR=j).catch(()=>TR={});return trNap}
 const bo=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 const loi=t=>bo(String(t).replace(/^(Bài|Unit|Chủ đề|Tiết|Lesson)\s*\d+\s*[.:]?\s*/i,''));
 function timTrang(l,m,cd,q){const L=(TR||{})[(+l)+'|'+m];if(!L||!L.length)return null;const C=bo(cd),Q=bo(q);let best=null,bs=0;
