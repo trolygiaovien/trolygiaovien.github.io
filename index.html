@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.372">
+<head><meta name="tlgv-ver" content="15.9.373">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -581,7 +581,7 @@ body.khach:has(#game:not(.hide)){padding-top:0!important}
  <h1>Trợ lý Giáo viên &amp; Phụ huynh</h1>
  <p>Tiểu học &amp; THCS · Ngân hàng 140.000+ câu hỏi · Ra bài tập · Đề kiểm tra · Soạn bài · Nhận xét — theo Chương trình GDPT 2018, bộ SGK Kết nối tri thức (năm học 2026–2027)</p>
  <button id="tour-btn">🧭 Cách sử dụng nhanh</button> <a class="hotline" href="tel:0813631111">📞 Hotline hỗ trợ: <b>Mr Chung 081.363.1111</b></a>
-<div id="ub" class="hide"><button type="button" class="nav-back hide" title="Quay lại mục vừa xem (Alt + ←)"></button><span id="ub-ten"></span><span id="ub-han"></span> <span id="ub-db" class="ubdb"></span> <span id="ub-zoom" title="Phóng to / thu nhỏ màn hình" style="display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:2px;background:#fff;vertical-align:middle"><button type="button" class="btn sec" id="zm-tru" style="padding:4px 10px;min-width:0" title="Thu nhỏ">−</button><span id="zm-pt" style="font-size:12px;font-weight:700;min-width:40px;text-align:center;cursor:pointer" title="Bấm để về 100%">100%</span><button type="button" class="btn sec" id="zm-cong" style="padding:4px 10px;min-width:0" title="Phóng to">+</button></span> <button class="btn sec" id="ub-lsx">Lịch sử xuất file</button> <button class="btn sec" id="ub-mk">Đổi mật khẩu</button> <button class="btn sec" id="ub-out">Đăng xuất</button> <button class="btn hide" id="ub-gh" title="Chọn gói và thanh toán để gia hạn ngay">💳 Gia hạn</button></div>
+<div id="ub" class="hide"><button type="button" class="nav-back hide" title="Quay lại mục vừa xem (Alt + ←)"></button><span id="ub-ten"></span><span id="ub-han"></span> <span id="ub-db" class="ubdb"></span> <span id="ub-zoom" title="Phóng to / thu nhỏ màn hình" style="display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:2px;background:#fff;vertical-align:middle"><button type="button" class="btn sec" id="zm-tru" style="padding:4px 10px;min-width:0" title="Thu nhỏ">−</button><span id="zm-pt" style="font-size:12px;font-weight:700;min-width:40px;text-align:center;cursor:pointer" title="Bấm để về 100%">100%</span><button type="button" class="btn sec" id="zm-cong" style="padding:4px 10px;min-width:0" title="Phóng to">+</button></span> <button class="btn sec" id="ub-fs" title="Xem toàn màn hình (như phím F11) – bấm lại hoặc phím Esc để thoát">⛶ Toàn màn hình</button> <button class="btn sec" id="ub-lsx">Lịch sử xuất file</button> <button class="btn sec" id="ub-mk">Đổi mật khẩu</button> <button class="btn sec" id="ub-out">Đăng xuất</button> <button class="btn hide" id="ub-gh" title="Chọn gói và thanh toán để gia hạn ngay">💳 Gia hạn</button></div>
 </header>
 <div id="nav-tg"><button type="button" id="nav-mo">☰ Menu</button><button type="button" class="nav-back hide" title="Quay lại mục vừa xem"></button><span id="nav-ten"></span></div><div id="nav-mat"></div>
 <nav id="nav">
@@ -9867,5 +9867,13 @@ window.omrDienQR=async function(root){const ims=[...(root||document).querySelect
   if(e.target.closest&&e.target.closest('#d-omr')){const n=document.querySelector('#nav button[data-t="omr"]');if(n)n.click()}},true);
  addEventListener('load',()=>{try{const s=document.getElementById('t-omr');if(s&&!s.classList.contains('hide'))mo()}catch(_){}});
 })();</script>
+<script>/* v15.9.373: nút Toàn màn hình (như F11) */
+(function(){const b=document.getElementById('ub-fs');if(!b)return;const d=document.documentElement,co=!!(d.requestFullscreen||d.webkitRequestFullscreen);
+ if(!co){b.style.display='none';return}
+ const dang=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const ve=()=>{b.textContent=dang()?'🗗 Thoát toàn màn hình':'⛶ Toàn màn hình'};
+ b.onclick=()=>{try{if(dang())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const p=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(p&&p.catch)p.catch(()=>{})}}catch(e){}};
+ document.addEventListener('fullscreenchange',ve);document.addEventListener('webkitfullscreenchange',ve);ve()})();
+</script>
 </body>
 </html>
