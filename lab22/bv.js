@@ -4,7 +4,7 @@
    Lưu ý: trang web tĩnh không thể chặn tuyệt đối việc xem mã nguồn; đây là lớp ngăn tải/cào thông thường. */
 (function(){
  var trong=false;
- try{trong=window.top!==window.self&&window.parent.location.origin===location.origin&&!!window.parent.document.getElementById('labm')}catch(e){trong=false}
+ try{trong=window.top!==window.self&&window.parent.location.origin===location.origin&&(!!window.parent.document.getElementById('labm')||(window.top.location.origin===location.origin&&!!window.top.document.getElementById('labm')))}catch(e){trong=false}   /* v15.9.354: cho phép lồng trong Xưởng thực hành 3D (khung trên cùng vẫn phải là ứng dụng) */
  if(!trong){
   var chan=function(){document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trợ lý Giáo viên</title></head><body style="margin:0;font:16px Arial,sans-serif;background:#0d1b2a;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:20px"><div>🔒 Mô phỏng chỉ xem trực tiếp trong ứng dụng <b>Trợ lý Giáo viên</b>.<br><br><a href="/" style="color:#7dd3fc">Mở trolygiaovienonline.vn</a></div></body>'};
   try{window.stop()}catch(e){}
