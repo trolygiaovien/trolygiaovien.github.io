@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.354">
+<head><meta name="tlgv-ver" content="15.9.355">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -1983,8 +1983,8 @@ setInterval(gui,30000);document.addEventListener('visibilitychange',function(){i
 
 
 <script src="hinhvat.js?v=f0f8fde612" defer></script><script src="hinhanh.js?v=fa0b0d9ca2"></script><script src="hinhsgk6.js?v=18e0578cd9"></script><script src="hgtoan.js?v=cfc83f2af3" defer></script><script src="hinhth.js?v=5a55dfc4d5" defer></script><script src="sinhth.js?v=9eb7fa7d8c" defer></script><script src="bttoan79.js?v=875ea8e004" defer></script><script src="vatoan.js?v=8be0bf0dfe" defer></script><script src="cttoan.js?v=cd3a1951b7" defer></script><script src="chuanhoa.js?v=38daadb972" defer></script><script src="vatoan2.js?v=cb0a948f1b" defer></script><script src="hotrott.js?v=cf190df4fa" defer></script><script src="baocao.js?v=72c6821b83" defer></script><script src="mophong_thcs.js?v=556a506147" defer></script><script src="mophong_tuongtac.js?v=98681316ee" defer></script><script src="sua_sim.js?v=bcf2305563" defer></script><script src="sim_moi_toan.js?v=6b67da199e" defer></script><script src="sim_moi_kh.js?v=d64856eb12" defer></script><script src="sim_moi_khtn.js?v=9a6caf5c05" defer></script><script src="sua_sim2.js?v=ffcebbd5a3" defer></script><script src="baove.js?v=d3bc9186f6" defer></script><script src="mophong_plus.js?v=fa1ff71592" defer></script><script src="loa.js?v=410fa9e7c3" defer></script><script src="maymp.js?v=ba868b5902" defer></script><script src="maymp2.js?v=fc1e7dcd23" defer></script><script>window.dtxG=function(){try{return G}catch(e){return null}};</script><script src="dautruong.js?v=44567854a8" defer></script><script src="rungchuong.js?v=43348a4e2b" defer></script><script src="luyenviet.js?v=468c83360b" defer></script><script src="hoclieu.js?v=e2d7557ec4" defer></script><script src="thidiem_ps.js?v=ebda521e7f" defer></script>
-<script src="goiy.js?v=d737f35f85" defer></script><script src="bgtt.js?v=809c68daf5" defer></script><script src="tichhop.js?v=ff03ed5584" defer></script>
-<script src="sgkpdf.js?v=d5b59002ff" defer></script><script src="baigiang.js?v=b8e21951ca" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=ae3d661e4f" defer></script><script src="gbtool.js?v=2886ad4510" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
+<script src="goiy.js?v=d737f35f85" defer></script><script src="bgtt.js?v=809c68daf5" defer></script><script src="tichhop.js?v=1dd5c29b8f" defer></script>
+<script src="sgkpdf.js?v=d5b59002ff" defer></script><script src="baigiang.js?v=c1c5743531" defer></script><script src="soantuan.js?v=e45ae01087" defer></script><script src="giobai.js?v=ae3d661e4f" defer></script><script src="gbtool.js?v=2886ad4510" defer></script><script src="nopbai.js?v=a6dc969890" defer></script>
 <script src="truong.js?v=f9c7772e7e" defer></script>
 <script src="thongke.js?v=c0ca909c04" defer></script>
 <script src="kho.js?v=40a3b63314" defer></script><script src="cautruc.js?v=e381e04e01" defer></script><script>
@@ -7421,7 +7421,13 @@ function taoSlide(){
  const mpS=_sims.length?`<section class="slide"><span class="badge" style="background:#0f766e">Mô phỏng</span><h2 class="anim">🔬 Quan sát mô phỏng</h2><p class="sub anim" style="color:#444">Thầy/cô bấm để trình chiếu mô phỏng, cho học sinh dự đoán trước rồi kiểm chứng.</p><div class="anim" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:2vh">${_sims.map(x=>`<button class="reveal" style="font-size:1em" onclick="parent.postMessage({tlgvMoMP:{k:'${x.k}',id:'${esc2(x.id)}'}},'*')">▶ ${esc2(x.ten)}</button>`).join('')}</div></section>`:'';
  const _nho=[];{const sn=new Set();[...khampha,...lt].forEach(it=>{if(_nho.length<4&&it.g&&String(it.g).length>15&&String(it.g).length<260&&!sn.has(it.cd)){sn.add(it.cd);_nho.push(String(it.g).split(/(?<=[.!?])\s/)[0])}})}
  const ghiNho=_nho.length?`<section class="slide"><span class="badge" style="background:#7a3cff">Ghi nhớ</span><h2 class="anim">📌 Chốt kiến thức</h2><ul class="pts">${_nho.map(t=>`<li class="anim"><span class="ic">✏️</span><span>${esc2(t)}</span></li>`).join('')}</ul></section>`:'';
- const slides=[bia,mt,kdSlide,kpSlides,mpS,ghiNho,ltSlides,vd,cc].join('');const nSlide=(slides.match(/<section/g)||[]).length;
+ /* v15.9.355: TÍCH HỢP / LỒNG GHÉP (kể cả liên môn – môn kết hợp) trình chiếu đúng hoạt động đã gắn, cùng nội dung với KHBD */
+ const _lg=(window.TLGV_TH&&TLGV_TH.dsLG)?TLGV_TH.dsLG(lop,mon,ten):[];
+ const _rv=`onclick="var n=this.nextElementSibling;n.classList.toggle('show');this.textContent=n.classList.contains('show')?'Ẩn gợi ý':'👉 Gợi ý trả lời'"`;
+ const lgS=hd=>_lg.filter(x=>(({kd:'kd',kp:'kp',lt:'lt',vd:'vd'})[x.hd]||'vd')===hd).map(x=>{const nh=x.nhom===1?'Tích hợp':'Lồng ghép';
+   const ds=[['📌',x.d],['👥',x.v&&('Nhiệm vụ: '+x.v)],['❓',x.q&&('Câu hỏi: '+x.q)]].filter(a=>a[1]);
+   return `<section class="slide"><span class="badge" style="background:#ad1457">${nh}</span><h2 class="anim">🔗 ${nh}: ${esc2(x.ten)}</h2><ul class="pts" style="max-width:1050px">${(ds.length?ds:[['📌','Liên hệ nội dung '+x.ten+' với bài học.']]).map(a=>`<li class="anim"><span class="ic">${a[0]}</span><span>${esc2(a[1])}</span></li>`).join('')}</ul>${x.tl?`<button class="reveal anim" ${_rv}>👉 Gợi ý trả lời</button><div class="ans">${esc2(x.tl)}${x.c?`<div style="margin-top:.5em;font-weight:400;font-size:.9em">✔ ${esc2(x.c)}</div>`:''}</div>`:(x.c?`<p class="sub anim" style="color:#ad1457">✔ ${esc2(x.c)}</p>`:'')}</section>`}).join('');
+ const slides=[bia,mt,kdSlide,lgS('kd'),kpSlides,mpS,lgS('kp'),ghiNho,ltSlides,lgS('lt'),vd,lgS('vd'),cc].join('');const nSlide=(slides.match(/<section/g)||[]).length;
  const doc=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Slide – ${esc2(ten)}</title><style>${slideCss()}</style></head><body>
   <div class="deck" id="deck">${slides}</div>
