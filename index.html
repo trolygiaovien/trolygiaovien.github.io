@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.358">
+<head><meta name="tlgv-ver" content="15.9.359">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -9837,22 +9837,5 @@ window.omrDienQR=async function(root){const ims=[...(root||document).querySelect
   if(e.target.closest&&e.target.closest('#d-omr')){const n=document.querySelector('#nav button[data-t="omr"]');if(n)n.click()}},true);
  addEventListener('load',()=>{try{const s=document.getElementById('t-omr');if(s&&!s.classList.contains('hide'))mo()}catch(_){}});
 })();</script>
-<script>/* v15.9.358: NGỮ LIỆU ĐỌC HIỂU DO GIÁO VIÊN TỰ NHẬP cho phiếu bài tập / đề kiểm tra – lưu riêng trên máy này theo từng bài, KHÔNG gửi lên kho chung;
-   in kèm ở đầu phiếu/đề để học sinh đọc ngay trên giấy. */
-(function(){
- const K=px=>{const g=id=>document.getElementById(px+'-'+id);const b=g('bai');const t=b&&b.selectedIndex>0?b.options[b.selectedIndex].text:'';return 'nlgv|'+(g('lop')||{}).value+'|'+(g('mon')||{}).value+'|'+t};
- const lay=k=>{try{return JSON.parse(localStorage.getItem('tlgv_nlgv')||'{}')[k]||''}catch(e){return ''}};
- const ghi=(k,v)=>{try{const o=JSON.parse(localStorage.getItem('tlgv_nlgv')||'{}');if(v.trim())o[k]=v;else delete o[k];localStorage.setItem('tlgv_nlgv',JSON.stringify(o))}catch(e){}};
- const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- function dung(px){const anchor=document.getElementById(px==='p'?'p-baiwrap':'d-ki');if(!anchor||document.getElementById(px+'-nlgv'))return;
-  const w=document.createElement('details');w.id=px+'-nlgv';w.className='noprint';w.style.cssText='margin:8px 0;border:1px dashed #9ab;border-radius:8px;padding:6px 10px;background:#fbfdff';
-  w.innerHTML='<summary style="cursor:pointer;font-weight:600">📖 Ngữ liệu đọc hiểu in kèm (thầy/cô tự dán đoạn văn, bài thơ cần dùng)</summary><textarea rows="6" style="width:100%;margin-top:6px" placeholder="Dán đoạn văn/bài thơ học sinh cần đọc. Phần này chỉ lưu trên máy này, theo từng bài đang chọn, và được in ở đầu phiếu/đề."></textarea><div class="note" style="margin-top:4px">Nguồn ghi ở cuối đoạn (ví dụ: Trích “Điều kì diệu”, Tiếng Việt 4, tập một). Nội dung do thầy/cô tự nhập để dùng cho lớp mình; hệ thống không lưu lên kho chung.</div>';
-  const host=px==='p'?anchor:anchor.closest('.row')||anchor.parentNode;host.parentNode.insertBefore(w,host.nextSibling);
-  const ta=w.querySelector('textarea');const nap=()=>{ta.value=lay(K(px));w.open=!!ta.value};nap();
-  ta.addEventListener('input',()=>ghi(K(px),ta.value));['bai','mon','lop'].forEach(id=>{const e=document.getElementById(px+'-'+id);if(e)e.addEventListener('change',()=>setTimeout(nap,50))});
-  const out=document.getElementById(px+'-out');if(out)new MutationObserver(()=>{const v=lay(K(px)).trim();if(!v||out.querySelector('[data-nlgv]'))return;
-   out.querySelectorAll('.sheet').forEach(sh=>{if(/ĐÁP ÁN|BẢN ĐẶC TẢ|MA TRẬN/.test((sh.querySelector('h2,h3')||{}).textContent||''))return;const h=sh.querySelector('h1,h2,.ttl,.title')||sh.firstElementChild;if(!h)return;
-    const d=document.createElement('div');d.setAttribute('data-nlgv','');d.style.cssText='border:1px solid #000;padding:6px 10px;margin:6px 0 10px;white-space:pre-wrap;line-height:1.5';d.innerHTML='<b>Đọc đoạn văn/bài thơ sau rồi trả lời câu hỏi:</b>\n'+E(v);h.parentNode.insertBefore(d,h.nextSibling)})}).observe(out,{childList:true})}
- const chay=()=>{dung('p');dung('d')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(chay,800));else setTimeout(chay,800);
-})();</script></body>
+</body>
 </html>
