@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.362">
+<head><meta name="tlgv-ver" content="15.9.363">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -99,7 +99,7 @@ textarea{min-height:90px;resize:vertical}
 select:focus,input:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px rgba(15,118,110,.13)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 12px;margin-top:6px}
-.skills.thu{display:none}
+.skills.thu{display:none} .skills.cogr:not(.thu){display:block} .ndgr{border:1.5px solid #9cc3e8;border-radius:10px;padding:4px 10px 8px;margin:6px 0 8px;background:#fbfdff} .ndgr>legend{font-weight:700;color:var(--pri);padding:0 6px;font-size:14px} .ndgk{border-style:dashed;border-color:#c9cfd8} .ndgi{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 12px} .ndchg{font-weight:700;color:#7a4b00;margin:12px 0 2px;font-size:14px;border-bottom:1px solid #eadfcf;padding-bottom:2px}
 .ndbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .ndbar .ndtg{cursor:pointer}
 .skills label{display:flex;gap:6px;align-items:flex-start;font-size:14px;cursor:pointer}
@@ -4406,10 +4406,18 @@ const demMuc=x=>{const c={};if(x.kind==='bank')x.t.q.forEach(q=>c[q[0]]=(c[q[0]]
 function drawND(box,lop,mon,key,withN,fl,incBS){
  fl=fl||'chuan';
  const incNC=((box&&box.id)||'').indexOf('bd-')===0;const list=noiDung(lop,mon,incBS,incNC,laCC(((box&&box.id)||'').replace('-skills',''))),saved=store.get(key+lop+mon,null),nsv=store.get(key+'n'+lop+mon,{}),def=+($('#p-n')?$('#p-n').value:3);
- box.innerHTML=list.length?list.map(x=>{const c=demMuc(x);
+ const _htm=x=>{const c=demMuc(x);
   const dis=x.kind==='gen'?!hopMuc(fl,x.s.muc):!Object.keys(c).some(m=>hopMuc(fl,+m));
   const tag=x.kind==='gen'?`${MUCTXT[x.s.muc]} · tự sinh`:`${x.t.q.length} câu`+(c[4]?` · ${c[4]} nâng cao`:'');
-  return `<label class="${dis?'dis':''}"><input type="checkbox" value="${x.id}" ${dis?'disabled':''}> <span>${esc(x.ten)}<span class="tag ${x.kind==='gen'&&x.s.muc===4?'nc':''}">${tag}</span></span>${withN?`<input type="number" class="ndn" data-id="${x.id}" min="1" max="10" value="${nsv[x.id]||def}" title="Số câu của nội dung này (cả phiếu tối đa 10 câu)" style="width:56px" ${dis?'disabled':''}>`:''}</label>`}).join(''):'<p class="note">'+((window.tlgvSGK&&tlgvSGK()&&window.khoCo&&khoCo(mon,lop))?'📘 Đang bật chế độ <b>Chỉ dùng nội dung SGK – SBT</b>: '+esc(mon)+' lớp '+lop+' chưa có câu soạn theo sách giáo khoa, sách bài tập (đang được bổ sung dần). Bỏ chọn ô 📘 để dùng toàn bộ kho.':(window.khoCo&&!khoCo(mon,lop)&&!(window.khoMau&&khoMau()))?'⏳ Đang tải kho câu hỏi '+esc(mon)+' lớp '+lop+'… (nếu chưa đăng nhập, hãy đăng nhập để dùng kho đầy đủ).':'Chưa có nội dung cho môn này.')+'</p>';
+  return `<label class="${dis?'dis':''}"><input type="checkbox" value="${x.id}" ${dis?'disabled':''}> <span>${esc(x.ten)}<span class="tag ${x.kind==='gen'&&x.s.muc===4?'nc':''}">${tag}</span></span>${withN?`<input type="number" class="ndn" data-id="${x.id}" min="1" max="10" value="${nsv[x.id]||def}" title="Số câu của nội dung này (cả phiếu tối đa 10 câu)" style="width:56px" ${dis?'disabled':''}>`:''}</label>`};
+ let _gr=false;const _body=()=>{let h=list.map(_htm).join('');   /* v15.9.363: nhóm nội dung chi tiết theo bài SGK, mỗi bài một khung có ghi tên bài */
+  try{const B=baiCua(lop,mon);if(B&&B.length&&list.length>6){const gan={},by={},G=[];list.forEach(x=>by[x.id]=x);
+   B.forEach((c,ci)=>c[1].forEach((b,bi)=>{const ten=Array.isArray(b)?b[0]:b;let r=null;try{r=ndIdsTheoBai(lop,mon,B,ci,bi,list)}catch(e){}
+    if(!r||r.kind!=='bai')return;const ids=(r.ids||[]).filter(id=>by[id]&&!gan[id]);if(!ids.length)return;ids.forEach(id=>gan[id]=1);G.push({ch:c[0],ten,ids})}));
+   if(G.length){const con=list.filter(x=>!gan[x.id]);let ch='';h=G.map(g=>{const hd=g.ch!==ch?`<div class="ndchg">${esc(g.ch)}</div>`:'';ch=g.ch;return hd+`<fieldset class="ndgr"><legend>📖 ${esc(g.ten)}</legend><div class="ndgi">${g.ids.map(id=>_htm(by[id])).join('')}</div></fieldset>`}).join('')+(con.length?`<div class="ndchg">Nội dung chung, ôn tập, mở rộng</div><fieldset class="ndgr ndgk"><legend>Không thuộc riêng một bài</legend><div class="ndgi">${con.map(_htm).join('')}</div></fieldset>`:'');_gr=true}}}catch(e){}
+  return h};
+ box.innerHTML=list.length?_body():'<p class="note">'+((window.tlgvSGK&&tlgvSGK()&&window.khoCo&&khoCo(mon,lop))?'📘 Đang bật chế độ <b>Chỉ dùng nội dung SGK – SBT</b>: '+esc(mon)+' lớp '+lop+' chưa có câu soạn theo sách giáo khoa, sách bài tập (đang được bổ sung dần). Bỏ chọn ô 📘 để dùng toàn bộ kho.':(window.khoCo&&!khoCo(mon,lop)&&!(window.khoMau&&khoMau()))?'⏳ Đang tải kho câu hỏi '+esc(mon)+' lớp '+lop+'… (nếu chưa đăng nhập, hãy đăng nhập để dùng kho đầy đủ).':'Chưa có nội dung cho môn này.')+'</p>';
+ box.classList.toggle('cogr',_gr);
  if(!list.length&&window.khoDamBao&&window.khoCo&&!khoCo(mon,lop)&&!(window.khoMau&&khoMau())){const _p=(box.id||'').replace('-skills',''),_L=$('#'+_p+'-lop'),_M=$('#'+_p+'-mon'),_cc=laCC(_p);khoDamBao(mon,lop).then(ok=>{if(!_L||!_M||+_L.value!==+lop||_M.value!==mon||laCC(_p)!==_cc)return;if(ok&&khoCo(mon,lop))drawND(box,lop,mon,key,withN,fl,incBS);else box.innerHTML='<p class="note">⚠️ '+esc(window.KHO_LY_DO||'Chưa tải được kho câu hỏi '+mon+' lớp '+lop+'.')+'</p>'}).catch(()=>{})}
  box.onchange=e=>{if(e&&e.target&&e.target.classList&&e.target.classList.contains('ndn')){const o=store.get(key+'n'+lop+mon,{});o[e.target.dataset.id]=+e.target.value;store.set(key+'n'+lop+mon,o);return}store.set(key+lop+mon,[...box.querySelectorAll('input:checked')].map(i=>i.value))};
  try{const _px=(box.id||'').replace('-skills','');if(_px&&laCC(_px)){box.querySelectorAll('input[type=checkbox]:not([disabled])').forEach(i=>i.checked=true)}if(_px&&typeof demND==='function')demND(_px);}catch(e){}
