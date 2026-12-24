@@ -162,7 +162,7 @@ let doi=false;b.querySelectorAll('input[type=checkbox]').forEach(i=>{const c=o[k
  /* ---------- xem / sửa ---------- */
  function nenAnh(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=1280,k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.82))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
  function chenAnh(nd,src){nd.focus();const sel=getSelection();const img=document.createElement('img');img.src=src;img.style.maxWidth='100%';if(sel&&sel.rangeCount&&nd.contains(sel.anchorNode)){const r=sel.getRangeAt(0);r.collapse(false);r.insertNode(img)}else nd.appendChild(img)}
- function moModal(x,html,sua){const cu=$('#gio-modal');if(cu)cu.remove();const m=document.createElement('div');m.id='gio-modal';if(sua)m.classList.add('gio-full');m.dataset.l=x.lop||'';m.dataset.m=x.mon||'';
+ function moModal(x,html,sua){const cu=$('#gio-modal');if(cu)cu.remove();const m=document.createElement('div');m.id='gio-modal';m.classList.add('gio-full');   /* v15.9.369: xem bài soạn luôn toàn màn hình */m.dataset.l=x.lop||'';m.dataset.m=x.mon||'';
   const L=LOAI[x.loai]||LOAI.khac;
   m.innerHTML=`<div><div class="tb"><b>${L[0]} ${E(x.ten)}${sua?' – <span style="color:#ef6c00">đang sửa bản riêng</span>':''}</b>
    ${sua?`<button class="btn sec" data-m="b"><b>B</b></button><button class="btn sec" data-m="i"><i>I</i></button><button class="btn sec" data-m="u"><u>U</u></button><button class="btn sec" data-m="giua">≡ Giữa</button><button class="btn sec" data-m="hoan">↶</button><label class="btn sec" style="cursor:pointer;margin:0">🖼 Chèn ảnh<input type="file" accept="image/*" multiple hidden data-m="anh"></label><button class="btn" data-m="luu">💾 Lưu bản riêng</button>`:`${laGV()?'<button class="btn sec" data-m="word">⬇ Word</button>':''}<button class="btn sec" data-m="in">🖨 In</button>`}
@@ -178,12 +178,12 @@ let doi=false;b.querySelectorAll('input[type=checkbox]').forEach(i=>{const c=o[k
   const datV=(id,v)=>{const e=document.getElementById(id);if(!e)return false;if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===String(v)))return false;e.value=String(v);e.dispatchEvent(new Event('change',{bubbles:true}));return true};
   const trongLop=(tab,tieu)=>{const prev=document.querySelector('#nav button.on');const b=document.querySelector('#nav button[data-t="'+tab+'"]');if(b)b.click();
     setTimeout(()=>{const sec=document.getElementById('t-'+tab);if(!sec)return;const cho=document.createComment('gio-ovl');sec.parentNode.insertBefore(cho,sec);
-     const o=document.createElement('div');o.id='gio-ovl';o.style.cssText='position:fixed;inset:0;z-index:10045;background:#fff;display:flex;flex-direction:column';
+     const o=document.createElement('div');o.id='gio-ovl';o.style.cssText='position:fixed;top:0;bottom:0;left:0;width:var(--trai,50vw);z-index:10045;background:#fff;display:flex;flex-direction:column;box-shadow:4px 0 14px rgba(0,0,0,.25)';document.body.classList.add('gio-trai');window.TLGV_CHIA&&TLGV_CHIA.ve();
      o.innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0f766e;color:#fff"><b style="flex:1">'+E(tieu)+'</b><button class="btn" data-x="1" style="background:#fff;color:#b71c1c">✕ Đóng – quay lại bài soạn</button></div><div class="gio-ovl-nd" style="flex:1;overflow:auto;padding:10px 14px"></div>';
      o.querySelector('.gio-ovl-nd').appendChild(sec);sec.classList.remove('hide');document.body.appendChild(o);
-     o.querySelector('[data-x]').onclick=()=>{try{cho.parentNode.insertBefore(sec,cho);cho.remove()}catch(e){}o.remove();if(prev&&prev.dataset.t!==tab)prev.click()}},120)};
+     o.querySelector('[data-x]').onclick=()=>{try{cho.parentNode.insertBefore(sec,cho);cho.remove()}catch(e){}o.remove();document.body.classList.remove('gio-trai');window.TLGV_CHIA&&TLGV_CHIA.ve();if(prev&&prev.dataset.t!==tab)prev.click()}},120)};
   const dayBai=k=>{const tb=tenBai();
-   if(k==='x3d'){if(window.moX3D)moX3D({mon:x.mon,lop:+x.lop,bai:tb});return}
+   if(k==='x3d'){if(window.moX3D)moX3D({mon:x.mon,lop:+x.lop,bai:tb});setTimeout(()=>{const lb=document.getElementById('labm');if(!lb)return;lb.classList.add('labm-trai');document.body.classList.add('gio-trai');window.TLGV_CHIA&&TLGV_CHIA.ve();const ob=new MutationObserver(()=>{if(!document.body.contains(lb)||!lb.classList.contains('labm-trai')||getComputedStyle(lb).display==='none'){document.body.classList.remove('gio-trai');window.TLGV_CHIA&&TLGV_CHIA.ve();ob.disconnect()}});ob.observe(document.body,{childList:true,subtree:false});ob.observe(lb,{attributes:true})},60);return}
    if(k==='mv'){trongLop('mv','📐 Máy vẽ mô phỏng · '+tb);return}
    if(k==='mp'){trongLop('mp','🧪 Mô phỏng · '+x.mon+' '+x.lop+' · '+tb);const dat=()=>{try{const sl=document.getElementById('mp-lop'),sm=document.getElementById('mp-mon'),ti=document.getElementById('mp-tim');if(sl){if(![...sl.options].some(o=>o.value===String(x.lop))&&typeof mpLop==='function')mpLop();sl.value=String(x.lop)}if(sm)sm.dataset.muon=x.mon;if(typeof mpLop==='function')mpLop();if(ti)ti.value=tb.replace(/^(Bài|Unit|Chủ đề)\s*\d+[.:]?\s*/i,'').slice(0,40);if(window.mpVe2)mpVe2()}catch(e){}};setTimeout(dat,300);setTimeout(dat,900);return}
    /* Slide / Bài giảng: KHÔNG chuyển sang mục Soạn bài – chỉ điền ngầm bài rồi mở trình chiếu đè lên bài soạn đang xem */
@@ -232,4 +232,33 @@ let doi=false;b.querySelectorAll('input[type=checkbox]').forEach(i=>{const c=o[k
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-gio-mo]');if(!a)return;e.preventDefault();const b=$('#nav button[data-t="gio"]');if(b)b.click()})}
  window.TLGV_GIO={luuBai,tai,nen,giai,moModal};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',batDau);else batDau();
+})();
+
+/* v15.9.369: CHIA MÀN HÌNH kéo được – công cụ dạy học (mô phỏng, máy vẽ, xưởng 3D) ở nửa TRÁI; SGK ở nửa PHẢI; bài soạn ở phần còn lại.
+   Kéo thanh dọc giữa để đổi độ rộng hai bên (máy tính); điện thoại giữ bố cục trên – dưới. */
+(function(){if(window.TLGV_CHIA)return;
+ const st=document.createElement('style');st.textContent=`
+ body.gio-trai #gio-modal{left:var(--trai,50vw)!important}
+ body.gio-trai.sgk-chia #gio-modal{visibility:hidden}
+ #labm.labm-trai{inset:0 auto 0 0!important;width:var(--trai,50vw)!important;padding:0!important;background:transparent!important;justify-content:flex-start!important}
+ #labm.labm-trai .labk{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border-radius:0!important}
+ #chia-keo{position:fixed;top:0;bottom:0;width:12px;margin-left:-6px;z-index:10080;cursor:col-resize;display:none;align-items:center;justify-content:center;touch-action:none}
+ #chia-keo::before{content:'';width:4px;height:64px;border-radius:3px;background:#0f766e;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.4)}
+ #chia-keo:hover::before,#chia-keo.keo::before{background:#f59e0b;height:96px}
+ body.chia-dang *{user-select:none!important}body.chia-dang iframe{pointer-events:none!important}
+ @media (max-width:760px){#chia-keo{display:none!important}body.gio-trai #gio-modal{left:0!important;top:50vh!important}#labm.labm-trai,#gio-ovl{width:100%!important;bottom:50vh!important}}`;
+ document.head.appendChild(st);
+ const R=document.documentElement,B=document.body,W=()=>innerWidth;
+ const lay=k=>{const v=parseFloat(getComputedStyle(R).getPropertyValue(k));return isNaN(v)?null:v};
+ let k=null;const ve=()=>{const trai=B.classList.contains('gio-trai'),sgk=B.classList.contains('sgk-chia');
+  if(!k){k=document.createElement('div');k.id='chia-keo';k.title='Kéo để đổi độ rộng hai bên';document.body.appendChild(k);
+   k.addEventListener('pointerdown',e=>{e.preventDefault();k.setPointerCapture(e.pointerId);k.classList.add('keo');B.classList.add('chia-dang')});
+   k.addEventListener('pointermove',e=>{if(!k.classList.contains('keo'))return;const x=Math.max(W()*.2,Math.min(W()*.8,e.clientX));dat(x)});
+   const tha=()=>{k.classList.remove('keo');B.classList.remove('chia-dang');try{localStorage.setItem('tlgv_chia',String(Math.round((parseFloat(k.style.left)||W()/2)/W()*1000)/1000))}catch(_){}window.dispatchEvent(new Event('resize'))};
+   k.addEventListener('pointerup',tha);k.addEventListener('pointercancel',tha)}
+  if(!trai&&!sgk){k.style.display='none';return}
+  let x=null;try{const f=parseFloat(localStorage.getItem('tlgv_chia'));if(f>.15&&f<.85)x=f*W()}catch(_){}if(x==null)x=W()/2;dat(x);k.style.display='flex'};
+ const dat=x=>{const trai=B.classList.contains('gio-trai'),sgk=B.classList.contains('sgk-chia');if(trai)R.style.setProperty('--trai',x+'px');if(sgk)R.style.setProperty('--sgkw',(W()-x)+'px');if(k)k.style.left=x+'px'};
+ new MutationObserver(()=>ve()).observe(B,{attributes:true,attributeFilter:['class']});addEventListener('resize',()=>{if(!k||k.classList.contains('keo'))return;ve()});
+ window.TLGV_CHIA={ve};
 })();

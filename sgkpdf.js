@@ -31,7 +31,7 @@ const toIn=(id,p)=>p-lechCua(id,p);
 /* ---------- PDF.js ---------- */
 let PJ=null;function napPJ(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(PJ)return PJ;PJ=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{PJ=null;no(new Error('Không tải được trình đọc PDF'))};document.head.appendChild(s)});return PJ}
 function css(){if($('#sgk-css'))return;const c=document.createElement('style');c.id='sgk-css';c.textContent=`
-#sgk-p{position:fixed;top:0;right:0;bottom:0;width:50vw;z-index:10075;background:#4b5056;display:flex;flex-direction:column;box-shadow:-4px 0 14px rgba(0,0,0,.35);font:14px Arial,sans-serif}
+#sgk-p{position:fixed;top:0;right:0;bottom:0;width:var(--sgkw,50vw);z-index:10075;background:#4b5056;display:flex;flex-direction:column;box-shadow:-4px 0 14px rgba(0,0,0,.35);font:14px Arial,sans-serif}
 #sgk-p .dau{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:6px 8px;background:#0d47a1;color:#fff}
 #sgk-p .dau b{flex:1;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sgk-p .dau button{border:0;border-radius:6px;padding:4px 9px;cursor:pointer;background:#e3f2fd;color:#0d47a1;font-weight:700}
@@ -39,8 +39,8 @@ function css(){if($('#sgk-css'))return;const c=document.createElement('style');c
 #sgk-p .than{flex:1;overflow:auto;padding:8px 0;-webkit-user-select:none;user-select:none}#sgk-p .tr{margin:0 auto 10px;background:#fff;position:relative;box-shadow:0 1px 6px rgba(0,0,0,.4)}
 #sgk-p .tr canvas{display:block;width:100%;height:100%}#sgk-p .tr i{position:absolute;left:6px;top:4px;font:11px Arial;color:#999;font-style:normal}
 #sgk-p .tb{padding:3px 10px;font-size:12px;color:#cfd8dc;background:#37474f}
-body.sgk-chia{padding-right:50vw!important;box-sizing:border-box}
-body.sgk-chia #gio-modal,body.sgk-chia #bv-xem,body.sgk-chia #mp-modal{right:50vw!important;width:auto!important}
+body.sgk-chia{padding-right:var(--sgkw,50vw)!important;box-sizing:border-box}
+body.sgk-chia #gio-modal,body.sgk-chia #bv-xem,body.sgk-chia #mp-modal{right:var(--sgkw,50vw)!important;width:auto!important}
 @media (max-width:760px){#sgk-p{top:50vh;width:100%}body.sgk-chia{padding-right:0!important;padding-bottom:50vh!important}body.sgk-chia #gio-modal,body.sgk-chia #bv-xem,body.sgk-chia #mp-modal{right:0!important;bottom:50vh!important}}
 .sgk-chip{display:inline-block;margin:2px 4px;padding:1px 8px;border:1px solid #90caf9;border-radius:10px;background:#f3f8ff;color:#0d47a1;font-size:12px;font-style:normal;font-weight:600;cursor:pointer;white-space:nowrap;vertical-align:middle}
 .sgk-chip:hover{background:#dbeafe}@media print{.sgk-chip,#sgk-p,#lt-sgk,#k-sgkbar{display:none!important}body.sgk-chia{padding:0!important}}`;document.head.appendChild(c)}
