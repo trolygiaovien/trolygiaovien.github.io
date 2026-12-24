@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.360">
+<head><meta name="tlgv-ver" content="15.9.361">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -4748,7 +4748,9 @@ const baiKW=t=>{const s=tuKhoa(t);return s.size?[...s]:null};
 const baiDiem=(qtext,kw)=>{const s=tuKhoa(qtext);let d=0;kw.forEach(w=>{if(s.has(w))d++});return d};
 const layCau=(x,n,fl)=>{if(x.kind==='gen'){if(!hopMuc(fl,x.s.muc))return[];return genN(x.s,n,false)}const seen=new Set();
  let pool=shuffle(x.t.q.filter(q=>hopMuc(fl,q[0]))).filter(q=>!seen.has(q[1])&&seen.add(q[1]));
- if(BAILOC){const sc=pool.map(q=>[q,baiDiem(q[1],BAILOC)]).filter(z=>z[1]>0);sc.sort((a,b)=>b[1]-a[1]);pool=sc.map(z=>z[0])} /* vòng 8: không tự bỏ lọc khi ít câu — thiếu thì báo thiếu */
+ const _laBai=BAILOC&&baiDiem(String(x.ten||''),BAILOC)>=Math.max(1,Math.ceil(BAILOC.length*0.6));   /* v15.9.361: chủ đề CHÍNH LÀ bài đã chọn → mọi câu của chủ đề đều đúng bài (chỉ bỏ ngữ liệu ngoài bài), không lọc theo từ khoá */
+ if(_laBai)pool=pool.filter(q=>!/ngữ liệu mới|ngoài sgk|đọc mở rộng/i.test(String((q._x&&q._x[1])||'')));
+ if(BAILOC&&!_laBai){const sc=pool.map(q=>[q,baiDiem(q[1],BAILOC)]).filter(z=>z[1]>0);sc.sort((a,b)=>b[1]-a[1]);pool=sc.map(z=>z[0])} /* vòng 8: không tự bỏ lọc khi ít câu — thiếu thì báo thiếu */
  return pool.map((q,i)=>[q,ktDem(q[1]),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(z=>z[0]).slice(0,n).sort((a,b)=>a[0]-b[0]).map(q=>bankItem(q,x.ten))};
 /* v15.9.126: PHIẾU LUYỆN TẬP – cùng dạng trong một chủ đề nhưng câu phải KHÁC HẲN nhau: không lấy 2 câu cùng khung (chỉ đổi số/tên điểm),
    thiếu thì lấy thêm từ nội dung anh em cùng dạng/cùng chủ đề; chỉ khi vẫn thiếu mới cho tối đa 2 câu cùng khung */
@@ -4758,13 +4760,13 @@ function ctxPhieu(lop,mon,nd,incBS){let all=[];try{all=noiDung(lop,mon,incBS)}ca
  return {kh:[],dung:new Set(),anhEm:x=>{const f=pb.fam(x.ten),c=pb.ci(x.ten);return all.filter(y=>y.id!==x.id&&!chon.has(y.id)&&!/^Nâng cao/i.test(y.ten)&&pb.fam(y.ten)===f)}}}
 /* v15.9.357: phiếu theo BÀI – chia đều theo mạch nội dung của bài (chủ đề con); câu ĐỌC HIỂU BÀI ĐỌC SGK luôn được ưu tiên (2 câu mỗi vòng, đứng đầu phiếu) */
 function phanTang(arr,ten){const _bo=t=>String(t||'').toLowerCase().normalize('NFC').replace(/[«»"“”'‘’.,:;!?()]/g,' ').replace(/\s+/g,' ').trim(),_td=_bo(String(ten||'').replace(/^\s*(bài|unit)\s*\d+\s*[:.\-–]?\s*/i,'').split('·')[0]);const g=new Map();arr.forEach(it=>{const k=String(it.cdc||'');if(!g.has(k))g.set(k,[]);g.get(k).push(it)});if(g.size<2)return arr;
- [...g.keys()].forEach(k=>{if(g.size>1&&/ngữ liệu mới|ngoài sgk|đọc mở rộng/i.test(k))g.delete(k)});   /* v15.9.360: chỉ lấy câu của chính bài – bỏ ngữ liệu ngoài bài */
+ if(window._LOCBAI)[...g.keys()].forEach(k=>{if(g.size>1&&/ngữ liệu mới|ngoài sgk|đọc mở rộng/i.test(k))g.delete(k)});   /* v15.9.360: chỉ lấy câu của chính bài – bỏ ngữ liệu ngoài bài */
  const ks=[...g.keys()],dh=ks.filter(k=>!/ngữ liệu mới|ngoài sgk|đọc mở rộng/i.test(k)&&(/^(đọc hiểu|bài đọc|bài thơ|đọc\s*:|văn bản)/i.test(k)||(_td.length>=4&&_bo(k).includes(_td)&&_bo(k)!==_bo(ten)))),khac=ks.filter(k=>!dh.includes(k));const out=[];
  for(;;){let c=0;dh.forEach(k=>{for(let t=0;t<3;t++){const it=g.get(k).shift();if(it){out.push(it);c++}}});khac.forEach(k=>{const it=g.get(k).shift();if(it){out.push(it);c++}});if(!c)break}return out}
 function layCauPhieu(x,n,fl,ctx,fl2){const lay=(y,k)=>{let a=layCau(y,k,fl);if(fl2)a=a.concat(layCau(y,k,fl2));return a};const out=[],kq=[],dap=new Set();
  const them=(it,cap)=>{if(out.length>=n)return;const k=khungGan(it.q),d=String(it.a!=null?it.a:it.right).trim()+'|'+k;if(dap.has(d))return;const dem=kq.filter(z=>giongKhung(z,k)).length+(ctx?ctx.kh.filter(z=>giongKhung(z,k)).length:0);if(dem>=cap)return;out.push(it);kq.push(k);dap.add(d)};
  const c0=phanTang(lay(x,Math.max(n*8,24)),x.ten);c0.forEach(it=>them(it,1));
- if(false&&out.length<n&&ctx){for(const y of ctx.anhEm(x).slice(0,6)){if(out.length>=n)break;const t0=out.length;lay(y,n*2).forEach(it=>them(it,1));if(out.length>t0)ctx.dung.add(y)}}
+ if(!window._LOCBAI&&out.length<n&&ctx){for(const y of ctx.anhEm(x).slice(0,6)){if(out.length>=n)break;const t0=out.length;lay(y,n*2).forEach(it=>them(it,1));if(out.length>t0)ctx.dung.add(y)}}
  /* còn thiếu (dạng chỉ có một khung câu): cho cùng khung nhưng số liệu khác hẳn về độ lớn/cấu trúc (khác số chữ số), tối đa 1 câu mỗi kiểu */
  if(out.length<n){const kd=new Set(out.map(it=>String(it.q).replace(/\d[\d ]*/g,m=>'#'+m.replace(/\s/g,'').length)));lay(x,n*6).forEach(it=>{if(out.length>=n)return;const z=String(it.q).replace(/\d[\d ]*/g,m=>'#'+m.replace(/\s/g,'').length);if(kd.has(z))return;const d=String(it.a!=null?it.a:it.right).trim();if(out.some(o=>String(o.a!=null?o.a:o.right).trim()===d))return;kd.add(z);out.push(it);kq.push(khungGan(it.q))})}
  if(out.length<n)c0.forEach(it=>them(it,2));
@@ -4825,7 +4827,8 @@ function xacNhanGV(px,hd){hd=hd||'phathanh';const L0=LAST[px];if(!L0||!L0.items|
 function qdInGate(pre,hd){if(!xacNhanGV(pre,hd||'in-tai'))return false;if(typeof ahMien==='function'&&ahMien())return true;const L0=LAST[pre];if(!L0||!L0.qdKeys||!L0.qdKeys.length)return true;if(qdFullIn(L0.qdKeys).length){const mi=qdInMax();alert('⛔ '+(mi<=0?'Tài khoản của bạn đang bị hạn chế in/tải.':'Hôm nay đã in/tải đủ '+mi+' lần cho chủ đề trong '+(pre==='d'?'đề':'phiếu')+' này. Mỗi chủ đề chỉ được in hoặc tải tối đa '+mi+' lần mỗi ngày.')+'\nHãy liên hệ quản trị hệ thống nếu cần mở thêm, hoặc quay lại vào ngày mai.');return false}return true}
 function qdInDone(pre){const L0=LAST[pre];if(L0&&L0.qdKeys)qdInc(L0.qdKeys,'in')}
 $('#p-go').onclick=async()=>{
- BAILOC=($('#p-locbai')&&$('#p-locbai').checked&&$('#p-bai')&&$('#p-bai').value&&$('#p-skills').dataset.phamvi!=='bai')?baiKW($('#p-bai').selectedOptions[0].text):null;setTimeout(()=>BAILOC=null,0);
+ window._LOCBAI=!!($('#p-locbai')&&$('#p-locbai').checked);   /* v15.9.361: tick «Chỉ lấy câu đúng bài» → không mượn bài khác, bỏ ngữ liệu ngoài bài */
+  BAILOC=($('#p-locbai')&&$('#p-locbai').checked&&$('#p-bai')&&$('#p-bai').value&&$('#p-skills').dataset.phamvi!=='bai')?baiKW($('#p-bai').selectedOptions[0].text):null;setTimeout(()=>BAILOC=null,0);
  const lop=+$('#p-lop').value,mon=$('#p-mon').value,ver=Math.max(1,Math.min(4,+$('#p-ver').value||1)),fl=$('#p-muc').value,nd=chosenND($('#p-skills'),lop,mon,$('#p-bs').checked);_MTMON=mon;
  if(!nd.length){$('#p-out').innerHTML='<p class="note" style="color:#c0392b;background:#fdecea;border:1px solid #f5c6cb;padding:10px 12px;border-radius:8px">⚠ <b>Chưa chọn nội dung.</b> Hãy tích chọn ít nhất một nội dung/chủ đề ở danh sách bên dưới rồi mới bấm <b>Tạo phiếu</b>.</p>';return}
  if(qdChanTao('p',nd,lop,mon))return;_MTMON=mon;_MAUCU=mauTB()==='cu';
