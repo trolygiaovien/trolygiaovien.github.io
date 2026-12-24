@@ -234,63 +234,75 @@ let doi=false;b.querySelectorAll('input[type=checkbox]').forEach(i=>{const c=o[k
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',batDau);else batDau();
 })();
 
-/* v15.9.370: CHIA MÀN HÌNH NHIỀU KHUNG – bài soạn, công cụ (mô phỏng / máy vẽ / xưởng 3D) và SGK nằm CẠNH NHAU, không đè lên nhau.
-   – Kéo thanh dọc giữa hai khung để đổi độ rộng.
-   – Kéo THANH TIÊU ĐỀ của một khung sang trái/phải để đổi chỗ các khung.
-   Máy nhớ thứ tự và độ rộng. Điện thoại (màn hẹp) giữ bố cục cũ. */
+/* v15.9.371: NHIỀU CỬA SỔ như trình duyệt – bài soạn, công cụ (mô phỏng / máy vẽ / xưởng 3D), SGK, slide – bài giảng:
+   – Mở thêm khung nào thì các khung tự xếp cạnh nhau, khung MỚI MỞ NỔI LÊN TRÊN CÙNG.
+   – Bấm vào khung nào thì khung đó nổi lên trên.
+   – Kéo THANH TIÊU ĐỀ để di chuyển khung tự do; kéo góc dưới phải / mép phải để đổi kích thước.
+   – Bấm đúp thanh tiêu đề: phóng to toàn màn hình / trả lại kích thước cũ.  – Nút ⊞ trên thanh: xếp lại cạnh nhau.
+   Điện thoại (màn hẹp) giữ bố cục cũ. */
 (function(){if(window.TLGV_CHIA)return;
  const st=document.createElement('style');st.textContent=`
  #labm.labm-trai{padding:0!important;background:transparent!important}
  #labm.labm-trai .labk{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border-radius:0!important}
  body.chia3{padding-right:0!important}
- .chia-keo{position:fixed;top:0;bottom:0;width:12px;margin-left:-6px;z-index:10090;cursor:col-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
- .chia-keo::before{content:'';width:4px;height:64px;border-radius:3px;background:#0f766e;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.4)}
- .chia-keo:hover::before,.chia-keo.keo::before{background:#f59e0b;height:96px}
- .chia-tde{cursor:grab}.chia-tde:active{cursor:grabbing}
- #chia-ma{position:fixed;top:0;bottom:0;z-index:10095;background:rgba(245,158,11,.18);border:3px dashed #f59e0b;pointer-events:none;display:none}
- body.chia-dang *{user-select:none!important}body.chia-dang iframe,body.chia-dang canvas{pointer-events:none!important}`;
+ .cs-on{box-shadow:0 6px 28px rgba(0,0,0,.35)!important;outline:1px solid rgba(15,118,110,.35)}
+ .cs-on.cs-dau{outline:2px solid #f59e0b}
+ .cs-tde{cursor:move}
+ .cs-co,.cs-mep,.cs-mept{display:block}
+ .cs-co{position:absolute;right:0;bottom:0;width:18px;height:18px;z-index:5;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,#0f766e 50%,#0f766e 60%,transparent 60%,transparent 70%,#0f766e 70%,#0f766e 80%,transparent 80%);touch-action:none}
+ .cs-mep{position:absolute;top:0;bottom:18px;right:0;width:7px;z-index:5;cursor:ew-resize;touch-action:none}
+ .cs-mept{position:absolute;top:0;bottom:0;left:0;width:7px;z-index:5;cursor:ew-resize;touch-action:none}
+ .cs-xep{margin-left:4px;border:0;border-radius:6px;padding:3px 8px;cursor:pointer;background:#fff7e6;color:#9a3412;font-weight:700}
+ body.cs-dang *{user-select:none!important}body.cs-dang iframe,body.cs-dang canvas{pointer-events:none!important}`;
  document.head.appendChild(st);
- const B=document.body,W=()=>innerWidth,hep=()=>innerWidth<=760;
+ const B=document.body,W=()=>innerWidth,H=()=>innerHeight,hep=()=>innerWidth<=760;
  const KHUNG={
   soan:{el:()=>document.getElementById('gio-modal'),tde:e=>e.querySelector('.tb')},
   tool:{el:()=>{const l=document.getElementById('labm');if(l&&l.classList.contains('labm-trai')&&getComputedStyle(l).display!=='none')return l;return document.getElementById('gio-ovl')},tde:e=>e.id==='labm'?e.querySelector('.labd'):e.firstElementChild},
-  sgk:{el:()=>B.classList.contains('sgk-chia')?document.getElementById('sgk-p'):null,tde:e=>e.querySelector('.dau')}};
- const doc=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(_){return d}},ghi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
- let THU=doc('tlgv_chia_thu',['tool','soan','sgk']),RONG=doc('tlgv_chia_rong',{}),ds=[],keos=[],dangVe=false;
- const PROP=['left','width','right','top','bottom','height','position','inset'];
- const xoa=e=>{if(!e||!e._chia)return;PROP.forEach(p=>e.style.removeProperty(p));e._chia=0};
+  sgk:{el:()=>B.classList.contains('sgk-chia')?document.getElementById('sgk-p'):null,tde:e=>e.querySelector('.dau')},
+  chieu:{el:()=>{const v=document.getElementById('bv-xem');return v&&getComputedStyle(v).display!=='none'?v:null},tde:e=>e.querySelector('.thanh')}};
+ const THU=['tool','soan','sgk','chieu'];
+ let Z=10100,dsCu=[],dangVe=false;
+ const PROP=['left','width','right','top','bottom','height','inset','z-index','position'];
+ const xoa=e=>{if(!e||!e._cs)return;PROP.forEach(p=>e.style.removeProperty(p));e.classList.remove('cs-on','cs-dau');e.querySelectorAll(':scope>.cs-co,:scope>.cs-mep,:scope>.cs-mept').forEach(z=>z.remove());const h=e._csH;if(h){h.classList.remove('cs-tde');const x=h.querySelector('.cs-xep');if(x)x.remove()}e._cs=0;e._csG=null};
  const mo=()=>document.getElementById('gio-modal');
+ const dat=(e,g)=>{const s=e.style;s.setProperty('position','fixed','important');s.setProperty('inset','auto','important');s.setProperty('right','auto','important');s.setProperty('bottom','auto','important');
+  s.setProperty('left',Math.round(g.l)+'px','important');s.setProperty('top',Math.round(g.t)+'px','important');s.setProperty('width',Math.round(g.w)+'px','important');s.setProperty('height',Math.round(g.h)+'px','important');e._csG=g};
+ const len=e=>{Z+=1;e.style.setProperty('z-index',String(Z),'important');document.querySelectorAll('.cs-dau').forEach(x=>x.classList.remove('cs-dau'));e.classList.add('cs-dau')};
+ function xep(list){const n=list.length;list.forEach((k,i)=>{const e=KHUNG[k].el();dat(e,{l:i*W()/n,t:0,w:W()/n,h:H()})})}
+ function trangBi(k,e){if(e._cs)return;e._cs=1;e.classList.add('cs-on');
+  e.addEventListener('pointerdown',()=>{if(e._cs&&B.classList.contains('chia3'))len(e)},true);
+  const co=document.createElement('span');co.className='cs-co';co.title='Kéo để đổi kích thước';const mp=document.createElement('span');mp.className='cs-mep';const mt=document.createElement('span');mt.className='cs-mept';e.append(co,mp,mt);
+  keo(co,e,'co');keo(mp,e,'phai');keo(mt,e,'trai');
+  const h=KHUNG[k].tde(e);e._csH=h;if(h){h.classList.add('cs-tde');if(!h._cs){h._cs=1;h.title='Kéo thanh này để di chuyển · bấm đúp để phóng to / thu nhỏ';
+   h.addEventListener('pointerdown',ev=>{if(!e._cs||ev.button>0||ev.target.closest('button,input,select,a,label,textarea,[data-sgkpdf],[contenteditable]'))return;keo(null,e,'di',ev)});
+   h.addEventListener('dblclick',ev=>{if(!e._cs||ev.target.closest('button,input,select,a'))return;if(e._csMax){dat(e,e._csMax);e._csMax=null}else{e._csMax=e._csG;dat(e,{l:0,t:0,w:W(),h:H()})}len(e)})}
+   if(!h.querySelector('.cs-xep')){const b=document.createElement('button');b.type='button';b.className='cs-xep';b.textContent='⊞';b.title='Xếp các khung cạnh nhau';b.onclick=ev=>{ev.stopPropagation();xep(dsCu)};h.appendChild(b)}}}
+ function keo(tay,e,kieu,ev0){const bat=ev=>{ev.preventDefault();ev.stopPropagation();len(e);B.classList.add('cs-dang');const x0=ev.clientX,y0=ev.clientY,g0=Object.assign({},e._csG||{l:0,t:0,w:W()/2,h:H()});
+   const mv=m=>{const dx=m.clientX-x0,dy=m.clientY-y0;let g=Object.assign({},g0);
+    if(kieu==='di'){g.l=Math.max(-g.w+120,Math.min(W()-120,g0.l+dx));g.t=Math.max(0,Math.min(H()-40,g0.t+dy))}
+    else if(kieu==='co'){g.w=Math.max(280,g0.w+dx);g.h=Math.max(200,g0.h+dy)}
+    else if(kieu==='phai'){g.w=Math.max(280,g0.w+dx)}
+    else if(kieu==='trai'){const w=Math.max(280,g0.w-dx);g.l=g0.l+(g0.w-w);g.w=w}
+    dat(e,g)};
+   const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);B.classList.remove('cs-dang');window.dispatchEvent(new Event('resize'))};
+   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up)};
+  if(ev0)bat(ev0);else tay.addEventListener('pointerdown',bat)}
  function ve(){if(dangVe)return;dangVe=true;try{
-  const l=document.getElementById('labm');if(l&&mo()&&!l.classList.contains('labm-trai'))l.classList.add('labm-trai');   /* mô phỏng mở từ khung công cụ → vào khung công cụ */
-  {const ov=document.getElementById('gio-ovl'),lt=document.getElementById('labm');if(ov)ov.style.visibility=(lt&&lt.classList.contains('labm-trai')&&getComputedStyle(lt).display!=='none')?'hidden':''}   /* mô phỏng đang mở trong khung công cụ → ẩn tạm danh sách mô phỏng */
+  const l=document.getElementById('labm');if(l&&mo()&&!l.classList.contains('labm-trai'))l.classList.add('labm-trai');
+  {const ov=document.getElementById('gio-ovl');if(ov)ov.style.visibility=(l&&l.classList.contains('labm-trai')&&getComputedStyle(l).display!=='none')?'hidden':''}
   const co=THU.filter(k=>{const e=KHUNG[k].el();return e&&B.contains(e)&&getComputedStyle(e).display!=='none'});
-  Object.keys(KHUNG).forEach(k=>{if(!co.includes(k))xoa(KHUNG[k].el())});
-  ds.forEach(d=>{const t=KHUNG[d].el();if(t){const h=KHUNG[d].tde(t);if(h)h.classList.remove('chia-tde')}});
-  keos.forEach(k=>k.remove());keos=[];
-  if(!mo()||co.length<2||hep()){B.classList.remove('chia3');co.forEach(k=>xoa(KHUNG[k].el()));ds=[];return}
-  B.classList.add('chia3');ds=co;const key=co.join('|');let fr=RONG[key];if(!Array.isArray(fr)||fr.length!==co.length)fr=co.map(()=>1/co.length);RONG[key]=fr;
-  let x=0;co.forEach((k,i)=>{const e=KHUNG[k].el(),w=fr[i]*W();e._chia=1;const s=e.style;s.setProperty('position','fixed','important');s.setProperty('inset','auto','important');s.setProperty('top','0','important');s.setProperty('bottom','0','important');s.setProperty('height','auto','important');s.setProperty('right','auto','important');s.setProperty('left',x+'px','important');s.setProperty('width',w+'px','important');
-   const h=KHUNG[k].tde(e);if(h){h.classList.add('chia-tde');if(!h._chia){h._chia=1;h.title=(h.title?h.title+' · ':'')+'Kéo thanh này sang trái / phải để đổi chỗ khung';h.addEventListener('pointerdown',e2=>keoKhung(e2,h))}}
-   x+=w;if(i<co.length-1){const d=document.createElement('div');d.className='chia-keo';d.style.left=x+'px';d.title='Kéo để đổi độ rộng';B.appendChild(d);keos.push(d);ganKeo(d,i)}});
+  Object.keys(KHUNG).forEach(k=>{const e=KHUNG[k].el();if(e&&!co.includes(k))xoa(e)});
+  if(!mo()||co.length<2||hep()){B.classList.remove('chia3');co.forEach(k=>xoa(KHUNG[k].el()));dsCu=co;return}
+  B.classList.add('chia3');
+  const moi=co.filter(k=>!dsCu.includes(k)||!KHUNG[k].el()._cs);
+  co.forEach(k=>trangBi(k,KHUNG[k].el()));
+  if(moi.length){xep(co);moi.forEach(k=>len(KHUNG[k].el()))}   /* khung mới mở: xếp lại cạnh nhau và NỔI LÊN TRÊN */
+  dsCu=co;
  }finally{dangVe=false}}
- function datViTri(){const fr=RONG[ds.join('|')];if(!fr)return;let x=0;ds.forEach((k,i)=>{const e=KHUNG[k].el();if(!e)return;const w=fr[i]*W();e.style.setProperty('left',x+'px','important');e.style.setProperty('width',w+'px','important');x+=w;if(keos[i])keos[i].style.left=x+'px'})}
- function ganKeo(d,i){d.addEventListener('pointerdown',e=>{e.preventDefault();d.setPointerCapture(e.pointerId);d.classList.add('keo');B.classList.add('chia-dang');
-   const key=ds.join('|'),fr=RONG[key].slice(),trai=fr.slice(0,i).reduce((a,b)=>a+b,0),tong=fr[i]+fr[i+1];
-   const mv=ev=>{let f=ev.clientX/W()-trai;f=Math.max(.15,Math.min(tong-.15,f));fr[i]=f;fr[i+1]=tong-f;RONG[key]=fr;datViTri()};
-   const up=()=>{d.classList.remove('keo');B.classList.remove('chia-dang');d.removeEventListener('pointermove',mv);ghi('tlgv_chia_rong',RONG);window.dispatchEvent(new Event('resize'))};
-   d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up,{once:true});d.addEventListener('pointercancel',up,{once:true})})}
- function keoKhung(e,h){if(!B.classList.contains('chia3')||e.button>0)return;if(e.target.closest('button,input,select,a,label,textarea,[data-sgkpdf]'))return;
-  const k=ds.find(z=>{const el=KHUNG[z].el();return el&&el.contains(h)});if(!k)return;e.preventDefault();
-  let ma=document.getElementById('chia-ma');if(!ma){ma=document.createElement('div');ma.id='chia-ma';B.appendChild(ma)}
-  const x0=e.clientX;let dich=null;B.classList.add('chia-dang');
-  const vt=()=>{let x=0;return ds.map((z,i)=>{const w=RONG[ds.join('|')][i]*W(),r={k:z,l:x,w};x+=w;return r})};
-  const mv=ev=>{if(Math.abs(ev.clientX-x0)<12)return;const R=vt(),o=R.find(r=>ev.clientX>=r.l&&ev.clientX<r.l+r.w);if(!o||o.k===k){ma.style.display='none';dich=null;return}dich=o.k;ma.style.display='block';ma.style.left=o.l+'px';ma.style.width=o.w+'px'};
-  const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);ma.style.display='none';B.classList.remove('chia-dang');
-   if(dich){const a=THU.indexOf(k),b=THU.indexOf(dich);if(a>=0&&b>=0){THU[a]=dich;THU[b]=k;ghi('tlgv_chia_thu',THU);const key=ds.join('|'),fr=RONG[key],ia=ds.indexOf(k),ib=ds.indexOf(dich);if(fr){[fr[ia],fr[ib]]=[fr[ib],fr[ia]];const nk=THU.filter(z=>ds.includes(z)).join('|');RONG[nk]=fr;ghi('tlgv_chia_rong',RONG)}ve();window.dispatchEvent(new Event('resize'))}}};
-  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up)}
- let hen=0;const henVe=()=>{if(dangVe)return;clearTimeout(hen);hen=setTimeout(ve,40)};
- let sig0='';const sig=()=>{const l=document.getElementById('labm'),o=document.getElementById('gio-ovl'),s=document.getElementById('sgk-p');return [!!mo(),!!o,l?(l.className+(l.style.display||'')):'',B.classList.contains('sgk-chia'),!!s].join(',')};
+ let hen=0;const henVe=()=>{clearTimeout(hen);hen=setTimeout(ve,40)};
+ let sig0='';const sig=()=>{const l=document.getElementById('labm'),o=document.getElementById('gio-ovl'),s=document.getElementById('sgk-p'),v=document.getElementById('bv-xem');return [!!mo(),!!o,l?(l.className+(l.style.display||'')):'',B.classList.contains('sgk-chia'),!!s,v?getComputedStyle(v).display:''].join(',')};
  new MutationObserver(()=>{const s=sig();if(s===sig0)return;sig0=s;henVe()}).observe(B,{childList:true,attributes:true,attributeFilter:['class']});
- addEventListener('resize',()=>{if(!B.classList.contains('chia-dang'))henVe()});
- window.TLGV_CHIA={ve};
+ addEventListener('resize',()=>{if(B.classList.contains('cs-dang'))return;dsCu.forEach(k=>{const e=KHUNG[k].el();if(e&&e._csG){const g=e._csG;dat(e,{l:Math.min(g.l,W()-120),t:Math.min(g.t,H()-40),w:g.w,h:Math.min(g.h,H())})}})});
+ window.TLGV_CHIA={ve,xep:()=>xep(dsCu)};
 })();
