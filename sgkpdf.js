@@ -89,7 +89,7 @@ const RE=/(sách giáo khoa|\bSGK\b|\btrang\s*\d{1,3}\b|\btr\.\s*\d{1,3}\b|bài 
 const VUNG=[['#k-out','#k-lop','#k-mon'],['#p-out','#p-lop','#p-mon'],['#pd-out','#pd-lop','#pd-mon'],['#bd-out','#bd-lop','#bd-mon'],['#kd-out','#kd-lop','#kd-mon'],['#lt-quiz','#lt-lop','#lt-mon']];
 function chip(l,m,pt){const d=ds(l,m);if(!d.length)return null;let i=0;if(d.length>1&&pt&&/^Tập/.test(d[0][0])){/* trang lớn thường ở tập 2 – để mặc định tập theo bài */}
  const s=document.createElement('span');s.className='sgk-chip noprint';s.setAttribute('data-sgkpdf','');s.dataset.l=l;s.dataset.m=m;s.dataset.i=i;if(pt)s.dataset.pt=pt;s.setAttribute('contenteditable','false');s.title='Mở sách giáo khoa bên cạnh để đối chiếu';s.textContent='📖 SGK'+(pt?' tr.'+pt:'');return s}
-function quet(root,l,m){if(!root||!l||!m||!ds(l,m).length)return;let n=0;
+function quet(root,l,m){if(!root||!l||!m||!ds(l,m).length)return;if(root.id==='lt-quiz')return;   /* v15.9.365: luyện tập – chỉ gắn nút SGK cho câu bám sát đúng nội dung bài (ô .sgk-tr do ứng dụng đặt) */let n=0;
  const els=[...root.querySelectorAll('td,li,p,div')].filter(el=>!el.querySelector('td,li,p,div,table')&&!el.closest('.sgk-chip,[data-sgkpdf],.noprint:not(.sgk-q),#k-sgkbar,.th-anh,script,style'));
  for(const el of els){if(n>=30)break;if(el.querySelector('.sgk-chip'))continue;const t=el.textContent;if(!t||t.length<8)continue;const mm=t.match(RE);if(!mm)continue;
   const pg=(t.match(/(?:\btrang|\btr\.)\s*(\d{1,3})\b/i)||[])[1];const c=chip(l,m,pg);if(!c)break;el.appendChild(document.createTextNode(' '));el.appendChild(c);n++}}
