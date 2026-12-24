@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.365">
+<head><meta name="tlgv-ver" content="15.9.366">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -9715,7 +9715,7 @@ body.nav-an.nav-hien header,body.nav-an.nav-hien nav{z-index:40}body.nav-an #nav
  window.sgkVe=sgkVe;
  /* v15.9.365: đổi tick «Chỉ lấy câu đúng bài» → vẽ lại danh sách nội dung (giữ lựa chọn) theo đúng chế độ bám sát SGK */
  const ganLoc=()=>{['p','d','pd','bd','k'].forEach(px=>{const c=document.getElementById(px+'-locbai');if(!c||c._bs365)return;c._bs365=1;const lb=c.closest('label');if(lb)lb.title='Tick: chỉ lấy câu bám sát đúng nội dung bài trong SGK, SBT (bỏ ngữ liệu, câu mở rộng ngoài bài). Không tick: dùng toàn bộ kho, gồm cả câu mở rộng. Môn Toán luôn được dùng câu mở rộng đúng chủ đề.';
-  c.addEventListener('change',()=>{try{const b=document.getElementById(px+'-bs');if(b&&typeof b.onchange==='function')b.onchange();else{const m=document.getElementById(px+'-mon');if(m)m.dispatchEvent(new Event('change'))}}catch(e){}})})};
+  c.addEventListener('change',()=>{try{const b=document.getElementById(px+'-bs');if(px==='d'){try{veLaiGiuTick('d',()=>drawND($('#d-skills'),+$('#d-lop').value,$('#d-mon').value,'ds',false,$('#d-nc').checked?'all':'chuan',$('#d-bs').checked))}catch(_){}}else if(px!=='k'&&b&&typeof b.onchange==='function')b.onchange();   /* v15.9.366: không phát lại sự kiện đổi môn (tránh nhảy bài đã chọn về mặc định) */}catch(e){}})})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ganLoc);else setTimeout(ganLoc,0);
  const cap=()=>{let t=0;['#nav-tg','#ub','#kh-bar'].forEach(s=>{const e=document.querySelector(s);if(!e||e.classList.contains('hide'))return;const st=getComputedStyle(e);if(st.display==='none'||st.visibility==='hidden'||+st.opacity===0)return;const r=e.getBoundingClientRect();if(r.height>4&&r.top<=2&&r.bottom>t&&r.bottom<170)t=r.bottom});document.documentElement.style.setProperty('--dinh',Math.round(t)+'px')};
  let q=0;const lich=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;cap()})};
