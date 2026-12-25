@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /giamsat.html
+
+Sitemap: https://trolygiaovienonline.vn/sitemap.xml
