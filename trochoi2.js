@@ -209,7 +209,7 @@ function moVong(k,xong){const v=VONG[k];if(!v)return xong();let o=$('#x2-vong');
 function xepLoai(G){const l=LOAI();if(l==='bai'||!G.q)return;const tdq=G.q.filter(x=>x._td),bq=G.q.filter(x=>!x._td);if(!tdq.length)return;
  if(l==='td')G.q=tdq.concat(bq);else{const a=[];while(tdq.length||bq.length){if(bq.length)a.push(bq.shift());if(tdq.length)a.push(tdq.shift())}G.q=a}}
 /* ---------- 🎮 TRÒ CHƠI MIỄN PHÍ cho tài khoản hết hạn / chưa thanh toán: 5 trận mỗi ngày ---------- */
-const MAXTC=5;
+let MAXTC=+(ST.get('x2TCmax',5));if(!isFinite(MAXTC))MAXTC=5;
 function laHetHan(){try{const nd=(typeof AU!=='undefined'&&AU&&AU.nd)||null;if(!nd||nd.khach||nd.vaiTro==='admin')return false;return !!(nd.hetHan||(nd.hanDung&&+nd.hanDung<Date.now()))}catch(e){return false}}
 const ngayVN=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
 const khoaTC=()=>{let s='';try{s=AU.nd.sdt||''}catch(e){}return 'x2TC|'+s+'|'+ngayVN()};
@@ -221,7 +221,7 @@ async function cuaTC(lop,mon,n){/* trả về true nếu được thi trận nà
  const da=daTC();if(da>=MAXTC){hetLuot();return false}
  await napTDcho(lop);let ds=null,con=null;
  try{const u=urlKho();if(u){const r=await fetch(u+'/tc?m='+encodeURIComponent(mon)+'&l='+lop+'&n='+Math.max(20,Math.min(60,n||30)),{headers:{'x-tlgv-token':(AU&&AU.nd&&AU.nd.khoToken)||''}});const j=await r.json().catch(()=>({}));
-  if(j&&j.loi==='HET_LUOT'){ST.set(khoaTC(),MAXTC);hetLuot(j.nd);veThanhTC();return false}if(j&&j.ok){ds=j.ds||[];con=j.con}}}catch(e){}
+  if(j&&j.loi==='HET_LUOT'){if(j.max!=null)MAXTC=+j.max;ST.set(khoaTC(),MAXTC);hetLuot(j.nd);veThanhTC();return false}if(j&&j.ok){ds=j.ds||[];con=j.con;if(j.max!=null&&isFinite(+j.max)){MAXTC=+j.max;ST.set('x2TCmax',MAXTC)}}}}catch(e){}
  window._x2TC=ds||[];ST.set(khoaTC(),con!=null?MAXTC-con:da+1);veThanhTC();
  if(!(ds&&ds.length)&&!(monTD(lop,mon)||{mon:[]}).mon.length&&!(monTD(lop,mon)||{vui:[]}).vui.length){alert('Chưa tải được câu hỏi. Kiểm tra kết nối mạng rồi thử lại.');return false}
  return true}
@@ -234,6 +234,23 @@ function ganNutGH(){const m=$('#gh-modal');if(!m||m.classList.contains('hide')||
 (function(){const s=document.createElement('style');s.textContent=`body.hh-game #nav button[data-t]:not([data-t="dt"]):not([data-t="tc"]){display:none!important}body.hh-game section:not(#t-dt):not(#t-tc){display:none!important}`;document.head.appendChild(s)})();
 setInterval(()=>{try{ganNutGH()}catch(e){}},800);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-x2="gh"]');if(b){document.body.classList.remove('hh-game');try{moGiaHan(true)}catch(_){}}},true);
+
+
+/* ---------- QUẢN TRỊ: chỉnh số trận miễn phí mỗi ngày (mặc định + từng tài khoản) ---------- */
+function laQT(){try{return typeof laAdmin==='function'?laAdmin():(AU&&AU.nd&&AU.nd.vaiTro==='admin')}catch(e){return false}}
+async function qtTC(body){const el=$('#x2-qttc-kq');try{const j=await window.ccQT('tcmax',body||{});
+  $('#x2-qttc-md').value=j.macDinh;el.innerHTML=j.ds.length?`<table style="width:100%;border-collapse:collapse;margin-top:8px"><tr><th style="text-align:left">Số điện thoại</th><th>Số trận/ngày</th><th>Đã thi hôm nay</th><th></th></tr>${j.ds.sort((a,b)=>a.sdt.localeCompare(b.sdt)).map(x=>`<tr><td>${es(x.sdt)}</td><td style="text-align:center"><b>${x.max}</b></td><td style="text-align:center">${x.daHomNay}</td><td><button type="button" class="btn sec" data-qttc-xoa="${es(x.sdt)}">Về mặc định</button></td></tr>`).join('')}</table>`:'<p class="note">Chưa có tài khoản nào được đặt riêng – tất cả dùng mức mặc định.</p>'}
+ catch(e){el.innerHTML='<p class="note" style="color:#b91c1c">'+es(e.message)+'</p>'}}
+function veQTTC(){if(!laQT())return;const sec=$('#t-qt');if(!sec||$('#x2-qttc'))return;const c=document.createElement('div');c.className='card';c.id='x2-qttc';
+ c.innerHTML=`<h2>🎮 Lượt thi miễn phí Đấu trường & Rung chuông vàng</h2><p class="note">Áp dụng cho tài khoản <b>hết hạn hoặc chưa thanh toán</b>. Tài khoản còn hạn thi không giới hạn. Đặt 0 = không cho thi miễn phí.</p>
+ <div class="row"><label>Mặc định cho mọi tài khoản (trận/ngày)<input id="x2-qttc-md" type="number" min="0" max="100" value="5"></label><button type="button" class="btn" id="x2-qttc-lmd">Lưu mặc định</button></div>
+ <div class="row" style="margin-top:8px"><label>Số điện thoại tài khoản<input id="x2-qttc-sdt" type="tel" inputmode="numeric" placeholder="09xx xxx xxx"></label><label>Số trận/ngày<input id="x2-qttc-so" type="number" min="0" max="100" value="10"></label><button type="button" class="btn" id="x2-qttc-luu">Lưu cho tài khoản này</button></div>
+ <div id="x2-qttc-kq"><p class="note">Đang tải…</p></div>`;
+ const ds=sec.querySelectorAll(':scope>.card');(ds[1]||sec.lastChild)?sec.insertBefore(c,ds[1]?ds[1].nextSibling:null):sec.appendChild(c);
+ $('#x2-qttc-lmd').onclick=()=>qtTC({lam:'dat',chung:1,max:$('#x2-qttc-md').value});
+ $('#x2-qttc-luu').onclick=()=>{const sdt=$('#x2-qttc-sdt').value.trim();if(!sdt)return alert('Nhập số điện thoại.');qtTC({lam:'dat',sdt,max:$('#x2-qttc-so').value})};
+ c.addEventListener('click',e=>{const b=e.target.closest('[data-qttc-xoa]');if(b)qtTC({lam:'dat',sdt:b.dataset.qttcXoa,max:''})});qtTC({})}
+setInterval(()=>{try{const s=$('#t-qt');if(s&&!s.classList.contains('hide'))veQTTC()}catch(e){}},1000);
 
 /* ---------- móc vào bộ máy trò chơi ---------- */
 function trangTri(q){const G=GG();const gq=$('#gm-q');if(!gq||!q)return;gq.classList.toggle('x2-vangq',!!q._vang);gq.style.animation='none';void gq.offsetWidth;gq.style.animation='';
