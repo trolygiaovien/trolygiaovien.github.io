@@ -205,6 +205,33 @@ function moVong(k,xong){const v=VONG[k];if(!v)return xong();let o=$('#x2-vong');
 /* sắp lại thứ tự câu theo loại câu đã chọn (giữ câu đang hiện ở vị trí 0 nếu đã hiện) */
 function xepLoai(G){const l=LOAI();if(l==='bai'||!G.q)return;const tdq=G.q.filter(x=>x._td),bq=G.q.filter(x=>!x._td);if(!tdq.length)return;
  if(l==='td')G.q=tdq.concat(bq);else{const a=[];while(tdq.length||bq.length){if(bq.length)a.push(bq.shift());if(tdq.length)a.push(tdq.shift())}G.q=a}}
+/* ---------- 🎮 TRÒ CHƠI MIỄN PHÍ cho tài khoản hết hạn / chưa thanh toán: 5 trận mỗi ngày ---------- */
+const MAXTC=5;
+function laHetHan(){try{const nd=(typeof AU!=='undefined'&&AU&&AU.nd)||null;if(!nd||nd.khach||nd.vaiTro==='admin')return false;return !!(nd.hetHan||(nd.hanDung&&+nd.hanDung<Date.now()))}catch(e){return false}}
+const ngayVN=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+const khoaTC=()=>{let s='';try{s=AU.nd.sdt||''}catch(e){}return 'x2TC|'+s+'|'+ngayVN()};
+const daTC=()=>+ST.get(khoaTC(),0)||0;
+function urlKho(){try{return ((typeof CFG!=='undefined'&&CFG.KHO_URL)||'').replace(/\/+$/,'')}catch(e){return ''}}
+function napTDcho(lop){napTD(lop);return new Promise(r=>{let k=0;const t=setInterval(()=>{if((TD[+lop]&&TD[+lop]!=='…')||++k>40){clearInterval(t);r()}},100)})}
+function hetLuot(nd){moModal(`<div class="big">⏰</div><h2>Hết ${MAXTC} trận miễn phí hôm nay</h2><p style="font-size:18px">${es(nd||'Em đã thi đủ '+MAXTC+' trận hôm nay. Quay lại vào ngày mai, hoặc gia hạn để thi không giới hạn và dùng đầy đủ kho câu hỏi.')}</p><button type="button" class="btn" id="x2-gh" style="margin-top:6px">💳 Gia hạn ngay</button>`);const b=$('#x2-gh');if(b)b.onclick=()=>{const m=$('#x2-modal');m&&m.remove();document.body.classList.remove('hh-game');try{moGiaHan(true)}catch(e){}}}
+async function cuaTC(lop,mon,n){/* trả về true nếu được thi trận này */
+ const da=daTC();if(da>=MAXTC){hetLuot();return false}
+ await napTDcho(lop);let ds=null,con=null;
+ try{const u=urlKho();if(u){const r=await fetch(u+'/tc?m='+encodeURIComponent(mon)+'&l='+lop+'&n='+Math.max(20,Math.min(60,n||30)),{headers:{'x-tlgv-token':(AU&&AU.nd&&AU.nd.khoToken)||''}});const j=await r.json().catch(()=>({}));
+  if(j&&j.loi==='HET_LUOT'){ST.set(khoaTC(),MAXTC);hetLuot(j.nd);veThanhTC();return false}if(j&&j.ok){ds=j.ds||[];con=j.con}}}catch(e){}
+ window._x2TC=ds||[];ST.set(khoaTC(),con!=null?MAXTC-con:da+1);veThanhTC();
+ if(!(ds&&ds.length)&&!(monTD(lop,mon)||{mon:[]}).mon.length&&!(monTD(lop,mon)||{vui:[]}).vui.length){alert('Chưa tải được câu hỏi. Kiểm tra kết nối mạng rồi thử lại.');return false}
+ return true}
+function veThanhTC(){if(!laHetHan())return;let b=$('#x2-tcbar');if(!b){b=document.createElement('div');b.id='x2-tcbar';b.className='card';b.style.cssText='border:2px solid #f59e0b;background:#fffbeb;margin-bottom:10px';const ds=['#t-dt','#t-tc'].map(s=>$(s)).filter(Boolean);ds.forEach((sec,i)=>{const c=i?b.cloneNode():b;c.id='x2-tcbar'+(i?'2':'');sec.insertBefore(c,sec.firstChild)})}
+ const con=Math.max(0,MAXTC-daTC());$$('#x2-tcbar,#x2-tcbar2').forEach(x=>{x.innerHTML=`🎮 <b>Tài khoản đã hết hạn</b> – em vẫn được thi <b>Đấu trường</b> và <b>Rung chuông vàng</b> miễn phí <b>${MAXTC} trận mỗi ngày</b>. Hôm nay còn <b style="color:#c2410c;font-size:1.15em">${con}/${MAXTC}</b> trận. <button type="button" class="btn" data-x2="gh" style="margin-left:8px">💳 Gia hạn để dùng đầy đủ</button>`})}
+function moTab(t){try{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('hide',x.id!=='t-'+t));ST.set('tab',t)}catch(e){}}
+function cheDoTroChoi(){document.body.classList.add('hh-game');const m=$('#gh-modal');m&&m.classList.add('hide');veThanhTC();moTab('dt');setTimeout(()=>{veSanh();veThanhTC()},400)}
+function ganNutGH(){const m=$('#gh-modal');if(!m||m.classList.contains('hide')||!laHetHan())return;if($('#gh-game'))return;const ref=$('#gh-ctv')||$('#gh-out');if(!ref)return;
+ const b=document.createElement('button');b.type='button';b.className='btn';b.id='gh-game';b.style.cssText='background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff';b.textContent='🎮 Thi Đấu trường / Rung chuông vàng miễn phí ('+MAXTC+' trận/ngày)';b.onclick=cheDoTroChoi;ref.parentNode.insertBefore(b,ref)}
+(function(){const s=document.createElement('style');s.textContent=`body.hh-game #nav button[data-t]:not([data-t="dt"]):not([data-t="tc"]){display:none!important}body.hh-game section:not(#t-dt):not(#t-tc){display:none!important}`;document.head.appendChild(s)})();
+setInterval(()=>{try{ganNutGH()}catch(e){}},800);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-x2="gh"]');if(b){document.body.classList.remove('hh-game');try{moGiaHan(true)}catch(_){}}},true);
+
 /* ---------- móc vào bộ máy trò chơi ---------- */
 function trangTri(q){const G=GG();const gq=$('#gm-q');if(!gq||!q)return;gq.classList.toggle('x2-vangq',!!q._vang);gq.style.animation='none';void gq.offsetWidth;gq.style.animation='';
  let pre='';if(q._vang)pre+='<span class="x2-tag v">⭐ CÂU HỎI VÀNG · thưởng gấp đôi</span> ';if(q._td&&DANG[q._td])pre+=`<span class="x2-tag">${DANG[q._td]}</span>`;
@@ -223,13 +250,13 @@ function boc(){const need=['gShow','gReveal','gTaoPool','gStart','gExit','dtHien
  if(!window.rcvSanSang&&!(window.gStart&&window.gStart._rcv))return false;/* chờ rungchuong.js bọc trước */
  if(window.gShow._x2)return true;
  /* kho câu: trộn Tư duy nhanh + giữ câu dự phòng */
- const gtp=window.gTaoPool;window.gTaoPool=function(lop,mon,pv,n){const loai=LOAI();let r=gtp.apply(this,arguments);
+ const gtp=window.gTaoPool;window.gTaoPool=function(lop,mon,pv,n){let loai=LOAI();let r;if(laHetHan()&&window._x2TC){r={pool:window._x2TC.slice(),note:'🎮 Trận miễn phí'};if(!r.pool.length)loai='td'}else r=gtp.apply(this,arguments);
   try{const goc=r.pool||[];if(loai!=='bai'){const so=+n||15;const td=layTD(lop,mon,['td','ma','hinh'],loai==='td'?so+10:Math.ceil(so*.5)+6);
     if(td.length){if(loai==='td'){r.pool=td.concat(goc).slice(0,Math.max(so,td.length));r.note=(r.note?r.note+' · ':'')+'🧠 Tư duy nhanh'}
      else{const a=[];const b=goc.slice();let i=0;while(a.length<so+8&&(td.length||b.length)){a.push((i%2&&td.length)?td.shift():(b.shift()||td.shift()));i++}r.pool=a.filter(Boolean);r.note=(r.note?r.note+' · ':'')+'🎲 Trộn bài học + tư duy'}}}
    DU=r.pool.slice();}catch(e){console.warn(e)}return r};
  /* RCV & thi thường: bắt đầu ván */
- const gst=window.gStart;window.gStart=function(){moiVan();const r=gst.apply(this,arguments);const G=GG();
+ const gst=window.gStart;window.gStart=function(){if(laHetHan()&&!window._x2Qua){const a=arguments,self=this;cuaTC(+($('#g-lop')||{}).value,($('#g-mon')||{}).value,+(($('#g-n')||{}).value)||15).then(ok=>{if(!ok)return;window._x2Qua=1;try{window.gStart.apply(self,a)}finally{window._x2Qua=0;window._x2TC=null}});return}moiVan();const r=gst.apply(this,arguments);const G=GG();
   try{if(G&&G.q&&!G.dtm){if(laRCV()&&THE()==='5v'){xepVong(G);danhVang(G);V.vu=0;window.gShow()}else{danhVang(G)}}}catch(e){console.warn(e)}return r};
  window.gStart._rcv=1;
  const gsh=window.gShow;window.gShow=function(){const G=GG();const q=G&&G.q&&G.q[G.i];
@@ -247,7 +274,7 @@ function boc(){const need=['gShow','gReveal','gTaoPool','gStart','gExit','dtHien
    if(!dung&&V&&V.khien&&laRCV()&&!rcvLop()){V.khien=false;const l=$('#gm-kq .rcv-loai');if(l)l.outerHTML='<div class="rcv-loai">🛡 Khiên đã bảo vệ em – tiếp tục thi đấu!</div>';const t=$('#gm-tiep');if(t){t.style.display='';t.textContent='Câu tiếp ▶';t.onclick=()=>window.gNext()}masc('Khiên đã cứu em! 🛡')}
    if(q&&q.giai){const kq=$('#gm-kq');kq&&kq.insertAdjacentHTML('beforeend',`<div style="font-size:.5em;opacity:.9;margin-top:4px">💬 ${es(q.giai)}</div>`)}}catch(e){console.warn(e)}veTro();return r};
  /* Đấu trường */
- const dts=window.dtStart;window.dtStart=function(){moiVan();const r=dts.apply(this,arguments);try{const G=GG();if(G&&G.dtm){xepLoai(G);danhVang(G)}}catch(e){}return r};
+ const dts=window.dtStart;window.dtStart=function(){if(laHetHan()&&!window._x2Qua){const a=arguments,self=this;cuaTC(+($('#dt-lop')||{}).value,($('#dt-mon')||{}).value,60).then(ok=>{if(!ok)return;window._x2Qua=1;try{window.dtStart.apply(self,a)}finally{window._x2Qua=0;window._x2TC=null}});return}moiVan();const r=dts.apply(this,arguments);try{const G=GG();if(G&&G.dtm){xepLoai(G);danhVang(G)}}catch(e){}return r};
  const dth=window.dtHienCau;window.dtHienCau=function(){const r=dth.apply(this,arguments);try{const G=GG();trangTri(G.q[G.i])}catch(e){}return r};
  const dtl=window.dtTraLoi;window.dtTraLoi=function(j){const G=GG();if(!G||G.lock||!G.dtm||!G.t0)return dtl.apply(this,arguments);const q=G.q[G.i];const dung=q&&q.mc[j]===q.right;const r=dtl.apply(this,arguments);try{ketQua(dung,j);if(q&&q.giai&&!dung){const kq=$('#gm-kq');kq&&kq.insertAdjacentHTML('beforeend',`<div style="font-size:.55em;opacity:.9">💬 ${es(q.giai)}</div>`)}}catch(e){}return r};
  const gex=window.gExit;window.gExit=function(){V=null;combo(0);['#x2-help','#x2-bar','#x2-masc','#x2-vong'].forEach(s=>{const e=$(s);e&&e.remove()});return gex.apply(this,arguments)};
@@ -272,7 +299,7 @@ function bangTro(){moModal(`<div class="big" style="animation:none">🛒</div><h
 function pills(id,khoa,ds,mac){return `<div class="x2-loai" id="${id}"><span>🧠 Loại câu hỏi</span>${ds.map(([v,t])=>`<button type="button" data-v="${v}" class="${(ST.get(khoa,mac)===v)?'on':''}">${t}</button>`).join('')}</div>`}
 const DSLOAI=[['bai','📚 Bám bài học'],['td','🧠 Tư duy nhanh'],['tron','🎲 Trộn cả hai']];
 function ganPills(el,khoa){el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ST.set(khoa,b.dataset.v);el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})}
-function veSanh(){napCSS();
+function veSanh(){napCSS();try{veThanhTC()}catch(e){}
  /* Đấu trường */
  const dt=$('#t-dt');if(dt){let s=$('#x2-strip-dt');const neo=dt.querySelector('.dtx-bar')||dt.querySelector('.dt-hero');
   if(!s&&neo){s=document.createElement('div');s.id='x2-strip-dt';s.className='x2-strip';neo.insertAdjacentElement('afterend',s)}
@@ -354,7 +381,7 @@ function veHs(){const el=$('#x2-hs');if(!el)return;el.innerHTML=H.hs.map(h=>`<sp
 function taoBo(){const {lop,mon,pv}=H;let r={pool:[]};try{r=window.gTaoPool(lop,mon,pv,H.so+20)}catch(e){}
  let p=(r.pool||[]).filter(x=>x&&Array.isArray(x.mc)&&x.mc.length>=2&&x.mc.length<=4&&x.mc.includes(x.right)&&!x._mo);try{if(window.dtxLocCau)p=window.dtxLocCau(p)}catch(e){}
  const G={q:p};xepLoai(G);p=G.q.slice(0,H.so);danhVang({q:p});return p}
-function batDau(){H.so=+$('#x2-hso').value;H.giay=+$('#x2-hgi').value;H.q=taoBo();if(!H.q.length){alert('Chưa có câu hỏi trắc nghiệm cho phạm vi này. Hãy chọn phạm vi rộng hơn.');return}H.i=0;guiCau()}
+async function batDau(){H.so=+$('#x2-hso').value;H.giay=+$('#x2-hgi').value;if(laHetHan()){const ok=await cuaTC(H.lop,H.mon,H.so+20);if(!ok)return}H.q=taoBo();window._x2TC=null;if(!H.q.length){alert('Chưa có câu hỏi trắc nghiệm cho phạm vi này. Hãy chọn phạm vi rộng hơn.');return}H.i=0;guiCau()}
 function guiCau(){const q=H.q[H.i];H.pha='cau';H.da=0;H.tong=H.hs.filter(x=>x.on).length;
  guiH({t:'cau',i:H.i,n:H.q.length,q:q.q,h:q._h||'',mc:q.mc,giay:H.giay,vang:!!q._vang,loai:q._td||''});
  const o=$('#x2-host'),S=['▲','◆','●','■'];o.innerHTML=`<div class="hd">Câu ${H.i+1}/${H.q.length} · Phòng ${H.ma}<span class="sp"></span><button type="button" data-h="lo">Hiện đáp án</button><button type="button" data-h="dong">✖</button></div>
