@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="tlgv-ver" content="15.9.373">
+<head><meta name="tlgv-ver" content="15.9.374">
 <script>/* cỡ hiển thị: mặc định 80% trên máy tính */(function(){try{var z=localStorage.getItem("tlgv_zoom");if(!z)z="100";if(z!=="100")document.documentElement.style.zoom=(+z/100)}catch(e){}})();window.ZM=function(){return parseFloat(getComputedStyle(document.documentElement).zoom)||1};</script>
 <meta charset="UTF-8">
 <script>/* v15.9.222: MỞ ỨNG DỤNG MƯỢT – che toàn bộ giao diện trong lúc khởi động (nạp dữ liệu, dựng menu, khôi phục tab đã lưu), chỉ hiện MỘT LẦN khi đã vào đúng tab và bố cục đã ổn định. */
@@ -5027,7 +5027,8 @@ $('#d-go').onclick=async()=>{
   const tnA=its.filter(x=>x.mc),tlA=its.filter(x=>!x.mc);const cTN=Math.min(nTN,tnA.length),cTL=Math.min(nTL,tlA.length);
   /* thiếu chỗ thì bỏ câu luyện từ và câu trước, giữ câu nội dung */
   const lay=(A,c)=>{const nd0=A.filter(x=>!x.lt),lt=A.filter(x=>x.lt);return [...nd0,...lt].slice(0,c).sort((x,y)=>A.indexOf(x)-A.indexOf(y))};
-  dhTN.push(...lay(tnA,cTN));dhTL.push(...lay(tlA,cTL));
+  let _cTN=cTN;try{const _D0=(window.D_DANG&&D_DANG.khoa===lop+'|'+mon)?D_DANG:null;if(_D0){const kLT=(_D0.tn||[]).slice(0,nTN).filter(c=>c&&!/^dh_/.test(c)).length,nDS=(typeof _TH!=='undefined'&&_TH)?Math.max(0,Math.min(3,+($('#d-thds')||{}).value||0)):0;_cTN=Math.max(0,Math.min(cTN,nTN-kLT-nDS))}}catch(e){}   /* v15.9.374: chừa chỗ cho các câu luyện từ – câu giáo viên đã chọn dạng */
+  dhTN.push(...lay(tnA,_cTN));dhTL.push(...lay(tlA,cTL));
   const bot=(N,L)=>L.forEach(it=>{const i=it.m-1;if(N[i]>0)N[i]--;else{const j=N.findIndex(v=>v>0);if(j>=0)N[j]--}});bot(tnN,dhTN);bot(tlN,dhTL)}
  const thDS=[];
  if(_TH){const nD=Math.max(0,Math.min(3,+($('#d-thds')||{}).value||0)),tong=tnN[0]+tnN[1]+tnN[2];
@@ -5035,7 +5036,8 @@ $('#d-go').onclick=async()=>{
   /* Toán: biến câu có đáp số thành mệnh đề (bỏ câu hỏi dạng "… nào/gì/ai…" vì phụ thuộc phương án); môn khác: lấy câu "dungsai" của ngân hàng – các phương án là các nhận định */
   const bt=it=>{const m=String(it.q||'').trim().match(/^(?:Tính nhẩm|Tính|Kết quả của phép tính|Giá trị của biểu thức|Đặt tính rồi tính)\s*:?\s*(.+?)\s*(?:là|bằng)?\s*[:.]?\s*$/i);if(!m)return null;const e=m[1].trim().replace(/^[^\d(−]*:\s*/,'');return (/\d/.test(e)&&/[+−\-×x:\/]/.test(e)&&!/[?…=]|\.{3}/.test(e)&&!/\s(với|khi|nếu)\s/i.test(e)&&e.length<=60)?e:null};   /* v15.9.356: biểu thức có chữ «với a = …» không ghép « = kết quả» */const coPAT=it=>coPA(it)&&!!bt(it);
   const laDS=it=>it.dang==='dungsai'&&!it.img&&Array.isArray(it.mc)&&it.mc.length>=3&&it.mc.every(o=>String(o).length>=8&&String(o).length<=180)&&/(đúng|sai)/i.test(String(it.q));
-  for(let k=0;k<nD&&k<tong-1;k++){let y=null;{const d4=window.ctDS4?take(tl,2,[2,3,1],0,x=>!!ctDS4(x)):null;if(d4)y=ctDS4(d4)}if(!y){
+  const _giuDS=(()=>{try{const D0=(window.D_DANG&&D_DANG.khoa===lop+'|'+mon)?D_DANG:null;return D0?(D0.tn||[]).slice(0,nTN).filter(c=>c&&!/^dh_/.test(c)).length:0}catch(e){return 0}})();
+  for(let k=0;k<nD&&k<tong-1;k++){if(tnN[0]+tnN[1]+tnN[2]<=_giuDS)break;let y=null;{const d4=window.ctDS4?take(tl,2,[2,3,1],0,x=>!!ctDS4(x)):null;if(d4)y=ctDS4(d4)}if(!y){
    if(mon==='Toán'){const z=[];const mm=[1,1,2,3];for(let j=0;j<4;j++){const m=mm[j],ciP=z.length?_pb.ci(z[0].cd):null;const it=take(mc,m,ord[m],1,coPAT,ciP)||take(mc,m,ord[m],0,coPAT,ciP)||take(mc,2,ord[2],0,coPAT);if(it)z.push(it)}
     if(z.length===4)y={cd:z[0].cd,m:2,y:z.map(it=>{const dung=Math.random()<0.5,sai=(it.mc||[]).filter(o=>String(o)!==String(it.right));const val=dung||!sai.length?String(it.right):String(pick(sai));return {it,dung:dung||!sai.length,txt:bt(it)+' = '+val+'.'}})};else z.forEach(it=>usedQ.delete(it.q))}
    else{const a1=take(mc,2,ord[2],0,laDS)||take(mc,1,ord[1],0,laDS)||take(mc,3,ord[3],0,laDS);if(a1){const a2=take(mc,2,ord[2],0,x=>laDS(x)&&_pb.ci(x.cd)===_pb.ci(a1.cd))||take(mc,2,ord[2],0,laDS)||take(mc,1,ord[1],0,laDS);
@@ -5047,17 +5049,31 @@ $('#d-go').onclick=async()=>{
    }
    if(y){thDS.push(y);const i=tnN[1]>0?1:(tnN[0]>0?0:2);tnN[i]--}}}
  const tn=[],tlq=[];const _79pre=+lop>=6&&$('#d-ct')&&$('#d-ct').value==='7991';
- if(_TH){const nND=Math.max(0,+($('#d-thnd')||{}).value||0);let lay=0;for(let k=0;k<nND;k++){const m=tnN[1]>0?2:(tnN[0]>0?1:3);if(tnN[m-1]<=0)break;const it=take(mc,m,ord[m],0,x=>x.dang==='noi'&&!!thNoi(x))||take(mc,m,ord[m],0,x=>x.dang==='dienkhuyet'&&thDien(x))||take(mc,1,ord[1],0,x=>(x.dang==='noi'&&!!thNoi(x))||(x.dang==='dienkhuyet'&&thDien(x)));if(!it)break;tn.push(it);tnN[m-1]--;lay++}}
+ if(_TH){const nND=Math.max(0,+($('#d-thnd')||{}).value||0);let lay=0;const _giu=(()=>{try{const D0=(window.D_DANG&&D_DANG.khoa===lop+'|'+mon)?D_DANG:null;return D0?(D0.tn||[]).slice(0,nTN).filter(c=>c&&!/^dh_/.test(c)).length:0}catch(e){return 0}})();for(let k=0;k<nND;k++){if(tnN[0]+tnN[1]+tnN[2]<=_giu)break;   /* v15.9.374: giữ chỗ cho câu GV đã chọn dạng */const m=tnN[1]>0?2:(tnN[0]>0?1:3);if(tnN[m-1]<=0)break;const it=take(mc,m,ord[m],0,x=>x.dang==='noi'&&!!thNoi(x))||take(mc,m,ord[m],0,x=>x.dang==='dienkhuyet'&&thDien(x))||take(mc,1,ord[1],0,x=>(x.dang==='noi'&&!!thNoi(x))||(x.dang==='dienkhuyet'&&thDien(x)));if(!it)break;tn.push(it);tnN[m-1]--;lay++}}
  /* v15.9.321: TRẮC NGHIỆM chỉ lấy câu thuộc dạng dành cho trắc nghiệm (cautruc.js); thiếu mới lấy câu khác */
  const _CTN=window.ctTN?ctTN(mon,lop):null,_CTL=window.ctTL?ctTL(mon,lop):null;
  /* v15.9.331: DẠNG BÀI CỤ THỂ cho từng câu – chỉ khi giáo viên đã chọn, tick đồng ý và bấm OK */
  const _DD=(window.D_DANG&&D_DANG.khoa===lop+'|'+mon&&window.ctPhanLoai)?D_DANG:null,_tnChon=[],_ddThieu=[];
- if(_DD)(_DD.tn||[]).slice(0,nTN).forEach((c,i)=>{const mu0=+((_DD.tnM||[])[i]||0);if(!c&&!mu0)return;const con=[2,1,3].filter(m=>tnN[m-1]>0);if(!con.length)return;const mm=mu0?[mu0,...[1,2,3].filter(m=>m!==mu0)]:con;
+ if(_DD)(_DD.tn||[]).slice(0,nTN).forEach((c,i)=>{const mu0=+((_DD.tnM||[])[i]||0);if(!c&&!mu0)return;if(dhTN.length&&(/^dh_/.test(c||'')||(!c&&i<dhTN.length)))return;   /* có bài đọc: câu đọc hiểu lấy từ chính bài đọc của đề */const con=[2,1,3].filter(m=>tnN[m-1]>0);if(!con.length){if(c)_ddThieu.push('Câu '+(i+1)+' (TN): đề đã đủ số câu trắc nghiệm – chưa xếp được dạng '+ctTenDang(c));return}const mm=mu0?[mu0,...[1,2,3].filter(m=>m!==mu0)]:con;
   const P=x=>(!_CTN||_CTN(x))&&(!c||ctPhanLoai(mon,lop,x).m===c);let it=null,mu=mm[0];for(const m of mm){it=take(mc,m,[m],1,P)||take(mc,m,[m],0,P);if(it){mu=m;break}}if(!it&&c)it=take(mc,mm[0],ord[mm[0]],0,P);
   if(it){const d=tnN[mu-1]>0?mu:con[0];tnN[d-1]--;_tnChon.push([i,it]);if(mu0&&(+it.m||mu)!==mu0)_ddThieu.push('Câu '+(i+1)+' (TN): chưa có câu M'+mu0+(c?' dạng '+ctTenDang(c):''))}else _ddThieu.push('Câu '+(i+1)+' (TN): '+(c?ctTenDang(c):'')+(mu0?' M'+mu0:''))});
  [1,2,3].forEach(m=>{for(let i=0;i<tnN[m-1];i++){const it=(_CTN&&(take(mc,m,ord[m],1,_CTN)||take(mc,m,ord[m],0,_CTN)))||take(mc,m,ord[m],1)||take(mc,m,ord[m]);if(it)tn.push(it)}});
- if(_tnChon.length)_tnChon.sort((x,y)=>x[0]-y[0]).forEach(([i,it])=>tn.splice(Math.min(i,tn.length),0,it));
- if(dhTN.length)tn.unshift(...dhTN);
+ if(_DD&&dhTN.length){   /* v15.9.374: đề có bài đọc + giáo viên chọn dạng từng câu → xếp ĐÚNG VỊ TRÍ: câu đọc hiểu lấy từ bài đọc (đúng dạng), câu luyện từ lấy đúng dạng đã chọn */
+  const dhLoai=it=>{const q=String(it.q||'').toLowerCase();
+   if(/đúng hay sai|ghi đ|đúng ghi|\(đ\/s\)/.test(q))return 'dh_ds';if(/sắp xếp|thứ tự|đánh số/.test(q))return 'dh_trinh_tu';if(/^nối|nối (mỗi|các|tên)/.test(q))return 'dh_noi';
+   if(/vì sao|tại sao|nhờ đâu|để làm gì|vì lẽ gì|nguyên nhân/.test(q))return 'dh_giai_thich';if(/nội dung|ý nghĩa|bài học|muốn nói|khuyên|điều gì về/.test(q))return 'dh_noi_dung';
+   if(/nhận xét|là người như thế nào|tác dụng|cho thấy|em thấy/.test(q))return 'dh_nhan_xet';if(/nếu em|em sẽ|theo em|em có|của em/.test(q))return 'dh_lien_he';if(/tìm|ghi lại|câu văn nào|chi tiết nào|từ ngữ nào/.test(q))return 'dh_trich_dan';return 'dh_chi_tiet'};
+  const D=dhTN.slice(),Bk=tn.slice(),CH=new Map(_tnChon.map(([i,it])=>[i,it])),tong=D.length+Bk.length+CH.size,F=[],rq=_DD.tn||[],rqM=_DD.tnM||[];
+  const hop=(it,c)=>{if(dhLoai(it)===c)return true;try{return ctPhanLoai(mon,lop,it).m===c}catch(e){return false}};const layD=(c,mu)=>{let k=D.findIndex(it=>hop(it,c)&&(!mu||+it.m===mu));if(k<0)k=D.findIndex(it=>hop(it,c));return k>=0?D.splice(k,1)[0]:null};
+  for(let i=0;i<tong;i++){const c=rq[i]||'',mu=+(rqM[i]||0);let it=null;
+   if(CH.has(i))it=CH.get(i);
+   else if(/^dh_/.test(c)){it=layD(c,mu);if(!it){if(D.length){it=D.shift();_ddThieu.push('Câu '+(i+1)+' (TN): bài đọc chưa có câu dạng '+ctTenDang(c)+' – đã lấy câu đọc hiểu khác của bài')}else{it=Bk.shift()||null;_ddThieu.push('Câu '+(i+1)+' (TN): '+ctTenDang(c))}}}
+   else if(c)it=Bk.shift()||D.shift()||null;
+   else it=(i<dhTN.length&&D.length)?D.shift():(Bk.shift()||D.shift()||null);
+   if(it)F.push(it)}
+  F.push(...D,...Bk);[...CH.values()].forEach(it=>{if(!F.includes(it))F.push(it)});tn.splice(0,tn.length,...F)}
+ else{if(_tnChon.length)_tnChon.sort((x,y)=>x[0]-y[0]).forEach(([i,it])=>tn.splice(Math.min(i,tn.length),0,it));
+ if(dhTN.length)tn.unshift(...dhTN)}
  /* v15.9.310: Toán, Tiếng Việt… lớp 1–2: câu trắc nghiệm 3 phương án A, B, C (theo dạng đề phổ biến của lớp 1–2) */
  {const _pa=+(($('#d-pa')||{}).value||0)||(+lop<=2?3:4);if(_pa===3)tn.forEach((it,i)=>{if(it&&Array.isArray(it.mc)&&it.mc.length>3&&!['noi','dienkhuyet','sapxep','dungsai'].includes(it.dang)&&it.right!=null){const sai=it.mc.filter(o=>String(o)!==String(it.right));tn[i]={...it,mc:shuffle([it.right,...sai.slice(0,2)])}}});
   /* chọn 4 phương án mà câu trong kho chỉ có 3 → bổ sung 1 phương án nhiễu tự động (câu có đáp số) */
