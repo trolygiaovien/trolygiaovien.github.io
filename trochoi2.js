@@ -50,24 +50,24 @@ html body #game.x2 #gm-q.x2-vangq{background:linear-gradient(135deg,#fff8d6,#ffe
 html body #game.x2 .x2-h{display:block;text-align:center;font-size:clamp(46px,8vw,96px);line-height:1.25;margin:2px 0 10px;letter-spacing:4px;animation:x2float 3s ease-in-out infinite}
 html body #game.x2 .x2-tag{display:inline-block;font-size:.42em;font-weight:900;padding:4px 12px;border-radius:999px;margin:0 0 8px;color:#fff;background:#7c3aed;vertical-align:middle;letter-spacing:.5px}
 html body #game.x2 .x2-tag.v{background:linear-gradient(135deg,#f59e0b,#eab308);color:#3b2600}
-html body #game.x2 .go{gap:14px!important}
-html body #game.x2 .go div{border:0!important;color:#fff!important;border-radius:18px!important;box-shadow:0 6px 0 rgba(0,0,0,.25)!important;transition:transform .15s,opacity .25s,filter .25s!important;animation:x2in .4s ease both;font-weight:800;position:relative;padding-left:64px!important}
-html body #game.x2 .go div:nth-child(1){background:#e21b3c!important;animation-delay:.05s}html body #game.x2 .go div:nth-child(2){background:#1368ce!important;animation-delay:.12s}
-html body #game.x2 .go div:nth-child(3){background:#d89e00!important;animation-delay:.19s}html body #game.x2 .go div:nth-child(4){background:#26890c!important;animation-delay:.26s}
-html body #game.x2 .go div::before{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:30px;opacity:.95}
-html body #game.x2 .go div:nth-child(1)::before{content:'▲'}html body #game.x2 .go div:nth-child(2)::before{content:'◆'}html body #game.x2 .go div:nth-child(3)::before{content:'●'}html body #game.x2 .go div:nth-child(4)::before{content:'■'}
-html body #game.x2 .go div .lt{opacity:.75}
-html body #game.x2 .go:not(.locked) div:hover{transform:translateY(-4px) scale(1.02);filter:brightness(1.08)}
-html body #game.x2 .go div.sel{outline:5px solid #fff!important;transform:scale(1.03)}
-html body #game.x2 .go.locked div:not(.ok):not(.wrong):not(.sel){opacity:.35;filter:grayscale(.5)}
-html body #game.x2 .go div.ok{background:#16a34a!important;outline:5px solid #bbf7d0!important;transform:scale(1.04);opacity:1!important}
-html body #game.x2 .go div.ok::after{content:'✔';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:34px}
-html body #game.x2 .go div.wrong{background:#7f1d1d!important;animation:x2shake .5s;opacity:1!important}
-html body #game.x2 .go div.wrong::after{content:'✖';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:30px}
-html body #game.x2 .go div.x2-an{visibility:hidden}
-html body #game.x2 .go div.x2-mo{grid-column:1/-1;background:rgba(255,255,255,.16)!important;border:3px dashed rgba(255,255,255,.75)!important;padding:20px!important;font-size:24px;text-align:center;box-shadow:none!important;cursor:default}
-html body #game.x2 .go div.x2-mo small{font-size:17px;font-weight:600}
-html body #game.x2 .go div.x2-mo::before{content:''!important}
+html body #game.x2.x2.x2 .go{gap:14px!important}
+html body #game.x2.x2.x2 .go div{border:0!important;color:#fff!important;border-radius:18px!important;box-shadow:0 6px 0 rgba(0,0,0,.25)!important;transition:transform .15s,opacity .25s,filter .25s!important;animation:x2in .4s ease both;font-weight:800;position:relative;padding-left:64px!important}
+html body #game.x2.x2.x2 .go div:nth-child(1){background:#e21b3c!important;animation-delay:.05s}html body #game.x2.x2.x2 .go div:nth-child(2){background:#1368ce!important;animation-delay:.12s}
+html body #game.x2.x2.x2 .go div:nth-child(3){background:#d89e00!important;animation-delay:.19s}html body #game.x2.x2.x2 .go div:nth-child(4){background:#26890c!important;animation-delay:.26s}
+html body #game.x2.x2.x2 .go div::before{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:30px;opacity:.95}
+html body #game.x2.x2.x2 .go div:nth-child(1)::before{content:'▲'}html body #game.x2.x2.x2 .go div:nth-child(2)::before{content:'◆'}html body #game.x2.x2.x2 .go div:nth-child(3)::before{content:'●'}html body #game.x2.x2.x2 .go div:nth-child(4)::before{content:'■'}
+html body #game.x2.x2.x2 .go div .lt{opacity:.75}
+html body #game.x2.x2.x2 .go:not(.locked) div:hover{transform:translateY(-4px) scale(1.02);filter:brightness(1.08)}
+html body #game.x2.x2.x2 .go div.sel{outline:5px solid #fff!important;transform:scale(1.03)}
+html body #game.x2.x2.x2 .go.locked div:not(.ok):not(.wrong):not(.sel){opacity:.35;filter:grayscale(.5)}
+html body #game.x2.x2.x2 .go div.ok{background:#16a34a!important;outline:5px solid #bbf7d0!important;transform:scale(1.04);opacity:1!important}
+html body #game.x2.x2.x2 .go div.ok::after{content:'✔';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:34px}
+html body #game.x2.x2.x2 .go div.wrong{background:#7f1d1d!important;animation:x2shake .5s;opacity:1!important}
+html body #game.x2.x2.x2 .go div.wrong::after{content:'✖';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:30px}
+html body #game.x2.x2.x2 .go div.x2-an{visibility:hidden}
+html body #game.x2.x2.x2 .go div.x2-mo{grid-column:1/-1;background:rgba(255,255,255,.16)!important;border:3px dashed rgba(255,255,255,.75)!important;padding:20px!important;font-size:24px;text-align:center;box-shadow:none!important;cursor:default}
+html body #game.x2.x2.x2 .go div.x2-mo small{font-size:17px;font-weight:600}
+html body #game.x2.x2.x2 .go div.x2-mo::before{content:''!important}
 html body #game.x2 .gkq{border-radius:18px!important;animation:x2pop .35s ease both}
 html body #game.x2 .gh{align-items:center}
 #x2-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;margin:6px 0 10px;position:relative;z-index:1}
@@ -76,9 +76,9 @@ html body #game.x2 .gh{align-items:center}
 #x2-combo{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:60;font-weight:900;font-size:26px;color:#fff;background:linear-gradient(135deg,#f97316,#dc2626);padding:6px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(220,38,38,.5);display:none}
 #x2-combo.on{display:block;animation:x2pulse .8s ease-in-out infinite}
 #x2-up{position:fixed;z-index:70;font-weight:900;font-size:40px;color:#fde047;text-shadow:0 3px 0 #92400e,0 0 18px rgba(0,0,0,.4);pointer-events:none;animation:x2up 1.2s ease-out forwards}
-#x2-masc{position:fixed;left:16px;bottom:14px;z-index:58;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+#x2-masc{position:fixed;right:16px;bottom:14px;z-index:58;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:8px;pointer-events:none}
 #x2-masc .av{font-size:64px;animation:x2float 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
-#x2-masc .bb{background:#fff;color:#312e81;font-weight:800;border-radius:16px 16px 16px 4px;padding:8px 12px;max-width:220px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:scale(.8);transition:.25s}
+#x2-masc .bb{background:#fff;color:#312e81;font-weight:800;border-radius:16px 16px 4px 16px;padding:8px 12px;max-width:220px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:scale(.8);transition:.25s}
 #x2-masc .bb.on{opacity:1;transform:none}
 #x2-help{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0;position:relative;z-index:2}
 #x2-help button{border:0;border-radius:14px;padding:8px 12px;font-weight:800;font-size:15px;cursor:pointer;background:rgba(255,255,255,.92);color:#3b0764;box-shadow:0 4px 0 rgba(0,0,0,.25);display:flex;align-items:center;gap:6px}
@@ -130,6 +130,9 @@ function itemTD(r){/* r=[loai,q,h,a,[n],g] */const [l,q,h,a,n,g]=r;const it={q,r
 function layTD(lop,mon,loai,so){const m=monTD(lop,mon);if(!m)return [];let ds=m.mon.filter(r=>loai.includes(r[0]));
  if(ds.length<so)ds=ds.concat(m.vui.filter(r=>loai.includes(r[0])));return tron(ds).slice(0,so).map(itemTD)}
 const LOAI=()=>ST.get('x2Loai','bai');
+/* câu trò chơi phải tự đủ dữ kiện: bỏ câu nhắc tới hình/bảng/đoạn văn mà không kèm theo, câu "nhìn hình" thiếu hình */
+const THIEU=/(hình|tranh|ảnh|bảng|biểu đồ|sơ đồ|lược đồ|bản đồ)\s*(bên|dưới|sau|trên|đã cho)|(đoạn văn|đoạn thơ|đoạn trích|bài thơ|câu chuyện|văn bản|bài đọc|bài hát)\s*(trên|này|đó|vừa đọc|vừa nghe)|^trong bài (đọc|văn mẫu)|@img/i;
+function duNgCanh(it){if(!it||!it.q)return false;if(it._td==='hinh'&&!it._h)return false;if(it.img||it._h)return true;const q=String(it.q);if(/[«“"][^»”"]{40,}/.test(q)||(q.indexOf('\n')>=0&&q.length>150))return true;return !THIEU.test(q)}
 
 /* ---------- linh vật, combo, pháo hoa ---------- */
 const KHEN=['Tuyệt vời! 🎉','Siêu quá!','Chính xác luôn!','Giỏi lắm!','Nhanh như chớp ⚡','Đỉnh của chóp!','Quá xuất sắc!'];
@@ -182,7 +185,7 @@ function dungTro(k){const G=GG();if(!G||!V||V.tro[k])return;const q=G.q[G.i];if(
  veTro()}
 let DU=[];/* câu dự phòng của ván */
 function thayCau(G){const co=new Set(G.q.map(x=>x.q));const cu=G.q[G.i];const i=DU.findIndex(x=>!co.has(x.q)&&(!!x._mo===!!cu._mo));if(i<0)return false;const moi=Object.assign({},DU.splice(i,1)[0]);if(cu._vong)moi._vong=cu._vong;G.q[G.i]=moi;
- if(G.dtm){G.lock=false;window.dtHienCau()}else window.gShow();return true}
+ if(G.dtm){G.lock=false;if(typeof window.dtMoCau==='function'){G.i--;window.dtMoCau()}else window.dtHienCau()}else window.gShow();return true}
 
 /* ---------- Rung chuông vàng 5 vòng ---------- */
 const VONG={kd:['🚀','Vòng 1 · Khởi động','Làm nóng với những câu hỏi bám sát bài học'],hinh:['👀','Vòng 2 · Nhìn hình đoán ý','Quan sát thật kĩ hình – đáp án nằm ngay trong hình!'],
@@ -254,7 +257,7 @@ function boc(){const need=['gShow','gReveal','gTaoPool','gStart','gExit','dtHien
   try{const goc=r.pool||[];if(loai!=='bai'){const so=+n||15;const td=layTD(lop,mon,['td','ma','hinh'],loai==='td'?so+10:Math.ceil(so*.5)+6);
     if(td.length){if(loai==='td'){r.pool=td.concat(goc).slice(0,Math.max(so,td.length));r.note=(r.note?r.note+' · ':'')+'🧠 Tư duy nhanh'}
      else{const a=[];const b=goc.slice();let i=0;while(a.length<so+8&&(td.length||b.length)){a.push((i%2&&td.length)?td.shift():(b.shift()||td.shift()));i++}r.pool=a.filter(Boolean);r.note=(r.note?r.note+' · ':'')+'🎲 Trộn bài học + tư duy'}}}
-   DU=r.pool.slice();}catch(e){console.warn(e)}return r};
+   r.pool=(r.pool||[]).filter(duNgCanh);DU=r.pool.slice();}catch(e){console.warn(e)}return r};
  /* RCV & thi thường: bắt đầu ván */
  const gst=window.gStart;window.gStart=function(){if(laHetHan()&&!window._x2Qua){const a=arguments,self=this;cuaTC(+($('#g-lop')||{}).value,($('#g-mon')||{}).value,+(($('#g-n')||{}).value)||15).then(ok=>{if(!ok)return;window._x2Qua=1;try{window.gStart.apply(self,a)}finally{window._x2Qua=0;window._x2TC=null}});return}moiVan();const r=gst.apply(this,arguments);const G=GG();
   try{if(G&&G.q&&!G.dtm){if(laRCV()&&THE()==='5v'){xepVong(G);danhVang(G);V.vu=0;window.gShow()}else{danhVang(G)}}}catch(e){console.warn(e)}return r};
@@ -276,6 +279,7 @@ function boc(){const need=['gShow','gReveal','gTaoPool','gStart','gExit','dtHien
  /* Đấu trường */
  const dts=window.dtStart;window.dtStart=function(){if(laHetHan()&&!window._x2Qua){const a=arguments,self=this;cuaTC(+($('#dt-lop')||{}).value,($('#dt-mon')||{}).value,60).then(ok=>{if(!ok)return;window._x2Qua=1;try{window.dtStart.apply(self,a)}finally{window._x2Qua=0;window._x2TC=null}});return}moiVan();const r=dts.apply(this,arguments);try{const G=GG();if(G&&G.dtm){xepLoai(G);danhVang(G)}}catch(e){}return r};
  const dth=window.dtHienCau;window.dtHienCau=function(){const r=dth.apply(this,arguments);try{const G=GG();trangTri(G.q[G.i])}catch(e){}return r};
+ if(typeof window.dtMoCau==='function'){const dmc=window.dtMoCau;window.dtMoCau=function(){const r=dmc.apply(this,arguments);try{const G=GG();if(G&&G.dtm&&G.q[G.i])trangTri(G.q[G.i])}catch(e){}return r}}
  const dtl=window.dtTraLoi;window.dtTraLoi=function(j){const G=GG();if(!G||G.lock||!G.dtm||!G.t0)return dtl.apply(this,arguments);const q=G.q[G.i];const dung=q&&q.mc[j]===q.right;const r=dtl.apply(this,arguments);try{ketQua(dung,j);if(q&&q.giai&&!dung){const kq=$('#gm-kq');kq&&kq.insertAdjacentHTML('beforeend',`<div style="font-size:.55em;opacity:.9">💬 ${es(q.giai)}</div>`)}}catch(e){}return r};
  const gex=window.gExit;window.gExit=function(){V=null;combo(0);['#x2-help','#x2-bar','#x2-masc','#x2-vong'].forEach(s=>{const e=$(s);e&&e.remove()});return gex.apply(this,arguments)};
  /* phím tắt trợ giúp: Q W E R T */
