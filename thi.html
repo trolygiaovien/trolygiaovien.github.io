@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Vào phòng thi – Trợ lý Giáo viên & Phụ huynh</title>
+<meta name="description" content="Nhập mã phòng để cùng cả lớp thi Đấu trường tri thức, Rung chuông vàng trên điện thoại.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4c1d95">
+<link rel="icon" href="/icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;overflow:hidden}
+body{background:linear-gradient(-45deg,#3b1d8f,#6a2bd1,#1f6fe0,#0fb5ae);background-size:400% 400%;animation:bg 16s ease infinite}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.man{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+.man.on{display:flex;animation:pop .35s ease both}
+.logo{font-weight:900;font-size:15px;opacity:.9;position:fixed;top:10px;left:0;right:0;text-align:center}
+h1{font-size:30px;margin:4px 0 14px}
+.the{background:#fff;color:#1e1b4b;border-radius:22px;padding:20px;width:100%;max-width:420px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+input{width:100%;font-size:26px;font-weight:800;text-align:center;border:3px solid #ddd6fe;border-radius:16px;padding:12px;margin:6px 0 12px;outline:none;color:#1e1b4b}
+input:focus{border-color:#7c3aed}
+.btn{width:100%;border:0;border-radius:16px;padding:15px;font-size:21px;font-weight:900;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 6px 0 #6b21a8;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #6b21a8}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:4px 0 12px}
+.avs button{font-size:28px;border:3px solid transparent;background:#f5f3ff;border-radius:14px;padding:4px;cursor:pointer}
+.avs button.on{border-color:#7c3aed;background:#ede9fe;transform:scale(1.08)}
+.big{font-size:84px;animation:fl 2.4s ease-in-out infinite}
+.note{opacity:.85;font-size:15px}
+.loi{color:#dc2626;font-weight:700;min-height:20px;font-size:15px}
+#m-cau{justify-content:flex-start;padding-top:52px}
+.hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:800;background:rgba(0,0,0,.18)}
+.bar{position:fixed;top:44px;left:0;right:0;height:8px;background:rgba(255,255,255,.2)}.bar span{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);width:100%;transition:width .2s linear}
+#q{background:#fff;color:#1e1b4b;border-radius:18px;padding:14px 16px;font-size:20px;font-weight:800;width:100%;max-width:640px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#q .h{display:block;font-size:46px;letter-spacing:3px;margin-bottom:6px}
+#q .tag{display:inline-block;background:linear-gradient(135deg,#f59e0b,#eab308);color:#3b2600;border-radius:999px;padding:3px 10px;font-size:13px;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:640px;flex:1;max-height:62vh}
+.opts button{border:0;border-radius:18px;color:#fff;font-size:19px;font-weight:800;padding:10px;box-shadow:0 6px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;min-height:90px}
+.opts button b{font-size:34px;line-height:1}
+.opts button:nth-child(1){background:#e21b3c}.opts button:nth-child(2){background:#1368ce}.opts button:nth-child(3){background:#d89e00}.opts button:nth-child(4){background:#26890c}
+.opts button:active{transform:translateY(3px)}
+.opts.khoa button{opacity:.35}.opts.khoa button.chon{opacity:1;outline:5px solid #fff}
+.kq{font-size:30px;font-weight:900}.kq.d{color:#bbf7d0}.kq.s{color:#fecaca}
+.diem{font-size:44px;font-weight:900;color:#fde047;text-shadow:0 3px 0 #92400e}
+.hang{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:8px 16px;font-weight:800;margin-top:8px}
+#m-kq.d{background:rgba(22,163,74,.55)}#m-kq.s{background:rgba(185,28,28,.55)}#m-kq.s .ic{animation:sh .5s}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:12px 0}
+.pod div{background:rgba(255,255,255,.2);border-radius:14px 14px 0 0;width:96px;padding:8px 4px;font-weight:800}
+.pod .p1{height:150px;background:linear-gradient(#fde047,#f59e0b);color:#3b2600}.pod .p2{height:115px}.pod .p3{height:90px}
+.pod span{display:block;font-size:34px}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+</style>
+</head>
+<body>
+<div class="logo">🎓 Trợ lý Giáo viên & Phụ huynh · Phòng thi</div>
+<div class="man on" id="m-vao"><div class="big">🏆</div><h1>Vào phòng thi</h1>
+ <div class="the">
+  <div style="font-weight:800">Mã phòng (6 số)</div><input id="i-ma" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="off">
+  <div style="font-weight:800">Tên của em</div><input id="i-ten" maxlength="20" placeholder="VD: Minh An" autocomplete="off" style="font-size:22px">
+  <div style="font-weight:800;margin-bottom:4px">Chọn nhân vật</div><div class="avs" id="avs"></div>
+  <div class="loi" id="loi"></div>
+  <button class="btn" id="b-vao">VÀO PHÒNG ▶</button>
+ </div>
+ <p class="note">Không cần đăng nhập · Không thu thập thông tin cá nhân</p>
+</div>
+<div class="man" id="m-cho"><div class="big" id="cho-av">🐯</div><h1 id="cho-ten">Em đã vào phòng!</h1><p class="note" style="font-size:19px">Nhìn lên màn hình của thầy cô nhé.<br>Trận đấu sắp bắt đầu…</p><div class="hang" id="cho-ma"></div></div>
+<div class="man" id="m-cau"><div class="hud"><span id="hud-c">Câu 1</span><span id="hud-t">⏱ 20</span><span id="hud-d">⭐ 0</span></div><div class="bar"><span id="bar"></span></div>
+ <div id="q"></div><div class="opts" id="opts"></div></div>
+<div class="man" id="m-nhan"><div class="big">⏳</div><h1>Đã gửi câu trả lời!</h1><p class="note" style="font-size:18px">Chờ các bạn khác và thầy cô công bố đáp án…</p></div>
+<div class="man" id="m-kq"><div class="big ic" id="kq-ic">✅</div><div class="kq" id="kq-t"></div><div class="diem" id="kq-d"></div><div id="kq-c" class="note" style="font-size:18px"></div><div class="hang" id="kq-h"></div></div>
+<div class="man" id="m-xong"><div class="big">🏆</div><h1>Kết thúc!</h1><div class="pod" id="pod"></div><div class="hang" id="xong-h" style="font-size:20px"></div><p class="note">Cảm ơn em đã tham gia!</p></div>
+<canvas id="cf"></canvas>
+<script>
+(function(){
+const API='https://tlgv-phong.giaynulacota.workers.dev';const WS=API.replace(/^http/,'ws');
+const $=s=>document.querySelector(s),es=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AV=['🐯','🐼','🦊','🐬','🦄','🐲','🐱','🐶','🐸','🐵','🦁','🐧'];
+const sto={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let id=sto.get('thi_id');if(!id){id=Math.random().toString(36).slice(2)+Date.now().toString(36);sto.set('thi_id',id)}
+let av=sto.get('thi_av')||AV[Math.floor(Math.random()*AV.length)],ws=null,ma='',ten='',cau=null,tk=null,diem=0,lanNoi=0,ketThuc=false;
+$('#avs').innerHTML=AV.map(a=>`<button type="button" class="${a===av?'on':''}">${a}</button>`).join('');
+$('#avs').onclick=e=>{const b=e.target.closest('button');if(!b)return;av=b.textContent;[...$('#avs').children].forEach(x=>x.classList.toggle('on',x===b))};
+const q0=new URLSearchParams(location.search).get('ma');if(q0)$('#i-ma').value=q0.replace(/\D/g,'').slice(0,6);$('#i-ten').value=sto.get('thi_ten')||'';
+function man(k){document.querySelectorAll('.man').forEach(m=>m.classList.toggle('on',m.id==='m-'+k));document.querySelector('.logo').style.display=k==='cau'?'none':''}
+let AC=null;function tone(f,d,t,v,w){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;const t0=AC.currentTime+(w||0);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.2,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.05)}catch(e){}}
+function rung(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function phao(){const cv=$('#cf'),W=cv.width=innerWidth,H=cv.height=innerHeight,c=cv.getContext('2d'),M=['#f43f5e','#f59e0b','#22c55e','#3b82f6','#a855f7','#facc15'];const P=Array.from({length:160},()=>({x:Math.random()*W,y:-20,vx:(Math.random()-.5)*5,vy:Math.random()*3+2,r:Math.random()*6+4,c:M[Math.floor(Math.random()*M.length)],a:Math.random()*6}));let t=0;(function f(){c.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.a+=.1;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);c.restore()});if(++t<240)requestAnimationFrame(f);else c.clearRect(0,0,W,H)})()}
+function noi(){if(ketThuc)return;try{ws&&ws.close()}catch(e){}ws=new WebSocket(WS+'/ws?vai=hs&ma='+ma+'&id='+id);
+ ws.onopen=()=>{lanNoi=0;ws.send(JSON.stringify({t:'vao',ten,av}))};
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}xuLy(m)};
+ ws.onclose=ev=>{if(ketThuc)return;if(lanNoi++<20)setTimeout(noi,Math.min(5000,800*lanNoi));else{man('vao');$('#loi').textContent='Mất kết nối. Kiểm tra mạng và vào lại.'}}}
+function xuLy(m){
+ if(m.t==='vao'){diem=m.diem||0;$('#cho-av').textContent=av;$('#cho-ten').textContent='Chào '+ten+'!';$('#cho-ma').textContent='Phòng '+m.ma;if(m.pha!=='cau')man('cho')}
+ else if(m.t==='cho'){diem=0;man('cho')}
+ else if(m.t==='cau'){cau=m;veCau(m.daTL)}
+ else if(m.t==='nhan'){man('nhan')}
+ else if(m.t==='kq'){clearInterval(tk);diem=m.diem;const d=m.chon===m.j;$('#m-kq').className='man on '+(d?'d':'s');$('#kq-ic').textContent=d?'✅':(m.chon<0?'⏰':'❌');$('#kq-t').className='kq '+(d?'d':'s');$('#kq-t').textContent=d?'Chính xác!':(m.chon<0?'Hết giờ!':'Chưa đúng rồi');
+  $('#kq-d').textContent=d?'+'+m.lan:'';$('#kq-c').textContent=(d&&m.chuoi>=2?'🔥 Chuỗi '+m.chuoi+' câu đúng! ':'')+(cau&&cau.mc[m.j]!=null?'Đáp án: '+cau.mc[m.j]:'');$('#kq-h').textContent='Hạng '+m.hang+'/'+m.tong+' · ⭐ '+m.diem+' điểm';
+  document.querySelectorAll('.man').forEach(x=>x.classList.toggle('on',x.id==='m-kq'));if(d){tone(784,.15,'triangle',.3);tone(1175,.35,'triangle',.3,.12);rung(80)}else{tone(180,.4,'sawtooth',.2);rung([60,60,60])}}
+ else if(m.t==='xong'){const b=m.bxh||[];const P=k=>b[k]?`<div class="p${k+1}"><span>${es(b[k].av)}</span>${es(b[k].ten)}<br><small>${b[k].diem}</small></div>`:'';$('#pod').innerHTML=P(1)+P(0)+P(2);man('xong')}
+ else if(m.t==='hang'){$('#xong-h').textContent='Em xếp hạng '+m.hang+'/'+m.tong+' · ⭐ '+m.diem+' điểm';if(m.hang<=3){phao();[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.2,i*.1))}}
+ else if(m.t==='kick'||m.t==='het'){ketThuc=true;try{ws.close()}catch(e){}man('vao');$('#loi').textContent=m.t==='het'?'Phòng thi đã đóng.':'Em đã được mời ra khỏi phòng.'}}
+function veCau(daTL){clearInterval(tk);$('#hud-c').textContent='Câu '+(cau.i+1)+'/'+cau.n;$('#hud-d').textContent='⭐ '+diem;
+ $('#q').innerHTML=(cau.vang?'<span class="tag">⭐ CÂU HỎI VÀNG · điểm ×2</span><br>':'')+(cau.h?`<span class="h">${es(cau.h)}</span>`:'')+es(cau.q);
+ const S=['▲','◆','●','■'];$('#opts').className='opts';$('#opts').innerHTML=cau.mc.map((x,j)=>`<button type="button" data-j="${j}"><b>${S[j]}</b>${es(x)}</button>`).join('');
+ if(daTL)return man('nhan');man('cau');tone(660,.12,'sine',.2);
+ const het=cau.t0+cau.giay*1000,lech=Date.now();const tick=()=>{const con=Math.max(0,het-Date.now());$('#hud-t').textContent='⏱ '+Math.ceil(con/1000);$('#bar').style.width=Math.min(100,con/(cau.giay*10))+'%';if(con<=0){clearInterval(tk);$('#opts').classList.add('khoa')}};tick();tk=setInterval(tick,200)}
+$('#opts').onclick=e=>{const b=e.target.closest('button');if(!b||$('#opts').classList.contains('khoa')||!cau)return;$('#opts').classList.add('khoa');b.classList.add('chon');tone(880,.08,'square',.12);rung(30);
+ try{ws.send(JSON.stringify({t:'tl',i:cau.i,j:+b.dataset.j}))}catch(_){}};
+$('#b-vao').onclick=async()=>{ma=$('#i-ma').value.replace(/\D/g,'');ten=$('#i-ten').value.trim();$('#loi').textContent='';
+ if(ma.length!==6)return $('#loi').textContent='Mã phòng gồm 6 chữ số';if(!ten)return $('#loi').textContent='Em hãy nhập tên';
+ $('#b-vao').disabled=true;$('#b-vao').textContent='Đang vào…';
+ try{const r=await (await fetch(API+'/co?ma='+ma)).json();if(!r.co){$('#loi').textContent='Không tìm thấy phòng '+ma+'. Kiểm tra lại mã.';return}}catch(e){$('#loi').textContent='Không kết nối được. Kiểm tra mạng.';return}
+ finally{$('#b-vao').disabled=false;$('#b-vao').textContent='VÀO PHÒNG ▶'}
+ sto.set('thi_ten',ten);sto.set('thi_av',av);ketThuc=false;tone(523,.1,'sine',.2);noi()};
+$('#i-ma').addEventListener('keydown',e=>{if(e.key==='Enter')$('#i-ten').focus()});$('#i-ten').addEventListener('keydown',e=>{if(e.key==='Enter')$('#b-vao').click()});
+})();
+</script>
+</body>
+</html>
